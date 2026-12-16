@@ -89,7 +89,7 @@ Le projet dbt `airflow/walmart_dbt` construit les couches Silver et Gold. Le dé
 
 ![DAG Airflow orchestrate](images/airflow_dag.png)
 
-Le DAG `orchestrate` (`airflow/dags/orchestration.py`) tourne toutes les heures. Il exécute dix tâches en série et s'arrête à la première erreur : un test dbt en échec bloque la publication Gold.
+Le DAG `orchestrate` (`airflow/dags/orchestration.py`) tourne toutes les heures. Il exécute dix tâches en série et s'arrête à la première erreur : un test Silver bloquant en échec empêche la publication Gold. Les tests Gold s'exécutent après la publication : ils signalent l'anomalie sans l'annuler.
 
 Résilience :
 - **un seul run à la fois** (`max_active_runs=1`) ;

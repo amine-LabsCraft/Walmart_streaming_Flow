@@ -80,7 +80,7 @@ Le terminal affiche l'adresse, par exemple `Order Pulse: http://127.0.0.1:5050`.
 Dans la page :
 
 1. choisir l'intervalle (5 s, 10 s, 30 s ou une valeur libre) ;
-2. **Démarrer** : une commande de 1 à 5 articles est créée à chaque intervalle ;
+2. **Démarrer** : une commande de 1 à 7 lignes est créée à chaque intervalle ;
 3. **Générer un sign up** (onglet Nouveau client) : crée un nouveau client actif ;
 4. **Arrêter** quand le volume voulu est atteint.
 
@@ -139,7 +139,7 @@ SELECT
     MAX(order_timestamp)      AS latest_order,
     COUNT(DISTINCT order_id)  AS orders,
     SUM(quantity)             AS items,
-    SUM(sales_amount)         AS revenue
+    SUM(net_sales_amount)     AS revenue
 FROM walmart.gold.fact_orders;
 ```
 

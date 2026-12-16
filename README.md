@@ -29,7 +29,7 @@
 
 Two independent clocks, like a real data platform:
 
-- an **operational clock**: Order Pulse writes a coherent order (1–5 items) into a local PostgreSQL every few seconds;
+- an **operational clock**: Order Pulse writes a coherent order (1–7 items) into a local PostgreSQL every few seconds;
 - an **analytical clock**: Airflow pushes the changes to Databricks every hour and promotes them through dbt quality gates up to a Gold star schema consumed by Power BI.
 
 | Concern | Implementation |
@@ -41,7 +41,7 @@ Two independent clocks, like a real data platform:
 | Ingestion | Airflow task reads past the bronze watermark and `MERGE`s into `walmart.bronze_local` (idempotent) |
 | Modeling | Bronze → Silver technical → Silver business (`obt_b`) → Gold Kimball star schema (1 fact, 7 dimensions) |
 | History | dbt timestamp snapshots (SCD2) in a separate `snapshots` schema; dimensions expose the current version |
-| Data quality | 131 dbt tests: keys, relationships, amounts, timestamps, statuses, opening hours, employee roles, business reconciliation |
+| Data quality | 151 dbt tests: keys, relationships, amounts, timestamps, statuses, opening hours, employee roles, business reconciliation |
 | Orchestration | Airflow 3 · CeleryExecutor · Redis · PostgreSQL metadata |
 | Observability | Prometheus, Grafana (4 dashboards), Loki, Alloy, custom exporter, alert rules |
 | Reproducibility | Docker Compose, `uv` lock file, environment-driven configuration |
@@ -53,7 +53,7 @@ Two independent clocks, like a real data platform:
 1. **Order Pulse** (Flask UI) inserts an order and its items in one transaction into `walmart-source-db` (`raw` schema).
 2. PostgreSQL triggers assign the next `change_version`.
 3. Every hour, the Airflow DAG `orchestrate` starts with `ingest_cdc`, which merges new or changed rows into `walmart.bronze_local`.
-4. dbt merges six incremental Silver models, builds `obt_b`, records the SCD2 history, builds the seven star dimensions and publishes `fact_orders`. A failing test stops the run.
+4. dbt merges six incremental Silver models, builds `obt_b`, records the SCD2 history, builds the seven star dimensions and publishes `fact_orders`. A blocking test that fails in Silver stops the run before Gold is touched. The Gold tests run after publication: they mark the run as failed but do not undo it.
 5. Power BI reads the Gold star schema through the Databricks SQL Warehouse.
 
 ![Airflow DAG](Docs/images/airflow_dag.png)

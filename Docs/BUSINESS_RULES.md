@@ -27,7 +27,7 @@ Chaque magasin a une équipe complète. Les postes sont attribués d'abord aux e
 | Directeur adjoint | — | 64 000 – 78 000 |
 | Directeur de magasin | — | 92 000 – 118 000 |
 
-Règle stricte : l'employé d'une commande appartient **au magasin de la commande**. C'est un caissier pour une vente en magasin et un préparateur pour une commande web. Un test dbt avertit si ce n'est pas le cas.
+Règle stricte : l'employé d'une commande appartient **au magasin de la commande**. C'est un caissier pour une vente en magasin et un préparateur pour une commande web. Le magasin est contrôlé par un test dbt bloquant ; le rôle, par un test en avertissement.
 
 ## 3. Produits
 
@@ -35,12 +35,12 @@ Le catalogue compte 500 produits de supermarché, avec des noms, des marques (do
 
 | Catégorie | Produits | Prix moyen | Part des lignes d'un panier |
 |---|---|---|---|
-| Grocery (épicerie, frais, surgelés) | 260 | ≈ 7 $ | 56 % |
+| Grocery (épicerie, frais, surgelés) | 260 | ≈ 6,50 $ | 56 % |
 | Home (entretien, hygiène, maison) | 100 | ≈ 14 $ | 22 % |
-| Toys | 26 | ≈ 31 $ | 8 % |
-| Clothing | 37 | ≈ 22 $ | 7 % |
-| Sports | 32 | ≈ 43 $ | 4 % |
-| Electronics | 45 | ≈ 280 $ | 3 % |
+| Toys | 26 | ≈ 22 $ | 8 % |
+| Clothing | 37 | ≈ 20 $ | 7 % |
+| Sports | 32 | ≈ 44 $ | 4 % |
+| Electronics | 45 | ≈ 253 $ | 3 % |
 
 Les produits de base (lait, pain, bananes, œufs…) se vendent beaucoup plus que les articles de niche. Les produits inactifs (discontinués) ne sont plus vendus.
 
@@ -48,7 +48,7 @@ Les produits de base (lait, pain, bananes, œufs…) se vendent beaucoup plus qu
 
 - Chaque client habite la ville d'un magasin : c'est son **magasin habituel**. L'indicatif téléphonique et le fournisseur d'e-mail correspondent à sa région.
 - 80 % de ses achats se font à son magasin habituel, 15 % dans un autre magasin de sa province et 5 % ailleurs.
-- **Fidélité** : la fréquence d'achat suit une loi à longue traîne. Environ 20 % des clients font 65 % des commandes.
+- **Fidélité** : la fréquence d'achat suit une loi à longue traîne. Les 20 % de clients les plus fidèles portent environ 61 % du poids de tirage.
 - Un client n'achète qu'après la création de son compte. Un compte fermé (inactif) ne commande plus.
 - **Nouveau client** (bouton « Inscrire un client ») : il est rattaché à un magasin, en proportion de l'affluence de chaque magasin. Pendant 48 h, sa probabilité de commander est multipliée par 5 (effet de bienvenue).
 
@@ -84,15 +84,17 @@ Saisonnalité de l'historique : creux en janvier et février, hausse en été, *
 ### Cycle de vie (statut)
 
 ```text
-En magasin : Completed ──(3 % sous 30 jours)──▶ Returned
-En ligne   : Pending ──(≈ 3 min)──▶ Completed ──(2 %)──▶ Returned
+En magasin : Completed ──────────────────────────▶ Returned
+En ligne   : Pending ──(≈ 3 min)──▶ Completed ──▶ Returned
                     └──(5 %)──▶ Cancelled
 ```
 
 Le générateur fait avancer ce cycle à chaque tick :
 - les commandes web en attente depuis plus de 3 minutes sont complétées, ou annulées dans 5 % des cas ;
-- une vente récente est parfois retournée ;
+- avec une probabilité de 3 % par tick, une commande payée depuis 1 à 30 jours, quel que soit son canal, est retournée ;
 - un prix change de temps en temps : baisse temporaire (« Rollback ») ou hausse fournisseur.
+
+Dans l'historique réaligné, le tirage se fait par commande : 3 % de retours en magasin, 2 % en ligne.
 
 Ces changements sont des `UPDATE` : ils font avancer `change_version`, passent par le CDC et créent une nouvelle version dans l'historique SCD2 (`walmart.snapshots.orders_snapshot` ou `products_snapshot`).
 

@@ -122,7 +122,7 @@ dbt run-operation drop_legacy_gold_tables --args '{apply: true}'  # suppression
 
 ## Tests de qualité
 
-Toute erreur de test arrête le DAG avant la publication suivante.
+Le projet compte 151 tests : 145 bloquants et 6 avertissements. Un test bloquant en échec arrête le DAG. En Silver, Gold n'est alors pas modifié. Les tests Gold s'exécutent après la publication : ils signalent l'anomalie, mais les tables sont déjà remplacées.
 
 | Portée | Tests |
 |---|---|

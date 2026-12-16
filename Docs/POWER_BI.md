@@ -34,7 +34,7 @@ La table centrale est `fact_orders`, au grain d’**une ligne de commande** (`or
 1 ligne = 1 article de commande = 1 order_item_id
 ```
 
-Le fait ne contient que des clés vers les dimensions, le numéro de commande (`order_id`, dimension dégénérée) et des mesures additives : `quantity`, `unit_price`, `sales_amount`, `net_sales_amount`, `returned_amount`. Les attributs descriptifs (canal, paiement, statut, calendrier, heure) sont dans les dimensions.
+Le fait ne contient que des clés vers les dimensions, le numéro de commande (`order_id`, dimension dégénérée), des mesures additives (`quantity`, `sales_amount`, `net_sales_amount`, `returned_amount`) et le prix `unit_price`, qui ne doit pas être additionné. Les attributs descriptifs (canal, paiement, statut, calendrier, heure) sont dans les dimensions.
 
 ### Tables à charger
 
@@ -528,7 +528,7 @@ COUNTBLANK ( dim_employee[employee_id] )
 
 ```DAX
 Employee Dimension Duplicate Keys =
-COUNTROWS ( dim_employees )
+COUNTROWS ( dim_employee )
     - DISTINCTCOUNT ( dim_employee[employee_id] )
 ```
 
@@ -716,7 +716,7 @@ Avant de considérer une page terminée :
 
 - [ ] le titre décrit une question métier ;
 - [ ] les KPIs utilisent des mesures, pas des colonnes brutes ;
-- [ ] le revenu utilise `sales_amount` ;
+- [ ] le revenu utilise `[Revenue]`, donc `net_sales_amount` ;
 - [ ] les totaux restent cohérents après filtrage ;
 - [ ] les axes sont triés correctement ;
 - [ ] les tooltips apportent une information supplémentaire ;
