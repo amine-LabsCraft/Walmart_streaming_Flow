@@ -15,7 +15,7 @@
 
 Ce projet simule les ventes d'un réseau de 25 supercentres canadiens, les copie chaque heure dans Databricks et les transforme en schéma en étoile. Projet pédagogique, sans lien avec Walmart Inc. ; toutes les données sont synthétiques.
 
-![Vue d'ensemble des technologies](Docs/images/overview.png)
+![Le pipeline en mouvement : les ventes en continu, puis un lot chaque heure jusqu'à Gold](Docs/images/pipeline_anime.svg)
 
 ## Plan
 
@@ -57,6 +57,8 @@ Le projet repose sur deux rythmes indépendants :
 La **génération** est donc continue, mais l'**analyse** n'est pas en temps réel.
 
 ## 2. Architecture
+
+![Vue d'ensemble des technologies](Docs/images/overview.png)
 
 ![Architecture](Docs/images/architecture.png)
 
@@ -159,6 +161,8 @@ Détails : [Docs/POWER_BI.md](Docs/POWER_BI.md)
 ## 4. Le pipeline dynamique
 
 Le pipeline est dit dynamique parce que les données bougent sans cesse et qu'il s'y adapte seul : la source évolue en continu, chaque exécution trouve elle-même ce qui a changé, puis Gold est mis à jour.
+
+> **À essayer :** [la page interactive](Docs/pipeline_interactif.html) fait passer une commande dans le pipeline, étape par étape. GitHub n'affiche que son code : ouvrez le fichier dans un navigateur, depuis votre copie du projet.
 
 ```mermaid
 flowchart LR

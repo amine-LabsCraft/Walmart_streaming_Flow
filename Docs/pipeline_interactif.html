@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Suivre une commande dans le pipeline</title>
+<style>
+  :root { --marine:#071a36; --encre:#15243a; --gris:#52627a; --bord:#d5deea; --bleu:#1f6fd0; --jaune:#ffc220; --rouge:#c42f30; --vert:#0a7a2c; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.5 "Segoe UI", system-ui, sans-serif; color: var(--encre); background: #eef2f8; }
+  header { background: var(--marine); color: #fff; padding: 28px 0; }
+  header > div, main { max-width: 1160px; margin: 0 auto; }
+  header > div { padding: 0 24px; } h1 { margin: 0; font-size: 28px; line-height: 1.2; } header p { margin: 8px 0 0; color: #c6d3e6; max-width: 70ch; }
+  main { padding: 24px; display: grid; gap: 24px; }
+  h2 { font-size: 18px; margin: 0 0 10px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  button { font: inherit; font-weight: 600; padding: 10px 16px; border-radius: 8px; border: 1px solid #a9b8cc; background: #fff; color: var(--encre); cursor: pointer; }
+  button:hover:not(:disabled) { border-color: var(--bleu); } button:disabled { opacity: .45; cursor: not-allowed; }
+  button.lancer { background: var(--jaune); border-color: var(--jaune); }
+  :focus-visible { outline: 3px solid var(--bleu); outline-offset: 2px; }
+  label { display: inline-flex; gap: 8px; align-items: center; }
+  #message { margin: 14px 0 0; padding: 10px 14px; background: #fff; border-radius: 8px; min-height: 46px; }
+  #message.erreur { color: var(--rouge); font-weight: 600; }
+  ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+  li button { width: 100%; height: 100%; text-align: left; padding: 10px 12px; font-size: 14px; overflow-wrap: anywhere; }
+  li small { display: block; font-weight: 400; color: var(--gris); }
+  li.encours button { background: #dcebff; border-color: var(--bleu); box-shadow: 0 0 0 2px var(--bleu); }
+  li.fait button { border-color: var(--vert); } li.fait small { color: var(--vert); }
+  li.echec button { border-color: var(--rouge); background: #fdeaea; } li.echec small { color: var(--rouge); }
+  .couches { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+  .couche { background: #fff; border: 1px solid var(--bord); border-radius: 10px; padding: 14px; transition: border-color .3s, box-shadow .3s; }
+  .couche.change { border-color: var(--bleu); box-shadow: 0 0 0 2px var(--bleu); }
+  .couche h3 { margin: 0; font-size: 16px; } .couche p { margin: 0 0 10px; font-size: 13px; color: var(--gris); }
+  dl { margin: 0; font-size: 14px; } dt { color: var(--gris); margin-top: 6px; } dd { margin: 0; font-weight: 600; }
+  footer { font-size: 14px; color: var(--gris); }
+  @media (max-width: 900px) { ol, .couches { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 480px) { ol, .couches { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header><div>
+  <h1>Suivre une commande dans le pipeline</h1>
+  <p>Faites évoluer une commande en ligne de 42&nbsp;$, puis lancez le pipeline. Chaque couche garde son ancien état tant que le lot horaire n'est pas passé.</p>
+</div></header>
+<main>
+  <section aria-labelledby="a">
+    <h2 id="a">La commande</h2>
+    <div class="actions">
+      <button id="creer">Passer la commande</button>
+      <button id="payer">Terminer la préparation</button>
+      <button id="retour">Retourner l'achat</button>
+      <button id="lancer" class="lancer">Lancer le pipeline</button>
+      <label><input type="checkbox" id="panne"> Faire échouer un test Silver</label>
+      <button id="zero">Recommencer</button>
+    </div>
+    <p id="message" role="status" aria-live="polite"></p>
+  </section>
+  <section aria-labelledby="b"><h2 id="b">Où se trouve l'information</h2><div class="couches" id="couches"></div></section>
+  <section aria-labelledby="c"><h2 id="c">Les 10 tâches du DAG</h2><ol id="taches"></ol></section>
+  <footer>Page pédagogique : la commande, son montant et ses numéros sont des exemples. Rien n'est lu ni écrit dans vos bases. Une vraie exécution dure environ 11 minutes.</footer>
+</main>
+<script>
+"use strict";
+const TACHES = [
+  ["ingest_cdc", "Lit dans PostgreSQL les lignes après le dernier repère, puis les fusionne dans Bronze."],
+  ["clean_target", "Efface les fichiers temporaires laissés par dbt."],
+  ["source_freshness", "Vérifie que Bronze contient des données récentes."],
+  ["silver_technical", "Fusionne les changements dans les six tables Silver."],
+  ["silver_technical_tests", "Contrôle les clés, les statuts et les montants. Un échec bloquant arrête le DAG."],
+  ["silver_business", "Reconstruit obt_b, avec une ligne par produit commandé."],
+  ["silver_business_tests", "Contrôle obt_b avant de toucher à Gold."],
+  ["gold_dimensions", "Enregistre l'historique avec les snapshots, puis reconstruit les 7 dimensions."],
+  ["gold_facts", "Reconstruit fact_orders. Le revenu et le montant retourné sont recalculés."],
+  ["gold_facts_tests", "Contrôle les relations et les totaux de Gold."]
+];
+const NOMS = { Pending: "En attente", Completed: "Payée", Returned: "Retournée" };
+const $ = id => document.getElementById(id);
+const pause = matchMedia("(prefers-reduced-motion: reduce)").matches ? 150 : 650;
+let e, occupe = false;
+
+function initial() {
+  e = { source: null, version: 0, bronze: null, repere: 0, silver: null, histo: [], gold: null, etats: Array(10).fill("") };
+  dire("La base est prête. Commencez par passer la commande.");
+  dessiner();
+}
+function dire(texte, erreur) { $("message").textContent = texte; $("message").className = erreur ? "erreur" : ""; }
+
+function lignes(couche) {
+  const statut = s => (s ? NOMS[s] : "Aucune commande");
+  if (couche === "source") return [["Statut", statut(e.source)], ["change_version", e.version || "–"]];
+  if (couche === "bronze") return [["Statut", statut(e.bronze)], ["Dernier repère", e.repere || "–"]];
+  if (couche === "silver") return [["Statut", statut(e.silver)]];
+  if (couche === "histo") return [["Versions gardées", e.histo.length ? e.histo.map(s => NOMS[s]).join(" → ") : "Aucune"]];
+  const g = e.gold;
+  return [["Commandes", g ? "1" : "0"], ["Revenu", (g === "Completed" ? 42 : 0) + "\u00a0$"], ["Montant retourné", (g === "Returned" ? 42 : 0) + "\u00a0$"]];
+}
+function dessiner(change) {
+  const couches = [["source", "PostgreSQL", "La source, en continu"], ["bronze", "Bronze", "Copie de la source"], ["silver", "Silver", "Données contrôlées"],
+    ["histo", "Historique", "Snapshots"], ["gold", "Gold", "Ce que lira Power BI"]];
+  $("couches").innerHTML = couches.map(([id, nom, role]) => `<div class="couche${id === change ? " change" : ""}"><h3>${nom}</h3><p>${role}</p><dl>${
+    lignes(id).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl></div>`).join("");
+  const texte = { "": "en attente", encours: "en cours", fait: "réussie", echec: "échouée" };
+  TACHES.forEach((_, i) => { const li = $("taches").children[i]; li.className = e.etats[i]; li.querySelector("small").textContent = texte[e.etats[i]]; });
+  $("creer").disabled = occupe || e.source !== null;
+  $("payer").disabled = occupe || e.source !== "Pending";
+  $("retour").disabled = occupe || e.source !== "Completed";
+  $("lancer").disabled = occupe || !e.source;
+  $("zero").disabled = $("panne").disabled = occupe;
+}
+function evenement(statut, texte) {
+  e.source = statut;
+  e.version = e.version ? e.version + 1 : 5001;
+  e.etats.fill("");
+  dire(texte);
+  dessiner("source");
+}
+async function lancer() {
+  occupe = true; e.etats.fill("");
+  const panne = $("panne").checked, relu = e.gold === e.source;
+  for (let i = 0; i < TACHES.length; i++) {
+    e.etats[i] = "encours"; dire(TACHES[i][0] + " : " + TACHES[i][1]); dessiner();
+    await new Promise(r => setTimeout(r, pause));
+    let change;
+    if (i === 0) { e.bronze = e.source; e.repere = e.version; change = "bronze"; }
+    if (i === 3) { e.silver = e.bronze; change = "silver"; }
+    if (i === 4 && panne) {
+      e.etats[i] = "echec"; occupe = false;
+      dire("Un test bloquant a échoué. Le DAG s'arrête : Gold garde sa dernière version. Décochez l'échec, puis relancez.", true);
+      return dessiner();
+    }
+    if (i === 7 && e.histo[e.histo.length - 1] !== e.silver) { e.histo.push(e.silver); change = "histo"; }
+    if (i === 8) { e.gold = e.silver; change = "gold"; }
+    e.etats[i] = "fait"; dessiner(change);
+    await new Promise(r => setTimeout(r, pause / 2));
+  }
+  occupe = false;
+  dire(relu ? "Terminé. La commande n'avait pas changé : elle a été relue sans créer de doublon." :
+    { Pending: "Terminé. La commande est comptée, mais elle n'est pas encore payée : revenu de 0\u00a0$.",
+      Completed: "Terminé. La commande est payée : Gold affiche 42\u00a0$ de revenu.",
+      Returned: "Terminé. Toujours une seule commande, mais le revenu repasse à 0\u00a0$ et 42\u00a0$ sont retournés." }[e.gold]);
+  dessiner();
+}
+$("taches").innerHTML = TACHES.map(([n], i) => `<li><button data-i="${i}">${i + 1}. ${n}<small></small></button></li>`).join("");
+$("taches").onclick = ev => { const b = ev.target.closest("button"); if (b && !occupe) dire(TACHES[b.dataset.i][0] + " : " + TACHES[b.dataset.i][1]); };
+$("creer").onclick = () => evenement("Pending", "Commande enregistrée dans PostgreSQL. Bronze et Gold ne la connaissent pas encore.");
+$("payer").onclick = () => evenement("Completed", "La commande est payée. PostgreSQL lui donne un nouveau numéro de changement.");
+$("retour").onclick = () => evenement("Returned", "Le client a retourné l'achat. Le changement attend la prochaine exécution.");
+$("lancer").onclick = lancer;
+$("zero").onclick = () => { $("panne").checked = false; initial(); };
+initial();
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 270" width="1080" height="270" role="img" aria-labelledby="t d" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">
+  <title id="t">Le pipeline en mouvement</title>
+  <desc id="d">Order Pulse écrit des commandes en continu dans PostgreSQL. Chaque heure, un lot de changements passe de PostgreSQL à Bronze, Silver puis Gold. Power BI lira Gold.</desc>
+  <style>
+    .vente { animation: vente 3s linear infinite; }
+    .v2 { animation-delay: -1s; } .v3 { animation-delay: -2s; }
+    .lot { animation: lot 9s ease-in-out infinite; }
+    .halo { opacity: 0; animation: halo 9s linear infinite; }
+    .h1 { animation-delay: 0s; } .h2 { animation-delay: 2s; } .h3 { animation-delay: 4s; } .h4 { animation-delay: 6s; }
+    @keyframes vente { from { transform: translateX(0); opacity: 0; } 15%, 85% { opacity: 1; } to { transform: translateX(42px); opacity: 0; } }
+    @keyframes lot {
+      0%, 6% { transform: translateX(0); opacity: 0; } 9% { opacity: 1; }
+      20%, 28% { transform: translateX(176px); } 42%, 50% { transform: translateX(352px); }
+      64% { transform: translateX(528px); opacity: 1; } 72%, 100% { transform: translateX(528px); opacity: 0; }
+    }
+    @keyframes halo { 0% { opacity: 0; } 3%, 14% { opacity: 1; } 22%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .vente, .lot, .halo { animation: none; } }
+  </style>
+  <rect width="1080" height="270" rx="14" fill="#071a36"/>
+  <g font-size="14" font-weight="600">
+    <text x="24" y="38" fill="#ffc220">En continu</text><path d="M24 50H318" stroke="#ffc220" stroke-width="2"/>
+    <text x="376" y="38" fill="#7db8ff">Chaque heure, avec Airflow</text><path d="M376 50H846" stroke="#7db8ff" stroke-width="2"/>
+    <text x="904" y="38" fill="#aebbd0">Analyse</text><path d="M904 50H1056" stroke="#aebbd0" stroke-width="2"/>
+  </g>
+  <g stroke="#3b5478" stroke-width="2"><path d="M152 134H200M328 134H376M504 134H552M680 134H728"/><path d="M856 134H904" stroke-dasharray="5 5"/></g>
+  <g fill="#ffc220"><circle class="vente" cx="155" cy="134" r="5"/><circle class="vente v2" cx="155" cy="134" r="5"/><circle class="vente v3" cx="155" cy="134" r="5"/></g>
+  <g class="lot" fill="#7db8ff"><circle cx="264" cy="134" r="5"/><circle cx="276" cy="128" r="5"/><circle cx="276" cy="140" r="5"/></g>
+  <g fill="#0f2c55" stroke="#3b5478" stroke-width="1.5">
+    <rect x="24" y="84" width="128" height="100" rx="10"/><rect x="200" y="84" width="128" height="100" rx="10"/><rect x="376" y="84" width="128" height="100" rx="10"/>
+    <rect x="552" y="84" width="128" height="100" rx="10"/><rect x="728" y="84" width="128" height="100" rx="10"/><rect x="904" y="84" width="152" height="100" rx="10" stroke-dasharray="5 5"/>
+  </g>
+  <g fill="none" stroke="#7db8ff" stroke-width="3">
+    <rect class="halo h1" x="200" y="84" width="128" height="100" rx="10"/><rect class="halo h2" x="376" y="84" width="128" height="100" rx="10"/>
+    <rect class="halo h3" x="552" y="84" width="128" height="100" rx="10"/><rect class="halo h4" x="728" y="84" width="128" height="100" rx="10"/>
+  </g>
+  <g text-anchor="middle" fill="#fff" font-size="17" font-weight="700">
+    <text x="88" y="124">Order Pulse</text><text x="264" y="124">PostgreSQL</text><text x="440" y="124">Bronze</text><text x="616" y="124">Silver</text><text x="792" y="124">Gold</text><text x="980" y="124">Power BI</text>
+  </g>
+  <g text-anchor="middle" fill="#c6d3e6" font-size="13">
+    <text x="88" y="148">une commande</text><text x="88" y="166">toutes les 10 s</text><text x="264" y="148">numérote chaque</text><text x="264" y="166">changement</text>
+    <text x="440" y="148">copie sans</text><text x="440" y="166">doublon</text><text x="616" y="148">nettoie</text><text x="616" y="166">et contrôle</text>
+    <text x="792" y="148">schéma</text><text x="792" y="166">en étoile</text><text x="980" y="148">rapport</text><text x="980" y="166">à construire</text>
+  </g>
+  <circle cx="30" cy="226" r="5" fill="#ffc220"/><text x="44" y="231" fill="#c6d3e6" font-size="14">une vente</text>
+  <circle cx="140" cy="226" r="5" fill="#7db8ff"/><text x="154" y="231" fill="#c6d3e6" font-size="14">un lot de lignes nouvelles ou modifiées</text>
+</svg>

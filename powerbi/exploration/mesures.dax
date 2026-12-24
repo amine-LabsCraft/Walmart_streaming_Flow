@@ -189,3 +189,31 @@ DIVIDE ( [CA net], CALCULATE ( [CA net], REMOVEFILTERS ( dim_product ) ) )
 // Même calcul pour les 25 magasins : sert de repère.
 Part du CA réseau =
 CALCULATE ( [Part du CA], REMOVEFILTERS ( dim_store ) )
+
+
+// ============================================================
+// 7. SECONDE LIGNE DES CARTES ET TEXTES
+// ============================================================
+
+Écart commandes % =
+DIVIDE (
+    [Commandes payées] - [Commandes payées période précédente],
+    [Commandes payées période précédente]
+)
+
+Panier moyen période précédente =
+DIVIDE ( [CA net période précédente], [Commandes payées période précédente] )
+
+Écart panier % =
+DIVIDE ( [Panier moyen] - [Panier moyen période précédente], [Panier moyen période précédente] )
+
+Période affichée =
+"Du " & FORMAT ( MIN ( dim_date[date] ), "dd/MM/yyyy" )
+    & " au " & FORMAT ( MAX ( dim_date[date] ), "dd/MM/yyyy" )
+
+// Date de la dernière vente chargée, sans tenir compte des filtres.
+Dernière commande =
+CALCULATE ( MAX ( fact_orders[order_timestamp] ), REMOVEFILTERS () )
+
+Magasin choisi =
+SELECTEDVALUE ( dim_store[store_name], "Choisir un magasin" )

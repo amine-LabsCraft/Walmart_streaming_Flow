@@ -33,6 +33,7 @@
 
 | Image | Source éditable |
 |---|---|
+| [Pipeline animé](images/pipeline_anime.svg) | Animation, avec une [page interactive](pipeline_interactif.html) |
 | [Vue d'ensemble (logos)](images/overview.png) | [overview.svg](images/overview.svg) |
 | [Architecture](images/architecture.png) | [architecture.svg](images/architecture.svg) |
 | [DAG Airflow](images/airflow_dag.png) | [airflow_dag.svg](images/airflow_dag.svg) |

@@ -2,9 +2,13 @@
 
 # Images du projet
 
-Chaque schéma existe en deux formats : SVG pour le modifier, PNG pour l'afficher. Order Pulse est une capture d'écran, sans SVG.
+Chaque schéma existe en deux formats : SVG pour le modifier, PNG pour l'afficher. Deux exceptions : Order Pulse est une capture d'écran, et le pipeline animé existe seulement en SVG.
 
 ## Schémas principaux
+
+### Pipeline animé
+
+![Pipeline animé](pipeline_anime.svg)
 
 ### Vue d'ensemble des technologies
 
