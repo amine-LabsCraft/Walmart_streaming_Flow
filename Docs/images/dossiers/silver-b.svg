@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="270" viewBox="0 0 1600 270" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs>
+<rect width="1600" height="270" fill="#ffffff"/>
+<text x="40" y="50" font-size="28" font-weight="700" fill="#0f172a">Silver métier : obt_b</text>
+<text x="40" y="80" font-size="17" fill="#475569">Une ligne par produit commandé, avec tout son contexte</text>
+<rect x="40" y="110" width="269" height="120" rx="12" fill="#e5e7eb" stroke="#64748b" stroke-width="2"/>
+<text x="58" y="146" font-size="19" font-weight="700" fill="#0f172a">orders_t</text>
+<text x="58" y="176" font-size="17" fill="#334155">table de départ</text>
+<line x1="312" y1="170" x2="349" y2="170" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<rect x="353" y="110" width="269" height="120" rx="12" fill="#e5e7eb" stroke="#64748b" stroke-width="2"/>
+<text x="371" y="146" font-size="19" font-weight="700" fill="#0f172a">5 jointures</text>
+<text x="371" y="176" font-size="17" fill="#334155">clients, lignes, produits</text>
+<text x="371" y="200" font-size="17" fill="#334155">employés, magasins</text>
+<line x1="625" y1="170" x2="662" y2="170" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<rect x="666" y="110" width="269" height="120" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="684" y="146" font-size="19" font-weight="700" fill="#0f172a">obt_b</text>
+<text x="684" y="176" font-size="17" fill="#334155">une ligne par</text>
+<text x="684" y="200" font-size="17" fill="#334155">order_item_id</text>
+<line x1="937" y1="170" x2="974" y2="170" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<rect x="978" y="110" width="269" height="120" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+<text x="996" y="146" font-size="19" font-weight="700" fill="#0f172a">Contrôle</text>
+<text x="996" y="176" font-size="17" fill="#334155">6 tests</text>
+<line x1="1250" y1="170" x2="1287" y2="170" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<rect x="1291" y="110" width="269" height="120" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="1309" y="146" font-size="19" font-weight="700" fill="#0f172a">fact_orders</text>
+<text x="1309" y="176" font-size="17" fill="#334155">Gold</text>
+</svg>

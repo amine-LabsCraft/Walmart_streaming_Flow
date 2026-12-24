@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="270" viewBox="0 0 1600 270" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs>
+<rect width="1600" height="270" fill="#ffffff"/>
+<text x="40" y="50" font-size="28" font-weight="700" fill="#0f172a">L&#x27;exporteur Walmart</text>
+<text x="40" y="80" font-size="17" fill="#475569">Trois lectures, une page de métriques</text>
+<rect x="40" y="110" width="347" height="120" rx="12" fill="#e0f2fe" stroke="#336791" stroke-width="2"/>
+<text x="58" y="146" font-size="19" font-weight="700" fill="#0f172a">Base source</text>
+<text x="58" y="176" font-size="17" fill="#334155">volumes, fraîcheur</text>
+<text x="58" y="200" font-size="17" fill="#334155">cache 30 s</text>
+<rect x="431" y="110" width="347" height="120" rx="12" fill="#e0f2fe" stroke="#017cee" stroke-width="2"/>
+<text x="449" y="146" font-size="19" font-weight="700" fill="#0f172a">Base Airflow</text>
+<text x="449" y="176" font-size="17" fill="#334155">dernier succès</text>
+<text x="449" y="200" font-size="17" fill="#334155">cache 30 s</text>
+<rect x="822" y="110" width="347" height="120" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="840" y="146" font-size="19" font-weight="700" fill="#0f172a">Gold (facultatif)</text>
+<text x="840" y="176" font-size="17" fill="#334155">volumes, fraîcheur</text>
+<text x="840" y="200" font-size="17" fill="#334155">cache 15 min</text>
+<rect x="1213" y="110" width="347" height="120" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+<text x="1231" y="146" font-size="19" font-weight="700" fill="#0f172a">/metrics</text>
+<text x="1231" y="176" font-size="17" fill="#334155">port 9105</text>
+<text x="1231" y="200" font-size="17" fill="#334155">lu par Prometheus</text>
+</svg>

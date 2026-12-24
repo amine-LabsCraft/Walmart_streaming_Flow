@@ -1,0 +1,191 @@
+// Mesures des 6 pages du rapport Walmart Streaming Flow
+// Créer chaque mesure dans une table vide nommée _Mesures, dans l'ordre du fichier.
+// À tester dans Power BI Desktop : ces formules n'ont pas encore été exécutées.
+
+
+// ============================================================
+// 1. COLONNES ET TABLE À AJOUTER D'ABORD (ce ne sont pas des mesures)
+// ============================================================
+
+// Nouvelle colonne dans dim_date. Format : date courte. Le lundi de chaque semaine.
+Début semaine =
+dim_date[date] - dim_date[day_of_week] + 1
+
+// Nouvelle colonne dans dim_product.
+Type de marque =
+IF ( dim_product[is_private_label], "Marque maison", "Marque nationale" )
+
+// Nouvelle table, sans relation. Trier la colonne Tranche par la colonne Ordre.
+Tranches commandes =
+DATATABLE (
+    "Ordre", INTEGER, "Tranche", STRING, "Min", INTEGER, "Max", INTEGER,
+    {
+        { 1, "1", 1, 1 },
+        { 2, "2", 2, 2 },
+        { 3, "3", 3, 3 },
+        { 4, "4", 4, 4 },
+        { 5, "5", 5, 5 },
+        { 6, "6 et plus", 6, 100000 }
+    }
+)
+
+
+// ============================================================
+// 2. VENTES
+// ============================================================
+
+// Commandes payées seulement : les annulations et les retours valent déjà 0.
+CA net =
+SUM ( fact_orders[net_sales_amount] )
+
+Commandes payées =
+CALCULATE (
+    DISTINCTCOUNT ( fact_orders[order_id] ),
+    KEEPFILTERS ( dim_order_profile[is_net_sale] = TRUE () )
+)
+
+// Avec un filtre de catégorie, c'est la dépense dans cette catégorie, pas le panier complet.
+Panier moyen =
+DIVIDE ( [CA net], [Commandes payées] )
+
+Articles vendus =
+CALCULATE (
+    SUM ( fact_orders[quantity] ),
+    KEEPFILTERS ( dim_order_profile[is_net_sale] = TRUE () )
+)
+
+Prix moyen vendu =
+DIVIDE ( [CA net], [Articles vendus] )
+
+CA par magasin =
+AVERAGEX ( VALUES ( dim_store[store_id] ), [CA net] )
+
+Part marques maison =
+DIVIDE (
+    CALCULATE ( [CA net], KEEPFILTERS ( dim_product[is_private_label] = TRUE () ) ),
+    [CA net]
+)
+
+
+// ============================================================
+// 3. COMPARAISON AVEC LA PÉRIODE PRÉCÉDENTE
+// ============================================================
+// Période précédente = même nombre de jours, juste avant la période du filtre.
+// Le filtre Période doit être un intervalle de dates sans trou, sur dim_date[date].
+// Choisir des semaines entières, du lundi au dimanche.
+
+CA net période précédente =
+VAR NbJours = COUNTROWS ( ALLSELECTED ( dim_date ) )
+VAR Debut = MIN ( dim_date[date] ) - NbJours
+VAR Fin = MAX ( dim_date[date] ) - NbJours
+RETURN
+    CALCULATE (
+        [CA net],
+        FILTER ( ALL ( dim_date ), dim_date[date] >= Debut && dim_date[date] <= Fin )
+    )
+
+Commandes payées période précédente =
+VAR NbJours = COUNTROWS ( ALLSELECTED ( dim_date ) )
+VAR Debut = MIN ( dim_date[date] ) - NbJours
+VAR Fin = MAX ( dim_date[date] ) - NbJours
+RETURN
+    CALCULATE (
+        [Commandes payées],
+        FILTER ( ALL ( dim_date ), dim_date[date] >= Debut && dim_date[date] <= Fin )
+    )
+
+Écart CA =
+[CA net] - [CA net période précédente]
+
+Écart CA % =
+DIVIDE ( [Écart CA], [CA net période précédente] )
+
+// Effet volume + Effet panier = Écart CA
+// À utiliser en cartes. Ne pas additionner les effets de plusieurs magasins.
+Effet volume =
+VAR PanierAvant = DIVIDE ( [CA net période précédente], [Commandes payées période précédente] )
+RETURN
+    ( [Commandes payées] - [Commandes payées période précédente] ) * PanierAvant
+
+Effet panier =
+[Écart CA] - [Effet volume]
+
+
+// ============================================================
+// 4. RETOURS ET ANNULATIONS
+// ============================================================
+
+Montant retourné =
+SUM ( fact_orders[returned_amount] )
+
+// En valeur. Le retour est compté à la date de la commande : Gold n'a pas la date du retour.
+Taux de retour =
+DIVIDE ( [Montant retourné], [CA net] + [Montant retourné] )
+
+// Seules les commandes en ligne peuvent être annulées.
+Taux d'annulation en ligne =
+VAR EnLigne =
+    CALCULATE (
+        DISTINCTCOUNT ( fact_orders[order_id] ),
+        KEEPFILTERS ( dim_order_profile[order_channel] = "Online" )
+    )
+VAR Annulees =
+    CALCULATE (
+        DISTINCTCOUNT ( fact_orders[order_id] ),
+        KEEPFILTERS ( dim_order_profile[order_channel] = "Online" ),
+        KEEPFILTERS ( dim_order_profile[order_status] = "Cancelled" )
+    )
+RETURN
+    DIVIDE ( Annulees, EnLigne )
+
+
+// ============================================================
+// 5. CLIENTS ET CANAL
+// ============================================================
+
+Clients acheteurs =
+CALCULATE (
+    DISTINCTCOUNT ( fact_orders[customer_id] ),
+    KEEPFILTERS ( dim_order_profile[is_net_sale] = TRUE () )
+)
+
+// Clients avec au moins 2 commandes payées pendant la période.
+Clients récurrents % =
+VAR Recurrents =
+    COUNTROWS ( FILTER ( VALUES ( fact_orders[customer_id] ), [Commandes payées] >= 2 ) )
+RETURN
+    DIVIDE ( Recurrents, [Clients acheteurs] )
+
+Clients par tranche =
+SUMX (
+    'Tranches commandes',
+    VAR Mini = 'Tranches commandes'[Min]
+    VAR Maxi = 'Tranches commandes'[Max]
+    RETURN
+        COUNTROWS (
+            FILTER (
+                VALUES ( fact_orders[customer_id] ),
+                VAR Nb = [Commandes payées]
+                RETURN Nb >= Mini && Nb <= Maxi
+            )
+        )
+)
+
+Part en ligne =
+DIVIDE (
+    CALCULATE ( [CA net], KEEPFILTERS ( dim_order_profile[order_channel] = "Online" ) ),
+    [CA net]
+)
+
+
+// ============================================================
+// 6. FICHE MAGASIN
+// ============================================================
+
+// Poids d'un rayon dans le CA du magasin choisi.
+Part du CA =
+DIVIDE ( [CA net], CALCULATE ( [CA net], REMOVEFILTERS ( dim_product ) ) )
+
+// Même calcul pour les 25 magasins : sert de repère.
+Part du CA réseau =
+CALCULATE ( [Part du CA], REMOVEFILTERS ( dim_store ) )

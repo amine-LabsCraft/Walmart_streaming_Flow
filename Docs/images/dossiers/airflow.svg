@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="270" viewBox="0 0 1600 270" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs>
+<rect width="1600" height="270" fill="#ffffff"/>
+<text x="40" y="50" font-size="28" font-weight="700" fill="#0f172a">Le dossier airflow</text>
+<text x="40" y="80" font-size="17" fill="#475569">De la base source au modèle Gold, plus la supervision</text>
+<rect x="40" y="110" width="269" height="120" rx="12" fill="#e0f2fe" stroke="#336791" stroke-width="2"/>
+<text x="58" y="146" font-size="19" font-weight="700" fill="#0f172a">walmart-source-db</text>
+<text x="58" y="176" font-size="17" fill="#334155">PostgreSQL 16</text>
+<text x="58" y="200" font-size="17" fill="#334155">port 5433</text>
+<line x1="312" y1="170" x2="349" y2="170" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<rect x="353" y="110" width="269" height="120" rx="12" fill="#e0f2fe" stroke="#017cee" stroke-width="2"/>
+<text x="371" y="146" font-size="19" font-weight="700" fill="#0f172a">dags/</text>
+<text x="371" y="176" font-size="17" fill="#334155">DAG orchestrate</text>
+<text x="371" y="200" font-size="17" fill="#334155">ingestion horaire</text>
+<line x1="625" y1="170" x2="662" y2="170" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<rect x="666" y="110" width="269" height="120" rx="12" fill="#fff7ed" stroke="#ff694b" stroke-width="2"/>
+<text x="684" y="146" font-size="19" font-weight="700" fill="#0f172a">walmart_dbt/</text>
+<text x="684" y="176" font-size="17" fill="#334155">Silver, historique, Gold</text>
+<text x="684" y="200" font-size="17" fill="#334155">151 tests</text>
+<line x1="937" y1="170" x2="974" y2="170" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<rect x="978" y="110" width="269" height="120" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="996" y="146" font-size="19" font-weight="700" fill="#0f172a">Databricks</text>
+<text x="996" y="176" font-size="17" fill="#334155">catalogue walmart</text>
+<rect x="1291" y="110" width="269" height="120" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+<text x="1309" y="146" font-size="19" font-weight="700" fill="#0f172a">monitoring/</text>
+<text x="1309" y="176" font-size="17" fill="#334155">Prometheus, Grafana</text>
+<text x="1309" y="200" font-size="17" fill="#334155">Loki, Alloy</text>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="270" viewBox="0 0 1600 270" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs>
+<rect width="1600" height="270" fill="#ffffff"/>
+<text x="40" y="50" font-size="28" font-weight="700" fill="#0f172a">Trois tests réutilisables</text>
+<text x="40" y="80" font-size="17" fill="#475569">Écrits une fois, appliqués à plusieurs colonnes</text>
+<rect x="40" y="110" width="477" height="120" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+<text x="58" y="146" font-size="19" font-weight="700" fill="#0f172a">greater_than</text>
+<text x="58" y="176" font-size="17" fill="#334155">valeur strictement</text>
+<text x="58" y="200" font-size="17" fill="#334155">supérieure au seuil</text>
+<rect x="561" y="110" width="477" height="120" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+<text x="579" y="146" font-size="19" font-weight="700" fill="#0f172a">line_amount_consistency</text>
+<text x="579" y="176" font-size="17" fill="#334155">montant = quantité × prix</text>
+<text x="579" y="200" font-size="17" fill="#334155">à 0,01 près</text>
+<rect x="1083" y="110" width="477" height="120" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+<text x="1101" y="146" font-size="19" font-weight="700" fill="#0f172a">valid_timestamp_order</text>
+<text x="1101" y="176" font-size="17" fill="#334155">modification jamais</text>
+<text x="1101" y="200" font-size="17" fill="#334155">avant la création</text>
+</svg>

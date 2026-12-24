@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="370" viewBox="0 0 1600 370" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs>
+<rect width="1600" height="370" fill="#ffffff"/>
+<text x="40" y="50" font-size="28" font-weight="700" fill="#0f172a">Données de départ</text>
+<text x="40" y="80" font-size="17" fill="#475569">Chargées une seule fois, à la création de la base source</text>
+<rect x="40" y="110" width="477" height="96" rx="12" fill="#e0f2fe" stroke="#336791" stroke-width="2"/>
+<text x="58" y="146" font-size="19" font-weight="700" fill="#0f172a">stores.csv</text>
+<text x="58" y="176" font-size="17" fill="#334155">25 magasins</text>
+<rect x="561" y="110" width="477" height="96" rx="12" fill="#e0f2fe" stroke="#336791" stroke-width="2"/>
+<text x="579" y="146" font-size="19" font-weight="700" fill="#0f172a">employees.csv</text>
+<text x="579" y="176" font-size="17" fill="#334155">250 employés</text>
+<rect x="1083" y="110" width="477" height="96" rx="12" fill="#e0f2fe" stroke="#336791" stroke-width="2"/>
+<text x="1101" y="146" font-size="19" font-weight="700" fill="#0f172a">products.csv</text>
+<text x="1101" y="176" font-size="17" fill="#334155">500 produits</text>
+<rect x="40" y="234" width="477" height="96" rx="12" fill="#e0f2fe" stroke="#336791" stroke-width="2"/>
+<text x="58" y="270" font-size="19" font-weight="700" fill="#0f172a">customers.csv</text>
+<text x="58" y="300" font-size="17" fill="#334155">2 000 clients</text>
+<rect x="561" y="234" width="477" height="96" rx="12" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="579" y="270" font-size="19" font-weight="700" fill="#0f172a">orders.csv</text>
+<text x="579" y="300" font-size="17" fill="#334155">10 000 commandes</text>
+<rect x="1083" y="234" width="477" height="96" rx="12" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="1101" y="270" font-size="19" font-weight="700" fill="#0f172a">order_items.csv</text>
+<text x="1101" y="300" font-size="17" fill="#334155">30 021 lignes</text>
+</svg>

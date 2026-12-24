@@ -1,27 +1,36 @@
-# Walmart Streaming Flow · Observability
+[Projet](../../README.md) / [airflow](..) / **monitoring**
 
-This directory contains an optional monitoring plane for the existing pipeline. It does not replace or reorder Airflow, Databricks, dbt, PostgreSQL, or Power BI.
+# Supervision
 
-## Components
+![Supervision](../../Docs/images/dossiers/monitoring.png)
 
-- Grafana: dashboards and alert exploration.
-- Prometheus: metrics storage and alert-rule evaluation.
-- Grafana Alloy: OpenTelemetry receiver for Airflow and Docker log collection.
-- Loki: local log storage with seven-day retention.
-- Blackbox Exporter: HTTP availability probes.
-- PostgreSQL Exporter: Airflow metadata database metrics.
-- Walmart Exporter: read-only source, Airflow, and optional Gold freshness metrics.
-- cAdvisor: Docker container resource metrics.
+Cette partie facultative montre si les ventes arrivent, si le pipeline réussit et si les données sont à jour. Elle lit les autres composants sans les modifier.
 
-## Quick start
+## Contenu
 
-Run these commands from the repository root:
+| Dossier | Rôle |
+|---|---|
+| [prometheus](prometheus) | Collecte les métriques et évalue les alertes |
+| [grafana](grafana) | Affiche les tableaux de bord |
+| [loki](loki) | Conserve les journaux pendant 7 jours |
+| [alloy](alloy) | Transmet les métriques d'Airflow et les journaux Docker |
+| [blackbox](blackbox) | Vérifie que les services répondent |
+| [walmart-exporter](exporters/walmart-exporter) | Mesure la source, le DAG et, sur option, Gold |
+| [runtime](runtime) | Indique à Prometheus le port d'Order Pulse |
+
+Deux services n'ont pas de dossier : `airflow-postgres-exporter`, pour la base interne d'Airflow, et `cadvisor`, pour les ressources des conteneurs. Ils sont définis dans [docker-compose.monitoring.yml](docker-compose.monitoring.yml).
+
+## Démarrer
+
+Depuis la racine du projet :
 
 ```powershell
-Copy-Item `
-  airflow/monitoring/.env.monitoring.example `
-  airflow/monitoring/.env.monitoring
+Copy-Item airflow/monitoring/.env.monitoring.example airflow/monitoring/.env.monitoring
+```
 
+Remplacez la valeur de `GRAFANA_ADMIN_PASSWORD` dans ce fichier, puis lancez :
+
+```powershell
 docker compose `
   --env-file airflow/.env `
   --env-file airflow/monitoring/.env.monitoring `
@@ -31,31 +40,28 @@ docker compose `
   up -d --build
 ```
 
-Open Grafana at <http://127.0.0.1:3000> and Prometheus at <http://127.0.0.1:9090>.
+Grafana : <http://127.0.0.1:3000> · Prometheus : <http://127.0.0.1:9090> · Alloy : <http://127.0.0.1:12345>
 
-The local fallback Grafana credentials are `admin` / `walmart-local-only`. Change `GRAFANA_ADMIN_PASSWORD` in `.env.monitoring` before use.
-The exporter reads the local `walmart-source-db` container directly; no source URL needs to be copied.
+## Si Prometheus ne trouve pas Order Pulse
 
-## Generator discovery
-
-When `generator_web_app.py` starts, it writes its selected port to `runtime/generator-targets.json`. Prometheus reloads this file every five seconds, so ports 5051, 5052, and later work without editing Prometheus.
-
-If Docker Desktop cannot reach a generator bound to loopback, launch it with:
+Docker Desktop ne peut pas toujours joindre une application limitée à l'adresse locale. Lancez alors Order Pulse ainsi :
 
 ```powershell
 $env:GENERATOR_BIND_HOST = "0.0.0.0"
 uv run "Walmart Data Engineering/Walmart dataset/generator_web_app.py"
 ```
 
-Keep Windows Firewall enabled and do not expose the generator port publicly.
+Gardez le pare-feu Windows actif et n'exposez pas ce port sur Internet.
 
-## Optional Databricks Gold metrics
+## Surveiller Gold
 
-Gold SQL monitoring is disabled by default because it may start a SQL warehouse. Enable it only when required:
+Cette mesure est désactivée par défaut, car elle peut démarrer le SQL Warehouse Databricks, qui est facturé. Pour l'activer, dans `.env.monitoring` :
 
 ```dotenv
 WALMART_DATABRICKS_METRICS_ENABLED=true
 WALMART_GOLD_TABLE=walmart.gold.fact_orders
 ```
 
-The exporter executes one aggregate, read-only query per cache interval. It never inserts, updates, deletes, or alters a table.
+L'exporteur lance alors une seule requête de lecture, au plus toutes les 15 minutes.
+
+Détails : [MONITORING.md](../../Docs/MONITORING.md)

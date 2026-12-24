@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="270" viewBox="0 0 1600 270" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs>
+<rect width="1600" height="270" fill="#ffffff"/>
+<text x="40" y="50" font-size="28" font-weight="700" fill="#0f172a">Quatre tableaux de bord</text>
+<text x="40" y="80" font-size="17" fill="#475569">Du plus général au plus précis</text>
+<rect x="40" y="110" width="347" height="120" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+<text x="58" y="146" font-size="19" font-weight="700" fill="#0f172a">01 Platform Overview</text>
+<text x="58" y="176" font-size="17" fill="#334155">les services répondent-ils ?</text>
+<text x="58" y="200" font-size="17" fill="#334155">6 panneaux</text>
+<rect x="431" y="110" width="347" height="120" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+<text x="449" y="146" font-size="19" font-weight="700" fill="#0f172a">02 Airflow Pipeline</text>
+<text x="449" y="176" font-size="17" fill="#334155">le DAG réussit-il ?</text>
+<text x="449" y="200" font-size="17" fill="#334155">5 panneaux</text>
+<rect x="822" y="110" width="347" height="120" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+<text x="840" y="146" font-size="19" font-weight="700" fill="#0f172a">03 Generator &amp; Source</text>
+<text x="840" y="176" font-size="17" fill="#334155">les ventes arrivent-elles ?</text>
+<text x="840" y="200" font-size="17" fill="#334155">9 panneaux</text>
+<rect x="1213" y="110" width="347" height="120" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+<text x="1231" y="146" font-size="19" font-weight="700" fill="#0f172a">04 Data Freshness</text>
+<text x="1231" y="176" font-size="17" fill="#334155">Gold est-il à jour ?</text>
+<text x="1231" y="200" font-size="17" fill="#334155">8 panneaux</text>
+</svg>

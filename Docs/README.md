@@ -38,6 +38,8 @@
 | [DAG Airflow](images/airflow_dag.png) | [airflow_dag.svg](images/airflow_dag.svg) |
 | [Lignage dbt](images/dbt_lineage.png) | [dbt_lineage.svg](images/dbt_lineage.svg) |
 | [Modèle en étoile Gold](images/star_schema.png) | [star_schema.svg](images/star_schema.svg) |
+| [Interface Order Pulse](images/order_pulse.png) | Capture d'écran |
+| [Schémas des dossiers](images/README.md#schémas-des-dossiers) | [dossiers/](images/dossiers) |
 
 Les PNG sont exportés à partir des SVG (rendu ×2). Modifiez le SVG, puis régénérez le PNG avec un navigateur headless, par exemple :
 
