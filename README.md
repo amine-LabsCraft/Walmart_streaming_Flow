@@ -386,7 +386,15 @@ Chaque dossier a son propre README, avec un schéma et la liste de ses fichiers 
 
 ## Auteur
 
-**Amine Ait Ali** · Data Engineering et Analytics Engineering
+<div align="center">
 
-[![GitHub](https://img.shields.io/badge/GitHub-amine--LabsCraft-181717?logo=github)](https://github.com/amine-LabsCraft)
-[![Portfolio](https://img.shields.io/badge/Portfolio-amine--aitali--5752.netlify.app-00C7B7?logo=netlify&logoColor=white)](https://amine-aitali-5752.netlify.app/)
+<a href="https://github.com/amine-LabsCraft"><img src="Docs/images/signature.svg" alt="Amine Ait Ali, Data Engineering et Analytics Engineering"></a>
+
+Les données s'arrêtent à Gold. La discussion peut continuer ici :
+
+[![GitHub](https://img.shields.io/badge/GitHub-Voir%20mes%20projets-0f2c55?style=for-the-badge&logo=github&logoColor=white)](https://github.com/amine-LabsCraft)
+[![Portfolio](https://img.shields.io/badge/Portfolio-Me%20découvrir-ffc220?style=for-the-badge&logo=netlify&logoColor=white)](https://amine-aitali-5752.netlify.app/)
+
+Projet sous [licence MIT](LICENSE).
+
+</div>

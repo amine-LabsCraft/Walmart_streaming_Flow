@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 220" width="1080" height="220" role="img" aria-labelledby="t d" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">
+  <title id="t">Amine Ait Ali</title>
+  <desc id="d">Une ligne de données traverse Bronze, Silver et Gold, puis arrive à l'auteur du projet : Amine Ait Ali, Data Engineering et Analytics Engineering.</desc>
+  <style>
+    .grain { animation: aller 5s cubic-bezier(.45,0,.55,1) infinite; }
+    .onde { transform-origin: 470px 110px; animation: onde 5s ease-out infinite; }
+    @keyframes aller { 0% { transform: translateX(0); opacity: 0; } 8% { opacity: 1; } 60% { transform: translateX(388px); opacity: 1; } 64%, 100% { transform: translateX(388px); opacity: 0; } }
+    @keyframes onde { 0%, 60% { transform: scale(1); opacity: 0; } 62% { opacity: .9; } 90%, 100% { transform: scale(1.45); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .grain { animation: none; opacity: 0; } .onde { animation: none; opacity: 0; } }
+  </style>
+  <rect width="1080" height="220" rx="14" fill="#071a36"/>
+  <path d="M82 110H424" stroke="#3b5478" stroke-width="2"/>
+  <circle class="grain" cx="82" cy="110" r="6" fill="#ffc220"/>
+  <g stroke="#071a36" stroke-width="4"><circle cx="130" cy="110" r="13" fill="#c98447"/><circle cx="235" cy="110" r="13" fill="#b9c4d3"/><circle cx="340" cy="110" r="13" fill="#ffc220"/></g>
+  <g fill="#c6d3e6" font-size="14" text-anchor="middle"><text x="130" y="148">Bronze</text><text x="235" y="148">Silver</text><text x="340" y="148">Gold</text></g>
+  <circle class="onde" cx="470" cy="110" r="46" fill="none" stroke="#ffc220" stroke-width="3"/>
+  <circle cx="470" cy="110" r="46" fill="#ffc220"/>
+  <text x="470" y="121" text-anchor="middle" font-size="31" font-weight="700" fill="#071a36">AAA</text>
+  <text x="552" y="106" font-size="40" font-weight="700" fill="#fff">Amine Ait Ali</text>
+  <text x="553" y="138" font-size="18" fill="#c6d3e6">Data Engineering et Analytics Engineering</text>
+</svg>
