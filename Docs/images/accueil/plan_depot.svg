@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" role="img" aria-labelledby="t d" font-family="Bahnschrift,'DIN Alternate','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
+<title id="t">Le plan du dépôt</title>
+<desc id="d">Plan d'un magasin vu du dessus, une salle par dossier. Entrée : README.md. Caisses : Walmart Data Engineering. Quai de livraison : airflow/dags. Entrepôt : airflow/walmart_dbt. Surveillance : airflow/monitoring. Accueil : Docs. Vitrine : powerbi. Un trait pointillé suit le trajet d'une vente, des caisses à la vitrine.</desc>
+<style>
+.m{font-family:'Cascadia Mono','SF Mono',Menlo,Consolas,'Roboto Mono','DejaVu Sans Mono',monospace}
+.ro{animation:ro 1.6s linear infinite}
+.pin{animation:pin 3.2s ease-in-out infinite}
+@keyframes ro{to{stroke-dashoffset:-38}}
+@keyframes pin{0%,70%,100%{transform:none}80%{transform:translateY(-14px)}90%{transform:none}95%{transform:translateY(-5px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs><pattern id="pts" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1.6" fill="#f0ae00"/></pattern></defs>
+<rect x="0" y="0" width="1200" height="720" rx="22" fill="#ffc220"/>
+<rect x="0" y="0" width="1200" height="720" rx="22" fill="url(#pts)"/>
+<rect x="46" y="46" width="1120" height="612" fill="#d99b00"/>
+<rect x="36" y="36" width="1120" height="612" fill="#ffffff"/>
+<rect x="36" y="36" width="1120" height="316" fill="#dfe9ff"/>
+<rect x="884" y="36" width="272" height="316" fill="#c7d6ff"/>
+<rect x="36" y="352" width="430" height="296" fill="#fff3cf"/>
+<rect x="908" y="352" width="248" height="296" fill="#fff3cf"/>
+<path d="M530 648H36V36H1156V648H670" fill="none" stroke="#0b1f63" stroke-width="12" stroke-linecap="square"/>
+<path d="M306 36V200M306 300V352" fill="none" stroke="#0b1f63" stroke-width="12" stroke-linecap="square"/>
+<path d="M884 36V352" fill="none" stroke="#0b1f63" stroke-width="12" stroke-linecap="square"/>
+<path d="M36 352H90M205 352H440M560 352H980M1086 352H1156" fill="none" stroke="#0b1f63" stroke-width="12" stroke-linecap="square"/>
+<path d="M466 352V460M466 560V648" fill="none" stroke="#0b1f63" stroke-width="12" stroke-linecap="square"/>
+<path d="M700 440V648" fill="none" stroke="#0b1f63" stroke-width="12" stroke-linecap="square"/>
+<path d="M908 416V648" fill="none" stroke="#0b1f63" stroke-width="12" stroke-linecap="square"/>
+<path d="M378 494V404Q378 380 354 380H170Q146 380 146 356V264H470Q500 264 500 292V330Q500 380 542 380H990Q1032 380 1032 414V500" fill="none" stroke="#1447d4" stroke-width="7" stroke-dasharray="2 17" stroke-linecap="round" class="ro"/>
+<text x="60" y="82" font-size="27" font-weight="700" fill="#0b1f63">Quai de livraison</text>
+<text x="60" y="109" font-size="18.5" font-weight="600" fill="#1447d4" class="m">airflow/dags/</text>
+<text x="60" y="134" font-size="19" font-weight="500" fill="#0b1f63">le DAG et la copie</text>
+<rect x="200" y="281" width="29" height="25" rx="2" fill="#e8b083"/><rect x="211.9" y="281" width="5.2" height="25" fill="#fff"/>
+<rect x="232" y="281" width="29" height="25" rx="2" fill="#e8b083"/><rect x="243.9" y="281" width="5.2" height="25" fill="#fff"/>
+<rect x="216" y="254" width="29" height="25" rx="2" fill="#e8b083"/><rect x="227.9" y="254" width="5.2" height="25" fill="#fff"/>
+<text x="334" y="82" font-size="27" font-weight="700" fill="#0b1f63">Entrepôt</text>
+<text x="334" y="109" font-size="18.5" font-weight="600" fill="#1447d4" class="m">airflow/walmart_dbt/</text>
+<rect x="334" y="138" width="122" height="5" fill="#1447d4"/>
+<rect x="338" y="119" width="20" height="19" rx="1" fill="#ffc220"/>
+<rect x="361.5" y="119" width="20" height="19" rx="1" fill="#ffc220"/>
+<rect x="385" y="119" width="20" height="19" rx="1" fill="#ffc220"/>
+<rect x="408.5" y="119" width="20" height="19" rx="1" fill="#ffc220"/>
+<rect x="432" y="119" width="20" height="19" rx="1" fill="#ffc220"/>
+<rect x="334" y="168" width="122" height="5" fill="#1447d4"/>
+<rect x="338" y="149" width="20" height="19" rx="1" fill="#aab8cf"/>
+<rect x="361.5" y="149" width="20" height="19" rx="1" fill="#aab8cf"/>
+<rect x="385" y="149" width="20" height="19" rx="1" fill="#aab8cf"/>
+<rect x="408.5" y="149" width="20" height="19" rx="1" fill="#aab8cf"/>
+<rect x="432" y="149" width="20" height="19" rx="1" fill="#aab8cf"/>
+<rect x="334" y="198" width="122" height="5" fill="#1447d4"/>
+<rect x="338" y="179" width="20" height="19" rx="1" fill="#d69560"/>
+<rect x="361.5" y="179" width="20" height="19" rx="1" fill="#d69560"/>
+<rect x="385" y="179" width="20" height="19" rx="1" fill="#d69560"/>
+<rect x="408.5" y="179" width="20" height="19" rx="1" fill="#d69560"/>
+<rect x="432" y="179" width="20" height="19" rx="1" fill="#d69560"/>
+<rect x="332" y="112" width="5" height="96" fill="#0b1f63"/>
+<rect x="453" y="112" width="5" height="96" fill="#0b1f63"/>
+<text x="394" y="228" font-size="18" font-weight="600" fill="#1447d4" text-anchor="middle" class="m">models/</text>
+<text x="394" y="249" font-size="17.5" font-weight="500" fill="#0b1f63" text-anchor="middle">20 modèles</text>
+<rect x="469" y="138" width="122" height="5" fill="#1447d4"/>
+<rect x="473" y="119" width="20" height="19" rx="1" fill="#7ea2ff"/>
+<rect x="496.5" y="119" width="20" height="19" rx="1" fill="#aab8cf"/>
+<rect x="520" y="119" width="20" height="19" rx="1" fill="#ffc220"/>
+<rect x="543.5" y="119" width="20" height="19" rx="1" fill="#7ea2ff"/>
+<rect x="567" y="119" width="20" height="19" rx="1" fill="#aab8cf"/>
+<rect x="469" y="168" width="122" height="5" fill="#1447d4"/>
+<rect x="473" y="149" width="20" height="19" rx="1" fill="#aab8cf"/>
+<rect x="496.5" y="149" width="20" height="19" rx="1" fill="#ffc220"/>
+<rect x="520" y="149" width="20" height="19" rx="1" fill="#7ea2ff"/>
+<rect x="543.5" y="149" width="20" height="19" rx="1" fill="#aab8cf"/>
+<rect x="567" y="149" width="20" height="19" rx="1" fill="#ffc220"/>
+<rect x="469" y="198" width="122" height="5" fill="#1447d4"/>
+<rect x="473" y="179" width="20" height="19" rx="1" fill="#ffc220"/>
+<rect x="496.5" y="179" width="20" height="19" rx="1" fill="#7ea2ff"/>
+<rect x="520" y="179" width="20" height="19" rx="1" fill="#aab8cf"/>
+<rect x="543.5" y="179" width="20" height="19" rx="1" fill="#ffc220"/>
+<rect x="567" y="179" width="20" height="19" rx="1" fill="#7ea2ff"/>
+<rect x="467" y="112" width="5" height="96" fill="#0b1f63"/>
+<rect x="588" y="112" width="5" height="96" fill="#0b1f63"/>
+<text x="529" y="228" font-size="18" font-weight="600" fill="#1447d4" text-anchor="middle" class="m">snapshots/</text>
+<text x="529" y="249" font-size="17.5" font-weight="500" fill="#0b1f63" text-anchor="middle">5 historiques</text>
+<rect x="604" y="138" width="122" height="5" fill="#1447d4"/>
+<rect x="608" y="119" width="20" height="19" rx="1" fill="#aab8cf"/>
+<rect x="631.5" y="119" width="20" height="19" rx="1" fill="#ffc220"/>
+<rect x="655" y="119" width="20" height="19" rx="1" fill="#7ea2ff"/>
+<rect x="678.5" y="119" width="20" height="19" rx="1" fill="#aab8cf"/>
+<rect x="702" y="119" width="20" height="19" rx="1" fill="#ffc220"/>
+<rect x="604" y="168" width="122" height="5" fill="#1447d4"/>
+<rect x="608" y="149" width="20" height="19" rx="1" fill="#ffc220"/>
+<rect x="631.5" y="149" width="20" height="19" rx="1" fill="#7ea2ff"/>
+<rect x="655" y="149" width="20" height="19" rx="1" fill="#aab8cf"/>
+<rect x="678.5" y="149" width="20" height="19" rx="1" fill="#ffc220"/>
+<rect x="702" y="149" width="20" height="19" rx="1" fill="#7ea2ff"/>
+<rect x="604" y="198" width="122" height="5" fill="#1447d4"/>
+<rect x="608" y="179" width="20" height="19" rx="1" fill="#7ea2ff"/>
+<rect x="631.5" y="179" width="20" height="19" rx="1" fill="#aab8cf"/>
+<rect x="655" y="179" width="20" height="19" rx="1" fill="#ffc220"/>
+<rect x="678.5" y="179" width="20" height="19" rx="1" fill="#7ea2ff"/>
+<rect x="702" y="179" width="20" height="19" rx="1" fill="#aab8cf"/>
+<rect x="602" y="112" width="5" height="96" fill="#0b1f63"/>
+<rect x="723" y="112" width="5" height="96" fill="#0b1f63"/>
+<text x="664" y="228" font-size="18" font-weight="600" fill="#1447d4" text-anchor="middle" class="m">macros/</text>
+<text x="664" y="249" font-size="17.5" font-weight="500" fill="#0b1f63" text-anchor="middle">SQL commun</text>
+<rect x="739" y="138" width="122" height="5" fill="#1447d4"/>
+<rect x="743" y="119" width="20" height="19" rx="1" fill="#ffc220"/>
+<rect x="766.5" y="119" width="20" height="19" rx="1" fill="#7ea2ff"/>
+<rect x="790" y="119" width="20" height="19" rx="1" fill="#aab8cf"/>
+<rect x="813.5" y="119" width="20" height="19" rx="1" fill="#ffc220"/>
+<rect x="837" y="119" width="20" height="19" rx="1" fill="#7ea2ff"/>
+<rect x="739" y="168" width="122" height="5" fill="#1447d4"/>
+<rect x="743" y="149" width="20" height="19" rx="1" fill="#7ea2ff"/>
+<rect x="766.5" y="149" width="20" height="19" rx="1" fill="#aab8cf"/>
+<rect x="790" y="149" width="20" height="19" rx="1" fill="#ffc220"/>
+<rect x="813.5" y="149" width="20" height="19" rx="1" fill="#7ea2ff"/>
+<rect x="837" y="149" width="20" height="19" rx="1" fill="#aab8cf"/>
+<rect x="739" y="198" width="122" height="5" fill="#1447d4"/>
+<rect x="743" y="179" width="20" height="19" rx="1" fill="#aab8cf"/>
+<rect x="766.5" y="179" width="20" height="19" rx="1" fill="#ffc220"/>
+<rect x="790" y="179" width="20" height="19" rx="1" fill="#7ea2ff"/>
+<rect x="813.5" y="179" width="20" height="19" rx="1" fill="#aab8cf"/>
+<rect x="837" y="179" width="20" height="19" rx="1" fill="#ffc220"/>
+<rect x="737" y="112" width="5" height="96" fill="#0b1f63"/>
+<rect x="858" y="112" width="5" height="96" fill="#0b1f63"/>
+<text x="799" y="228" font-size="18" font-weight="600" fill="#1447d4" text-anchor="middle" class="m">tests/</text>
+<text x="799" y="249" font-size="17.5" font-weight="500" fill="#0b1f63" text-anchor="middle">règles métier</text>
+<text x="910" y="82" font-size="27" font-weight="700" fill="#0b1f63">Surveillance</text>
+<text x="910" y="109" font-size="18.5" font-weight="600" fill="#1447d4" class="m">airflow/monitoring/</text>
+<text x="910" y="134" font-size="19" font-weight="500" fill="#0b1f63">métriques, journaux,</text>
+<text x="910" y="157" font-size="19" font-weight="500" fill="#0b1f63">écrans et alertes</text>
+<rect x="912" y="196" width="50" height="36" rx="3" fill="#0b1f63"/>
+<path d="M918 222l9-9 8 6 8-12 11 8" fill="none" stroke="#ffc220" stroke-width="3"/>
+<rect x="970" y="196" width="50" height="36" rx="3" fill="#0b1f63"/>
+<path d="M980 226v-9m9 9v-18m9 18v-13m9 13v-20" fill="none" stroke="#a9c4ff" stroke-width="3"/>
+<rect x="1028" y="196" width="50" height="36" rx="3" fill="#0b1f63"/>
+<path d="M1033 215h11l5-10 7 19 5-9h11" fill="none" stroke="#ffc220" stroke-width="3"/>
+<rect x="1086" y="196" width="50" height="36" rx="3" fill="#0b1f63"/>
+<path d="M1096 205h30M1096 214h22M1096 223h26" fill="none" stroke="#a9c4ff" stroke-width="3"/>
+<rect x="912" y="256" width="224" height="16" rx="3" fill="#1447d4"/>
+<circle cx="924" cy="264" r="4" fill="#ffc220"/>
+<circle cx="944" cy="264" r="4" fill="#ffc220"/>
+<circle cx="964" cy="264" r="4" fill="#ffc220"/>
+<circle cx="984" cy="264" r="4" fill="#ff9d94"/>
+<circle cx="1004" cy="264" r="4" fill="#ffc220"/>
+<circle cx="1024" cy="264" r="4" fill="#ff9d94"/>
+<circle cx="1044" cy="264" r="4" fill="#ffc220"/>
+<circle cx="1064" cy="264" r="4" fill="#ff9d94"/>
+<circle cx="1084" cy="264" r="4" fill="#ff9d94"/>
+<circle cx="1104" cy="264" r="4" fill="#ff9d94"/>
+<circle cx="1124" cy="264" r="4" fill="#ff9d94"/>
+<text x="1024" y="312" font-size="18" font-weight="500" fill="#0b1f63" text-anchor="middle">11 voyants</text>
+<text x="60" y="424" font-size="27" font-weight="700" fill="#0b1f63">Caisses</text>
+<text x="60" y="451" font-size="18.5" font-weight="600" fill="#1447d4" class="m">Walmart Data Engineering/</text>
+<rect x="62" y="516" width="92" height="42" rx="4" fill="#1447d4"/>
+<rect x="62" y="531" width="92" height="7" fill="#ffc220"/>
+<rect x="124" y="498" width="24" height="18" rx="2" fill="#0b1f63"/>
+<rect x="128" y="502" width="16" height="10" rx="1" fill="#a9c4ff"/>
+<rect x="72" y="497.8" width="14" height="18.2" rx="2" fill="#a9c4ff"/><rect x="72" y="502" width="14" height="9.8" fill="#ffc220"/>
+<rect x="190" y="516" width="92" height="42" rx="4" fill="#1447d4"/>
+<rect x="190" y="531" width="92" height="7" fill="#ffc220"/>
+<rect x="252" y="498" width="24" height="18" rx="2" fill="#0b1f63"/>
+<rect x="256" y="502" width="16" height="10" rx="1" fill="#a9c4ff"/>
+<rect x="202" y="497.3" width="14.3" height="18.7" rx="2" fill="#ffffff"/><path d="M202 498.3l2.8 -5h8.8l2.8 5z" fill="#dfe9ff"/><rect x="204.8" y="490.2" width="8.8" height="2.8" rx="1" fill="#ffffff"/><rect x="202" y="503.9" width="14.3" height="6.1" fill="#0b1f63"/>
+<rect x="318" y="516" width="92" height="42" rx="4" fill="#1447d4"/>
+<rect x="318" y="531" width="92" height="7" fill="#ffc220"/>
+<rect x="380" y="498" width="24" height="18" rx="2" fill="#0b1f63"/>
+<rect x="384" y="502" width="16" height="10" rx="1" fill="#a9c4ff"/>
+<rect x="328" y="497" width="13" height="19" rx="2" fill="#1447d4"/><circle cx="334.5" cy="505" r="3.8" fill="#ffc220"/>
+<text x="60" y="590" font-size="19" font-weight="500" fill="#0b1f63">Order Pulse, règles métier</text>
+<text x="60" y="614" font-size="19" font-weight="500" fill="#0b1f63">et base source</text>
+<g class="pin"><path d="M600 556c-30-42-44-62-44-84a44 44 0 0 1 88 0c0 22-14 42-44 84z" fill="#1447d4"/><circle cx="600" cy="472" r="17" fill="#ffffff"/></g>
+<text x="584" y="588" font-size="24" font-weight="700" fill="#0b1f63" text-anchor="middle">Vous êtes ici</text>
+<text x="584" y="614" font-size="19" font-weight="600" fill="#1447d4" text-anchor="middle" class="m">README.md</text>
+<path d="M600 690V664M588 675l12-13 12 13" fill="none" stroke="#0b1f63" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="628" y="688" font-size="21" font-weight="700" fill="#0b1f63">Entrée</text>
+<text x="724" y="470" font-size="27" font-weight="700" fill="#0b1f63">Accueil</text>
+<text x="724" y="497" font-size="18.5" font-weight="600" fill="#1447d4" class="m">Docs/</text>
+<text x="724" y="522" font-size="19" font-weight="500" fill="#0b1f63">6 guides, schémas</text>
+<text x="724" y="545" font-size="19" font-weight="500" fill="#0b1f63">et mode d'emploi</text>
+<rect x="724" y="582" width="156" height="38" rx="4" fill="#1447d4"/>
+<rect x="724" y="582" width="156" height="8" rx="3" fill="#ffc220"/>
+<rect x="744" y="562" width="34" height="20" rx="1" fill="#ffffff" stroke="#0b1f63" stroke-width="3"/>
+<rect x="818" y="556" width="10" height="26" rx="1" fill="#0b1f63"/>
+<rect x="832" y="562" width="10" height="20" rx="1" fill="#7ea2ff"/>
+<rect x="846" y="558" width="10" height="24" rx="1" fill="#ffc220"/>
+<text x="930" y="470" font-size="27" font-weight="700" fill="#0b1f63">Vitrine</text>
+<text x="930" y="497" font-size="18.5" font-weight="600" fill="#1447d4" class="m">powerbi/</text>
+<text x="930" y="614" font-size="19" font-weight="500" fill="#0b1f63">6 maquettes de pages</text>
+<path d="M932 516h200v74h-200z" fill="#e6eeff" stroke="#1447d4" stroke-width="4" stroke-dasharray="10 8"/>
+<rect x="954" y="556" width="24" height="24" fill="#1447d4"/>
+<rect x="992" y="542" width="24" height="38" fill="#ffc220"/>
+<rect x="1030" y="550" width="24" height="30" fill="#1447d4"/>
+<rect x="1068" y="530" width="24" height="50" fill="#ffc220"/>
+<path d="M1032 512l-9-15h18z" fill="#1447d4"/>
+</svg>

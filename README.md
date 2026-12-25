@@ -1,107 +1,175 @@
-<div align="center">
+<h1 align="center">
+  <img src="Docs/images/accueil/magasin.svg" alt="Walmart Streaming Flow : des ventes en continu, une livraison chaque heure, des données prêtes à analyser">
+</h1>
 
-# Walmart Streaming Flow
+<p align="center">
+  <a href="#1-générer-les-ventes"><img src="Docs/images/accueil/allee_1_generer.svg" width="158" alt="Allée 1 : générer les ventes avec Order Pulse"></a>
+  <a href="#2-copier-les-changements"><img src="Docs/images/accueil/allee_2_copier.svg" width="158" alt="Allée 2 : copier les changements"></a>
+  <a href="#3-transformer-avec-dbt"><img src="Docs/images/accueil/allee_3_transformer.svg" width="158" alt="Allée 3 : transformer avec dbt"></a>
+  <a href="#4-contrôler-la-qualité"><img src="Docs/images/accueil/allee_4_controler.svg" width="158" alt="Allée 4 : contrôler la qualité avec 151 tests"></a>
+  <br>
+  <a href="#5-orchestrer-avec-airflow"><img src="Docs/images/accueil/allee_5_orchestrer.svg" width="158" alt="Allée 5 : orchestrer avec Airflow"></a>
+  <a href="#6-superviser-la-plateforme"><img src="Docs/images/accueil/allee_6_superviser.svg" width="158" alt="Allée 6 : superviser avec Grafana"></a>
+  <a href="#7-analyser-dans-power-bi"><img src="Docs/images/accueil/allee_7_analyser.svg" width="158" alt="Allée 7 : analyser dans Power BI"></a>
+  <a href="#démarrer"><img src="Docs/images/accueil/allee_8_demarrer.svg" width="158" alt="Démarrer le projet en 4 commandes"></a>
+</p>
 
-### Des ventes générées en continu, un pipeline incrémental chaque heure, un modèle prêt pour l'analyse
+Un générateur simule les ventes de 25 supercentres canadiens, sans s'arrêter. Chaque heure, un pipeline copie les changements dans Databricks, les contrôle et les range dans un schéma en étoile, prêt pour Power BI.
 
-[![Python](https://img.shields.io/badge/Python-3.11%20à%203.13-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
-[![Airflow](https://img.shields.io/badge/Airflow-3.2-017CEE?logo=apacheairflow&logoColor=white)](https://airflow.apache.org/)
-[![Databricks](https://img.shields.io/badge/Databricks-Delta%20Lake-FF3621?logo=databricks&logoColor=white)](https://www.databricks.com/)
-[![dbt](https://img.shields.io/badge/dbt-1.11-FF694B?logo=dbt&logoColor=white)](https://www.getdbt.com/)
-[![Power BI](https://img.shields.io/badge/Power%20BI-Schéma%20en%20étoile-F2C811?logo=powerbi&logoColor=black)](https://powerbi.microsoft.com/)
+**Suivez les panneaux :** les allées 1 à 7 refont le trajet d'une vente, de la caisse au rapport.
 
-</div>
+Projet pédagogique, sans lien avec Walmart Inc. Toutes les données sont synthétiques.
 
-Ce projet simule les ventes d'un réseau de 25 supercentres canadiens, les copie chaque heure dans Databricks et les transforme en schéma en étoile. Projet pédagogique, sans lien avec Walmart Inc. ; toutes les données sont synthétiques.
-
-![Le pipeline en mouvement : les ventes en continu, puis un lot chaque heure jusqu'à Gold](Docs/images/pipeline_anime.svg)
-
-## Plan
-
-1. [Objectif](#1-objectif)
-2. [Architecture](#2-architecture)
-3. [Les étapes du projet](#3-les-étapes-du-projet)
-   - [3.1 Générer les ventes](#31-générer-les-ventes)
-   - [3.2 Copier les changements](#32-copier-les-changements)
-   - [3.3 Transformer avec dbt](#33-transformer-avec-dbt)
-   - [3.4 Contrôler la qualité](#34-contrôler-la-qualité)
-   - [3.5 Orchestrer avec Airflow](#35-orchestrer-avec-airflow)
-   - [3.6 Superviser la plateforme](#36-superviser-la-plateforme)
-   - [3.7 Analyser dans Power BI](#37-analyser-dans-power-bi)
-4. [Le pipeline dynamique](#4-le-pipeline-dynamique)
-   - [4.1 Une source qui change en continu](#41-une-source-qui-change-en-continu)
-   - [4.2 Détecter seulement ce qui a changé](#42-détecter-seulement-ce-qui-a-changé)
-   - [4.3 Suivre un changement jusqu'à Gold](#43-suivre-un-changement-jusquà-gold)
-   - [4.4 Du code qui s'adapte](#44-du-code-qui-sadapte)
-   - [4.5 Réagir aux incidents](#45-réagir-aux-incidents)
-5. [Démarrage rapide](#5-démarrage-rapide)
-6. [Organisation du dépôt](#6-organisation-du-dépôt)
-7. [Choix techniques](#7-choix-techniques)
-8. [Limites et suite](#8-limites-et-suite)
-9. [Documentation détaillée](#9-documentation-détaillée)
-
----
-
-## 1. Objectif
+## L'objectif
 
 Amener une vente de la caisse jusqu'à l'analyse sans la perdre, la dupliquer ni la déformer, même quand elle change de statut ou qu'une tâche est interrompue.
 
-Le projet repose sur deux rythmes indépendants :
+Deux rythmes indépendants font tourner le projet :
 
 | Rythme | Fréquence | Rôle |
 |---|---|---|
 | Opérationnel | Une commande toutes les 10 secondes par défaut (réglable) | Order Pulse écrit les ventes dans PostgreSQL |
 | Analytique | Une fois par heure | Airflow copie les changements et met à jour Gold |
 
-La **génération** est donc continue, mais l'**analyse** n'est pas en temps réel.
+La **génération** est donc continue, mais l'**analyse** n'est pas en temps réel : une vente met jusqu'à environ 70 minutes à atteindre Gold.
 
-## 2. Architecture
+## Les outils
+
+![Le rayon des outils : Python, Flask, PostgreSQL, Docker, Airflow, Databricks, dbt, Prometheus, Grafana, et une place réservée pour Power BI](Docs/images/accueil/rayon_outils.svg)
+
+<details>
+<summary><b>Le rôle et la version de chaque outil</b></summary>
+
+| Outil | Version | Rôle dans le projet |
+|---|---|---|
+| [Python](https://www.python.org/) | 3.11 à 3.13 | Générateur de ventes, ingestion et exporteur de métriques |
+| [Flask](https://flask.palletsprojects.com/) | 3.1 | Interface Order Pulse |
+| [PostgreSQL](https://www.postgresql.org/) | 16 | Base source des ventes |
+| [Docker](https://www.docker.com/) | Compose | Services locaux : base source, Airflow, supervision |
+| [Airflow](https://airflow.apache.org/) | 3.2 | Exécution horaire des 10 tâches |
+| [Databricks](https://www.databricks.com/) | Delta Lake | Stockage et calcul des couches Bronze, Silver et Gold |
+| [dbt](https://www.getdbt.com/) | 1.11 | Transformations SQL, historique et tests |
+| [Prometheus](https://prometheus.io/) | 3.13 | Métriques et règles d'alerte |
+| [Grafana](https://grafana.com/) | 13.1 | Tableaux de bord ; Loki et Alloy fournissent les journaux |
+| [Power BI](https://powerbi.microsoft.com/) | À construire | Rapport sur le schéma en étoile |
+
+</details>
+
+<details>
+<summary><b>Comment les outils s'enchaînent</b></summary>
 
 ![Vue d'ensemble des technologies](Docs/images/overview.png)
 
-![Architecture](Docs/images/architecture.png)
+</details>
+
+## Le trajet d'une vente
+
+![Un tapis roulant relie Order Pulse, PostgreSQL, Bronze, Silver, Gold et Power BI : les ventes en continu, puis un lot chaque heure](Docs/images/pipeline_anime.svg)
 
 La base PostgreSQL n'écoute que sur le poste local. Databricks ne peut pas la lire : c'est Airflow qui lui envoie les changements.
 
+| Allée | Ce qu'elle produit | Outils | État |
+|---|---|---|---|
+| 1. Générer | Commandes, clients et changements de statut | Python, Flask, PostgreSQL | Fait |
+| 2. Copier | Tables `bronze_local` | Python, Databricks | Fait |
+| 3.&nbsp;Transformer | Tables Silver, historique et Gold | dbt | Fait |
+| 4. Contrôler | 151 tests de données | dbt | Fait |
+| 5.&nbsp;Orchestrer | Un DAG horaire de 10 tâches | Airflow | Fait |
+| 6.&nbsp;Superviser | 4 tableaux de bord et 11 règles d'alerte | Prometheus, Grafana, Loki | Fait |
+| 7. Analyser | Un rapport de 6 pages | Power BI | Maquettes prêtes, rapport à construire |
+
+<details>
+<summary><b>Le schéma d'architecture complet</b></summary>
+
+![Architecture](Docs/images/architecture.png)
+
 Détails : [Docs/ARCHITECTURE.md](Docs/ARCHITECTURE.md)
 
-## 3. Les étapes du projet
+</details>
 
-| Étape | Ce qu'elle produit | Outils | État |
-|---|---|---|---|
-| 3.1 Générer | Commandes, clients et changements de statut | Python, Flask, PostgreSQL | Fait |
-| 3.2 Copier | Tables `bronze_local` | Python, Databricks | Fait |
-| 3.3 Transformer | Tables Silver, historique et Gold | dbt | Fait |
-| 3.4 Contrôler | 151 tests de données | dbt | Fait |
-| 3.5 Orchestrer | Un DAG horaire de 10 tâches | Airflow | Fait |
-| 3.6 Superviser | 4 tableaux de bord et 11 règles d'alerte | Prometheus, Grafana, Loki | Fait |
-| 3.7 Analyser | Rapport de 9 pages | Power BI | Spécifié, fichier non livré |
+> **À essayer :** [la page interactive](Docs/pipeline_interactif.html) fait passer une commande dans le pipeline, étape par étape. GitHub n'affiche que son code : ouvrez le fichier dans un navigateur, depuis votre copie du projet.
 
-### 3.1 Générer les ventes
+## 1. Générer les ventes
 
-**Order Pulse** est une interface web qui crée une commande à chaque intervalle.
+**Order Pulse** est une interface web qui crée une commande à chaque intervalle. Elle choisit un magasin ouvert, un client, un employé, un panier et un paiement, selon des règles proches d'un vrai supermarché.
 
-- Une commande et ses 1 à 7 lignes sont écrites dans une seule transaction.
-- Les règles métier fixent les horaires, le magasin habituel du client, l'employé, le panier et le paiement.
-- Les commandes évoluent : en attente, payée, annulée ou retournée.
-- Un déclencheur PostgreSQL donne un numéro croissant, `change_version`, à chaque commande ou ligne créée ou modifiée.
+![Carte du Canada en points : 25 magasins s'allument à l'ouverture et s'éteignent à la fermeture, avec l'affluence de chaque fuseau horaire](Docs/images/accueil/journee.svg)
+
+Chaque magasin ouvre de 7 h à 23 h, heure locale. Quand tous sont fermés, les ventes continuent en ligne.
+
+<details>
+<summary><b>L'interface Order Pulse</b></summary>
 
 ![Interface Order Pulse](Docs/images/order_pulse.png)
 
-Code : [`Walmart Data Engineering/Walmart dataset/`](Walmart%20Data%20Engineering/Walmart%20dataset) · Détails : [Docs/BUSINESS_RULES.md](Docs/BUSINESS_RULES.md)
+</details>
 
-### 3.2 Copier les changements
+<details>
+<summary><b>Ce que le générateur écrit à chaque intervalle</b></summary>
 
-La tâche `ingest_cdc` lit les lignes nouvelles ou modifiées et les fusionne dans `walmart.bronze_local`.
+À chaque intervalle, Order Pulse exécute deux fonctions : `create_order` ajoute une commande, puis `advance_lifecycle` fait évoluer ce qui existe déjà.
 
-- Elle relit une petite marge de lignes récentes pour rattraper une transaction validée en retard ([explication](#42-détecter-seulement-ce-qui-a-changé)).
-- Le `MERGE` sur la clé primaire évite les doublons, même après une relance.
-- Elle s'arrête avant d'écrire si la base source a été recréée.
+| Événement | Quand | Écriture dans PostgreSQL |
+|---|---|---|
+| Nouvelle commande | À chaque intervalle | `INSERT` d'une commande et de ses 1 à 7 lignes |
+| Commande en ligne traitée | Après 3 minutes d'attente | `UPDATE` : 95 % payées, 5 % annulées |
+| Retour d'un achat | 3 % des intervalles, sur une vente de 1 à 30 jours | `UPDATE` du statut |
+| Changement de prix | 0,4 % des intervalles | `UPDATE` d'un produit |
+| Nouveau client | À la demande, depuis l'interface | `INSERT` d'un client |
 
-Code : [`airflow/dags/walmart_ingestion.py`](airflow/dags/walmart_ingestion.py)
+- Une commande et ses lignes sont écrites dans une seule transaction.
+- Un achat en magasin est payé tout de suite. Un achat en ligne est d'abord en attente.
+- L'heure locale détermine les magasins ouverts, et l'affluence de chaque magasin pondère le tirage.
+- Un déclencheur PostgreSQL donne un numéro croissant, `change_version`, à chaque commande ou ligne créée ou modifiée.
 
-### 3.3 Transformer avec dbt
+</details>
+
+Code : [`continuous_order_generator.py`](Walmart%20Data%20Engineering/Walmart%20dataset/continuous_order_generator.py) et [`business_rules.py`](Walmart%20Data%20Engineering/Walmart%20dataset/business_rules.py) · Détails : [Docs/BUSINESS_RULES.md](Docs/BUSINESS_RULES.md)
+
+## 2. Copier les changements
+
+Au comptoir d'un supermarché, on prend un numéro. Ici, PostgreSQL en donne un à chaque changement. La tâche `ingest_cdc` regarde le dernier numéro livré à Bronze, puis demande la suite. Ce point de reprise s'appelle un **watermark**.
+
+![Un distributeur de numéros : PostgreSQL numérote chaque changement, la copie relit les 1 000 derniers numéros puis prend les nouveaux](Docs/images/accueil/numeros.svg)
+
+Pourquoi relire des numéros déjà livrés ? Une transaction reçoit son numéro avant d'être validée. Elle peut donc apparaître après une transaction au numéro plus grand. Sans cette marge, elle serait ignorée définitivement.
+
+<details>
+<summary><b>Le repère de chaque table</b></summary>
+
+Aucune date n'est écrite en dur : à chaque exécution, `ingest_cdc` demande à Bronze jusqu'où il est allé.
+
+| Tables | Repère | Lignes relues à chaque exécution |
+|---|---|---|
+| `orders`, `order_items` | `change_version` | `change_version > maximum − 1 000` |
+| `customers`, `products`, `stores`, `employees` | `updated_timestamp` | `updated_timestamp >= maximum − 10 minutes` |
+
+Les modèles Silver appliquent la même règle, grâce à une macro dbt commune : [`incremental_cdc_filter.sql`](airflow/walmart_dbt/macros/incremental_cdc_filter.sql).
+
+</details>
+
+<details>
+<summary><b>Ce qui évite les doublons</b></summary>
+
+Relire une ligne ne crée pas de doublon, car le `MERGE` compare les clés primaires :
+
+- la clé existe : la ligne est mise à jour ;
+- la clé n'existe pas : la ligne est ajoutée.
+
+Une relance après une panne donne donc le même résultat. La tâche s'arrête aussi avant d'écrire si la base source a été recréée.
+
+</details>
+
+Code : [`walmart_ingestion.py`](airflow/dags/walmart_ingestion.py)
+
+## 3. Transformer avec dbt
+
+dbt fait monter les données d'étage en étage. Chaque caisse porte le nom d'une vraie table du projet.
+
+![Un palettier à cinq étages, de Bronze en bas à Gold en haut, avec les 26 tables du projet](Docs/images/accueil/palettier.svg)
+
+<details>
+<summary><b>Le contenu et la construction de chaque couche</b></summary>
 
 | Couche | Schéma | Contenu | Construction |
 |---|---|---|---|
@@ -111,22 +179,48 @@ Code : [`airflow/dags/walmart_ingestion.py`](airflow/dags/walmart_ingestion.py)
 | Historique | `snapshots` | Versions passées des référentiels et des commandes (SCD2) | Snapshots dbt |
 | Gold | `gold` | `fact_orders` et 7 dimensions | Reconstruite |
 
+</details>
+
+<details>
+<summary><b>Le lignage dbt</b></summary>
+
 ![Lignage dbt](Docs/images/dbt_lineage.png)
 
-Le modèle final est un schéma en étoile. Une ligne de `fact_orders` représente un produit vendu dans une commande.
+</details>
 
-![Schéma en étoile](Docs/images/star_schema.png)
+### Garder les anciens prix
+
+Quand un prix change, la version précédente est fermée, pas effacée. Les ventes passées gardent le prix payé. Cette méthode, appelée **SCD2**, suit aussi les clients, les magasins, les employés et les commandes.
+
+![Trois étiquettes d'un même produit : deux prix archivés et le prix en cours, chacun avec ses dates de validité](Docs/images/accueil/etiquettes.svg)
+
+### Lire un ticket comme un schéma en étoile
+
+Un ticket de caisse répond à sept questions. Chaque réponse est une dimension, et chaque ligne du ticket devient une ligne de `fact_orders`.
+
+![Un ticket de caisse relié à fact_orders et aux sept dimensions du schéma en étoile](Docs/images/accueil/ticket_etoile.svg)
+
+Ce ticket date du 14 novembre. Le lait y reste à 6,47 $, même si l'étiquette en cours affiche maintenant 5,47 $.
 
 Deux calculs à retenir :
 
 - nombre de commandes : `COUNT(DISTINCT order_id)` ;
 - revenu : `SUM(net_sales_amount)`, qui ne compte que les commandes payées.
 
+<details>
+<summary><b>Le schéma en étoile détaillé</b></summary>
+
+![Schéma en étoile](Docs/images/star_schema.png)
+
+</details>
+
 Code : [`airflow/walmart_dbt/`](airflow/walmart_dbt) · Détails : [Docs/DATA_MODEL.md](Docs/DATA_MODEL.md)
 
-### 3.4 Contrôler la qualité
+## 4. Contrôler la qualité
 
-Les 151 tests vérifient les clés, les relations, les montants, les dates, les statuts et les règles métier.
+Chaque livraison passe au lecteur. Les tests vérifient les clés, les relations, les montants, les dates, les statuts et les règles métier.
+
+![Un code-barres de 152 barres, une par contrôle : 107 sur Silver technique, 6 sur Silver métier et 39 sur Gold](Docs/images/accueil/code_barres.svg)
 
 | Contrôle | Tests exécutés | Si un test bloquant échoue |
 |---|---:|---|
@@ -134,94 +228,93 @@ Les 151 tests vérifient les clés, les relations, les montants, les dates, les 
 | Silver métier | 6 | Le DAG s'arrête, Gold n'est pas modifié |
 | Gold | 39 | L'erreur est signalée, mais les tables sont déjà publiées |
 
-Le total est de 152 exécutions, car un test est lancé à deux étapes.
+Le projet compte 151 tests. Le total est de 152 exécutions, car un test est lancé à deux étapes. Six tests signalent un problème sans arrêter le pipeline.
 
-### 3.5 Orchestrer avec Airflow
+Code : [`tests/`](airflow/walmart_dbt/tests) · Détails : [Tests de qualité](Docs/DATA_MODEL.md#tests-de-qualité)
 
-![DAG Airflow](Docs/images/airflow_dag.png)
+## 5. Orchestrer avec Airflow
+
+Chaque heure, Airflow remplit une carte de 10 tampons. Gold n'est mis à jour que si les contrôles Silver sont passés.
+
+![Une carte de fidélité de dix tampons, un par tâche du DAG orchestrate, avec un contrôle avant Gold](Docs/images/accueil/carte_dag.svg)
 
 - Les 10 tâches s'enchaînent en série, une seule exécution à la fois.
 - Chaque tâche est limitée à 20 minutes et relancée deux fois en cas d'échec.
 - Une exécution complète dure environ 11 minutes.
 
-Code : [`airflow/dags/orchestration.py`](airflow/dags/orchestration.py)
+<details>
+<summary><b>Le schéma du DAG</b></summary>
 
-### 3.6 Superviser la plateforme
+![DAG Airflow](Docs/images/airflow_dag.png)
 
-Prometheus collecte les métriques, Loki les journaux, et Grafana les affiche. Les tableaux de bord suivent le générateur, le pipeline, la fraîcheur des données et l'état des services. Cette partie est facultative.
+</details>
+
+Code : [`orchestration.py`](airflow/dags/orchestration.py)
+
+## 6. Superviser la plateforme
+
+Quatre tableaux de bord et onze règles d'alerte suivent le générateur, le pipeline, la fraîcheur des données et l'état des services.
+
+![Un poste de surveillance avec quatre écrans Grafana et onze voyants d'alerte](Docs/images/accueil/poste.svg)
+
+Prometheus collecte les métriques, Loki les journaux, et Grafana les affiche. Cette partie est facultative : le pipeline tourne aussi sans elle.
+
+<details>
+<summary><b>Ce que surveille chaque voyant</b></summary>
+
+| Voyant | Il s'allume quand | Gravité |
+|---|---|---|
+| Générateur injoignable | Ses métriques manquent depuis 2 minutes | Avertissement |
+| Générateur à l'arrêt | Il est en marche, mais ne crée plus de commandes | Avertissement |
+| Générateur en erreur | Une erreur est apparue dans les 5 dernières minutes | Avertissement |
+| Source en panne | PostgreSQL ne répond plus depuis 2 minutes | Critique |
+| DAG en retard | Aucune exécution réussie depuis plus de 90 minutes | Avertissement |
+| Commande sans ligne | Une commande n'a aucun produit dans la source | Critique |
+| Gold en retard | Gold a plus de 90 minutes de retard sur la source | Avertissement |
+| Ligne sans identifiant | Une ligne de Gold n'a pas de `order_item_id` | Critique |
+| Service injoignable | Une interface web ne répond plus depuis 2 minutes | Critique |
+| Exporteur injoignable | Les métriques du projet ne sont plus collectées | Critique |
+| Base Airflow en panne | La base interne d'Airflow ne répond plus | Critique |
+
+Les alertes se lisent à l'écran : aucune notification n'est encore envoyée.
+
+</details>
 
 Code : [`airflow/monitoring/`](airflow/monitoring) · Détails : [Docs/MONITORING.md](Docs/MONITORING.md)
 
-### 3.7 Analyser dans Power BI
+## 7. Analyser dans Power BI
 
-Les tables Gold sont prêtes à être chargées. Le guide décrit les 7 relations, les mesures DAX et les 9 pages prévues. Le fichier `.pbix` n'est pas dans le dépôt.
+Les tables Gold sont prêtes à être chargées. Le rapport reste à construire : ces maquettes montrent ses six pages, sans données.
 
-Détails : [Docs/POWER_BI.md](Docs/POWER_BI.md)
+<table>
+  <tr>
+    <td width="50%"><a href="powerbi/exploration/maquettes/1-synthese.svg"><img src="powerbi/exploration/maquettes/1-synthese.svg" alt="Maquette de la page Synthèse"></a><br><b>Synthèse</b><br>Les ventes vont-elles bien, et où regarder ?</td>
+    <td width="50%"><a href="powerbi/exploration/maquettes/2-comprendre-l-ecart.svg"><img src="powerbi/exploration/maquettes/2-comprendre-l-ecart.svg" alt="Maquette de la page Comprendre l'écart"></a><br><b>Comprendre l'écart</b><br>Pourquoi le chiffre d'affaires a-t-il changé ?</td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="powerbi/exploration/maquettes/3-magasins.svg"><img src="powerbi/exploration/maquettes/3-magasins.svg" alt="Maquette de la page Magasins"></a><br><b>Magasins</b><br>Quels magasins portent les ventes, et lesquels sont différents ?</td>
+    <td width="50%"><a href="powerbi/exploration/maquettes/4-produits.svg"><img src="powerbi/exploration/maquettes/4-produits.svg" alt="Maquette de la page Produits"></a><br><b>Produits</b><br>Quels produits et quelles marques font les ventes ?</td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="powerbi/exploration/maquettes/5-clients-et-horaires.svg"><img src="powerbi/exploration/maquettes/5-clients-et-horaires.svg" alt="Maquette de la page Clients et horaires"></a><br><b>Clients et horaires</b><br>Qui achète, quand, et par quel canal ?</td>
+    <td width="50%"><a href="powerbi/exploration/maquettes/6-fiche-magasin.svg"><img src="powerbi/exploration/maquettes/6-fiche-magasin.svg" alt="Maquette de la page Fiche magasin"></a><br><b>Fiche magasin</b><br>Que doit vérifier le responsable de ce magasin ?</td>
+  </tr>
+</table>
 
-## 4. Le pipeline dynamique
+Le guide [Docs/POWER_BI.md](Docs/POWER_BI.md) décrit les 7 relations, les mesures DAX et une première version du rapport en neuf pages. Le fichier `.pbix` n'est pas dans le dépôt.
 
-Le pipeline est dit dynamique parce que les données bougent sans cesse et qu'il s'y adapte seul : la source évolue en continu, chaque exécution trouve elle-même ce qui a changé, puis Gold est mis à jour.
+## Le pipeline dynamique
 
-> **À essayer :** [la page interactive](Docs/pipeline_interactif.html) fait passer une commande dans le pipeline, étape par étape. GitHub n'affiche que son code : ouvrez le fichier dans un navigateur, depuis votre copie du projet.
+Le pipeline est dit dynamique parce que les données bougent sans cesse et qu'il s'y adapte seul. La source évolue en continu, chaque exécution trouve elle-même ce qui a changé, puis Gold est mis à jour.
 
-```mermaid
-flowchart LR
-    A[Order Pulse<br/>toutes les 10 s] -->|INSERT et UPDATE| B[(PostgreSQL<br/>raw)]
-    B -->|lignes après le repère| C[ingest_cdc<br/>chaque heure]
-    C -->|MERGE| D[(Bronze)]
-    D -->|MERGE| E[(Silver)]
-    E -->|snapshots| F[(Historique)]
-    F --> G[(Dimensions Gold)]
-    E --> H[(fact_orders)]
-    D -.->|dernier repère connu| C
-```
+![Une commande en ligne de 42 dollars : en attente et payée le lundi, retournée le mardi, avec l'état de Gold après chaque livraison](Docs/images/accueil/vie_commande.svg)
 
-### 4.1 Une source qui change en continu
+- La commande est comptée une seule fois, quel que soit son statut.
+- Le retour garde la date de la vente : le revenu de lundi baisse après coup.
+- L'historique enregistre l'état vu à chaque exécution. Ici, le statut « En attente » n'y figure pas, car il a changé avant 15 h.
 
-À chaque intervalle, Order Pulse exécute deux fonctions : `create_order` ajoute une commande, puis `advance_lifecycle` fait évoluer ce qui existe déjà.
-
-| Événement | Quand | Écriture dans PostgreSQL |
-|---|---|---|
-| Nouvelle commande | À chaque intervalle | `INSERT` d'une commande et de ses lignes |
-| Commande en ligne traitée | Après 3 minutes d'attente | `UPDATE` : 95 % payées, 5 % annulées |
-| Retour d'un achat | 3 % des intervalles, sur une vente de 1 à 30 jours | `UPDATE` du statut |
-| Changement de prix | 0,4 % des intervalles | `UPDATE` d'un produit |
-| Nouveau client | À la demande, depuis l'interface | `INSERT` d'un client |
-
-```mermaid
-stateDiagram-v2
-    [*] --> Completed: achat en magasin
-    [*] --> Pending: achat en ligne
-    Pending --> Completed: 95 %
-    Pending --> Cancelled: 5 %
-    Completed --> Returned: retour client
-```
-
-Les choix du générateur dépendent aussi du moment. L'heure locale détermine les magasins ouverts, et l'affluence de chaque magasin pondère le tirage. Quand tous les magasins sont fermés, toutes les commandes passent en ligne.
-
-Code : [`continuous_order_generator.py`](Walmart%20Data%20Engineering/Walmart%20dataset/continuous_order_generator.py) et [`business_rules.py`](Walmart%20Data%20Engineering/Walmart%20dataset/business_rules.py)
-
-### 4.2 Détecter seulement ce qui a changé
-
-Aucune date n'est écrite en dur. À chaque exécution, `ingest_cdc` demande à Bronze jusqu'où il est allé, puis lit la suite dans PostgreSQL. Ce point de reprise s'appelle un **watermark**.
-
-| Tables | Repère | Lignes relues à chaque exécution |
-|---|---|---|
-| `orders`, `order_items` | `change_version` | `change_version > maximum − 1 000` |
-| `customers`, `products`, `stores`, `employees` | `updated_timestamp` | `updated_timestamp >= maximum − 10 minutes` |
-
-Pourquoi relire une marge ? Une transaction reçoit son numéro avant d'être validée. Elle peut donc apparaître après une transaction au numéro plus grand. Sans marge, elle serait ignorée définitivement.
-
-Relire une ligne ne crée pas de doublon, car le `MERGE` compare les clés primaires :
-
-- la clé existe : la ligne est mise à jour ;
-- la clé n'existe pas : la ligne est ajoutée.
-
-Les modèles Silver appliquent la même règle, grâce à une macro dbt commune.
-
-Code : [`walmart_ingestion.py`](airflow/dags/walmart_ingestion.py) et [`incremental_cdc_filter.sql`](airflow/walmart_dbt/macros/incremental_cdc_filter.sql)
-
-### 4.3 Suivre un changement jusqu'à Gold
+<details>
+<summary><b>Ce que chaque changement produit dans Gold</b></summary>
 
 | Ce qui change | Dans l'historique `snapshots` | Dans Gold |
 |---|---|---|
@@ -230,23 +323,20 @@ Code : [`walmart_ingestion.py`](airflow/dags/walmart_ingestion.py) et [`incremen
 | Prix d'un produit | Nouvelle version, l'ancienne est fermée | Nouveau prix courant ; les ventes passées gardent leur prix |
 | Nouveau client | Première version du client | Visible dans `dim_customer`, même sans commande |
 
-**Exemple : une commande en ligne de 42 $, retournée le lendemain**
+La commande de 42 $, exécution par exécution :
 
 | Moment | Statut dans la source | Après l'exécution suivante | Nombre de commandes | Revenu | Montant retourné |
 |---|---|---|---:|---:|---:|
-| Lundi 14 h 05 | En attente | Pas encore d'exécution | – | – | – |
-| Lundi 14 h 09 | Payée | Exécution de 15 h | 1 | 42 $ | 0 $ |
-| Mardi 10 h 20 | Retournée | Exécution de 11 h | 1 | 0 $ | 42 $ |
-
-Trois conséquences :
-
-- La commande est comptée une seule fois, quel que soit son statut.
-- Le retour garde la date de la vente : le revenu de lundi baisse après coup.
-- L'historique enregistre l'état vu à chaque exécution. Ici, le statut « En attente » n'y figure pas, car il a changé avant 15 h.
+| Lundi 14&nbsp;h&nbsp;05 | En attente | Pas encore d'exécution | – | – | – |
+| Lundi 14&nbsp;h&nbsp;09 | Payée | Exécution de 15 h | 1 | 42 $ | 0 $ |
+| Mardi 10&nbsp;h&nbsp;20 | Retournée | Exécution de 11 h | 1 | 0 $ | 42 $ |
 
 Code : [`history_snapshots.yml`](airflow/walmart_dbt/snapshots/history_snapshots.yml) et [`fact_orders.sql`](airflow/walmart_dbt/models/gold/fact/fact_orders.sql)
 
-### 4.4 Du code qui s'adapte
+</details>
+
+<details>
+<summary><b>Du code qui s'adapte</b></summary>
 
 | Mécanisme | Ce qu'il évite | Fichier |
 |---|---|---|
@@ -257,7 +347,10 @@ Code : [`history_snapshots.yml`](airflow/walmart_dbt/snapshots/history_snapshots
 | Le calendrier va toujours jusqu'à la fin de l'année suivante | Prolonger `dim_date` à la main | [`dim_date.sql`](airflow/walmart_dbt/models/gold/dim/dim_date.sql) |
 | Order Pulse prend un port libre et l'indique à Prometheus | Modifier la configuration de supervision | [`generator_web_app.py`](Walmart%20Data%20Engineering/Walmart%20dataset/generator_web_app.py) |
 
-### 4.5 Réagir aux incidents
+</details>
+
+<details>
+<summary><b>La réaction aux incidents</b></summary>
 
 | Situation | Réaction du pipeline |
 |---|---|
@@ -268,11 +361,13 @@ Code : [`history_snapshots.yml`](airflow/walmart_dbt/snapshots/history_snapshots
 | Base source recréée | Arrêt immédiat, sans écriture dans Bronze |
 | Erreur dans Order Pulse | La génération s'arrête et l'erreur s'affiche ; il faut la relancer |
 
-Deux limites : une ligne supprimée dans PostgreSQL reste dans Bronze, et une vente met jusqu'à environ 70 minutes à atteindre Gold.
+Une limite à connaître : une ligne supprimée dans PostgreSQL reste dans Bronze.
 
 Code : [`orchestration.py`](airflow/dags/orchestration.py) · Détails : [Protections automatiques](Docs/RUNBOOK.md#protections-automatiques-du-pipeline)
 
-## 5. Démarrage rapide
+</details>
+
+## Démarrer
 
 **Prérequis :** Docker Desktop, [uv](https://docs.astral.sh/uv/) et un SQL Warehouse Databricks, qui est un service payant.
 
@@ -284,7 +379,9 @@ Copy-Item airflow/walmart_dbt/profiles.example.yml airflow/walmart_dbt/profiles.
 Copy-Item airflow/monitoring/.env.monitoring.example airflow/monitoring/.env.monitoring
 ```
 
-Créez ensuite `airflow/.env` avec `DATABRICKS_HOST`, `DATABRICKS_TOKEN`, `DATABRICKS_HTTP_PATH` et `FERNET_KEY`. Choisissez aussi un mot de passe Grafana dans `.env.monitoring`. Ces fichiers ne doivent jamais être commités.
+Créez ensuite `airflow/.env` avec `DATABRICKS_HOST`, `DATABRICKS_TOKEN`, `DATABRICKS_HTTP_PATH` et `FERNET_KEY`. Choisissez aussi un mot de passe Grafana dans `.env.monitoring`.
+
+> **Attention :** ces fichiers contiennent vos secrets. Ils ne doivent jamais être commités.
 
 **2. Démarrer la plateforme**
 
@@ -319,40 +416,48 @@ docker compose -f airflow/docker-compose.yaml exec airflow-apiserver airflow dag
 
 Identifiants locaux, contrôles, arrêt et dépannage : [Docs/RUNBOOK.md](Docs/RUNBOOK.md)
 
-## 6. Organisation du dépôt
+## Le plan du dépôt
+
+![Plan d'un magasin vu du dessus, une salle par dossier : caisses, quai de livraison, entrepôt, surveillance, accueil et vitrine](Docs/images/accueil/plan_depot.svg)
+
+Chaque dossier a son propre README, avec un schéma et la liste de ses fichiers :
+
+| Salle | Partie | README |
+|---|---|---|
+| Caisses | Source des ventes | [Walmart dataset](Walmart%20Data%20Engineering/Walmart%20dataset/README.md) · [ddl](Walmart%20Data%20Engineering/Walmart%20dataset/ddl/README.md) · [data](Walmart%20Data%20Engineering/Walmart%20dataset/data/README.md) |
+| Quai de livraison | Orchestration | [airflow](airflow/README.md) · [dags](airflow/dags/README.md) |
+| Entrepôt | Transformation | [walmart_dbt](airflow/walmart_dbt/README.md) · [models](airflow/walmart_dbt/models/README.md) · [snapshots](airflow/walmart_dbt/snapshots/README.md) · [tests](airflow/walmart_dbt/tests/README.md) |
+| Surveillance | Supervision | [monitoring](airflow/monitoring/README.md) · [grafana](airflow/monitoring/grafana/README.md) · [prometheus](airflow/monitoring/prometheus/README.md) |
+| Accueil | Documentation | [Docs](Docs/README.md) · [images](Docs/images/README.md) |
+
+<details>
+<summary><b>L'arborescence des fichiers</b></summary>
 
 ```text
 Walmart Streaming Flow/
 ├── Walmart Data Engineering/Walmart dataset/
-│   ├── generator_web_app.py            interface Order Pulse
-│   ├── continuous_order_generator.py   création des commandes
-│   ├── business_rules.py               règles métier
-│   ├── realign_business_data.py        mise en cohérence de l'historique
-│   ├── ddl/, docker-init/              schéma et initialisation de la base source
-│   ├── data/                           fichiers CSV de départ
-│   └── templates/, static/             pages et styles de l'interface
+│   ├── generator_web_app.py              interface Order Pulse
+│   ├── continuous_order_generator.py     création des commandes
+│   ├── business_rules.py                 règles métier
+│   ├── realign_business_data.py          mise en cohérence de l'historique
+│   ├── ddl/, docker-init/                schéma et initialisation de la base source
+│   ├── data/                             fichiers CSV de départ
+│   └── templates/, static/               pages et styles de l'interface
 ├── airflow/
-│   ├── docker-compose.yaml, Dockerfile Airflow et base source
-│   ├── dags/                           DAG et ingestion
-│   ├── walmart_dbt/                    modèles, snapshots, macros et tests dbt
-│   ├── monitoring/                     Prometheus, Grafana, Loki, Alloy, exporteur
-│   └── tools/                          maintien du poste en éveil
-├── Docs/                               documentation détaillée et schémas
-├── pyproject.toml, uv.lock             environnement Python
+│   ├── docker-compose.yaml, Dockerfile   Airflow et base source
+│   ├── dags/                             DAG et ingestion
+│   ├── walmart_dbt/                      modèles, snapshots, macros et tests dbt
+│   ├── monitoring/                       Prometheus, Grafana, Loki, Alloy, exporteur
+│   └── tools/                            maintien du poste en éveil
+├── powerbi/exploration/                  maquettes du rapport et mesures DAX
+├── Docs/                                 documentation détaillée et schémas
+├── pyproject.toml, uv.lock               environnement Python
 └── README.md
 ```
 
-Chaque dossier a son propre README, avec un schéma et la liste de ses fichiers :
+</details>
 
-| Partie | README |
-|---|---|
-| Source des ventes | [Walmart dataset](Walmart%20Data%20Engineering/Walmart%20dataset/README.md) · [ddl](Walmart%20Data%20Engineering/Walmart%20dataset/ddl/README.md) · [data](Walmart%20Data%20Engineering/Walmart%20dataset/data/README.md) |
-| Orchestration | [airflow](airflow/README.md) · [dags](airflow/dags/README.md) |
-| Transformation | [walmart_dbt](airflow/walmart_dbt/README.md) · [models](airflow/walmart_dbt/models/README.md) · [snapshots](airflow/walmart_dbt/snapshots/README.md) · [tests](airflow/walmart_dbt/tests/README.md) |
-| Supervision | [monitoring](airflow/monitoring/README.md) · [grafana](airflow/monitoring/grafana/README.md) · [prometheus](airflow/monitoring/prometheus/README.md) |
-| Images | [images](Docs/images/README.md) |
-
-## 7. Choix techniques
+## Les choix techniques
 
 | Choix | Raison | Contrepartie |
 |---|---|---|
@@ -362,7 +467,7 @@ Chaque dossier a son propre README, avec un schéma et la liste de ses fichiers 
 | Traitement horaire, sans Kafka | Suffisant pour l'analyse des ventes | Jusqu'à environ 70 minutes de délai |
 | Dimensions en version courante | Relations simples dans Power BI | L'analyse historique passe par `snapshots` |
 
-## 8. Limites et suite
+## Les limites et la suite
 
 - [ ] Construire et valider le rapport Power BI.
 - [ ] Tester Gold avant de le publier.
@@ -371,7 +476,7 @@ Chaque dossier a son propre README, avec un schéma et la liste de ses fichiers 
 - [ ] Détecter les suppressions dans la base source.
 - [ ] Héberger l'orchestration ailleurs que sur un poste personnel.
 
-## 9. Documentation détaillée
+## La documentation détaillée
 
 | Besoin | Document |
 |---|---|
@@ -382,19 +487,15 @@ Chaque dossier a son propre README, avec un schéma et la liste de ses fichiers 
 | Suivre l'état de la plateforme | [MONITORING.md](Docs/MONITORING.md) |
 | Construire le rapport | [POWER_BI.md](Docs/POWER_BI.md) |
 
----
+## L'auteur
 
-## Auteur
+<p align="center">
+  <a href="https://github.com/amine-LabsCraft"><img src="Docs/images/signature.svg" alt="Merci de votre visite. Vous avez été servi par Amine Ait Ali, Data Engineering et Analytics Engineering. 25 magasins, 26 tables Databricks, 10 tâches Airflow, 151 tests dbt, 11 règles d'alerte. Total : 1 pipeline."></a>
+</p>
 
-<div align="center">
+<p align="center">
+  <a href="https://github.com/amine-LabsCraft"><img src="Docs/images/accueil/panneau_github.svg" width="230" alt="GitHub : voir mes projets"></a>
+  <a href="https://amine-aitali-5752.netlify.app/"><img src="Docs/images/accueil/panneau_portfolio.svg" width="230" alt="Portfolio : me découvrir"></a>
+</p>
 
-<a href="https://github.com/amine-LabsCraft"><img src="Docs/images/signature.svg" alt="Amine Ait Ali, Data Engineering et Analytics Engineering"></a>
-
-Les données s'arrêtent à Gold. La discussion peut continuer ici :
-
-[![GitHub](https://img.shields.io/badge/GitHub-Voir%20mes%20projets-0f2c55?style=for-the-badge&logo=github&logoColor=white)](https://github.com/amine-LabsCraft)
-[![Portfolio](https://img.shields.io/badge/Portfolio-Me%20découvrir-ffc220?style=for-the-badge&logo=netlify&logoColor=white)](https://amine-aitali-5752.netlify.app/)
-
-Projet sous [licence MIT](LICENSE).
-
-</div>
+<p align="center">Projet sous <a href="LICENSE">licence MIT</a>.</p>

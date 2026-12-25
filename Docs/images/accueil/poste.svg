@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 690" width="1200" height="690" role="img" aria-labelledby="t d" font-family="Bahnschrift,'DIN Alternate','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
+<title id="t">Le poste de surveillance : 4 écrans et 11 voyants</title>
+<desc id="d">Quatre écrans Grafana : Platform Overview, Airflow Pipeline, Generator et Source, Data Freshness et Quality. Dessous, un pupitre de 11 voyants, un par règle d'alerte : 3 pour le générateur, 5 pour le pipeline, 3 pour la plateforme. Schéma illustratif, sans mesure réelle.</desc>
+<style>
+.m{font-family:'Cascadia Mono','SF Mono',Menlo,Consolas,'Roboto Mono','DejaVu Sans Mono',monospace}
+.tu{animation:tu 6s ease-in-out infinite}.ta{animation:ta 12s ease-out infinite backwards}
+.po{animation:po 9s linear infinite}.ai{transform:rotate(-34deg);animation:ai 12s ease-in-out -4s infinite}
+.vo{opacity:0;animation:vo 18s linear infinite}
+@keyframes tu{0%,12%,100%{opacity:1}6%{opacity:.25}}
+@keyframes ta{0%,3%{opacity:0}5%,94%{opacity:1}100%{opacity:0}}
+@keyframes po{to{transform:translateX(-272px)}}
+@keyframes ai{0%{transform:rotate(-80deg)}80%{transform:rotate(-2deg)}86%,100%{transform:rotate(-80deg)}}
+@keyframes vo{0%{opacity:0}.8%,6.5%{opacity:1}8.5%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs><clipPath id="cadre"><rect width="1200" height="690" rx="22"/></clipPath></defs>
+<g clip-path="url(#cadre)"><rect x="0" y="0" width="1200" height="690" fill="#102a7d"/>
+<rect x="0" y="408" width="1200" height="282" fill="#0b1f63"/>
+<text x="48" y="64" font-size="35" font-weight="700" fill="#ffffff">Le poste de surveillance</text>
+<text x="48" y="98" font-size="23" font-weight="500" fill="#a9c4ff">Prometheus mesure, Loki garde les journaux, Grafana affiche.</text>
+<rect x="48" y="128" width="252" height="184" rx="6" fill="#071647"/>
+<rect x="68" y="150" width="48" height="38" rx="4" fill="#17378f"/><circle cx="82" cy="169" r="6" fill="#ffc220" class="tu" style="animation-delay:0.00s"/><rect x="93" y="167" width="16" height="4" fill="#a9c4ff"/><rect x="124" y="150" width="48" height="38" rx="4" fill="#17378f"/><circle cx="138" cy="169" r="6" fill="#ffc220" class="tu" style="animation-delay:0.35s"/><rect x="149" y="167" width="16" height="4" fill="#a9c4ff"/><rect x="180" y="150" width="48" height="38" rx="4" fill="#17378f"/><circle cx="194" cy="169" r="6" fill="#ffc220" class="tu" style="animation-delay:0.70s"/><rect x="205" y="167" width="16" height="4" fill="#a9c4ff"/><rect x="236" y="150" width="48" height="38" rx="4" fill="#17378f"/><circle cx="250" cy="169" r="6" fill="#ffc220" class="tu" style="animation-delay:1.05s"/><rect x="261" y="167" width="16" height="4" fill="#a9c4ff"/><rect x="68" y="198" width="48" height="38" rx="4" fill="#17378f"/><circle cx="82" cy="217" r="6" fill="#ffc220" class="tu" style="animation-delay:1.40s"/><rect x="93" y="215" width="16" height="4" fill="#a9c4ff"/><rect x="124" y="198" width="48" height="38" rx="4" fill="#17378f"/><circle cx="138" cy="217" r="6" fill="#ffc220" class="tu" style="animation-delay:1.75s"/><rect x="149" y="215" width="16" height="4" fill="#a9c4ff"/><rect x="180" y="198" width="48" height="38" rx="4" fill="#17378f"/><circle cx="194" cy="217" r="6" fill="#ffc220" class="tu" style="animation-delay:2.10s"/><rect x="205" y="215" width="16" height="4" fill="#a9c4ff"/><rect x="236" y="198" width="48" height="38" rx="4" fill="#17378f"/><circle cx="250" cy="217" r="6" fill="#ffc220" class="tu" style="animation-delay:2.45s"/><rect x="261" y="215" width="16" height="4" fill="#a9c4ff"/><rect x="68" y="246" width="48" height="38" rx="4" fill="#17378f"/><circle cx="82" cy="265" r="6" fill="#ffc220" class="tu" style="animation-delay:2.80s"/><rect x="93" y="263" width="16" height="4" fill="#a9c4ff"/><rect x="124" y="246" width="48" height="38" rx="4" fill="#17378f"/><circle cx="138" cy="265" r="6" fill="#ffc220" class="tu" style="animation-delay:3.15s"/><rect x="149" y="263" width="16" height="4" fill="#a9c4ff"/><rect x="180" y="246" width="48" height="38" rx="4" fill="#17378f"/><circle cx="194" cy="265" r="6" fill="#ffc220" class="tu" style="animation-delay:3.50s"/><rect x="205" y="263" width="16" height="4" fill="#a9c4ff"/><rect x="236" y="246" width="48" height="38" rx="4" fill="#17378f"/><circle cx="250" cy="265" r="6" fill="#ffc220" class="tu" style="animation-delay:3.85s"/><rect x="261" y="263" width="16" height="4" fill="#a9c4ff"/>
+<rect x="48" y="128" width="252" height="184" rx="6" fill="none" stroke="#a9c4ff" stroke-width="4"/>
+<rect x="154" y="312" width="40" height="10" fill="#a9c4ff"/>
+<text x="174" y="352" font-size="23" font-weight="700" fill="#ffffff" text-anchor="middle">Tout fonctionne ?</text>
+<text x="174" y="381" font-size="19" font-weight="500" fill="#a9c4ff" text-anchor="middle">Platform Overview</text>
+<rect x="332" y="128" width="252" height="184" rx="6" fill="#071647"/>
+<path d="M350 142v150M408 142v150M466 142v150M524 142v150" fill="none" stroke="#17378f" stroke-width="2"/><rect x="350" y="146" width="26" height="9" rx="2" fill="#ffc220" class="ta" style="animation-delay:-6.0s"/><rect x="376.5" y="160.6" width="12" height="9" rx="2" fill="#ffc220" class="ta" style="animation-delay:-5.5s"/><rect x="389" y="175.2" width="14" height="9" rx="2" fill="#ffc220" class="ta" style="animation-delay:-5.0s"/><rect x="403.5" y="189.8" width="40" height="9" rx="2" fill="#ffc220" class="ta" style="animation-delay:-4.5s"/><rect x="444" y="204.4" width="26" height="9" rx="2" fill="#ffffff" class="ta" style="animation-delay:-4.0s"/><rect x="470.5" y="219" width="18" height="9" rx="2" fill="#ffc220" class="ta" style="animation-delay:-3.5s"/><rect x="489" y="233.6" width="14" height="9" rx="2" fill="#ffffff" class="ta" style="animation-delay:-3.0s"/><rect x="503.5" y="248.2" width="34" height="9" rx="2" fill="#ffc220" class="ta" style="animation-delay:-2.5s"/><rect x="538" y="262.8" width="20" height="9" rx="2" fill="#ffc220" class="ta" style="animation-delay:-2.0s"/><rect x="558.5" y="277.4" width="18" height="9" rx="2" fill="#ffc220" class="ta" style="animation-delay:-1.5s"/>
+<rect x="332" y="128" width="252" height="184" rx="6" fill="none" stroke="#a9c4ff" stroke-width="4"/>
+<rect x="438" y="312" width="40" height="10" fill="#a9c4ff"/>
+<text x="458" y="352" font-size="23" font-weight="700" fill="#ffffff" text-anchor="middle">Le DAG avance ?</text>
+<text x="458" y="381" font-size="19" font-weight="500" fill="#a9c4ff" text-anchor="middle">Airflow Pipeline</text>
+<rect x="616" y="128" width="252" height="184" rx="6" fill="#071647"/>
+<clipPath id="e3"><rect x="630" y="142" width="224" height="152"/></clipPath><path d="M630 188h224M630 240h224" fill="none" stroke="#17378f" stroke-width="2"/><g clip-path="url(#e3)" ><g class="po"><g transform="translate(630 200)"><path d="M0 0h16l6-14 9 34 10-52 9 44 6-12h12h16l6-14 9 34 10-52 9 44 6-12h12h16l6-14 9 34 10-52 9 44 6-12h12h16l6-14 9 34 10-52 9 44 6-12h12h16l6-14 9 34 10-52 9 44 6-12h12h16l6-14 9 34 10-52 9 44 6-12h12h16l6-14 9 34 10-52 9 44 6-12h12h16l6-14 9 34 10-52 9 44 6-12h12" fill="none" stroke="#ffc220" stroke-width="4" stroke-linejoin="round"/></g></g></g><rect x="636" y="274" width="14" height="14" rx="2" fill="#5d86f2"/><rect x="658" y="268" width="14" height="20" rx="2" fill="#5d86f2"/><rect x="680" y="262" width="14" height="26" rx="2" fill="#5d86f2"/><rect x="702" y="270" width="14" height="18" rx="2" fill="#5d86f2"/><rect x="724" y="266" width="14" height="22" rx="2" fill="#5d86f2"/><rect x="746" y="258" width="14" height="30" rx="2" fill="#5d86f2"/><rect x="768" y="254" width="14" height="34" rx="2" fill="#5d86f2"/><rect x="790" y="262" width="14" height="26" rx="2" fill="#5d86f2"/><rect x="812" y="268" width="14" height="20" rx="2" fill="#5d86f2"/><rect x="834" y="272" width="14" height="16" rx="2" fill="#5d86f2"/>
+<rect x="616" y="128" width="252" height="184" rx="6" fill="none" stroke="#a9c4ff" stroke-width="4"/>
+<rect x="722" y="312" width="40" height="10" fill="#a9c4ff"/>
+<text x="742" y="352" font-size="23" font-weight="700" fill="#ffffff" text-anchor="middle">Les ventes arrivent ?</text>
+<text x="742" y="381" font-size="19" font-weight="500" fill="#a9c4ff" text-anchor="middle">Generator &amp; Source</text>
+<rect x="900" y="128" width="252" height="184" rx="6" fill="#071647"/>
+<path d="M950 246a76 76 0 0 1 152 0" fill="none" stroke="#17378f" stroke-width="20"/><path d="M950 246a76 76 0 0 1 38-65.8" fill="none" stroke="#ffc220" stroke-width="20"/><path d="M1064 180.2a76 76 0 0 1 38 65.8" fill="none" stroke="#e23a2e" stroke-width="20"/><g class="ai" style="transform-origin:1026px 246px"><path d="M1026 246V188" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/></g><circle cx="1026" cy="246" r="9" fill="#ffffff"/><text x="1026" y="284" font-size="18" font-weight="500" fill="#a9c4ff" text-anchor="middle">retard de Gold</text><text x="1072" y="168" font-size="17" font-weight="600" fill="#ffffff">90 min</text>
+<rect x="900" y="128" width="252" height="184" rx="6" fill="none" stroke="#a9c4ff" stroke-width="4"/>
+<rect x="1006" y="312" width="40" height="10" fill="#a9c4ff"/>
+<text x="1026" y="352" font-size="23" font-weight="700" fill="#ffffff" text-anchor="middle">Gold est à jour ?</text>
+<text x="1026" y="381" font-size="19" font-weight="500" fill="#a9c4ff" text-anchor="middle">Data Freshness &amp; Quality</text>
+<path d="M36 440H1164L1190 640H10Z" fill="#17378f"/>
+<path d="M36 440H1164" fill="none" stroke="#a9c4ff" stroke-width="5"/>
+<text x="198.6" y="478" font-size="23" font-weight="700" fill="#ffffff" text-anchor="middle">Générateur</text>
+<path d="M56 500v-9H341v9" fill="none" stroke="#5d86f2" stroke-width="2.5"/>
+<circle cx="98" cy="534" r="19" fill="#071647" stroke="#ffc220" stroke-width="4"/>
+<g class="vo" style="animation-delay:0.0s"><circle cx="98" cy="534" r="31" fill="#ffc220" opacity=".28"/><circle cx="98" cy="534" r="19" fill="#ffc220"/></g>
+<text x="98" y="582" font-size="17.5" font-weight="500" fill="#dfe9ff" text-anchor="middle">injoignable</text>
+<circle cx="198.6" cy="534" r="19" fill="#071647" stroke="#ffc220" stroke-width="4"/>
+<g class="vo" style="animation-delay:1.5s"><circle cx="198.6" cy="534" r="31" fill="#ffc220" opacity=".28"/><circle cx="198.6" cy="534" r="19" fill="#ffc220"/></g>
+<text x="198.6" y="582" font-size="17.5" font-weight="500" fill="#dfe9ff" text-anchor="middle">à l'arrêt</text>
+<circle cx="299.2" cy="534" r="19" fill="#071647" stroke="#ffc220" stroke-width="4"/>
+<g class="vo" style="animation-delay:3.0s"><circle cx="299.2" cy="534" r="31" fill="#ffc220" opacity=".28"/><circle cx="299.2" cy="534" r="19" fill="#ffc220"/></g>
+<text x="299.2" y="582" font-size="17.5" font-weight="500" fill="#dfe9ff" text-anchor="middle">en erreur</text>
+<text x="601" y="478" font-size="23" font-weight="700" fill="#ffffff" text-anchor="middle">Pipeline</text>
+<path d="M358 500v-9H844v9" fill="none" stroke="#5d86f2" stroke-width="2.5"/>
+<circle cx="399.8" cy="534" r="19" fill="#071647" stroke="#e23a2e" stroke-width="4"/>
+<g class="vo" style="animation-delay:4.5s"><circle cx="399.8" cy="534" r="31" fill="#e23a2e" opacity=".28"/><circle cx="399.8" cy="534" r="19" fill="#e23a2e"/></g>
+<text x="399.8" y="582" font-size="17.5" font-weight="500" fill="#dfe9ff" text-anchor="middle">source</text>
+<text x="399.8" y="604" font-size="17.5" font-weight="500" fill="#dfe9ff" text-anchor="middle">en panne</text>
+<circle cx="500.4" cy="534" r="19" fill="#071647" stroke="#ffc220" stroke-width="4"/>
+<g class="vo" style="animation-delay:6.0s"><circle cx="500.4" cy="534" r="31" fill="#ffc220" opacity=".28"/><circle cx="500.4" cy="534" r="19" fill="#ffc220"/></g>
+<text x="500.4" y="582" font-size="17.5" font-weight="500" fill="#dfe9ff" text-anchor="middle">DAG</text>
+<text x="500.4" y="604" font-size="17.5" font-weight="500" fill="#dfe9ff" text-anchor="middle">en retard</text>
+<circle cx="601" cy="534" r="19" fill="#071647" stroke="#e23a2e" stroke-width="4"/>
+<g class="vo" style="animation-delay:7.5s"><circle cx="601" cy="534" r="31" fill="#e23a2e" opacity=".28"/><circle cx="601" cy="534" r="19" fill="#e23a2e"/></g>
+<text x="601" y="582" font-size="17.5" font-weight="500" fill="#dfe9ff" text-anchor="middle">commande</text>
+<text x="601" y="604" font-size="17.5" font-weight="500" fill="#dfe9ff" text-anchor="middle">sans ligne</text>
+<circle cx="701.6" cy="534" r="19" fill="#071647" stroke="#ffc220" stroke-width="4"/>
+<g class="vo" style="animation-delay:9.0s"><circle cx="701.6" cy="534" r="31" fill="#ffc220" opacity=".28"/><circle cx="701.6" cy="534" r="19" fill="#ffc220"/></g>
+<text x="701.6" y="582" font-size="17.5" font-weight="500" fill="#dfe9ff" text-anchor="middle">Gold</text>
+<text x="701.6" y="604" font-size="17.5" font-weight="500" fill="#dfe9ff" text-anchor="middle">en retard</text>
+<circle cx="802.2" cy="534" r="19" fill="#071647" stroke="#e23a2e" stroke-width="4"/>
+<g class="vo" style="animation-delay:10.5s"><circle cx="802.2" cy="534" r="31" fill="#e23a2e" opacity=".28"/><circle cx="802.2" cy="534" r="19" fill="#e23a2e"/></g>
+<text x="802.2" y="582" font-size="17.5" font-weight="500" fill="#dfe9ff" text-anchor="middle">ligne sans</text>
+<text x="802.2" y="604" font-size="17.5" font-weight="500" fill="#dfe9ff" text-anchor="middle">identifiant</text>
+<text x="1003.4" y="478" font-size="23" font-weight="700" fill="#ffffff" text-anchor="middle">Plateforme</text>
+<path d="M861 500v-9H1146v9" fill="none" stroke="#5d86f2" stroke-width="2.5"/>
+<circle cx="902.8" cy="534" r="19" fill="#071647" stroke="#e23a2e" stroke-width="4"/>
+<g class="vo" style="animation-delay:12.0s"><circle cx="902.8" cy="534" r="31" fill="#e23a2e" opacity=".28"/><circle cx="902.8" cy="534" r="19" fill="#e23a2e"/></g>
+<text x="902.8" y="582" font-size="17.5" font-weight="500" fill="#dfe9ff" text-anchor="middle">service</text>
+<text x="902.8" y="604" font-size="17.5" font-weight="500" fill="#dfe9ff" text-anchor="middle">injoignable</text>
+<circle cx="1003.4" cy="534" r="19" fill="#071647" stroke="#e23a2e" stroke-width="4"/>
+<g class="vo" style="animation-delay:13.5s"><circle cx="1003.4" cy="534" r="31" fill="#e23a2e" opacity=".28"/><circle cx="1003.4" cy="534" r="19" fill="#e23a2e"/></g>
+<text x="1003.4" y="582" font-size="17.5" font-weight="500" fill="#dfe9ff" text-anchor="middle">exporteur</text>
+<text x="1003.4" y="604" font-size="17.5" font-weight="500" fill="#dfe9ff" text-anchor="middle">injoignable</text>
+<circle cx="1104" cy="534" r="19" fill="#071647" stroke="#e23a2e" stroke-width="4"/>
+<g class="vo" style="animation-delay:15.0s"><circle cx="1104" cy="534" r="31" fill="#e23a2e" opacity=".28"/><circle cx="1104" cy="534" r="19" fill="#e23a2e"/></g>
+<text x="1104" y="582" font-size="17.5" font-weight="500" fill="#dfe9ff" text-anchor="middle">base Airflow</text>
+<text x="1104" y="604" font-size="17.5" font-weight="500" fill="#dfe9ff" text-anchor="middle">en panne</text>
+<circle cx="60" cy="664" r="8" fill="#071647" stroke="#ffc220" stroke-width="3.5"/>
+<text x="78" y="670" font-size="20" font-weight="500" fill="#a9c4ff">5 avertissements</text>
+<circle cx="268" cy="664" r="8" fill="#071647" stroke="#e23a2e" stroke-width="3.5"/>
+<text x="286" y="670" font-size="20" font-weight="500" fill="#a9c4ff">6 alertes critiques</text>
+<text x="1140" y="670" font-size="20" font-weight="500" fill="#a9c4ff" text-anchor="end">11 voyants, un par règle d'alerte</text></g>
+</svg>

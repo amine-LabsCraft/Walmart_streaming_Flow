@@ -1,46 +1,95 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 270" width="1080" height="270" role="img" aria-labelledby="t d" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">
-  <title id="t">Le pipeline en mouvement</title>
-  <desc id="d">Order Pulse écrit des commandes en continu dans PostgreSQL. Chaque heure, un lot de changements passe de PostgreSQL à Bronze, Silver puis Gold. Power BI lira Gold.</desc>
-  <style>
-    .vente { animation: vente 3s linear infinite; }
-    .v2 { animation-delay: -1s; } .v3 { animation-delay: -2s; }
-    .lot { animation: lot 9s ease-in-out infinite; }
-    .halo { opacity: 0; animation: halo 9s linear infinite; }
-    .h1 { animation-delay: 0s; } .h2 { animation-delay: 2s; } .h3 { animation-delay: 4s; } .h4 { animation-delay: 6s; }
-    @keyframes vente { from { transform: translateX(0); opacity: 0; } 15%, 85% { opacity: 1; } to { transform: translateX(42px); opacity: 0; } }
-    @keyframes lot {
-      0%, 6% { transform: translateX(0); opacity: 0; } 9% { opacity: 1; }
-      20%, 28% { transform: translateX(176px); } 42%, 50% { transform: translateX(352px); }
-      64% { transform: translateX(528px); opacity: 1; } 72%, 100% { transform: translateX(528px); opacity: 0; }
-    }
-    @keyframes halo { 0% { opacity: 0; } 3%, 14% { opacity: 1; } 22%, 100% { opacity: 0; } }
-    @media (prefers-reduced-motion: reduce) { .vente, .lot, .halo { animation: none; } }
-  </style>
-  <rect width="1080" height="270" rx="14" fill="#071a36"/>
-  <g font-size="14" font-weight="600">
-    <text x="24" y="38" fill="#ffc220">En continu</text><path d="M24 50H318" stroke="#ffc220" stroke-width="2"/>
-    <text x="376" y="38" fill="#7db8ff">Chaque heure, avec Airflow</text><path d="M376 50H846" stroke="#7db8ff" stroke-width="2"/>
-    <text x="904" y="38" fill="#aebbd0">Analyse</text><path d="M904 50H1056" stroke="#aebbd0" stroke-width="2"/>
-  </g>
-  <g stroke="#3b5478" stroke-width="2"><path d="M152 134H200M328 134H376M504 134H552M680 134H728"/><path d="M856 134H904" stroke-dasharray="5 5"/></g>
-  <g fill="#ffc220"><circle class="vente" cx="155" cy="134" r="5"/><circle class="vente v2" cx="155" cy="134" r="5"/><circle class="vente v3" cx="155" cy="134" r="5"/></g>
-  <g class="lot" fill="#7db8ff"><circle cx="264" cy="134" r="5"/><circle cx="276" cy="128" r="5"/><circle cx="276" cy="140" r="5"/></g>
-  <g fill="#0f2c55" stroke="#3b5478" stroke-width="1.5">
-    <rect x="24" y="84" width="128" height="100" rx="10"/><rect x="200" y="84" width="128" height="100" rx="10"/><rect x="376" y="84" width="128" height="100" rx="10"/>
-    <rect x="552" y="84" width="128" height="100" rx="10"/><rect x="728" y="84" width="128" height="100" rx="10"/><rect x="904" y="84" width="152" height="100" rx="10" stroke-dasharray="5 5"/>
-  </g>
-  <g fill="none" stroke="#7db8ff" stroke-width="3">
-    <rect class="halo h1" x="200" y="84" width="128" height="100" rx="10"/><rect class="halo h2" x="376" y="84" width="128" height="100" rx="10"/>
-    <rect class="halo h3" x="552" y="84" width="128" height="100" rx="10"/><rect class="halo h4" x="728" y="84" width="128" height="100" rx="10"/>
-  </g>
-  <g text-anchor="middle" fill="#fff" font-size="17" font-weight="700">
-    <text x="88" y="124">Order Pulse</text><text x="264" y="124">PostgreSQL</text><text x="440" y="124">Bronze</text><text x="616" y="124">Silver</text><text x="792" y="124">Gold</text><text x="980" y="124">Power BI</text>
-  </g>
-  <g text-anchor="middle" fill="#c6d3e6" font-size="13">
-    <text x="88" y="148">une commande</text><text x="88" y="166">toutes les 10 s</text><text x="264" y="148">numérote chaque</text><text x="264" y="166">changement</text>
-    <text x="440" y="148">copie sans</text><text x="440" y="166">doublon</text><text x="616" y="148">nettoie</text><text x="616" y="166">et contrôle</text>
-    <text x="792" y="148">schéma</text><text x="792" y="166">en étoile</text><text x="980" y="148">rapport</text><text x="980" y="166">à construire</text>
-  </g>
-  <circle cx="30" cy="226" r="5" fill="#ffc220"/><text x="44" y="231" fill="#c6d3e6" font-size="14">une vente</text>
-  <circle cx="140" cy="226" r="5" fill="#7db8ff"/><text x="154" y="231" fill="#c6d3e6" font-size="14">un lot de lignes nouvelles ou modifiées</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" width="1200" height="470" role="img" aria-labelledby="t d" font-family="Bahnschrift,'DIN Alternate','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
+<title id="t">Le pipeline en une ligne : deux rythmes, six postes</title>
+<desc id="d">Un tapis roulant relie six postes. En continu, Order Pulse crée les ventes et PostgreSQL les numérote. Chaque heure, Airflow pousse un lot de lignes nouvelles ou modifiées : Bronze les copie, Silver les contrôle, Gold les met en étoile. Le rapport Power BI reste à construire.</desc>
+<style>
+.m{font-family:'Cascadia Mono','SF Mono',Menlo,Consolas,'Roboto Mono','DejaVu Sans Mono',monospace}
+.tapis{animation:tapis 2.4s linear infinite}
+.tk{transform:translateX(217px);animation:tk 6s linear infinite}
+.lo{opacity:0;animation:14s cubic-bezier(.4,0,.6,1) -1.2s infinite}
+.l1{animation-name:l1}.l2{animation-name:l2}.l3{animation-name:l3}
+@keyframes tapis{to{stroke-dashoffset:-44}}
+@keyframes tk{0%{transform:translateX(122px)}100%{transform:translateX(313px)}}
+@keyframes l1{0%{transform:translateX(313px);opacity:0}4%{transform:translateX(330px);opacity:1}24%{transform:translateX(504px);opacity:1}25%,100%{transform:translateX(504px);opacity:0}}
+@keyframes l2{0%,24%{transform:translateX(504px);opacity:0}25%{transform:translateX(504px);opacity:1}48%{transform:translateX(696px);opacity:1}49%,100%{transform:translateX(696px);opacity:0}}
+@keyframes l3{0%,48%{transform:translateX(696px);opacity:0}49%{transform:translateX(696px);opacity:1}72%,94%{transform:translateX(887px);opacity:1}98%,100%{transform:translateX(887px);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs><pattern id="pts" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1.6" fill="#f0ae00"/></pattern><clipPath id="cadre"><rect width="1200" height="470" rx="22"/></clipPath></defs>
+<g clip-path="url(#cadre)"><rect x="0" y="0" width="1200" height="470" fill="#ffc220"/>
+<rect x="0" y="0" width="1200" height="470" fill="url(#pts)"/>
+<rect x="36" y="34" width="362" height="66" rx="8" fill="#ffffff"/>
+<text x="217" y="62" font-size="25" font-weight="700" fill="#0b1f63" text-anchor="middle">En continu</text>
+<text x="217" y="88" font-size="20" font-weight="500" fill="#0b1f63" text-anchor="middle">une vente toutes les 10 secondes</text>
+<rect x="414" y="34" width="562" height="66" rx="8" fill="#1447d4"/>
+<text x="695" y="62" font-size="25" font-weight="700" fill="#ffffff" text-anchor="middle">Chaque heure</text>
+<text x="695" y="88" font-size="20" font-weight="500" fill="#ffffff" text-anchor="middle">Airflow pousse un lot de lignes nouvelles ou modifiées</text>
+<rect x="992" y="34" width="172" height="66" rx="8" fill="#ffe48a"/>
+<text x="1078" y="62" font-size="25" font-weight="700" fill="#0b1f63" text-anchor="middle">Ensuite</text>
+<text x="1078" y="88" font-size="20" font-weight="500" fill="#0b1f63" text-anchor="middle">l'analyse</text>
+<rect x="36" y="330" width="1128" height="46" rx="23" fill="#0b1f63"/>
+<path d="M60 353H1140" fill="none" stroke="#5d86f2" stroke-width="3" stroke-dasharray="26 18" class="tapis"/>
+<circle cx="64" cy="376" r="8" fill="#1447d4"/>
+<circle cx="118" cy="376" r="8" fill="#1447d4"/>
+<circle cx="172" cy="376" r="8" fill="#1447d4"/>
+<circle cx="226" cy="376" r="8" fill="#1447d4"/>
+<circle cx="280" cy="376" r="8" fill="#1447d4"/>
+<circle cx="334" cy="376" r="8" fill="#1447d4"/>
+<circle cx="388" cy="376" r="8" fill="#1447d4"/>
+<circle cx="442" cy="376" r="8" fill="#1447d4"/>
+<circle cx="496" cy="376" r="8" fill="#1447d4"/>
+<circle cx="550" cy="376" r="8" fill="#1447d4"/>
+<circle cx="604" cy="376" r="8" fill="#1447d4"/>
+<circle cx="658" cy="376" r="8" fill="#1447d4"/>
+<circle cx="712" cy="376" r="8" fill="#1447d4"/>
+<circle cx="766" cy="376" r="8" fill="#1447d4"/>
+<circle cx="820" cy="376" r="8" fill="#1447d4"/>
+<circle cx="874" cy="376" r="8" fill="#1447d4"/>
+<circle cx="928" cy="376" r="8" fill="#1447d4"/>
+<circle cx="982" cy="376" r="8" fill="#1447d4"/>
+<circle cx="1036" cy="376" r="8" fill="#1447d4"/>
+<circle cx="1090" cy="376" r="8" fill="#1447d4"/>
+<circle cx="1144" cy="376" r="8" fill="#1447d4"/>
+<clipPath id="tun"><path d="M0 240H1200V330H0z"/></clipPath>
+<g class="tk" style="animation-delay:0.0s"><rect x="-13" y="302" width="26" height="28" rx="2" fill="#ffffff"/><path d="M-7 310h14M-7 317h14M-7 324h8" fill="none" stroke="#0b1f63" stroke-width="2"/></g>
+<g class="tk" style="animation-delay:-1.5s"><rect x="-13" y="302" width="26" height="28" rx="2" fill="#ffffff"/><path d="M-7 310h14M-7 317h14M-7 324h8" fill="none" stroke="#0b1f63" stroke-width="2"/></g>
+<g class="tk" style="animation-delay:-3.0s"><rect x="-13" y="302" width="26" height="28" rx="2" fill="#ffffff"/><path d="M-7 310h14M-7 317h14M-7 324h8" fill="none" stroke="#0b1f63" stroke-width="2"/></g>
+<g class="tk" style="animation-delay:-4.5s"><rect x="-13" y="302" width="26" height="28" rx="2" fill="#ffffff"/><path d="M-7 310h14M-7 317h14M-7 324h8" fill="none" stroke="#0b1f63" stroke-width="2"/></g>
+<g class="lo l1"><rect x="-35" y="286" width="20" height="44" rx="2" fill="#d69560"/><rect x="-28" y="286" width="6" height="44" fill="#f3d3b6"/><rect x="-12" y="286" width="20" height="44" rx="2" fill="#d69560"/><rect x="-5" y="286" width="6" height="44" fill="#f3d3b6"/><rect x="11" y="286" width="20" height="44" rx="2" fill="#d69560"/><rect x="18" y="286" width="6" height="44" fill="#f3d3b6"/></g>
+<g class="lo l2"><rect x="-35" y="286" width="20" height="44" rx="2" fill="#8f9fbb"/><rect x="-28" y="286" width="6" height="44" fill="#dbe3ef"/><rect x="-12" y="286" width="20" height="44" rx="2" fill="#8f9fbb"/><rect x="-5" y="286" width="6" height="44" fill="#dbe3ef"/><rect x="11" y="286" width="20" height="44" rx="2" fill="#8f9fbb"/><rect x="18" y="286" width="6" height="44" fill="#dbe3ef"/></g>
+<g class="lo l3"><rect x="-35" y="286" width="20" height="44" rx="2" fill="#ffffff"/><rect x="-28" y="286" width="6" height="44" fill="#ffc220"/><rect x="-12" y="286" width="20" height="44" rx="2" fill="#ffffff"/><rect x="-5" y="286" width="6" height="44" fill="#ffc220"/><rect x="11" y="286" width="20" height="44" rx="2" fill="#ffffff"/><rect x="18" y="286" width="6" height="44" fill="#ffc220"/></g>
+<path d="M52 330V186q0-22 22-22h96q22 0 22 22V330h-22V262q0-14-14-14h-68q-14 0-14 14V330z" fill="#0b1f63"/>
+<rect x="90" y="182" width="64" height="44" rx="4" fill="#a9c4ff"/>
+<path d="M102 196h34M102 208h22" fill="none" stroke="#0b1f63" stroke-width="5"/>
+<text x="122" y="150" font-size="25" font-weight="700" fill="#0b1f63" text-anchor="middle">Order Pulse</text>
+<text x="122" y="418" font-size="21" font-weight="600" fill="#0b1f63" text-anchor="middle">crée les ventes</text>
+<path d="M243 330V186q0-22 22-22h96q22 0 22 22V330h-22V262q0-14-14-14h-68q-14 0-14 14V330z" fill="#0b1f63"/>
+<path d="M285 188v36a28 9 0 0 0 56 0v-36z" fill="#a9c4ff"/>
+<ellipse cx="313" cy="188" rx="28" ry="9" fill="#ffffff"/>
+<path d="M285 206a28 9 0 0 0 56 0" fill="none" stroke="#0b1f63" stroke-width="3"/>
+<text x="313.2" y="150" font-size="25" font-weight="700" fill="#0b1f63" text-anchor="middle">PostgreSQL</text>
+<text x="313.2" y="418" font-size="21" font-weight="600" fill="#0b1f63" text-anchor="middle">les numérote</text>
+<path d="M434 330V186q0-22 22-22h96q22 0 22 22V330h-22V262q0-14-14-14h-68q-14 0-14 14V330z" fill="#0b1f63"/>
+<rect x="474.4" y="182" width="60" height="46" rx="3" fill="#d69560"/>
+<rect x="474.4" y="182" width="60" height="11" rx="3" fill="#efc7a4"/>
+<rect x="497.4" y="182" width="14" height="46" fill="#efc7a4"/>
+<text x="504.4" y="150" font-size="25" font-weight="700" fill="#0b1f63" text-anchor="middle">Bronze</text>
+<text x="504.4" y="418" font-size="21" font-weight="600" fill="#0b1f63" text-anchor="middle">les copie</text>
+<path d="M626 330V186q0-22 22-22h96q22 0 22 22V330h-22V262q0-14-14-14h-68q-14 0-14 14V330z" fill="#0b1f63"/>
+<rect x="665.6" y="182" width="60" height="46" rx="3" fill="#aab8cf"/>
+<rect x="665.6" y="182" width="60" height="11" rx="3" fill="#dbe3ef"/>
+<rect x="688.6" y="182" width="14" height="46" fill="#dbe3ef"/>
+<text x="695.6" y="150" font-size="25" font-weight="700" fill="#0b1f63" text-anchor="middle">Silver</text>
+<text x="695.6" y="418" font-size="21" font-weight="600" fill="#0b1f63" text-anchor="middle">les contrôle</text>
+<path d="M817 330V186q0-22 22-22h96q22 0 22 22V330h-22V262q0-14-14-14h-68q-14 0-14 14V330z" fill="#0b1f63"/>
+<path d="M887 176l9.1 19.6 21.4 2.7-15.8 14.7 4.1 21.2-18.8-10.5-18.8 10.5 4.1-21.2-15.8-14.7 21.4-2.7z" fill="#ffc220"/>
+<text x="886.8" y="150" font-size="25" font-weight="700" fill="#0b1f63" text-anchor="middle">Gold</text>
+<text x="886.8" y="418" font-size="21" font-weight="600" fill="#0b1f63" text-anchor="middle">les met en étoile</text>
+<path d="M1008 330V176h140V330" fill="#ffe48a" stroke="#0b1f63" stroke-width="4" stroke-dasharray="11 8"/>
+<rect x="1038" y="234" width="20" height="34" rx="2" fill="#0b1f63"/>
+<rect x="1068" y="212" width="20" height="56" rx="2" fill="#0b1f63"/>
+<rect x="1098" y="224" width="20" height="44" rx="2" fill="#0b1f63"/>
+<text x="1078" y="150" font-size="25" font-weight="700" fill="#0b1f63" text-anchor="middle">Power BI</text>
+<text x="1078" y="418" font-size="21" font-weight="600" fill="#0b1f63" text-anchor="middle">à construire</text>
+<path d="M407 118V318" fill="none" stroke="#0b1f63" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round"/>
+<path d="M984 118V318" fill="none" stroke="#0b1f63" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round"/></g>
 </svg>

@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 812" width="1200" height="812" role="img" aria-labelledby="t d" font-family="Bahnschrift,'DIN Alternate','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
+<title id="t">L'entrepôt Databricks, étage par étage</title>
+<desc id="d">Un palettier à cinq étages, lu de bas en haut. Bronze : 6 tables copiées. Silver technique : les 6 tables contrôlées et horodatées. Silver métier : obt_b, une ligne par produit commandé. Historique : 5 snapshots. Gold : fact_orders et 7 dimensions.</desc>
+<style>
+.m{font-family:'Cascadia Mono','SF Mono',Menlo,Consolas,'Roboto Mono','DejaVu Sans Mono',monospace}
+.et{animation:et 14s ease-in-out infinite}
+.e1{animation-delay:2.1s}.e2{animation-delay:4.2s}.e3{animation-delay:6.3s}.e4{animation-delay:8.4s}
+.fourche{animation:fourche 14s cubic-bezier(.5,0,.5,1) infinite}
+.lot{opacity:0}.l0{opacity:1;animation:l0 14s step-end infinite}.l1{animation:l1 14s step-end infinite}.l2{animation:l2 14s step-end infinite}.l3{animation:l3 14s step-end infinite}
+@keyframes et{0%,3%{transform:none}6%{transform:translateY(-10px)}11%,100%{transform:none}}
+@keyframes fourche{0%,8%{transform:none}15%,23%{transform:translateY(-148px)}30%,38%{transform:translateY(-296px)}45%,53%{transform:translateY(-444px)}60%,76%{transform:translateY(-592px)}92%,100%{transform:none}}
+@keyframes l0{0%{opacity:1}11%{opacity:0}88%,100%{opacity:1}}
+@keyframes l1{0%{opacity:0}11%{opacity:1}41%,100%{opacity:0}}
+@keyframes l2{0%{opacity:0}41%{opacity:1}56%,100%{opacity:0}}
+@keyframes l3{0%{opacity:0}56%{opacity:1}78%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs><clipPath id="cadre"><rect width="1200" height="812" rx="22"/></clipPath></defs>
+<g clip-path="url(#cadre)"><rect x="0" y="0" width="1200" height="812" fill="#dfe9ff"/>
+<rect x="0" y="786" width="1200" height="30" fill="#0b1f63"/>
+<!-- palettier -->
+<rect x="340" y="40" width="14" height="746" rx="3" fill="#1447d4"/>
+<circle cx="347" cy="58" r="2.6" fill="#dfe9ff"/>
+<circle cx="347" cy="80" r="2.6" fill="#dfe9ff"/>
+<circle cx="347" cy="102" r="2.6" fill="#dfe9ff"/>
+<circle cx="347" cy="124" r="2.6" fill="#dfe9ff"/>
+<circle cx="347" cy="146" r="2.6" fill="#dfe9ff"/>
+<circle cx="347" cy="168" r="2.6" fill="#dfe9ff"/>
+<circle cx="347" cy="190" r="2.6" fill="#dfe9ff"/>
+<circle cx="347" cy="212" r="2.6" fill="#dfe9ff"/>
+<circle cx="347" cy="234" r="2.6" fill="#dfe9ff"/>
+<circle cx="347" cy="256" r="2.6" fill="#dfe9ff"/>
+<circle cx="347" cy="278" r="2.6" fill="#dfe9ff"/>
+<circle cx="347" cy="300" r="2.6" fill="#dfe9ff"/>
+<circle cx="347" cy="322" r="2.6" fill="#dfe9ff"/>
+<circle cx="347" cy="344" r="2.6" fill="#dfe9ff"/>
+<circle cx="347" cy="366" r="2.6" fill="#dfe9ff"/>
+<circle cx="347" cy="388" r="2.6" fill="#dfe9ff"/>
+<circle cx="347" cy="410" r="2.6" fill="#dfe9ff"/>
+<circle cx="347" cy="432" r="2.6" fill="#dfe9ff"/>
+<circle cx="347" cy="454" r="2.6" fill="#dfe9ff"/>
+<circle cx="347" cy="476" r="2.6" fill="#dfe9ff"/>
+<circle cx="347" cy="498" r="2.6" fill="#dfe9ff"/>
+<circle cx="347" cy="520" r="2.6" fill="#dfe9ff"/>
+<circle cx="347" cy="542" r="2.6" fill="#dfe9ff"/>
+<circle cx="347" cy="564" r="2.6" fill="#dfe9ff"/>
+<circle cx="347" cy="586" r="2.6" fill="#dfe9ff"/>
+<circle cx="347" cy="608" r="2.6" fill="#dfe9ff"/>
+<circle cx="347" cy="630" r="2.6" fill="#dfe9ff"/>
+<circle cx="347" cy="652" r="2.6" fill="#dfe9ff"/>
+<circle cx="347" cy="674" r="2.6" fill="#dfe9ff"/>
+<circle cx="347" cy="696" r="2.6" fill="#dfe9ff"/>
+<circle cx="347" cy="718" r="2.6" fill="#dfe9ff"/>
+<circle cx="347" cy="740" r="2.6" fill="#dfe9ff"/>
+<circle cx="347" cy="762" r="2.6" fill="#dfe9ff"/>
+<rect x="1164" y="40" width="14" height="746" rx="3" fill="#1447d4"/>
+<circle cx="1171" cy="58" r="2.6" fill="#dfe9ff"/>
+<circle cx="1171" cy="80" r="2.6" fill="#dfe9ff"/>
+<circle cx="1171" cy="102" r="2.6" fill="#dfe9ff"/>
+<circle cx="1171" cy="124" r="2.6" fill="#dfe9ff"/>
+<circle cx="1171" cy="146" r="2.6" fill="#dfe9ff"/>
+<circle cx="1171" cy="168" r="2.6" fill="#dfe9ff"/>
+<circle cx="1171" cy="190" r="2.6" fill="#dfe9ff"/>
+<circle cx="1171" cy="212" r="2.6" fill="#dfe9ff"/>
+<circle cx="1171" cy="234" r="2.6" fill="#dfe9ff"/>
+<circle cx="1171" cy="256" r="2.6" fill="#dfe9ff"/>
+<circle cx="1171" cy="278" r="2.6" fill="#dfe9ff"/>
+<circle cx="1171" cy="300" r="2.6" fill="#dfe9ff"/>
+<circle cx="1171" cy="322" r="2.6" fill="#dfe9ff"/>
+<circle cx="1171" cy="344" r="2.6" fill="#dfe9ff"/>
+<circle cx="1171" cy="366" r="2.6" fill="#dfe9ff"/>
+<circle cx="1171" cy="388" r="2.6" fill="#dfe9ff"/>
+<circle cx="1171" cy="410" r="2.6" fill="#dfe9ff"/>
+<circle cx="1171" cy="432" r="2.6" fill="#dfe9ff"/>
+<circle cx="1171" cy="454" r="2.6" fill="#dfe9ff"/>
+<circle cx="1171" cy="476" r="2.6" fill="#dfe9ff"/>
+<circle cx="1171" cy="498" r="2.6" fill="#dfe9ff"/>
+<circle cx="1171" cy="520" r="2.6" fill="#dfe9ff"/>
+<circle cx="1171" cy="542" r="2.6" fill="#dfe9ff"/>
+<circle cx="1171" cy="564" r="2.6" fill="#dfe9ff"/>
+<circle cx="1171" cy="586" r="2.6" fill="#dfe9ff"/>
+<circle cx="1171" cy="608" r="2.6" fill="#dfe9ff"/>
+<circle cx="1171" cy="630" r="2.6" fill="#dfe9ff"/>
+<circle cx="1171" cy="652" r="2.6" fill="#dfe9ff"/>
+<circle cx="1171" cy="674" r="2.6" fill="#dfe9ff"/>
+<circle cx="1171" cy="696" r="2.6" fill="#dfe9ff"/>
+<circle cx="1171" cy="718" r="2.6" fill="#dfe9ff"/>
+<circle cx="1171" cy="740" r="2.6" fill="#dfe9ff"/>
+<circle cx="1171" cy="762" r="2.6" fill="#dfe9ff"/>
+<text x="40" y="94" font-size="31" font-weight="700" fill="#0b1f63">Gold</text>
+<text x="40" y="124" font-size="21" font-weight="600" fill="#1447d4" class="m">gold</text>
+<text x="40" y="150" font-size="20" font-weight="500" fill="#0b1f63">le schéma en étoile</text>
+<g class="et e4"><rect x="340" y="156" width="838" height="15" rx="2" fill="#ffc220"/><path d="M360 163.5H1158" fill="none" stroke="#d99b00" stroke-width="2" stroke-dasharray="3 12"/><rect x="360" y="56" width="146" height="100" rx="3" fill="#ffc220"/><rect x="360" y="56" width="146" height="13" rx="3" fill="#ffe18f"/><rect x="365" y="74" width="136" height="77" rx="2" fill="#ffffff"/><text x="433" y="107.5" font-size="21" font-weight="700" fill="#0b1f63" text-anchor="middle" class="m">fact_</text><text x="433" y="131.8" font-size="21" font-weight="700" fill="#0b1f63" text-anchor="middle" class="m">orders</text><rect x="512" y="72" width="88" height="84" rx="3" fill="#ffc220"/><rect x="512" y="72" width="88" height="13" rx="3" fill="#ffe18f"/><rect x="517" y="90" width="78" height="61" rx="2" fill="#ffffff"/><text x="556" y="117" font-size="14.5" font-weight="600" fill="#0b1f63" text-anchor="middle" class="m">dim_</text><text x="556" y="133.8" font-size="14.5" font-weight="600" fill="#0b1f63" text-anchor="middle" class="m">store</text><rect x="604.6" y="72" width="88" height="84" rx="3" fill="#ffc220"/><rect x="604.6" y="72" width="88" height="13" rx="3" fill="#ffe18f"/><rect x="609.6" y="90" width="78" height="61" rx="2" fill="#ffffff"/><text x="648.6" y="117" font-size="14.5" font-weight="600" fill="#0b1f63" text-anchor="middle" class="m">dim_</text><text x="648.6" y="133.8" font-size="14.5" font-weight="600" fill="#0b1f63" text-anchor="middle" class="m">date</text><rect x="697.2" y="72" width="88" height="84" rx="3" fill="#ffc220"/><rect x="697.2" y="72" width="88" height="13" rx="3" fill="#ffe18f"/><rect x="702.2" y="90" width="78" height="61" rx="2" fill="#ffffff"/><text x="741.2" y="117" font-size="14.5" font-weight="600" fill="#0b1f63" text-anchor="middle" class="m">dim_</text><text x="741.2" y="133.8" font-size="14.5" font-weight="600" fill="#0b1f63" text-anchor="middle" class="m">time</text><rect x="789.8" y="72" width="88" height="84" rx="3" fill="#ffc220"/><rect x="789.8" y="72" width="88" height="13" rx="3" fill="#ffe18f"/><rect x="794.8" y="90" width="78" height="61" rx="2" fill="#ffffff"/><text x="833.8" y="117" font-size="14.5" font-weight="600" fill="#0b1f63" text-anchor="middle" class="m">dim_</text><text x="833.8" y="133.8" font-size="14.5" font-weight="600" fill="#0b1f63" text-anchor="middle" class="m">customer</text><rect x="882.4" y="72" width="88" height="84" rx="3" fill="#ffc220"/><rect x="882.4" y="72" width="88" height="13" rx="3" fill="#ffe18f"/><rect x="887.4" y="90" width="78" height="61" rx="2" fill="#ffffff"/><text x="926.4" y="117" font-size="14.5" font-weight="600" fill="#0b1f63" text-anchor="middle" class="m">dim_</text><text x="926.4" y="133.8" font-size="14.5" font-weight="600" fill="#0b1f63" text-anchor="middle" class="m">product</text><rect x="975" y="72" width="88" height="84" rx="3" fill="#ffc220"/><rect x="975" y="72" width="88" height="13" rx="3" fill="#ffe18f"/><rect x="980" y="90" width="78" height="61" rx="2" fill="#ffffff"/><text x="1019" y="117" font-size="14.5" font-weight="600" fill="#0b1f63" text-anchor="middle" class="m">dim_</text><text x="1019" y="133.8" font-size="14.5" font-weight="600" fill="#0b1f63" text-anchor="middle" class="m">employee</text><rect x="1067.6" y="72" width="88" height="84" rx="3" fill="#ffc220"/><rect x="1067.6" y="72" width="88" height="13" rx="3" fill="#ffe18f"/><rect x="1072.6" y="90" width="78" height="61" rx="2" fill="#ffffff"/><text x="1111.6" y="108.6" font-size="14.5" font-weight="600" fill="#0b1f63" text-anchor="middle" class="m">dim_</text><text x="1111.6" y="125.4" font-size="14.5" font-weight="600" fill="#0b1f63" text-anchor="middle" class="m">order_</text><text x="1111.6" y="142.2" font-size="14.5" font-weight="600" fill="#0b1f63" text-anchor="middle" class="m">profile</text></g>
+<text x="40" y="242" font-size="31" font-weight="700" fill="#0b1f63">Historique</text>
+<text x="40" y="272" font-size="21" font-weight="600" fill="#1447d4" class="m">snapshots</text>
+<text x="40" y="298" font-size="20" font-weight="500" fill="#0b1f63">les versions passées</text>
+<g class="et e3"><rect x="340" y="304" width="838" height="15" rx="2" fill="#ffc220"/><path d="M360 311.5H1158" fill="none" stroke="#d99b00" stroke-width="2" stroke-dasharray="3 12"/><rect x="360" y="220" width="152" height="84" rx="3" fill="#7ea2ff"/><rect x="360" y="220" width="152" height="13" rx="3" fill="#cfdeff"/><rect x="365" y="238" width="142" height="61" rx="2" fill="#ffffff"/><text x="436" y="264.2" font-size="18" font-weight="600" fill="#0b1f63" text-anchor="middle" class="m">orders</text><text x="436" y="285.1" font-size="18" font-weight="600" fill="#0b1f63" text-anchor="middle" class="m">_snapshot</text><rect x="520.4" y="220" width="152" height="84" rx="3" fill="#7ea2ff"/><rect x="520.4" y="220" width="152" height="13" rx="3" fill="#cfdeff"/><rect x="525.4" y="238" width="142" height="61" rx="2" fill="#ffffff"/><text x="596.4" y="264.2" font-size="18" font-weight="600" fill="#0b1f63" text-anchor="middle" class="m">customers</text><text x="596.4" y="285.1" font-size="18" font-weight="600" fill="#0b1f63" text-anchor="middle" class="m">_snapshot</text><rect x="680.8" y="220" width="152" height="84" rx="3" fill="#7ea2ff"/><rect x="680.8" y="220" width="152" height="13" rx="3" fill="#cfdeff"/><rect x="685.8" y="238" width="142" height="61" rx="2" fill="#ffffff"/><text x="756.8" y="264.2" font-size="18" font-weight="600" fill="#0b1f63" text-anchor="middle" class="m">products</text><text x="756.8" y="285.1" font-size="18" font-weight="600" fill="#0b1f63" text-anchor="middle" class="m">_snapshot</text><rect x="841.2" y="220" width="152" height="84" rx="3" fill="#7ea2ff"/><rect x="841.2" y="220" width="152" height="13" rx="3" fill="#cfdeff"/><rect x="846.2" y="238" width="142" height="61" rx="2" fill="#ffffff"/><text x="917.2" y="264.2" font-size="18" font-weight="600" fill="#0b1f63" text-anchor="middle" class="m">stores</text><text x="917.2" y="285.1" font-size="18" font-weight="600" fill="#0b1f63" text-anchor="middle" class="m">_snapshot</text><rect x="1001.6" y="220" width="152" height="84" rx="3" fill="#7ea2ff"/><rect x="1001.6" y="220" width="152" height="13" rx="3" fill="#cfdeff"/><rect x="1006.6" y="238" width="142" height="61" rx="2" fill="#ffffff"/><text x="1077.6" y="264.2" font-size="18" font-weight="600" fill="#0b1f63" text-anchor="middle" class="m">employees</text><text x="1077.6" y="285.1" font-size="18" font-weight="600" fill="#0b1f63" text-anchor="middle" class="m">_snapshot</text></g>
+<text x="40" y="390" font-size="31" font-weight="700" fill="#0b1f63">Silver métier</text>
+<text x="40" y="420" font-size="21" font-weight="600" fill="#1447d4" class="m">silver_b</text>
+<text x="40" y="446" font-size="20" font-weight="500" fill="#0b1f63">tout est réuni</text>
+<g class="et e2"><rect x="340" y="452" width="838" height="15" rx="2" fill="#ffc220"/><path d="M360 459.5H1158" fill="none" stroke="#d99b00" stroke-width="2" stroke-dasharray="3 12"/><rect x="360" y="368" width="796" height="84" rx="3" fill="#aab8cf"/><rect x="360" y="368" width="796" height="13" rx="3" fill="#dbe3ef"/><rect x="368" y="388" width="780" height="56" rx="2" fill="#ffffff"/><text x="390" y="424" font-size="27" font-weight="700" fill="#0b1f63" class="m">obt_b</text><text x="496" y="423" font-size="21" font-weight="500" fill="#0b1f63">une ligne par produit commandé, avec client, magasin et employé</text></g>
+<text x="40" y="538" font-size="31" font-weight="700" fill="#0b1f63">Silver technique</text>
+<text x="40" y="568" font-size="21" font-weight="600" fill="#1447d4" class="m">silver_t</text>
+<text x="40" y="594" font-size="20" font-weight="500" fill="#0b1f63">contrôlé et horodaté</text>
+<g class="et e1"><rect x="340" y="600" width="838" height="15" rx="2" fill="#ffc220"/><path d="M360 607.5H1158" fill="none" stroke="#d99b00" stroke-width="2" stroke-dasharray="3 12"/><rect x="360" y="516" width="128" height="84" rx="3" fill="#aab8cf"/><rect x="360" y="516" width="128" height="13" rx="3" fill="#dbe3ef"/><rect x="365" y="534" width="118" height="61" rx="2" fill="#ffffff"/><text x="424" y="569.6" font-size="15" font-weight="600" fill="#0b1f63" text-anchor="middle" class="m">orders_t</text><rect x="493.5" y="516" width="128" height="84" rx="3" fill="#aab8cf"/><rect x="493.5" y="516" width="128" height="13" rx="3" fill="#dbe3ef"/><rect x="498.5" y="534" width="118" height="61" rx="2" fill="#ffffff"/><text x="557.5" y="569.6" font-size="15" font-weight="600" fill="#0b1f63" text-anchor="middle" class="m">order_items_t</text><rect x="627" y="516" width="128" height="84" rx="3" fill="#aab8cf"/><rect x="627" y="516" width="128" height="13" rx="3" fill="#dbe3ef"/><rect x="632" y="534" width="118" height="61" rx="2" fill="#ffffff"/><text x="691" y="569.6" font-size="15" font-weight="600" fill="#0b1f63" text-anchor="middle" class="m">customers_t</text><rect x="760.5" y="516" width="128" height="84" rx="3" fill="#aab8cf"/><rect x="760.5" y="516" width="128" height="13" rx="3" fill="#dbe3ef"/><rect x="765.5" y="534" width="118" height="61" rx="2" fill="#ffffff"/><text x="824.5" y="569.6" font-size="15" font-weight="600" fill="#0b1f63" text-anchor="middle" class="m">products_t</text><rect x="894" y="516" width="128" height="84" rx="3" fill="#aab8cf"/><rect x="894" y="516" width="128" height="13" rx="3" fill="#dbe3ef"/><rect x="899" y="534" width="118" height="61" rx="2" fill="#ffffff"/><text x="958" y="569.6" font-size="15" font-weight="600" fill="#0b1f63" text-anchor="middle" class="m">stores_t</text><rect x="1027.5" y="516" width="128" height="84" rx="3" fill="#aab8cf"/><rect x="1027.5" y="516" width="128" height="13" rx="3" fill="#dbe3ef"/><rect x="1032.5" y="534" width="118" height="61" rx="2" fill="#ffffff"/><text x="1091.5" y="569.6" font-size="15" font-weight="600" fill="#0b1f63" text-anchor="middle" class="m">employees_t</text></g>
+<text x="40" y="686" font-size="31" font-weight="700" fill="#0b1f63">Bronze</text>
+<text x="40" y="716" font-size="21" font-weight="600" fill="#1447d4" class="m">bronze_local</text>
+<text x="40" y="742" font-size="20" font-weight="500" fill="#0b1f63">copie des 6 tables</text>
+<g class="et e0"><rect x="340" y="748" width="838" height="15" rx="2" fill="#ffc220"/><path d="M360 755.5H1158" fill="none" stroke="#d99b00" stroke-width="2" stroke-dasharray="3 12"/><rect x="360" y="664" width="128" height="84" rx="3" fill="#d69560"/><rect x="360" y="664" width="128" height="13" rx="3" fill="#efc7a4"/><rect x="365" y="682" width="118" height="61" rx="2" fill="#ffffff"/><text x="424" y="717.6" font-size="15" font-weight="600" fill="#0b1f63" text-anchor="middle" class="m">orders</text><rect x="493.5" y="664" width="128" height="84" rx="3" fill="#d69560"/><rect x="493.5" y="664" width="128" height="13" rx="3" fill="#efc7a4"/><rect x="498.5" y="682" width="118" height="61" rx="2" fill="#ffffff"/><text x="557.5" y="717.6" font-size="15" font-weight="600" fill="#0b1f63" text-anchor="middle" class="m">order_items</text><rect x="627" y="664" width="128" height="84" rx="3" fill="#d69560"/><rect x="627" y="664" width="128" height="13" rx="3" fill="#efc7a4"/><rect x="632" y="682" width="118" height="61" rx="2" fill="#ffffff"/><text x="691" y="717.6" font-size="15" font-weight="600" fill="#0b1f63" text-anchor="middle" class="m">customers</text><rect x="760.5" y="664" width="128" height="84" rx="3" fill="#d69560"/><rect x="760.5" y="664" width="128" height="13" rx="3" fill="#efc7a4"/><rect x="765.5" y="682" width="118" height="61" rx="2" fill="#ffffff"/><text x="824.5" y="717.6" font-size="15" font-weight="600" fill="#0b1f63" text-anchor="middle" class="m">products</text><rect x="894" y="664" width="128" height="84" rx="3" fill="#d69560"/><rect x="894" y="664" width="128" height="13" rx="3" fill="#efc7a4"/><rect x="899" y="682" width="118" height="61" rx="2" fill="#ffffff"/><text x="958" y="717.6" font-size="15" font-weight="600" fill="#0b1f63" text-anchor="middle" class="m">stores</text><rect x="1027.5" y="664" width="128" height="84" rx="3" fill="#d69560"/><rect x="1027.5" y="664" width="128" height="13" rx="3" fill="#efc7a4"/><rect x="1032.5" y="682" width="118" height="61" rx="2" fill="#ffffff"/><text x="1091.5" y="717.6" font-size="15" font-weight="600" fill="#0b1f63" text-anchor="middle" class="m">employees</text></g>
+<!-- chariot élévateur -->
+<rect x="312" y="60" width="7" height="716" fill="#4f7df5"/>
+<rect x="326" y="60" width="7" height="716" fill="#4f7df5"/>
+<rect x="312" y="60" width="21" height="4" fill="#4f7df5"/>
+<rect x="312" y="148" width="21" height="4" fill="#4f7df5"/>
+<rect x="312" y="236" width="21" height="4" fill="#4f7df5"/>
+<rect x="312" y="324" width="21" height="4" fill="#4f7df5"/>
+<rect x="312" y="412" width="21" height="4" fill="#4f7df5"/>
+<rect x="312" y="500" width="21" height="4" fill="#4f7df5"/>
+<rect x="312" y="588" width="21" height="4" fill="#4f7df5"/>
+<rect x="312" y="676" width="21" height="4" fill="#4f7df5"/>
+<g class="fourche"><g class="lot l0"><rect x="282" y="700" width="48" height="44" rx="3" fill="#d69560"/><rect x="282" y="700" width="48" height="9" rx="3" fill="#efc7a4"/><rect x="300" y="700" width="12" height="44" fill="#efc7a4"/></g><g class="lot l1"><rect x="282" y="700" width="48" height="44" rx="3" fill="#aab8cf"/><rect x="282" y="700" width="48" height="9" rx="3" fill="#dbe3ef"/><rect x="300" y="700" width="12" height="44" fill="#dbe3ef"/></g><g class="lot l2"><rect x="282" y="700" width="48" height="44" rx="3" fill="#7ea2ff"/><rect x="282" y="700" width="48" height="9" rx="3" fill="#cfdeff"/><rect x="300" y="700" width="12" height="44" fill="#cfdeff"/></g><g class="lot l3"><rect x="282" y="700" width="48" height="44" rx="3" fill="#ffc220"/><rect x="282" y="700" width="48" height="9" rx="3" fill="#ffe18f"/><rect x="300" y="700" width="12" height="44" fill="#ffe18f"/></g><path d="M276 748H338V704" fill="none" stroke="#0b1f63" stroke-width="7" stroke-linejoin="round"/></g></g>
+</svg>

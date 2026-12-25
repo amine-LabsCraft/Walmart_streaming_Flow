@@ -2,7 +2,7 @@
 
 # Images du projet
 
-Chaque schéma existe en deux formats : SVG pour le modifier, PNG pour l'afficher. Exceptions : Order Pulse est une capture d'écran, et les deux images animées, le pipeline et la [signature](signature.svg), existent seulement en SVG.
+Chaque schéma existe en deux formats : SVG pour le modifier, PNG pour l'afficher. Exceptions : Order Pulse est une capture d'écran, et les images de la page d'accueil existent seulement en SVG.
 
 ## Schémas principaux
 
@@ -33,6 +33,29 @@ Chaque schéma existe en deux formats : SVG pour le modifier, PNG pour l'affiche
 ### Interface Order Pulse
 
 ![Interface Order Pulse](order_pulse.png)
+
+## Visuels de la page d'accueil
+
+Ces images illustrent le [README du projet](../../README.md). La plupart sont animées ; elles restent fixes si l'ordinateur est réglé pour réduire les animations.
+
+| Visuel | Ce qu'il montre |
+|---|---|
+| [Le magasin](accueil/magasin.svg) | Toute la plateforme, de la caisse à Gold |
+| [Le rayon des outils](accueil/rayon_outils.svg) | Les dix outils du projet |
+| [Le tapis roulant](pipeline_anime.svg) | Le pipeline et ses deux rythmes |
+| [La journée des magasins](accueil/journee.svg) | Les 25 magasins et leurs heures d'ouverture |
+| [Le distributeur de numéros](accueil/numeros.svg) | Le point de reprise de `ingest_cdc` et le `MERGE` |
+| [Le palettier](accueil/palettier.svg) | Les 26 tables, couche par couche |
+| [Les étiquettes de prix](accueil/etiquettes.svg) | L'historique SCD2 d'un produit |
+| [Le ticket en étoile](accueil/ticket_etoile.svg) | `fact_orders` et ses sept dimensions |
+| [Le code-barres](accueil/code_barres.svg) | Les 152 tests exécutés à chaque passage |
+| [La carte de fidélité](accueil/carte_dag.svg) | Les dix tâches du DAG |
+| [Le poste de surveillance](accueil/poste.svg) | Les quatre tableaux de bord et les onze alertes |
+| [La vie d'une commande](accueil/vie_commande.svg) | Une commande en ligne, puis son retour |
+| [Le plan du magasin](accueil/plan_depot.svg) | Les dossiers du dépôt |
+| [Le ticket de caisse final](signature.svg) | La signature de l'auteur |
+
+Le dossier [accueil/](accueil) contient aussi les huit panneaux d'allée et les deux panneaux de liens.
 
 ## Schémas des dossiers
 

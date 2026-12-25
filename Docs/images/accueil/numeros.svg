@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" role="img" aria-labelledby="t d" font-family="Bahnschrift,'DIN Alternate','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
+<title id="t">La copie des changements, façon distributeur de numéros</title>
+<desc id="d">PostgreSQL donne un numéro croissant à chaque changement. L'afficheur montre le dernier numéro livré à Bronze, 84 200. La copie suivante relit les 1 000 derniers numéros, ce qui rattrape un changement validé en retard, puis prend les nouveaux. Le MERGE met à jour les lignes connues et ajoute les autres, sans doublon.</desc>
+<style>
+.m{font-family:'Cascadia Mono','SF Mono',Menlo,Consolas,'Roboto Mono','DejaVu Sans Mono',monospace}
+.langue{animation:langue 11s ease-in-out -5s infinite}
+.neuf{animation:tombe 11s cubic-bezier(.3,1.4,.5,1) infinite backwards}
+.tard{animation:tard 11s cubic-bezier(.3,1.4,.5,1) -5s infinite}
+.lect{opacity:0;animation:lect 11s cubic-bezier(.45,0,.55,1) -5s infinite}
+.n2{opacity:0;animation:n2 11s step-end -5s infinite}.n1{animation:n1 11s step-end -5s infinite}
+@keyframes langue{0%,3%{transform:translateY(-96px)}14%,100%{transform:none}}
+@keyframes tombe{0%{transform:translateY(-40px);opacity:0}6%,93%{transform:none;opacity:1}97%,100%{transform:none;opacity:0}}
+@keyframes tard{0%,32%{transform:translateY(-46px);opacity:0}40%,93%{transform:none;opacity:1}97%,100%{opacity:0}}
+@keyframes lect{0%,50%{transform:none;opacity:0}52%{transform:none;opacity:1}74%{transform:translateX(616px);opacity:1}76%,100%{transform:translateX(616px);opacity:0}}
+@keyframes n1{0%{opacity:1}76%,100%{opacity:0}}
+@keyframes n2{0%{opacity:0}76%,100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs><pattern id="pts" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1.5" fill="#2858de"/></pattern><pattern id="hach" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="#2f5fe6"/><rect width="6" height="14" fill="#4674f0"/></pattern></defs>
+<rect x="0" y="0" width="1200" height="640" rx="22" fill="#1447d4"/>
+<rect x="0" y="0" width="1200" height="640" rx="22" fill="url(#pts)"/>
+<!-- distributeur : le déclencheur PostgreSQL -->
+<text x="48" y="66" font-size="33" font-weight="700" fill="#ffffff">Prenez un numéro</text>
+<text x="48" y="98" font-size="22" font-weight="500" fill="#a9c4ff">PostgreSQL en donne un</text>
+<text x="48" y="126" font-size="22" font-weight="500" fill="#a9c4ff">à chaque changement.</text>
+<rect x="98" y="158" width="150" height="60" rx="10" fill="#0b1f63"/>
+<path d="M173 178a104 104 0 1 1-104 104c0-22 6-42 18-58l-22-14a10 10 0 0 1 4-18l104-14z" fill="#d99b00" transform="translate(8 8)"/>
+<path d="M173 178a104 104 0 1 1-104 104c0-22 6-42 18-58l-22-14a10 10 0 0 1 4-18l104-14z" fill="#ffc220"/>
+<circle cx="173" cy="286" r="62" fill="#f3ad00"/>
+<circle cx="173" cy="286" r="40" fill="#ffffff"/>
+<circle cx="173" cy="286" r="10" fill="#0b1f63"/>
+<path d="M173 226a60 60 0 0 1 52 30" fill="none" stroke="#ffe48a" stroke-width="9" stroke-linecap="round"/>
+<clipPath id="fente"><rect x="0" y="206" width="110" height="200"/></clipPath>
+<g clip-path="url(#fente)"><g class="langue"><path d="M36 208h64v94a10 10 0 0 1 -10 10h-10a12 12 0 0 1 -24 0h-10a10 10 0 0 1 -10 -10z" fill="#ffffff"/><text x="68" y="242" font-size="23" font-weight="700" fill="#0b1f63" text-anchor="middle">84</text><text x="68" y="268" font-size="23" font-weight="700" fill="#0b1f63" text-anchor="middle">240</text></g></g>
+<rect x="28" y="200" width="80" height="11" rx="4" fill="#0b1f63"/>
+<text x="173" y="442" font-size="22" font-weight="500" fill="#ffc220" text-anchor="middle" class="m">change_version</text>
+<!-- afficheur : dernier numéro livré -->
+<rect x="394" y="36" width="762" height="134" rx="10" fill="#0b1f63"/>
+<text x="424" y="84" font-size="29" font-weight="700" fill="#ffffff">Dernier numéro livré</text>
+<text x="424" y="122" font-size="21" font-weight="400" fill="#a9c4ff" class="m">MAX(change_version)</text>
+<text x="424" y="148" font-size="20" font-weight="500" fill="#a9c4ff">lu dans Bronze</text>
+<path d="M850 58h0M886.4 58h0M859.1 67.1h0M868.2 67.1h0M877.3 67.1h0M859.1 76.2h0M868.2 76.2h0M877.3 76.2h0M850 85.3h0M886.4 85.3h0M859.1 94.4h0M868.2 94.4h0M877.3 94.4h0M859.1 103.5h0M868.2 103.5h0M877.3 103.5h0M850 112.6h0M886.4 112.6h0M904.6 58h0M913.7 58h0M922.8 58h0M941 58h0M904.6 67.1h0M913.7 67.1h0M941 67.1h0M904.6 76.2h0M922.8 76.2h0M941 76.2h0M913.7 85.3h0M922.8 85.3h0M941 85.3h0M904.6 103.5h0M913.7 103.5h0M922.8 103.5h0M941 103.5h0M904.6 112.6h0M913.7 112.6h0M922.8 112.6h0M941 112.6h0M977.4 58h0M1013.8 58h0M986.5 67.1h0M995.6 67.1h0M1004.7 67.1h0M977.4 76.2h0M986.5 76.2h0M995.6 76.2h0M1004.7 76.2h0M977.4 85.3h0M986.5 85.3h0M995.6 85.3h0M1013.8 85.3h0M977.4 94.4h0M986.5 94.4h0M1004.7 94.4h0M1013.8 94.4h0M977.4 103.5h0M995.6 103.5h0M1004.7 103.5h0M1013.8 103.5h0M1032 58h0M1068.4 58h0M1041.1 67.1h0M1050.2 67.1h0M1059.3 67.1h0M1041.1 76.2h0M1050.2 76.2h0M1041.1 85.3h0M1059.3 85.3h0M1050.2 94.4h0M1059.3 94.4h0M1041.1 103.5h0M1050.2 103.5h0M1059.3 103.5h0M1032 112.6h0M1068.4 112.6h0M1086.6 58h0M1123 58h0M1095.7 67.1h0M1104.8 67.1h0M1113.9 67.1h0M1095.7 76.2h0M1104.8 76.2h0M1095.7 85.3h0M1113.9 85.3h0M1104.8 94.4h0M1113.9 94.4h0M1095.7 103.5h0M1104.8 103.5h0M1113.9 103.5h0M1086.6 112.6h0M1123 112.6h0" stroke="#17307c" stroke-width="7.4" stroke-linecap="round" fill="none"/>
+<g class="n1"><path d="M859.1 58h0M868.2 58h0M877.3 58h0M850 67.1h0M886.4 67.1h0M850 76.2h0M886.4 76.2h0M859.1 85.3h0M868.2 85.3h0M877.3 85.3h0M850 94.4h0M886.4 94.4h0M850 103.5h0M886.4 103.5h0M859.1 112.6h0M868.2 112.6h0M877.3 112.6h0M931.9 58h0M922.8 67.1h0M931.9 67.1h0M913.7 76.2h0M931.9 76.2h0M904.6 85.3h0M931.9 85.3h0M904.6 94.4h0M913.7 94.4h0M922.8 94.4h0M931.9 94.4h0M941 94.4h0M931.9 103.5h0M931.9 112.6h0M986.5 58h0M995.6 58h0M1004.7 58h0M977.4 67.1h0M1013.8 67.1h0M1013.8 76.2h0M1004.7 85.3h0M995.6 94.4h0M986.5 103.5h0M977.4 112.6h0M986.5 112.6h0M995.6 112.6h0M1004.7 112.6h0M1013.8 112.6h0M1041.1 58h0M1050.2 58h0M1059.3 58h0M1032 67.1h0M1068.4 67.1h0M1032 76.2h0M1059.3 76.2h0M1068.4 76.2h0M1032 85.3h0M1050.2 85.3h0M1068.4 85.3h0M1032 94.4h0M1041.1 94.4h0M1068.4 94.4h0M1032 103.5h0M1068.4 103.5h0M1041.1 112.6h0M1050.2 112.6h0M1059.3 112.6h0M1095.7 58h0M1104.8 58h0M1113.9 58h0M1086.6 67.1h0M1123 67.1h0M1086.6 76.2h0M1113.9 76.2h0M1123 76.2h0M1086.6 85.3h0M1104.8 85.3h0M1123 85.3h0M1086.6 94.4h0M1095.7 94.4h0M1123 94.4h0M1086.6 103.5h0M1123 103.5h0M1095.7 112.6h0M1104.8 112.6h0M1113.9 112.6h0" stroke="#ffc220" stroke-width="7.4" stroke-linecap="round" fill="none"/></g>
+<g class="n2"><path d="M859.1 58h0M868.2 58h0M877.3 58h0M850 67.1h0M886.4 67.1h0M850 76.2h0M886.4 76.2h0M859.1 85.3h0M868.2 85.3h0M877.3 85.3h0M850 94.4h0M886.4 94.4h0M850 103.5h0M886.4 103.5h0M859.1 112.6h0M868.2 112.6h0M877.3 112.6h0M931.9 58h0M922.8 67.1h0M931.9 67.1h0M913.7 76.2h0M931.9 76.2h0M904.6 85.3h0M931.9 85.3h0M904.6 94.4h0M913.7 94.4h0M922.8 94.4h0M931.9 94.4h0M941 94.4h0M931.9 103.5h0M931.9 112.6h0M986.5 58h0M995.6 58h0M1004.7 58h0M977.4 67.1h0M1013.8 67.1h0M1013.8 76.2h0M1004.7 85.3h0M995.6 94.4h0M986.5 103.5h0M977.4 112.6h0M986.5 112.6h0M995.6 112.6h0M1004.7 112.6h0M1013.8 112.6h0M1059.3 58h0M1050.2 67.1h0M1059.3 67.1h0M1041.1 76.2h0M1059.3 76.2h0M1032 85.3h0M1059.3 85.3h0M1032 94.4h0M1041.1 94.4h0M1050.2 94.4h0M1059.3 94.4h0M1068.4 94.4h0M1059.3 103.5h0M1059.3 112.6h0M1095.7 58h0M1104.8 58h0M1113.9 58h0M1086.6 67.1h0M1123 67.1h0M1086.6 76.2h0M1113.9 76.2h0M1123 76.2h0M1086.6 85.3h0M1104.8 85.3h0M1123 85.3h0M1086.6 94.4h0M1095.7 94.4h0M1123 94.4h0M1086.6 103.5h0M1123 103.5h0M1095.7 112.6h0M1104.8 112.6h0M1113.9 112.6h0" stroke="#ffc220" stroke-width="7.4" stroke-linecap="round" fill="none"/></g>
+<!-- file : déjà livrés, relus, nouveaux -->
+<rect x="530" y="232" width="340" height="226" rx="8" fill="url(#hach)"/>
+<rect x="875" y="232" width="281" height="226" rx="8" fill="#ffc220"/>
+<rect x="394" y="248" width="762" height="9" rx="4" fill="#ffffff"/>
+<g><path d="M398 257h64v86a10 10 0 0 1 -10 10h-10a12 12 0 0 1 -24 0h-10a10 10 0 0 1 -10 -10z" fill="#7ea2ff"/><text x="430" y="305" font-size="30" font-weight="700" fill="#0b1f63" text-anchor="middle">…</text></g>
+<g><path d="M467 257h64v86a10 10 0 0 1 -10 10h-10a12 12 0 0 1 -24 0h-10a10 10 0 0 1 -10 -10z" fill="#7ea2ff"/><text x="499" y="291" font-size="23" font-weight="700" fill="#0b1f63" text-anchor="middle">83</text><text x="499" y="317" font-size="23" font-weight="700" fill="#0b1f63" text-anchor="middle">200</text></g>
+<g><path d="M536 257h64v86a10 10 0 0 1 -10 10h-10a12 12 0 0 1 -24 0h-10a10 10 0 0 1 -10 -10z" fill="#ffffff"/><text x="568" y="291" font-size="23" font-weight="700" fill="#0b1f63" text-anchor="middle">83</text><text x="568" y="317" font-size="23" font-weight="700" fill="#0b1f63" text-anchor="middle">201</text></g>
+<g><path d="M605 257h64v86a10 10 0 0 1 -10 10h-10a12 12 0 0 1 -24 0h-10a10 10 0 0 1 -10 -10z" fill="#ffffff"/><text x="637" y="305" font-size="30" font-weight="700" fill="#0b1f63" text-anchor="middle">…</text></g>
+<g class="tard"><path d="M674 257h64v86a10 10 0 0 1 -10 10h-10a12 12 0 0 1 -24 0h-10a10 10 0 0 1 -10 -10z" fill="#e23a2e"/><text x="706" y="291" font-size="23" font-weight="700" fill="#ffffff" text-anchor="middle">84</text><text x="706" y="317" font-size="23" font-weight="700" fill="#ffffff" text-anchor="middle">187</text></g>
+<g><path d="M743 257h64v86a10 10 0 0 1 -10 10h-10a12 12 0 0 1 -24 0h-10a10 10 0 0 1 -10 -10z" fill="#ffffff"/><text x="775" y="291" font-size="23" font-weight="700" fill="#0b1f63" text-anchor="middle">84</text><text x="775" y="317" font-size="23" font-weight="700" fill="#0b1f63" text-anchor="middle">199</text></g>
+<g><path d="M812 257h64v86a10 10 0 0 1 -10 10h-10a12 12 0 0 1 -24 0h-10a10 10 0 0 1 -10 -10z" fill="#ffffff"/><text x="844" y="291" font-size="23" font-weight="700" fill="#0b1f63" text-anchor="middle">84</text><text x="844" y="317" font-size="23" font-weight="700" fill="#0b1f63" text-anchor="middle">200</text></g>
+<g class="neuf" style="animation-delay:-5.00s"><path d="M881 257h64v86a10 10 0 0 1 -10 10h-10a12 12 0 0 1 -24 0h-10a10 10 0 0 1 -10 -10z" fill="#ffffff"/><text x="913" y="291" font-size="23" font-weight="700" fill="#0b1f63" text-anchor="middle">84</text><text x="913" y="317" font-size="23" font-weight="700" fill="#0b1f63" text-anchor="middle">201</text></g>
+<g class="neuf" style="animation-delay:-4.45s"><path d="M950 257h64v86a10 10 0 0 1 -10 10h-10a12 12 0 0 1 -24 0h-10a10 10 0 0 1 -10 -10z" fill="#ffffff"/><text x="982" y="291" font-size="23" font-weight="700" fill="#0b1f63" text-anchor="middle">84</text><text x="982" y="317" font-size="23" font-weight="700" fill="#0b1f63" text-anchor="middle">202</text></g>
+<g class="neuf" style="animation-delay:-3.90s"><path d="M1019 257h64v86a10 10 0 0 1 -10 10h-10a12 12 0 0 1 -24 0h-10a10 10 0 0 1 -10 -10z" fill="#ffffff"/><text x="1051" y="305" font-size="30" font-weight="700" fill="#0b1f63" text-anchor="middle">…</text></g>
+<g class="neuf" style="animation-delay:-3.35s"><path d="M1088 257h64v86a10 10 0 0 1 -10 10h-10a12 12 0 0 1 -24 0h-10a10 10 0 0 1 -10 -10z" fill="#ffffff"/><text x="1120" y="291" font-size="23" font-weight="700" fill="#0b1f63" text-anchor="middle">84</text><text x="1120" y="317" font-size="23" font-weight="700" fill="#0b1f63" text-anchor="middle">240</text></g>
+<text x="463" y="398" font-size="21" font-weight="500" fill="#ffffff" text-anchor="middle">déjà livrés</text>
+<text x="703.5" y="401" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle">Les 1 000 derniers numéros</text>
+<text x="703.5" y="430" font-size="22" font-weight="500" fill="#ffffff" text-anchor="middle">sont relus par sécurité</text>
+<text x="1014" y="401" font-size="22" font-weight="700" fill="#0b1f63" text-anchor="middle">Nouveaux</text>
+<text x="1014" y="430" font-size="22" font-weight="500" fill="#0b1f63" text-anchor="middle">à livrer</text>
+<path d="M706 232V212" fill="none" stroke="#e23a2e" stroke-width="3"/>
+<rect x="516" y="182" width="380" height="34" rx="6" fill="#e23a2e"/>
+<text x="706" y="206" font-size="21" font-weight="600" fill="#ffffff" text-anchor="middle">Validé en retard, mais rattrapé</text>
+<g class="lect"><rect x="530" y="226" width="8" height="238" rx="4" fill="#ffffff"/></g>
+<!-- MERGE : pas de doublon -->
+<rect x="48" y="492" width="1108" height="112" rx="10" fill="#0b1f63"/>
+<text x="76" y="540" font-size="30" font-weight="700" fill="#ffc220" class="m">MERGE</text>
+<text x="76" y="574" font-size="21" font-weight="500" fill="#a9c4ff">sur la clé primaire</text>
+<path d="M352 520v56M752 520v56" fill="none" stroke="#3b5bc4" stroke-width="2"/>
+<rect x="384" y="524" width="62" height="12" rx="2" fill="#a9c4ff"/><rect x="384" y="541" width="62" height="12" rx="2" fill="#ffc220"/><rect x="384" y="558" width="62" height="12" rx="2" fill="#a9c4ff"/>
+<text x="466" y="543" font-size="23" font-weight="700" fill="#ffffff">Ligne déjà connue</text>
+<text x="466" y="572" font-size="21" font-weight="500" fill="#a9c4ff">elle est mise à jour</text>
+<rect x="784" y="524" width="62" height="12" rx="2" fill="#a9c4ff"/><rect x="784" y="541" width="62" height="12" rx="2" fill="#a9c4ff"/><rect x="784" y="558" width="62" height="12" rx="2" fill="#ffc220"/>
+<text x="866" y="543" font-size="23" font-weight="700" fill="#ffffff">Ligne inconnue</text>
+<text x="866" y="572" font-size="21" font-weight="500" fill="#a9c4ff">elle est ajoutée</text>
+</svg>

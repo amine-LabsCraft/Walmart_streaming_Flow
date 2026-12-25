@@ -40,6 +40,7 @@
 | [Lignage dbt](images/dbt_lineage.png) | [dbt_lineage.svg](images/dbt_lineage.svg) |
 | [Modèle en étoile Gold](images/star_schema.png) | [star_schema.svg](images/star_schema.svg) |
 | [Interface Order Pulse](images/order_pulse.png) | Capture d'écran |
+| [Visuels de la page d'accueil](images/README.md#visuels-de-la-page-daccueil) | [accueil/](images/accueil), SVG seulement |
 | [Schémas des dossiers](images/README.md#schémas-des-dossiers) | [dossiers/](images/dossiers) |
 
 Les PNG sont exportés à partir des SVG (rendu ×2). Modifiez le SVG, puis régénérez le PNG avec un navigateur headless, par exemple :
@@ -52,4 +53,4 @@ Les PNG sont exportés à partir des SVG (rendu ×2). Modifiez le SVG, puis rég
 
 La taille `--window-size` doit correspondre aux attributs `width` et `height` du SVG.
 
-Les logos de `overview` viennent de [Simple Icons](https://simpleicons.org) (licence CC0) ; les marques appartiennent à leurs propriétaires. Le symbole Power BI est une forme redessinée.
+Les logos de `overview`, de `rayon_outils` et du panneau GitHub viennent de [Simple Icons](https://simpleicons.org) (licence CC0) ; les marques appartiennent à leurs propriétaires. Le symbole Power BI est une forme redessinée.

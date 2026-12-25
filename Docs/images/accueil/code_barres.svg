@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 590" width="1200" height="590" role="img" aria-labelledby="t d" font-family="Bahnschrift,'DIN Alternate','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
+<title id="t">152 contrôles, une barre pour chacun</title>
+<desc id="d">Un code-barres de 152 barres, une par contrôle dbt : 107 sur Silver technique, 6 sur Silver métier, 39 sur Gold. L'épaisseur indique le type de contrôle. Six barres jaunes sont de simples avertissements.</desc>
+<style>
+.m{font-family:'Cascadia Mono','SF Mono',Menlo,Consolas,'Roboto Mono','DejaVu Sans Mono',monospace}
+.laser{animation:laser 5s cubic-bezier(.45,0,.55,1) infinite alternate}
+@keyframes laser{from{transform:translateY(-68px)}to{transform:translateY(78px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x="0" y="0" width="1200" height="590" rx="22" fill="#0b1f63"/>
+<rect x="48" y="48" width="1112" height="356" rx="14" fill="#051240"/>
+<rect x="40" y="40" width="1112" height="356" rx="14" fill="#ffffff"/>
+<text x="72" y="92" font-size="31" font-weight="700" fill="#0b1f63">152 contrôles à chaque passage</text>
+<text x="1120" y="92" font-size="24" font-weight="600" fill="#1447d4" text-anchor="end" class="m">dbt test</text>
+<path d="M81.8 118h2.2v168h-2.2zM86.7 118h2.2v168h-2.2zM91.7 118h2.2v168h-2.2zM96.7 118h2.2v168h-2.2zM101.7 118h8.2v168h-8.2zM112.6 118h4.6v168h-4.6zM120 118h5.8v168h-5.8zM128.6 118h2.2v168h-2.2zM133.5 118h2.2v168h-2.2zM138.5 118h3.4v168h-3.4zM144.7 118h4.6v168h-4.6zM152 118h5.8v168h-5.8zM160.6 118h2.2v168h-2.2zM165.6 118h2.2v168h-2.2zM170.6 118h2.2v168h-2.2zM175.5 118h9.4v168h-9.4zM187.7 118h5.8v168h-5.8zM196.3 118h2.2v168h-2.2zM201.2 118h2.2v168h-2.2zM206.2 118h2.2v168h-2.2zM211.2 118h2.2v168h-2.2zM216.2 118h5.8v168h-5.8zM224.7 118h2.2v168h-2.2zM229.7 118h8.2v168h-8.2zM240.7 118h4.6v168h-4.6zM248 118h2.2v168h-2.2zM253 118h2.2v168h-2.2zM258 118h2.2v168h-2.2zM262.9 118h2.2v168h-2.2zM267.9 118h8.2v168h-8.2zM278.9 118h4.6v168h-4.6zM286.3 118h2.2v168h-2.2zM291.2 118h2.2v168h-2.2zM296.2 118h2.2v168h-2.2zM301.2 118h3.4v168h-3.4zM319.5 118h2.2v168h-2.2zM324.5 118h5.8v168h-5.8zM333 118h4.6v168h-4.6zM340.4 118h9.4v168h-9.4zM352.6 118h2.2v168h-2.2zM357.6 118h2.2v168h-2.2zM362.5 118h3.4v168h-3.4zM368.7 118h2.2v168h-2.2zM373.7 118h2.2v168h-2.2zM388.4 118h2.2v168h-2.2zM393.4 118h2.2v168h-2.2zM398.4 118h2.2v168h-2.2zM403.3 118h3.4v168h-3.4zM409.5 118h3.4v168h-3.4zM415.7 118h2.2v168h-2.2zM420.6 118h3.4v168h-3.4zM436.6 118h2.2v168h-2.2zM441.5 118h2.2v168h-2.2zM446.5 118h4.6v168h-4.6zM453.9 118h7v168h-7zM463.7 118h8.2v168h-8.2zM474.6 118h2.2v168h-2.2zM479.6 118h2.2v168h-2.2zM484.6 118h4.6v168h-4.6zM491.9 118h2.2v168h-2.2zM496.9 118h2.2v168h-2.2zM501.9 118h2.2v168h-2.2zM506.9 118h4.6v168h-4.6zM514.2 118h2.2v168h-2.2zM519.2 118h5.8v168h-5.8zM527.8 118h2.2v168h-2.2zM532.7 118h2.2v168h-2.2zM537.7 118h4.6v168h-4.6zM545.1 118h2.2v168h-2.2zM550 118h4.6v168h-4.6zM569.6 118h9.4v168h-9.4zM581.8 118h4.6v168h-4.6zM589.1 118h4.6v168h-4.6zM596.5 118h5.8v168h-5.8zM605.1 118h8.2v168h-8.2zM616 118h4.6v168h-4.6zM623.4 118h2.2v168h-2.2zM628.4 118h2.2v168h-2.2zM633.3 118h4.6v168h-4.6zM640.7 118h8.2v168h-8.2zM651.7 118h2.2v168h-2.2zM656.7 118h4.6v168h-4.6zM673.8 118h2.2v168h-2.2zM678.8 118h2.2v168h-2.2zM683.7 118h2.2v168h-2.2zM688.7 118h2.2v168h-2.2zM693.7 118h2.2v168h-2.2zM698.7 118h2.2v168h-2.2zM703.6 118h2.2v168h-2.2zM708.6 118h3.4v168h-3.4zM714.8 118h2.2v168h-2.2zM719.7 118h4.6v168h-4.6zM727.1 118h2.2v168h-2.2zM732.1 118h2.2v168h-2.2zM737 118h4.6v168h-4.6zM744.4 118h2.2v168h-2.2zM749.4 118h2.2v168h-2.2zM754.4 118h5.8v168h-5.8zM762.9 118h2.2v168h-2.2zM767.9 118h2.2v168h-2.2zM772.9 118h2.2v168h-2.2zM809.1 118h2.2v168h-2.2zM814 118h2.2v168h-2.2zM819 118h2.2v168h-2.2zM824 118h2.2v168h-2.2zM829 118h2.2v168h-2.2zM833.9 118h3.4v168h-3.4zM871.3 118h3.4v168h-3.4zM877.5 118h3.4v168h-3.4zM883.7 118h3.4v168h-3.4zM889.8 118h2.2v168h-2.2zM894.8 118h2.2v168h-2.2zM899.8 118h2.2v168h-2.2zM904.7 118h7v168h-7zM914.5 118h7v168h-7zM924.3 118h7v168h-7zM934.1 118h3.4v168h-3.4zM940.2 118h2.2v168h-2.2zM945.2 118h7v168h-7zM955 118h2.2v168h-2.2zM959.9 118h5.8v168h-5.8zM968.5 118h2.2v168h-2.2zM973.5 118h3.4v168h-3.4zM979.6 118h2.2v168h-2.2zM984.6 118h2.2v168h-2.2zM989.6 118h3.4v168h-3.4zM995.8 118h2.2v168h-2.2zM1000.7 118h2.2v168h-2.2zM1005.7 118h2.2v168h-2.2zM1010.7 118h2.2v168h-2.2zM1015.6 118h7v168h-7zM1025.4 118h2.2v168h-2.2zM1030.4 118h7v168h-7zM1040.2 118h3.4v168h-3.4zM1046.3 118h2.2v168h-2.2zM1051.3 118h2.2v168h-2.2zM1056.3 118h3.4v168h-3.4zM1062.4 118h2.2v168h-2.2zM1067.4 118h2.2v168h-2.2zM1072.4 118h7v168h-7zM1082.1 118h2.2v168h-2.2zM1087.1 118h2.2v168h-2.2zM1092.1 118h9.4v168h-9.4zM1104.3 118h4.6v168h-4.6zM1111.6 118h2.2v168h-2.2zM1116.6 118h3.4v168h-3.4z" fill="#0b1f63"/>
+<rect x="72.8" y="118.8" width="5.4" height="166.4" fill="#ffc220" stroke="#0b1f63" stroke-width="1.6"/><rect x="308.1" y="118.8" width="7.8" height="166.4" fill="#ffc220" stroke="#0b1f63" stroke-width="1.6"/><rect x="379.4" y="118.8" width="5.4" height="166.4" fill="#ffc220" stroke="#0b1f63" stroke-width="1.6"/><rect x="427.6" y="118.8" width="5.4" height="166.4" fill="#ffc220" stroke="#0b1f63" stroke-width="1.6"/><rect x="558.2" y="118.8" width="7.8" height="166.4" fill="#ffc220" stroke="#0b1f63" stroke-width="1.6"/><rect x="664.8" y="118.8" width="5.4" height="166.4" fill="#ffc220" stroke="#0b1f63" stroke-width="1.6"/>
+<path d="M72.0 294v10H775.1v-10" fill="none" stroke="#1447d4" stroke-width="3"/>
+<text x="423.5" y="344" font-size="34" font-weight="700" fill="#0b1f63" text-anchor="middle">107</text>
+<text x="423.5" y="374" font-size="21" font-weight="500" fill="#0b1f63" text-anchor="middle">Silver technique</text>
+<path d="M809.1 294v10H837.3v-10" fill="none" stroke="#1447d4" stroke-width="3"/>
+<text x="823.2" y="344" font-size="34" font-weight="700" fill="#0b1f63" text-anchor="middle">6</text>
+<text x="823.2" y="374" font-size="21" font-weight="500" fill="#0b1f63" text-anchor="middle">Silver métier</text>
+<path d="M871.3 294v10H1120.0v-10" fill="none" stroke="#1447d4" stroke-width="3"/>
+<text x="995.7" y="344" font-size="34" font-weight="700" fill="#0b1f63" text-anchor="middle">39</text>
+<text x="995.7" y="374" font-size="21" font-weight="500" fill="#0b1f63" text-anchor="middle">Gold</text>
+<g class="laser"><rect x="56" y="196" width="1080" height="5" rx="2" fill="#e23a2e"/><rect x="56" y="190" width="1080" height="17" rx="8" fill="#e23a2e" opacity=".22"/></g>
+<rect x="48" y="432" width="3.3" height="34" fill="#a9c4ff"/>
+<text x="104" y="457" font-size="26" font-weight="700" fill="#ffffff" text-anchor="end">84</text>
+<text x="116" y="456" font-size="20" font-weight="500" fill="#a9c4ff">valeur présente</text>
+<rect x="330" y="432" width="5.1" height="34" fill="#a9c4ff"/>
+<text x="386" y="457" font-size="26" font-weight="700" fill="#ffffff" text-anchor="end">17</text>
+<text x="398" y="456" font-size="20" font-weight="500" fill="#a9c4ff">pas de doublon</text>
+<rect x="612" y="432" width="6.9" height="34" fill="#a9c4ff"/>
+<text x="668" y="457" font-size="26" font-weight="700" fill="#ffffff" text-anchor="end">18</text>
+<text x="680" y="456" font-size="20" font-weight="500" fill="#a9c4ff">plus grand que zéro</text>
+<rect x="894" y="432" width="8.7" height="34" fill="#a9c4ff"/>
+<text x="950" y="457" font-size="26" font-weight="700" fill="#ffffff" text-anchor="end">9</text>
+<text x="962" y="456" font-size="20" font-weight="500" fill="#a9c4ff">valeur autorisée</text>
+<rect x="48" y="492" width="10.5" height="34" fill="#a9c4ff"/>
+<text x="104" y="517" font-size="26" font-weight="700" fill="#ffffff" text-anchor="end">12</text>
+<text x="116" y="516" font-size="20" font-weight="500" fill="#a9c4ff">lien existant</text>
+<rect x="330" y="492" width="12.3" height="34" fill="#a9c4ff"/>
+<text x="386" y="517" font-size="26" font-weight="700" fill="#ffffff" text-anchor="end">6</text>
+<text x="398" y="516" font-size="20" font-weight="500" fill="#a9c4ff">dates dans l'ordre</text>
+<rect x="612" y="492" width="14.1" height="34" fill="#a9c4ff"/>
+<text x="668" y="517" font-size="26" font-weight="700" fill="#ffffff" text-anchor="end">6</text>
+<text x="680" y="516" font-size="20" font-weight="500" fill="#a9c4ff">montants et métier</text>
+<rect x="894" y="492" width="11" height="34" fill="#ffc220"/>
+<text x="950" y="517" font-size="26" font-weight="700" fill="#ffc220" text-anchor="end">6</text>
+<text x="962" y="516" font-size="20" font-weight="500" fill="#ffc220">non bloquants</text>
+<text x="48" y="566" font-size="19" font-weight="500" fill="#7ea2ff">L'épaisseur d'une barre indique le type de contrôle.</text>
+</svg>

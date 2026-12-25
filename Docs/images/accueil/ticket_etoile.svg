@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 824" width="1200" height="824" role="img" aria-labelledby="t d" font-family="Bahnschrift,'DIN Alternate','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
+<title id="t">Un ticket de caisse contient tout le schéma en étoile</title>
+<desc id="d">Un ticket d'exemple de 38,30 dollars, relié aux tables Gold. Le magasin donne dim_store, la date dim_date, l'heure dim_time, la caissière dim_employee, le client dim_customer, les produits dim_product, le paiement et le statut dim_order_profile. Chaque ligne du ticket devient une ligne de fact_orders.</desc>
+<style>
+.m{font-family:'Cascadia Mono','SF Mono',Menlo,Consolas,'Roboto Mono','DejaVu Sans Mono',monospace}
+.surl{animation:surl 18s ease-out infinite backwards}
+.tour{opacity:0;animation:tour 18s linear infinite backwards}
+@keyframes surl{0%{transform:scaleX(0)}4%,96%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+@keyframes tour{0%{opacity:0}1%,5%{opacity:1}9%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs><pattern id="pts" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1.6" fill="#f0ae00"/></pattern></defs>
+<rect x="0" y="0" width="1200" height="824" rx="22" fill="#ffc220"/>
+<rect x="0" y="0" width="1200" height="824" rx="22" fill="url(#pts)"/>
+<path d="M404 52l8 9l8 -9l8 9l8 -9l8 9l8 -9l8 9l8 -9l8 9l8 -9l8 9l8 -9l8 9l8 -9l8 9l8 -9l8 9l8 -9l8 9l8 -9l8 9l8 -9l8 9l8 -9l8 9l8 -9l8 9l8 -9l8 9l8 -9l8 9l8 -9l8 9l8 -9l8 9l8 -9l8 9l8 -9l8 9l8 -9l8 9l8 -9l8 9l8 -9l8 9l8 -9l8 9l8 -9l8 9l8 -9l8 9l8 -9V792l-8 9l-8 -9l-8 9l-8 -9l-8 9l-8 -9l-8 9l-8 -9l-8 9l-8 -9l-8 9l-8 -9l-8 9l-8 -9l-8 9l-8 -9l-8 9l-8 -9l-8 9l-8 -9l-8 9l-8 -9l-8 9l-8 -9l-8 9l-8 -9l-8 9l-8 -9l-8 9l-8 -9l-8 9l-8 -9l-8 9l-8 -9l-8 9l-8 -9l-8 9l-8 -9l-8 9l-8 -9l-8 9l-8 -9l-8 9l-8 -9l-8 9l-8 -9l-8 9l-8 -9l-8 9l-8 -9l-8 9l-8 -9z" fill="#d99b00"/>
+<path d="M392 40l8 9l8 -9l8 9l8 -9l8 9l8 -9l8 9l8 -9l8 9l8 -9l8 9l8 -9l8 9l8 -9l8 9l8 -9l8 9l8 -9l8 9l8 -9l8 9l8 -9l8 9l8 -9l8 9l8 -9l8 9l8 -9l8 9l8 -9l8 9l8 -9l8 9l8 -9l8 9l8 -9l8 9l8 -9l8 9l8 -9l8 9l8 -9l8 9l8 -9l8 9l8 -9l8 9l8 -9l8 9l8 -9l8 9l8 -9V780l-8 9l-8 -9l-8 9l-8 -9l-8 9l-8 -9l-8 9l-8 -9l-8 9l-8 -9l-8 9l-8 -9l-8 9l-8 -9l-8 9l-8 -9l-8 9l-8 -9l-8 9l-8 -9l-8 9l-8 -9l-8 9l-8 -9l-8 9l-8 -9l-8 9l-8 -9l-8 9l-8 -9l-8 9l-8 -9l-8 9l-8 -9l-8 9l-8 -9l-8 9l-8 -9l-8 9l-8 -9l-8 9l-8 -9l-8 9l-8 -9l-8 9l-8 -9l-8 9l-8 -9l-8 9l-8 -9l-8 9l-8 -9z" fill="#ffffff"/>
+<g class="surl" style="animation-delay:-7.0s;transform-origin:476px 0"><rect x="476" y="94" width="248" height="58" rx="3" fill="#ffe48a"/></g>
+<g class="surl" style="animation-delay:-6.3s;transform-origin:411px 0"><rect x="411" y="183" width="218" height="27" rx="3" fill="#ffe48a"/></g>
+<g class="surl" style="animation-delay:-4.9s;transform-origin:411px 0"><rect x="411" y="217" width="156" height="27" rx="3" fill="#ffe48a"/></g>
+<g class="surl" style="animation-delay:-5.6s;transform-origin:690px 0"><rect x="690" y="183" width="99" height="27" rx="3" fill="#ffe48a"/></g>
+<g class="surl" style="animation-delay:-4.2s;transform-origin:642px 0"><rect x="642" y="217" width="147" height="27" rx="3" fill="#ffe48a"/></g>
+<g class="surl" style="animation-delay:-2.8s;transform-origin:411px 0"><rect x="411" y="553" width="378" height="29" rx="3" fill="#ffe48a"/></g>
+<g class="surl" style="animation-delay:-3.50s;transform-origin:418px 0"><rect x="414" y="264" width="164" height="26" rx="3" fill="#ffe48a"/></g>
+<g class="surl" style="animation-delay:-3.35s;transform-origin:418px 0"><rect x="414" y="316" width="224" height="26" rx="3" fill="#ffe48a"/></g>
+<g class="surl" style="animation-delay:-3.20s;transform-origin:418px 0"><rect x="414" y="368" width="224" height="26" rx="3" fill="#ffe48a"/></g>
+<g class="surl" style="animation-delay:-3.05s;transform-origin:418px 0"><rect x="414" y="420" width="248" height="26" rx="3" fill="#ffe48a"/></g>
+<text x="600" y="78" font-size="16" font-weight="500" fill="#0b1f63" text-anchor="middle" class="m">TICKET D'EXEMPLE</text>
+<text x="600" y="117" font-size="23" font-weight="700" fill="#0b1f63" text-anchor="middle" class="m">Supercentre</text>
+<text x="600" y="144" font-size="23" font-weight="700" fill="#0b1f63" text-anchor="middle" class="m">Toronto Stockyards</text>
+<path d="M418 166H782" fill="none" stroke="#0b1f63" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="418" y="203" font-size="20" font-weight="500" fill="#0b1f63" class="m">sam. 14 nov. 2026</text>
+<text x="782" y="203" font-size="20" font-weight="500" fill="#0b1f63" text-anchor="end" class="m">17 h 42</text>
+<text x="418" y="237" font-size="20" font-weight="500" fill="#0b1f63" class="m">Caissière 87</text>
+<text x="782" y="237" font-size="20" font-weight="500" fill="#0b1f63" text-anchor="end" class="m">Client 1204</text>
+<path d="M418 256H782" fill="none" stroke="#0b1f63" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="418" y="283" font-size="20" font-weight="600" fill="#0b1f63" class="m">Lait 2 %, 4 L</text>
+<text x="442" y="306" font-size="18" font-weight="400" fill="#0b1f63" class="m">2 x 6,47</text>
+<text x="782" y="306" font-size="20" font-weight="500" fill="#0b1f63" text-anchor="end" class="m">12,94</text>
+<text x="418" y="335" font-size="20" font-weight="600" fill="#0b1f63" class="m">Bananes, env. 1 kg</text>
+<text x="442" y="358" font-size="18" font-weight="400" fill="#0b1f63" class="m">3 x 1,77</text>
+<text x="782" y="358" font-size="20" font-weight="500" fill="#0b1f63" text-anchor="end" class="m">5,31</text>
+<text x="418" y="387" font-size="20" font-weight="600" fill="#0b1f63" class="m">Beurre salé, 454 g</text>
+<text x="442" y="410" font-size="18" font-weight="400" fill="#0b1f63" class="m">1 x 6,97</text>
+<text x="782" y="410" font-size="20" font-weight="500" fill="#0b1f63" text-anchor="end" class="m">6,97</text>
+<text x="418" y="439" font-size="20" font-weight="600" fill="#0b1f63" class="m">Sauce tomate, 650 mL</text>
+<text x="442" y="462" font-size="18" font-weight="400" fill="#0b1f63" class="m">4 x 3,27</text>
+<text x="782" y="462" font-size="20" font-weight="500" fill="#0b1f63" text-anchor="end" class="m">13,08</text>
+<path d="M418 480H782" fill="none" stroke="#0b1f63" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="418" y="523" font-size="32" font-weight="700" fill="#0b1f63" class="m">TOTAL</text>
+<text x="782" y="523" font-size="32" font-weight="700" fill="#0b1f63" text-anchor="end" class="m">38,30 $</text>
+<path d="M418 542H782" fill="none" stroke="#0b1f63" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="418" y="575" font-size="20" font-weight="500" fill="#0b1f63" class="m">Carte de débit</text>
+<text x="782" y="575" font-size="20" font-weight="500" fill="#0b1f63" text-anchor="end" class="m">Payée</text>
+<path d="M418 594H782" fill="none" stroke="#0b1f63" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="600" y="625" font-size="20" font-weight="600" fill="#0b1f63" text-anchor="middle" class="m">Commande 10512</text>
+<rect x="466" y="640" width="2" height="58" fill="#0b1f63"/>
+<rect x="470" y="640" width="3" height="58" fill="#0b1f63"/>
+<rect x="475" y="640" width="2" height="58" fill="#0b1f63"/>
+<rect x="479" y="640" width="2" height="58" fill="#0b1f63"/>
+<rect x="485" y="640" width="6" height="58" fill="#0b1f63"/>
+<rect x="493" y="640" width="6" height="58" fill="#0b1f63"/>
+<rect x="502" y="640" width="2" height="58" fill="#0b1f63"/>
+<rect x="506" y="640" width="2" height="58" fill="#0b1f63"/>
+<rect x="510" y="640" width="2" height="58" fill="#0b1f63"/>
+<rect x="516" y="640" width="6" height="58" fill="#0b1f63"/>
+<rect x="524" y="640" width="6" height="58" fill="#0b1f63"/>
+<rect x="532" y="640" width="6" height="58" fill="#0b1f63"/>
+<rect x="541" y="640" width="2" height="58" fill="#0b1f63"/>
+<rect x="546" y="640" width="6" height="58" fill="#0b1f63"/>
+<rect x="555" y="640" width="2" height="58" fill="#0b1f63"/>
+<rect x="559" y="640" width="4" height="58" fill="#0b1f63"/>
+<rect x="566" y="640" width="3" height="58" fill="#0b1f63"/>
+<rect x="571" y="640" width="2" height="58" fill="#0b1f63"/>
+<rect x="576" y="640" width="2" height="58" fill="#0b1f63"/>
+<rect x="580" y="640" width="4" height="58" fill="#0b1f63"/>
+<rect x="586" y="640" width="3" height="58" fill="#0b1f63"/>
+<rect x="592" y="640" width="6" height="58" fill="#0b1f63"/>
+<rect x="601" y="640" width="2" height="58" fill="#0b1f63"/>
+<rect x="607" y="640" width="4" height="58" fill="#0b1f63"/>
+<rect x="615" y="640" width="2" height="58" fill="#0b1f63"/>
+<rect x="620" y="640" width="2" height="58" fill="#0b1f63"/>
+<rect x="626" y="640" width="3" height="58" fill="#0b1f63"/>
+<rect x="633" y="640" width="6" height="58" fill="#0b1f63"/>
+<rect x="642" y="640" width="6" height="58" fill="#0b1f63"/>
+<rect x="650" y="640" width="2" height="58" fill="#0b1f63"/>
+<rect x="654" y="640" width="2" height="58" fill="#0b1f63"/>
+<rect x="659" y="640" width="2" height="58" fill="#0b1f63"/>
+<rect x="663" y="640" width="2" height="58" fill="#0b1f63"/>
+<rect x="668" y="640" width="3" height="58" fill="#0b1f63"/>
+<rect x="674" y="640" width="3" height="58" fill="#0b1f63"/>
+<rect x="679" y="640" width="3" height="58" fill="#0b1f63"/>
+<rect x="685" y="640" width="2" height="58" fill="#0b1f63"/>
+<rect x="691" y="640" width="3" height="58" fill="#0b1f63"/>
+<rect x="698" y="640" width="2" height="58" fill="#0b1f63"/>
+<rect x="704" y="640" width="2" height="58" fill="#0b1f63"/>
+<rect x="710" y="640" width="2" height="58" fill="#0b1f63"/>
+<rect x="714" y="640" width="4" height="58" fill="#0b1f63"/>
+<rect x="721" y="640" width="3" height="58" fill="#0b1f63"/>
+<rect x="728" y="640" width="6" height="58" fill="#0b1f63"/>
+<text x="600" y="726" font-size="18" font-weight="500" fill="#0b1f63" text-anchor="middle" class="m">4 lignes, 10 articles</text>
+<text x="600" y="752" font-size="16" font-weight="400" fill="#0b1f63" text-anchor="middle" class="m">Données synthétiques</text>
+<path d="M330 122L362 122H476" fill="none" stroke="#0b1f63" stroke-width="2.5"/><circle cx="476" cy="122" r="5" fill="#0b1f63"/>
+<rect x="40" y="86" width="290" height="72" rx="8" fill="#1447d4"/>
+<text x="58" y="114" font-size="24" font-weight="700" fill="#ffffff">Où ?</text>
+<text x="58" y="143" font-size="21" font-weight="500" fill="#ffc220" class="m">dim_store</text>
+<rect x="40" y="86" width="290" height="72" rx="8" fill="none" stroke="#ffffff" stroke-width="4" class="tour" style="animation-delay:-7.0s"/>
+<path d="M330 212L362 197H407" fill="none" stroke="#0b1f63" stroke-width="2.5"/><circle cx="407" cy="197" r="5" fill="#0b1f63"/>
+<rect x="40" y="176" width="290" height="72" rx="8" fill="#1447d4"/>
+<text x="58" y="204" font-size="24" font-weight="700" fill="#ffffff">Quel jour ?</text>
+<text x="58" y="233" font-size="21" font-weight="500" fill="#ffc220" class="m">dim_date</text>
+<rect x="40" y="176" width="290" height="72" rx="8" fill="none" stroke="#ffffff" stroke-width="4" class="tour" style="animation-delay:-6.3s"/>
+<path d="M330 302L362 231H407" fill="none" stroke="#0b1f63" stroke-width="2.5"/><circle cx="407" cy="231" r="5" fill="#0b1f63"/>
+<rect x="40" y="266" width="290" height="72" rx="8" fill="#1447d4"/>
+<text x="58" y="294" font-size="24" font-weight="700" fill="#ffffff">Qui encaisse ?</text>
+<text x="58" y="323" font-size="21" font-weight="500" fill="#ffc220" class="m">dim_employee</text>
+<rect x="40" y="266" width="290" height="72" rx="8" fill="none" stroke="#ffffff" stroke-width="4" class="tour" style="animation-delay:-4.9s"/>
+<path d="M870 160L838 197H793" fill="none" stroke="#0b1f63" stroke-width="2.5"/><circle cx="793" cy="197" r="5" fill="#0b1f63"/>
+<rect x="870" y="124" width="290" height="72" rx="8" fill="#1447d4"/>
+<text x="888" y="152" font-size="24" font-weight="700" fill="#ffffff">À quelle heure ?</text>
+<text x="888" y="181" font-size="21" font-weight="500" fill="#ffc220" class="m">dim_time</text>
+<rect x="870" y="124" width="290" height="72" rx="8" fill="none" stroke="#ffffff" stroke-width="4" class="tour" style="animation-delay:-5.6s"/>
+<path d="M870 250L838 231H793" fill="none" stroke="#0b1f63" stroke-width="2.5"/><circle cx="793" cy="231" r="5" fill="#0b1f63"/>
+<rect x="870" y="214" width="290" height="72" rx="8" fill="#1447d4"/>
+<text x="888" y="242" font-size="24" font-weight="700" fill="#ffffff">Qui achète ?</text>
+<text x="888" y="271" font-size="21" font-weight="500" fill="#ffc220" class="m">dim_customer</text>
+<rect x="870" y="214" width="290" height="72" rx="8" fill="none" stroke="#ffffff" stroke-width="4" class="tour" style="animation-delay:-4.2s"/>
+<path d="M870 372L838 381H642" fill="none" stroke="#0b1f63" stroke-width="2.5"/><circle cx="642" cy="381" r="5" fill="#0b1f63"/>
+<rect x="870" y="336" width="290" height="72" rx="8" fill="#1447d4"/>
+<text x="888" y="364" font-size="24" font-weight="700" fill="#ffffff">Quoi ?</text>
+<text x="888" y="393" font-size="21" font-weight="500" fill="#ffc220" class="m">dim_product</text>
+<rect x="870" y="336" width="290" height="72" rx="8" fill="none" stroke="#ffffff" stroke-width="4" class="tour" style="animation-delay:-3.5s"/>
+<path d="M870 596L838 568H793" fill="none" stroke="#0b1f63" stroke-width="2.5"/><circle cx="793" cy="568" r="5" fill="#0b1f63"/>
+<rect x="870" y="560" width="290" height="72" rx="8" fill="#1447d4"/>
+<text x="888" y="588" font-size="24" font-weight="700" fill="#ffffff">Comment ?</text>
+<text x="888" y="617" font-size="21" font-weight="500" fill="#ffc220" class="m">dim_order_profile</text>
+<rect x="870" y="560" width="290" height="72" rx="8" fill="none" stroke="#ffffff" stroke-width="4" class="tour" style="animation-delay:-2.8s"/>
+<path d="M406 268q-12 0 -12 12v72q0 12 -14 12q14 0 14 12v72q0 12 12 12" fill="none" stroke="#0b1f63" stroke-width="3"/>
+<path d="M330 420L352 364H380" fill="none" stroke="#0b1f63" stroke-width="2.5"/>
+<rect x="40" y="372" width="290" height="104" rx="8" fill="#0b1f63"/>
+<text x="58" y="405" font-size="24" font-weight="600" fill="#ffc220" class="m">fact_orders</text>
+<text x="58" y="435" font-size="22" font-weight="600" fill="#ffffff">1 ligne du ticket</text>
+<text x="58" y="461" font-size="22" font-weight="600" fill="#ffffff">= 1 ligne de la table</text>
+<path d="M870 486L838 511H793" fill="none" stroke="#0b1f63" stroke-width="2.5"/><circle cx="793" cy="511" r="5" fill="#0b1f63"/>
+<rect x="870" y="450" width="290" height="72" rx="8" fill="#ffffff" stroke="#0b1f63" stroke-width="2.5"/>
+<text x="888" y="478" font-size="24" font-weight="700" fill="#0b1f63">Revenu</text>
+<text x="888" y="506" font-size="19" font-weight="500" fill="#0b1f63" class="m">SUM(net_sales_amount)</text>
+<path d="M330 618L362 618H504" fill="none" stroke="#0b1f63" stroke-width="2.5"/><circle cx="504" cy="618" r="5" fill="#0b1f63"/>
+<rect x="40" y="582" width="290" height="72" rx="8" fill="#ffffff" stroke="#0b1f63" stroke-width="2.5"/>
+<text x="58" y="610" font-size="24" font-weight="700" fill="#0b1f63">Commandes</text>
+<text x="58" y="638" font-size="18" font-weight="500" fill="#0b1f63" class="m">COUNT(DISTINCT order_id)</text>
+<text x="870" y="706" font-size="30" font-weight="700" fill="#0b1f63">7 questions,</text>
+<text x="870" y="740" font-size="30" font-weight="700" fill="#0b1f63">7 dimensions.</text>
+<text x="870" y="772" font-size="22" font-weight="500" fill="#0b1f63">Tout est déjà sur le ticket.</text>
+</svg>
