@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="810" viewBox="0 0 1440 810" role="img" font-family="Segoe UI, sans-serif" aria-label="Fond de page, Écarts">
+<title>Fond de page, Écarts</title>
+<rect width="1440" height="810" fill="#F0F5FB"/>
+<rect width="1440" height="60" fill="#002B68"/>
+<g transform="translate(26 12)" stroke="#FFC220" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M1 5H6L10 24H31L35 10M13 12V17M19 8V17M25 4V17"/><circle cx="14" cy="31" r="2" fill="#FFC220"/><circle cx="28" cy="31" r="2" fill="#FFC220"/></g><text x="75" y="37" font-size="24" fill="#FFFFFF" font-weight="700">Walmart</text><path d="M183 17v24" stroke="#5379A8"/><text x="197" y="36" font-size="17.500" fill="#DBECFF" font-weight="600">Streaming Flow</text>
+<rect x="24" y="74" width="44" height="44" rx="12" fill="#DCEBFF"/>
+<path d="M3 21H21 M12 21V4 M5 6.500L12 4L19 6.500 M1.800 13.500L5 6.500L8.200 13.500Q5 16.600 1.800 13.500Z M15.800 13.500L19 6.500L22.200 13.500Q19 16.600 15.800 13.500Z" transform="translate(34 84) scale(1)" fill="none" stroke="#0054C8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24.5" y="136.5" width="1391" height="107" rx="14" fill="#FFFFFF" stroke="#DFE9F5"/>
+<rect x="24" y="136" width="400" height="108" rx="14" fill="#0054C8"/>
+<path d="M250 156V224" stroke="#FFFFFF" stroke-opacity=".34"/>
+<circle cx="452" cy="190" r="17" fill="#DCEBFF"/><path d="M445 186h14M445 194h14" stroke="#002B68" stroke-width="2.600" stroke-linecap="round"/><circle cx="934" cy="190" r="17" fill="#DCEBFF"/><path d="M927 190h14M934 183v14" stroke="#002B68" stroke-width="2.600" stroke-linecap="round"/><rect x="488" y="156" width="10" height="10" rx="3" fill="#002B68"/><rect x="970" y="156" width="10" height="10" rx="3" fill="#4C93E0"/><rect x="24.5" y="260.5" width="775" height="225" rx="14" fill="#FFFFFF" stroke="#DFE9F5"/><path d="M348 278v190" stroke="#DFE9F5" stroke-width="1.5"/><rect x="24.5" y="502.5" width="775" height="273" rx="14" fill="#FFFFFF" stroke="#DFE9F5"/><rect x="816.5" y="260.5" width="599" height="515" rx="14" fill="#FFFFFF" stroke="#DFE9F5"/>
+</svg>

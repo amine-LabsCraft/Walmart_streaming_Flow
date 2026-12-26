@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="212" viewBox="0 0 256 212" role="img" font-family="Segoe UI, sans-serif" aria-label="Ventes : Comment évolue le CA net ?">
+<title>Ventes : Comment évolue le CA net ?</title>
+<rect x="0.5" y="0.5" width="255" height="211" rx="16" fill="#0054C8" stroke="#0054C8"/>
+<rect x="20" y="20" width="52" height="52" rx="14" fill="#2C78DE"/>
+<path d="M2 20H22 M3 15L9 9L13 13L21 4 M14 4H21V11" transform="translate(32 32) scale(1.1666666666666667)" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M212 46h22M226 38l8 8-8 8" fill="none" stroke="#FFC220" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="20" y="116" font-size="23" fill="#FFFFFF" font-weight="600" >Ventes</text>
+<text x="20" y="152" font-size="16.5" fill="#EAF3FF" font-weight="400" >Comment évolue</text>
+<text x="20" y="176" font-size="16.5" fill="#EAF3FF" font-weight="400" >le CA net ?</text>
+</svg>

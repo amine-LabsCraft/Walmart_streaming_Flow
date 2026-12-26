@@ -1,0 +1,1030 @@
+// Mesures ajoutées dans Walmart_Streaming_Flow_V2.pbix, table fact_orders, dossier d'affichage V2.
+// 96 mesures, en plus de celles de mesures-ajoutees.dax. Aucune table ni colonne calculée, aucune relation modifiée.
+// Les formats et les textes placent une espace insécable avant $, % et dans les milliers.
+// Dossiers : Commun (4), Ventes (14), Écarts (7), Magasins (13), Fiche magasin (13), Produits (26), Clients et horaires (19).
+
+
+// ======================================================================
+// Commun
+// ======================================================================
+
+// Ligne de portée sous le titre des pages : période comparée, comparaison indisponible ou sélection vide.
+Portée comparaison =
+VAR N = [Jours de comparaison]
+VAR Debut = MIN ( dim_date[date] ) - N
+VAR Fin = MAX ( dim_date[date] ) - N
+VAR JourDebut = IF ( DAY ( Debut ) = 1, "1er", FORMAT ( DAY ( Debut ), "0" ) )
+VAR JourFin = IF ( DAY ( Fin ) = 1, "1er", FORMAT ( DAY ( Fin ), "0" ) )
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( [CA net] ), "Aucune vente pour cette sélection. Élargissez la période ou retirez un filtre.",
+        ISBLANK ( N ) && COUNTROWS ( VALUES ( dim_date[date] ) ) <> DATEDIFF ( MIN ( dim_date[date] ), MAX ( dim_date[date] ), DAY ) + 1, "Comparaison indisponible : les jours choisis ne se suivent pas.",
+        ISBLANK ( N ), "Comparaison indisponible : historique insuffisant ou journée en cours.",
+        N = 1, "Comparé à la veille, le " & JourFin & FORMAT ( Fin, " mmmm yyyy", "fr-FR" ),
+        "Comparé aux " & N & " jours précédents, du " & JourDebut & FORMAT ( Debut, " mmmm", "fr-FR" )
+            & IF ( YEAR ( Debut ) <> YEAR ( Fin ), FORMAT ( Debut, " yyyy" ) )
+            & " au " & JourFin & FORMAT ( Fin, " mmmm yyyy", "fr-FR" )
+    )
+
+// Portée des visuels mensuels : premiers et derniers mois complets, sans effet du filtre Période.
+Portée historique =
+VAR PremiereCommande = CALCULATE ( MIN ( fact_orders[order_timestamp] ), REMOVEFILTERS () )
+VAR DerniereCommande = [Dernière commande]
+VAR Debut = MAX ( EOMONTH ( PremiereCommande, 0 ), EOMONTH ( DerniereCommande, -13 ) ) + 1
+VAR Fin = EOMONTH ( DerniereCommande, -1 )
+RETURN
+    IF (
+        Debut > Fin,
+        "Aucun mois complet disponible",
+        "Mois complets de " & FORMAT ( Debut, "mmmm yyyy", "fr-FR" ) & " à " & FORMAT ( Fin, "mmmm yyyy", "fr-FR" ) & ", hors filtre Période"
+    )
+
+// Périmètre du rapport affiché sur la page d'accueil.
+Sous-titre accueil =
+"Réseau canadien de " & COUNTROWS ( VALUES ( dim_store[store_id] ) ) & " supercentres. Données simulées."
+
+// Période comparée en version courte, à côté des onglets de la page Magasins.
+Portée courte =
+VAR N = [Jours de comparaison]
+VAR Debut = MIN ( dim_date[date] ) - N
+VAR Fin = MAX ( dim_date[date] ) - N
+VAR JourDebut = IF ( DAY ( Debut ) = 1, "1er", FORMAT ( DAY ( Debut ), "0" ) )
+VAR JourFin = IF ( DAY ( Fin ) = 1, "1er", FORMAT ( DAY ( Fin ), "0" ) )
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( [CA net] ), "Aucune vente pour cette sélection",
+        ISBLANK ( N ), "Comparaison indisponible",
+        N = 1, "Comparé au " & JourFin & FORMAT ( Fin, " mmmm yyyy", "fr-FR" ),
+        "Comparé au " & JourDebut & FORMAT ( Debut, " mmmm", "fr-FR" ) & " – " & JourFin & FORMAT ( Fin, " mmmm yyyy", "fr-FR" )
+    )
+
+
+// ======================================================================
+// Ventes
+// ======================================================================
+
+// Deuxième ligne de la carte CA net : sens, montant et pourcentage.
+Évolution CA =
+VAR E = [Écart CA]
+VAR P = [Écart CA %]
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( [CA net] ) && ISBLANK ( E ), "",
+        ISBLANK ( E ), "Comparaison indisponible",
+        FORMAT ( E, "▲ +#,0 $;▼ −#,0 $;0 $", "fr-FR" ) & IF ( NOT ISBLANK ( P ), FORMAT ( P, " (+0.0 %); (−0.0 %); (0.0 %)", "fr-FR" ) )
+    )
+
+// Deuxième ligne de la carte Commandes payées.
+Évolution commandes =
+VAR Q1 = [Commandes payées]
+VAR Q0 = [Commandes payées période précédente]
+VAR D = COALESCE ( Q1, 0 ) - Q0
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( Q1 ) && ISBLANK ( Q0 ), "",
+        ISBLANK ( Q0 ), "Comparaison indisponible",
+        D = 0, "Autant que la période précédente",
+        FORMAT ( D, "▲ +#,0;▼ −#,0", "fr-FR" ) & IF ( ABS ( D ) = 1, " commande", " commandes" )
+            & FORMAT ( DIVIDE ( D, Q0 ), " (+0.0 %); (−0.0 %); (0.0 %)", "fr-FR" )
+    )
+
+// Deuxième ligne de la carte Panier moyen.
+Évolution panier =
+VAR P1 = [Panier moyen]
+VAR P0 = [Panier moyen période précédente]
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( P1 ), "",
+        ISBLANK ( P0 ), "Comparaison indisponible",
+        FORMAT ( P1 - P0, "▲ +#,0.00 $;▼ −#,0.00 $;0.00 $", "fr-FR" ) & FORMAT ( DIVIDE ( P1 - P0, P0 ), " (+0.0 %); (−0.0 %); (0.0 %)", "fr-FR" )
+    )
+
+// Montant retourné et variation du taux de retour en points.
+Détail retours =
+VAR N = [Jours de comparaison]
+VAR Avant = SELECTCOLUMNS ( VALUES ( dim_date[date] ), "Jour", dim_date[date] - N )
+VAR Taux = [Taux de retour en valeur]
+VAR TauxAvant =
+    IF (
+        NOT ISBLANK ( N ),
+        CALCULATE ( [Taux de retour en valeur], REMOVEFILTERS ( dim_date ), TREATAS ( Avant, dim_date[date] ) )
+    )
+VAR Montant = [Montant retourné]
+RETURN
+    IF (
+        NOT ISBLANK ( [CA net] ),
+        IF ( Montant > 0, FORMAT ( Montant, "#,0 $", "fr-FR" ) & " retournés", "Aucun retour" )
+            & IF ( NOT ISBLANK ( Taux ) && NOT ISBLANK ( TauxAvant ), FORMAT ( 100 * ( Taux - TauxAvant ), " (+0.0 pt); (−0.0 pt); (0.0 pt)", "fr-FR" ) ),
+        ""
+    )
+
+// CA net réalisé en magasin et son évolution, dans la carte principale.
+Appui en magasin =
+VAR CA = CALCULATE ( [CA net], KEEPFILTERS ( dim_order_profile[channel_label] = "En magasin" ) )
+VAR P = CALCULATE ( [Écart CA %], KEEPFILTERS ( dim_order_profile[channel_label] = "En magasin" ) )
+RETURN
+    IF ( ISBLANK ( CA ), "–", FORMAT ( CA, "#,0 $", "fr-FR" ) & IF ( NOT ISBLANK ( P ), FORMAT ( P, "  ▲ +0.0 %;  ▼ −0.0 %;  0.0 %", "fr-FR" ) ) )
+
+// CA net réalisé en ligne et son évolution, dans la carte principale.
+Appui en ligne =
+VAR CA = CALCULATE ( [CA net], KEEPFILTERS ( dim_order_profile[channel_label] = "En ligne" ) )
+VAR P = CALCULATE ( [Écart CA %], KEEPFILTERS ( dim_order_profile[channel_label] = "En ligne" ) )
+RETURN
+    IF ( ISBLANK ( CA ), "–", FORMAT ( CA, "#,0 $", "fr-FR" ) & IF ( NOT ISBLANK ( P ), FORMAT ( P, "  ▲ +0.0 %;  ▼ −0.0 %;  0.0 %", "fr-FR" ) ) )
+
+// Semaine qui pèse le plus dans l'écart et cumul des autres semaines.
+Message semaine clé =
+VAR Fin = MAX ( dim_date[date] )
+VAR Semaines = FILTER ( ADDCOLUMNS ( VALUES ( dim_date[date] ), "@e", [Écart CA hebdo] ), NOT ISBLANK ( [@e] ) )
+VAR Total = SUMX ( Semaines, [@e] )
+VAR Nombre = COUNTROWS ( Semaines )
+VAR Tete = TOPN ( 1, Semaines, IF ( Total < 0, - [@e], [@e] ), DESC, dim_date[date], DESC )
+VAR Jour = MAXX ( Tete, dim_date[date] )
+VAR Ecart = SUMX ( Tete, [@e] )
+VAR Dimanche = MIN ( Jour - WEEKDAY ( Jour, 2 ) + 7, Fin )
+VAR Texte =
+    "Semaine du " & IF ( DAY ( Jour ) = 1, "1er", FORMAT ( DAY ( Jour ), "0" ) ) & IF ( MONTH ( Jour ) <> MONTH ( Dimanche ), FORMAT ( Jour, " mmmm", "fr-FR" ) )
+        & " au " & IF ( DAY ( Dimanche ) = 1, "1er", FORMAT ( DAY ( Dimanche ), "0" ) ) & FORMAT ( Dimanche, " mmmm", "fr-FR" )
+RETURN
+    IF (
+        Nombre > 1,
+        Texte & " : " & FORMAT ( Ecart, "+#,0 $;−#,0 $;0 $", "fr-FR" ) & ". "
+            & IF ( Nombre = 2, "L’autre semaine : ", "Les " & ( Nombre - 1 ) & " autres semaines cumulent " )
+            & FORMAT ( ROUND ( Total, 0 ) - ROUND ( Ecart, 0 ), "+#,0 $;−#,0 $;0 $", "fr-FR" ) & "."
+    )
+
+// Nombre de provinces en baisse et en hausse.
+Message provinces =
+VAR T = FILTER ( ADDCOLUMNS ( VALUES ( dim_store[store_province] ), "@e", [Écart CA] ), NOT ISBLANK ( [@e] ) )
+VAR Baisses = COUNTROWS ( FILTER ( T, ROUND ( [@e], 0 ) < 0 ) ) + 0
+VAR Hausses = COUNTROWS ( FILTER ( T, ROUND ( [@e], 0 ) > 0 ) ) + 0
+RETURN
+    SWITCH (
+        COUNTROWS ( T ) + 0,
+        0, "Comparaison indisponible pour cette sélection",
+        1, "Une seule province dans la sélection",
+        Baisses & IF ( Baisses > 1, " provinces reculent, ", " province recule, " ) & Hausses & IF ( Hausses > 1, " progressent", " progresse" )
+    )
+
+// Titre du tableau, adapté au nombre de lignes et au sens des écarts.
+Titre variations magasins =
+VAR T = TOPN ( 5, FILTER ( ADDCOLUMNS ( VALUES ( dim_store[store_id] ), "@e", [Écart CA] ), NOT ISBLANK ( [@e] ) ), [@e], ASC )
+VAR Lignes = COUNTROWS ( T )
+VAR Baisses = COUNTROWS ( FILTER ( T, [@e] < 0 ) )
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( [Jours de comparaison] ), "Variation de CA par magasin : comparaison indisponible",
+        ISBLANK ( Lignes ), "Aucun écart de CA pour cette sélection",
+        Lignes = 1, "Variation de CA du magasin sélectionné",
+        Baisses = Lignes, "Les " & Lignes & " plus fortes baisses de CA par magasin",
+        "Magasins classés par variation de CA, en dollars"
+    )
+
+// Magasins en hausse et en baisse, puis contraste entre le plus fort recul et sa province.
+Message magasins =
+VAR T =
+    CALCULATETABLE (
+        FILTER (
+            ADDCOLUMNS ( SUMMARIZE ( dim_store, dim_store[store_id], dim_store[store_name], dim_store[store_province] ), "@e", [Écart CA] ),
+            NOT ISBLANK ( [@e] )
+        ),
+        REMOVEFILTERS ( dim_store[store_name] )
+    )
+VAR Hausses = FILTER ( T, [@e] > 0 )
+VAR Baisses = FILTER ( T, [@e] < 0 )
+VAR NH = COUNTROWS ( Hausses ) + 0
+VAR NB = COUNTROWS ( Baisses ) + 0
+VAR Pire = TOPN ( 1, T, [@e], ASC, dim_store[store_id], ASC )
+VAR Province = MAXX ( Pire, dim_store[store_province] )
+VAR EcartMagasin = SUMX ( Pire, [@e] )
+VAR EcartProvince = SUMX ( FILTER ( T, dim_store[store_province] = Province ), [@e] )
+RETURN
+    IF (
+        COUNTROWS ( T ) > 1,
+        NH & IF ( NH > 1, " magasins progressent (", " magasin progresse (" ) & FORMAT ( SUMX ( Hausses, [@e] ) + 0, "+#,0 $;−#,0 $;0 $", "fr-FR" ) & "), "
+            & NB & IF ( NB > 1, " reculent (", " recule (" ) & FORMAT ( SUMX ( Baisses, [@e] ) + 0, "+#,0 $;−#,0 $;0 $", "fr-FR" ) & ")."
+            & IF (
+                EcartMagasin < 0 && EcartProvince > 0,
+                " " & SUBSTITUTE ( MAXX ( Pire, dim_store[store_name] ), "Walmart Supercentre ", "" ) & " perd " & FORMAT ( - EcartMagasin, "#,0 $", "fr-FR" )
+                    & " alors que sa province (" & Province & ") gagne " & FORMAT ( EcartProvince, "#,0 $", "fr-FR" ) & "."
+            )
+    )
+
+// Écart d'une semaine quand elle égale ou dépasse la semaine comparée.
+// Format : +#,0 $;−#,0 $;0 $
+Hausse hebdo =
+VAR E = [Écart CA hebdo]
+RETURN
+    IF ( NOT ISBLANK ( E ) && E >= 0, E )
+
+// Écart d'une semaine quand elle reste sous la semaine comparée.
+// Format : +#,0 $;−#,0 $;0 $
+Baisse hebdo =
+VAR E = [Écart CA hebdo]
+RETURN
+    IF ( E < 0, E )
+
+// Maximum de l'axe des provinces : réserve la place des étiquettes à droite.
+// Format : #,0
+Borne provinces haute =
+VAR T = ADDCOLUMNS ( VALUES ( dim_store[store_province] ), "@e", [Écart CA] )
+VAR Haut = MAX ( 0, MAXX ( T, [@e] ) )
+VAR Bas = MIN ( 0, MINX ( T, [@e] ) )
+RETURN
+    IF ( Haut > 0, Haut + ( Haut - Bas ) * IF ( Bas < 0, 0.72, 0.42 ), 0 )
+
+// Minimum de l'axe des provinces : réserve la place des étiquettes à gauche.
+// Format : #,0
+Borne provinces basse =
+VAR T = ADDCOLUMNS ( VALUES ( dim_store[store_province] ), "@e", [Écart CA] )
+VAR Haut = MAX ( 0, MAXX ( T, [@e] ) )
+VAR Bas = MIN ( 0, MINX ( T, [@e] ) )
+RETURN
+    IF ( Bas < 0, Bas - ( Haut - Bas ) * IF ( Haut > 0, 0.72, 0.42 ), 0 )
+
+
+// ======================================================================
+// Écarts
+// ======================================================================
+
+// Variation relative du CA net, sous la carte Variation du CA net.
+Évolution relative CA =
+VAR P = [Écart CA %]
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( [Écart CA] ), "Comparaison indisponible",
+        ISBLANK ( P ), "Aucune vente avant",
+        FORMAT ( P, "▲ +0.0 %;▼ −0.0 %;0.0 %", "fr-FR" )
+    )
+
+// Commandes avant et après, puis poids de cet effet dans la variation du CA net.
+Détail effet commandes =
+VAR Q1 = [Commandes payées]
+VAR Q0 = [Commandes payées période précédente]
+VAR E = [Effet volume]
+VAR A = [Effet panier]
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( E ) || ISBLANK ( A ), "Comparaison indisponible",
+        "De " & FORMAT ( Q0, "#,0", "fr-FR" ) & " à " & FORMAT ( Q1, "#,0", "fr-FR" ) & IF ( Q1 > 1, " commandes", " commande" )
+            & SWITCH (
+                TRUE (),
+                E * A > 0, ", soit " & FORMAT ( DIVIDE ( E, E + A ), "0 %" ) & IF ( E < 0, " de la baisse", " de la hausse" ),
+                E * A < 0 && ABS ( E ) < ABS ( A ), ", compense " & FORMAT ( ABS ( DIVIDE ( E, A ) ), "0 %" ) & " de l’effet panier",
+                ""
+            )
+    )
+
+// Panier avant et après, puis poids de cet effet dans la variation du CA net.
+Détail effet panier =
+VAR P1 = [Panier moyen]
+VAR P0 = [Panier moyen période précédente]
+VAR E = [Effet panier]
+VAR A = [Effet volume]
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( E ) || ISBLANK ( A ), "Comparaison indisponible",
+        "De " & FORMAT ( P0, "#,0.00 $", "fr-FR" ) & " à " & FORMAT ( P1, "#,0.00 $", "fr-FR" )
+            & SWITCH (
+                TRUE (),
+                E * A > 0, ", soit " & FORMAT ( DIVIDE ( E, E + A ), "0 %" ) & IF ( E < 0, " de la baisse", " de la hausse" ),
+                E * A < 0 && ABS ( E ) < ABS ( A ), ", compense " & FORMAT ( ABS ( DIVIDE ( E, A ) ), "0 %" ) & " de l’effet commandes",
+                ""
+            )
+    )
+
+// Échelle commune des graphiques d'effets, par canal et par catégorie.
+// Format : 0
+Borne effets =
+VAR Canaux = MAXX ( ALLSELECTED ( dim_order_profile[channel_label] ), MAX ( ABS ( [Effet volume] ), ABS ( [Effet panier] ) ) )
+VAR Categories = MAXX ( ALLSELECTED ( dim_product[category_label] ), MAX ( ABS ( [Effet volume] ), ABS ( [Effet panier] ) ) )
+VAR Borne = MAX ( Canaux, Categories )
+RETURN
+    IF ( Borne > 0, 1.75 * Borne )
+
+// Opposé de la borne commune, pour garder le zéro au centre.
+// Format : 0
+Borne effets négative =
+- [Borne effets]
+
+// Canal qui explique le plus l'écart et effet dominant, avec les valeurs avant et après.
+Message effets canal =
+VAR T = FILTER ( ADDCOLUMNS ( VALUES ( dim_order_profile[channel_label] ), "@e", [Écart CA], "@v", [Effet volume], "@p", [Effet panier] ), NOT ISBLANK ( [@v] ) )
+VAR Tete = TOPN ( 1, T, ABS ( [@e] ), DESC, dim_order_profile[channel_label], ASC )
+VAR Canal = MAXX ( Tete, dim_order_profile[channel_label] )
+VAR ParPanier = SUMX ( Tete, ABS ( [@p] ) ) >= SUMX ( Tete, ABS ( [@v] ) )
+VAR P0 = CALCULATE ( [Panier moyen période précédente], dim_order_profile[channel_label] = Canal )
+VAR P1 = CALCULATE ( [Panier moyen], dim_order_profile[channel_label] = Canal )
+VAR Q0 = CALCULATE ( [Commandes payées période précédente], dim_order_profile[channel_label] = Canal )
+VAR Q1 = CALCULATE ( [Commandes payées], dim_order_profile[channel_label] = Canal )
+RETURN
+    IF (
+        ISEMPTY ( T ),
+        "Comparaison indisponible pour cette sélection",
+        Canal & " : " & FORMAT ( SUMX ( Tete, [@e] ), "+#,0 $;−#,0 $;0 $", "fr-FR" )
+            & IF (
+                ParPanier,
+                ", surtout par le panier moyen, de " & FORMAT ( P0, "#,0.00 $", "fr-FR" ) & " à " & FORMAT ( P1, "#,0.00 $", "fr-FR" ),
+                ", surtout par le nombre de commandes, de " & FORMAT ( Q0, "#,0", "fr-FR" ) & " à " & FORMAT ( Q1, "#,0", "fr-FR" )
+            )
+    )
+
+// Catégorie au plus fort écart, avec la province la plus en recul et celle la plus en hausse.
+Message catégorie contrastée =
+VAR Categories = FILTER ( ADDCOLUMNS ( VALUES ( dim_product[category_label] ), "@c", [Écart CA] ), NOT ISBLANK ( [@c] ) )
+VAR Tete = TOPN ( 1, Categories, ABS ( [@c] ), DESC, dim_product[category_label], ASC )
+VAR Nom = MAXX ( Tete, dim_product[category_label] )
+VAR Total = SUMX ( Tete, [@c] )
+VAR Provinces =
+    CALCULATETABLE (
+        FILTER ( ADDCOLUMNS ( VALUES ( dim_store[store_province] ), "@p", [Écart CA] ), NOT ISBLANK ( [@p] ) ),
+        dim_product[category_label] = Nom
+    )
+VAR Bas = TOPN ( 1, Provinces, [@p], ASC, dim_store[store_province], ASC )
+VAR Haut = TOPN ( 1, Provinces, [@p], DESC, dim_store[store_province], ASC )
+VAR Bilan = IF ( Total < 0, " recule de ", " progresse de " ) & FORMAT ( ABS ( Total ), "#,0 $", "fr-FR" ) & "."
+RETURN
+    IF (
+        ISEMPTY ( Categories ),
+        "Comparaison indisponible pour cette sélection",
+        IF (
+            COUNTROWS ( Provinces ) > 1,
+            Nom & " : " & MAXX ( Bas, dim_store[store_province] ) & " " & FORMAT ( SUMX ( Bas, [@p] ), "+#,0 $;−#,0 $;0 $", "fr-FR" ) & ", "
+                & MAXX ( Haut, dim_store[store_province] ) & " " & FORMAT ( SUMX ( Haut, [@p] ), "+#,0 $;−#,0 $;0 $", "fr-FR" ) & ". Au total, la catégorie" & Bilan,
+            Nom & Bilan
+        )
+    )
+
+
+// ======================================================================
+// Magasins
+// ======================================================================
+
+// Nom du magasin sans le préfixe commun « Walmart Supercentre ».
+Magasin court =
+SUBSTITUTE ( SELECTEDVALUE ( dim_store[store_name] ), "Walmart Supercentre ", "" )
+
+// Magasins ayant vendu pendant la période précédente, y compris ceux tombés à zéro depuis.
+// Format : #,0
+Magasins comparables =
+IF (
+    NOT ISBLANK ( [Jours de comparaison] ),
+    COUNTROWS ( FILTER ( VALUES ( dim_store[store_id] ), [CA net période précédente] > 0 ) )
+)
+
+// Magasins comparables dont le CA net progresse.
+// Format : #,0
+Magasins en croissance =
+IF (
+    [Magasins comparables] > 0,
+    COUNTROWS ( FILTER ( VALUES ( dim_store[store_id] ), [CA net période précédente] > 0 && [Écart CA] > 0 ) ) + 0
+)
+
+// Valeur de la carte principale : magasins en croissance sur magasins comparables.
+Magasins en croissance sur total =
+IF ( [Magasins comparables] > 0, [Magasins en croissance] & " sur " & [Magasins comparables], "–" )
+
+// Magasins en recul, et magasins sans vente précédente comptés à part.
+Détail magasins en recul =
+VAR Recul = COUNTROWS ( FILTER ( VALUES ( dim_store[store_id] ), [CA net période précédente] > 0 && [Écart CA] < 0 ) ) + 0
+VAR SansReference = COUNTROWS ( FILTER ( VALUES ( dim_store[store_id] ), [CA net] > 0 && NOT ( [CA net période précédente] > 0 ) ) ) + 0
+RETURN
+    IF (
+        [Magasins comparables] > 0,
+        IF ( Recul = 0, "Aucun magasin en recul", "▼ " & Recul & " en recul" ) & IF ( SansReference > 0, ", " & SansReference & " sans référence" ),
+        "Comparaison indisponible"
+    )
+
+// Somme des écarts des magasins comparables ou non dont le CA progresse.
+// Format : +#,0 $;−#,0 $;0 $
+Gains des magasins =
+IF ( NOT ISBLANK ( [Jours de comparaison] ), SUMX ( FILTER ( VALUES ( dim_store[store_id] ), [Écart CA] > 0 ), [Écart CA] ) + 0 )
+
+// Somme des écarts des magasins dont le CA recule.
+// Format : +#,0 $;−#,0 $;0 $
+Pertes des magasins =
+IF ( NOT ISBLANK ( [Jours de comparaison] ), SUMX ( FILTER ( VALUES ( dim_store[store_id] ), [Écart CA] < 0 ), [Écart CA] ) + 0 )
+
+// CA net du plus petit et du plus grand magasin de la sélection.
+Étendue CA magasins =
+VAR T = FILTER ( ADDCOLUMNS ( VALUES ( dim_store[store_id] ), "@c", [CA net] ), [@c] > 0 )
+RETURN
+    SWITCH (
+        COUNTROWS ( T ) + 0,
+        0, "",
+        1, "Un seul magasin avec ventes",
+        "De " & FORMAT ( MINX ( T, [@c] ), "#,0 $", "fr-FR" ) & " à " & FORMAT ( MAXX ( T, [@c] ), "#,0 $", "fr-FR" ) & " selon le magasin"
+    )
+
+// Part du CA net réalisée par les cinq magasins au plus fort CA.
+// Format : 0.0 %
+Part des 5 premiers magasins =
+VAR Tete = TOPN ( 5, FILTER ( ADDCOLUMNS ( VALUES ( dim_store[store_id] ), "@c", [CA net] ), [@c] > 0 ), [@c], DESC, dim_store[store_id], ASC )
+RETURN
+    DIVIDE ( SUMX ( Tete, [@c] ), [CA net] )
+
+// Montant et nombre de magasins derrière la part des cinq premiers.
+Détail 5 premiers magasins =
+VAR T = FILTER ( ADDCOLUMNS ( VALUES ( dim_store[store_id] ), "@c", [CA net] ), [@c] > 0 )
+VAR Nombre = COUNTROWS ( T )
+VAR Tete = TOPN ( 5, T, [@c], DESC, dim_store[store_id], ASC )
+RETURN
+    IF ( Nombre > 0, FORMAT ( SUMX ( Tete, [@c] ), "#,0 $", "fr-FR" ) & " réalisés par " & MIN ( 5, Nombre ) & IF ( Nombre = 1, " magasin", " magasins" ) & " sur " & Nombre, "" )
+
+// Magasin au plus fort taux de retour en valeur.
+Magasin le plus de retours =
+VAR T = FILTER ( ADDCOLUMNS ( SUMMARIZE ( dim_store, dim_store[store_id], dim_store[store_name] ), "@t", [Taux de retour en valeur] ), [@t] > 0 )
+VAR Tete = TOPN ( 1, T, [@t], DESC, dim_store[store_id], ASC )
+RETURN
+    IF (
+        ISEMPTY ( T ),
+        IF ( ISBLANK ( [CA net] ), "", "Aucun retour" ),
+        VAR Nom = SUBSTITUTE ( MAXX ( Tete, dim_store[store_name] ), "Walmart Supercentre ", "" )
+        VAR Taux = FORMAT ( MAXX ( Tete, [@t] ), "0.0 %", "fr-FR" )
+        RETURN
+            IF ( LEN ( Nom ) > 17, Taux & " à " & Nom, "Le plus haut : " & Nom & " (" & Taux & ")" )
+    )
+
+// Compare le magasin au plus fort CA et celui au plus fort panier.
+Message nuage =
+VAR T =
+    FILTER (
+        ADDCOLUMNS ( SUMMARIZE ( dim_store, dim_store[store_id], dim_store[store_name] ), "@c", [CA net], "@q", [Commandes payées], "@p", [Panier moyen] ),
+        [@c] > 0
+    )
+VAR A = TOPN ( 1, T, [@c], DESC, dim_store[store_id], ASC )
+VAR B = TOPN ( 1, T, [@p], DESC, dim_store[store_id], ASC )
+VAR IdA = MAXX ( A, dim_store[store_id] )
+VAR IdB = MAXX ( B, dim_store[store_id] )
+VAR TexteA =
+    SUBSTITUTE ( MAXX ( A, dim_store[store_name] ), "Walmart Supercentre ", "" ) & " : " & FORMAT ( MAXX ( A, [@c] ), "#,0 $", "fr-FR" )
+        & " en " & FORMAT ( MAXX ( A, [@q] ), "#,0", "fr-FR" ) & IF ( MAXX ( A, [@q] ) > 1, " commandes à ", " commande à " ) & FORMAT ( MAXX ( A, [@p] ), "#,0.00 $", "fr-FR" )
+VAR TexteB =
+    SUBSTITUTE ( MAXX ( B, dim_store[store_name] ), "Walmart Supercentre ", "" ) & " : " & FORMAT ( MAXX ( B, [@c] ), "#,0 $", "fr-FR" )
+        & " en " & FORMAT ( MAXX ( B, [@q] ), "#,0", "fr-FR" ) & IF ( MAXX ( B, [@q] ) > 1, " commandes à ", " commande à " ) & FORMAT ( MAXX ( B, [@p] ), "#,0.00 $", "fr-FR" )
+RETURN
+    SWITCH ( TRUE (), ISEMPTY ( T ), "Aucune vente pour cette sélection", IdA = IdB, TexteA, TexteA & ". " & TexteB & "." )
+
+// Fin de l'axe des barres par province : laisse la place aux étiquettes, et davantage après la descente vers les magasins, aux noms plus longs.
+// Format : #,0
+Borne CA moyen =
+MAXX ( VALUES ( dim_store[store_id] ), [CA net] ) * IF ( HASONEVALUE ( dim_store[store_province] ), 1.7, 1.3 )
+
+
+// ======================================================================
+// Fiche magasin
+// ======================================================================
+
+// Province et rang du magasin, ou consigne si aucun magasin n'est choisi ou si deux choix se contredisent.
+Fiche repère =
+VAR CA = ROUND ( [CA net], 2 )
+VAR T = CALCULATETABLE ( FILTER ( ADDCOLUMNS ( VALUES ( dim_store[store_id] ), "@c", ROUND ( [CA net], 2 ) ), [@c] > 0 ), REMOVEFILTERS ( dim_store ) )
+VAR Rang = COUNTROWS ( FILTER ( T, [@c] > CA ) ) + 1
+RETURN
+    SWITCH (
+        TRUE (),
+        ISEMPTY ( VALUES ( dim_store[store_id] ) ), "Cliquez sur « Effacer » pour continuer",
+        NOT HASONEVALUE ( dim_store[store_id] ), "Choisissez-le dans la liste à droite",
+        SELECTEDVALUE ( dim_store[store_province] ) & IF ( CA > 0, ", " & Rang & IF ( Rang = 1, "er", "e" ) & " CA sur " & COUNTROWS ( T ), ", aucune vente" )
+    )
+
+// Produit qui pèse le plus dans le CA net du magasin.
+Fiche produit phare =
+VAR T =
+    CALCULATETABLE (
+        FILTER ( ADDCOLUMNS ( SUMMARIZE ( dim_product, dim_product[product_id], dim_product[product_name] ), "@c", [CA net] ), [@c] > 0 ),
+        REMOVEFILTERS ( dim_product[product_name] )
+    )
+VAR Tete = TOPN ( 1, T, [@c], DESC, dim_product[product_id], ASC )
+RETURN
+    IF (
+        [Magasin unique] = 1 && NOT ISEMPTY ( T ),
+        SUBSTITUTE ( MAXX ( Tete, dim_product[product_name] ), " 1 un.", "" ) & " : " & FORMAT ( SUMX ( Tete, [@c] ), "#,0 $", "fr-FR" )
+            & ", soit " & FORMAT ( DIVIDE ( SUMX ( Tete, [@c] ), SUMX ( T, [@c] ) ), "0.0 %", "fr-FR" ) & " du CA du magasin",
+        ""
+    )
+
+// Catégorie dont le poids s'écarte le plus de celui du réseau.
+Fiche rayon distinctif =
+VAR T = FILTER ( ADDCOLUMNS ( VALUES ( dim_product[category_label] ), "@p", [Part du CA], "@d", [Écart de part en points] ), NOT ISBLANK ( [@d] ) )
+VAR Tete = TOPN ( 1, T, ABS ( [@d] ), DESC, dim_product[category_label], ASC )
+RETURN
+    IF (
+        [Magasin unique] = 1 && NOT ISEMPTY ( T ),
+        MAXX ( Tete, dim_product[category_label] ) & " : " & FORMAT ( MAXX ( Tete, [@p] ), "0.0 %", "fr-FR" ) & " du CA, "
+            & FORMAT ( SUMX ( Tete, [@d] ), "+0.0;−0.0;0.0", "fr-FR" ) & " points par rapport au réseau",
+        ""
+    )
+
+// Commandes payées du magasin choisi.
+// Format : #,0
+Fiche commandes =
+IF ( [Magasin unique] = 1, [Commandes payées] )
+
+// Variation du CA net du magasin choisi.
+Fiche détail CA =
+IF ( [Magasin unique] = 1, [Évolution CA], "" )
+
+// Variation des commandes payées du magasin choisi.
+Fiche détail commandes =
+IF ( [Magasin unique] = 1, [Évolution commandes], "" )
+
+// Variation du panier moyen du magasin choisi.
+Fiche détail panier =
+IF ( [Magasin unique] = 1, [Évolution panier], "" )
+
+// Montant retourné et variation du taux de retour du magasin choisi.
+Fiche détail retours =
+IF ( [Magasin unique] = 1, [Détail retours], "" )
+
+// CA net réalisé sur place par le magasin choisi, avec son évolution.
+Fiche en magasin =
+IF ( [Magasin unique] = 1, [Appui en magasin], "–" )
+
+// CA net réalisé en ligne par le magasin choisi, avec son évolution.
+Fiche en ligne =
+IF ( [Magasin unique] = 1, [Appui en ligne], "–" )
+
+// Semaine clé du magasin choisi, ou consigne quand la fiche est vide.
+Fiche message semaines =
+SWITCH (
+    TRUE (),
+    ISEMPTY ( VALUES ( dim_store[store_id] ) ), "Un autre magasin vient de la page précédente. Cliquez sur « Effacer » pour l’afficher.",
+    NOT HASONEVALUE ( dim_store[store_id] ), "Choisissez un magasin dans la liste en haut de la page pour afficher ses ventes.",
+    [Message semaine clé]
+)
+
+// Heure la plus chargée du magasin choisi et mode d'emploi du clic sur un produit.
+Fiche message heures =
+VAR T = FILTER ( ADDCOLUMNS ( VALUES ( dim_time[time_key] ), "@q", [Commandes payées] ), [@q] > 0 )
+VAR Tete = TOPN ( 1, T, [@q], DESC, dim_time[time_key], ASC )
+VAR Q = MAXX ( Tete, [@q] )
+RETURN
+    IF (
+        [Magasin unique] = 1 && NOT ISEMPTY ( T ),
+        "Pic à " & MAXX ( Tete, dim_time[time_key] ) & " h (" & Q & IF ( Q = 1, " commande", " commandes" ) & "). Cliquez sur un produit pour voir ses heures et ses semaines.",
+        ""
+    )
+
+// Fin de l'axe des parts : laisse la place au pourcentage et à l'écart avec le réseau.
+// Format : 0.0 %
+Fiche borne part =
+MAXX ( VALUES ( dim_product[category_label] ), MAX ( [Part du CA], [Part du CA réseau] ) ) * 1.3
+
+
+// ======================================================================
+// Produits
+// ======================================================================
+
+// Nom du produit sans la mention « 1 un. », qui n'apporte rien à la lecture.
+Produit court =
+SUBSTITUTE ( SELECTEDVALUE ( dim_product[product_name] ), " 1 un.", "" )
+
+// CA net cumulé des dix produits au plus fort CA.
+// Format : #,0 $
+CA des 10 premiers produits =
+VAR T = FILTER ( ADDCOLUMNS ( VALUES ( dim_product[product_id] ), "@c", [CA net] ), [@c] > 0 )
+RETURN
+    SUMX ( TOPN ( 10, T, [@c], DESC, dim_product[product_id], ASC ), [@c] )
+
+// Concentration du CA net sur dix produits.
+// Format : 0.0 %
+Part des 10 premiers produits =
+DIVIDE ( [CA des 10 premiers produits], [CA net] )
+
+// Produits distincts avec au moins une vente nette.
+// Format : #,0
+Références vendues =
+COUNTROWS ( FILTER ( VALUES ( dim_product[product_id] ), [CA net] > 0 ) )
+
+// Variation, en points, de la part des dix premiers produits.
+Évolution concentration =
+VAR N = [Jours de comparaison]
+VAR Avant = SELECTCOLUMNS ( VALUES ( dim_date[date] ), "Jour", dim_date[date] - N )
+VAR P1 = [Part des 10 premiers produits]
+VAR P0 = IF ( NOT ISBLANK ( N ), CALCULATE ( [Part des 10 premiers produits], REMOVEFILTERS ( dim_date ), TREATAS ( Avant, dim_date[date] ) ) )
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( P1 ), "",
+        ISBLANK ( P0 ), "Comparaison indisponible",
+        FORMAT ( 100 * ( P1 - P0 ), "▲ +0.0 pt;▼ −0.0 pt;0.0 pt", "fr-FR" ) & " (" & FORMAT ( P0, "0.0 %", "fr-FR" ) & " avant)"
+    )
+
+// Deuxième ligne de la carte Articles vendus.
+Évolution articles =
+VAR N = [Jours de comparaison]
+VAR Avant = SELECTCOLUMNS ( VALUES ( dim_date[date] ), "Jour", dim_date[date] - N )
+VAR Q1 = [Articles vendus]
+VAR Q0 = IF ( NOT ISBLANK ( N ), CALCULATE ( [Articles vendus], REMOVEFILTERS ( dim_date ), TREATAS ( Avant, dim_date[date] ) ) )
+VAR D = COALESCE ( Q1, 0 ) - Q0
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( Q1 ) && ISBLANK ( Q0 ), "",
+        ISBLANK ( Q0 ), "Comparaison indisponible",
+        D = 0, "Autant que la période précédente",
+        FORMAT ( D, "▲ +#,0;▼ −#,0", "fr-FR" ) & IF ( ABS ( D ) = 1, " article", " articles" ) & FORMAT ( DIVIDE ( D, Q0 ), " (+0.0 %); (−0.0 %); (0.0 %)", "fr-FR" )
+    )
+
+// Deuxième ligne de la carte Prix moyen vendu.
+Évolution prix moyen =
+VAR N = [Jours de comparaison]
+VAR Avant = SELECTCOLUMNS ( VALUES ( dim_date[date] ), "Jour", dim_date[date] - N )
+VAR P1 = [Prix moyen vendu]
+VAR P0 = IF ( NOT ISBLANK ( N ), CALCULATE ( [Prix moyen vendu], REMOVEFILTERS ( dim_date ), TREATAS ( Avant, dim_date[date] ) ) )
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( P1 ), "",
+        ISBLANK ( P0 ), "Comparaison indisponible",
+        FORMAT ( P1 - P0, "▲ +#,0.00 $;▼ −#,0.00 $;0.00 $", "fr-FR" ) & FORMAT ( DIVIDE ( P1 - P0, P0 ), " (+0.0 %); (−0.0 %); (0.0 %)", "fr-FR" )
+    )
+
+// Variation, en points, de la part des marques maison.
+Évolution marques maison =
+VAR N = [Jours de comparaison]
+VAR Avant = SELECTCOLUMNS ( VALUES ( dim_date[date] ), "Jour", dim_date[date] - N )
+VAR P1 = [Part marques maison]
+VAR P0 = IF ( NOT ISBLANK ( N ), CALCULATE ( [Part marques maison], REMOVEFILTERS ( dim_date ), TREATAS ( Avant, dim_date[date] ) ) )
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( P1 ), "",
+        ISBLANK ( P0 ), "Comparaison indisponible",
+        FORMAT ( 100 * ( P1 - P0 ), "▲ +0.0 pt;▼ −0.0 pt;0.0 pt", "fr-FR" ) & " (" & FORMAT ( P0, "0.0 %", "fr-FR" ) & " avant)"
+    )
+
+// Poids des trois premiers produits dans le CA net.
+Message premiers produits =
+VAR T = CALCULATETABLE ( FILTER ( ADDCOLUMNS ( VALUES ( dim_product[product_id] ), "@c", [CA net] ), [@c] > 0 ), REMOVEFILTERS ( dim_product[product_name] ) )
+VAR Tete = TOPN ( 3, T, [@c], DESC, dim_product[product_id], ASC )
+RETURN
+    IF (
+        COUNTROWS ( T ) > 3,
+        "Les 3 premiers totalisent " & FORMAT ( SUMX ( Tete, [@c] ), "#,0 $", "fr-FR" ) & ", soit " & FORMAT ( DIVIDE ( SUMX ( Tete, [@c] ), SUMX ( T, [@c] ) ), "0.0 %", "fr-FR" ) & " du CA net",
+        IF ( ISEMPTY ( T ), "Aucune vente pour cette sélection", "Moins de quatre produits vendus dans la sélection" )
+    )
+
+// Produit le plus vendu en nombre d'articles et poids des dix premiers dans les quantités.
+Message premières quantités =
+VAR T =
+    CALCULATETABLE (
+        FILTER ( ADDCOLUMNS ( SUMMARIZE ( dim_product, dim_product[product_id], dim_product[product_name] ), "@q", [Articles vendus], "@c", [CA net] ), [@q] > 0 ),
+        REMOVEFILTERS ( dim_product[product_name] )
+    )
+VAR Tete = TOPN ( 10, T, [@q], DESC, dim_product[product_id], ASC )
+RETURN
+    IF (
+        ISEMPTY ( T ),
+        "Aucune vente pour cette sélection",
+        IF ( COUNTROWS ( T ) <= 10, "Tous les produits vendus dans la sélection", "Ces " & COUNTROWS ( Tete ) & " produits font " & FORMAT ( DIVIDE ( SUMX ( Tete, [@q] ), SUMX ( T, [@q] ) ), "0.0 %", "fr-FR" ) & " des quantités, mais " & FORMAT ( DIVIDE ( SUMX ( Tete, [@c] ), SUMX ( T, [@c] ) ), "0.0 %", "fr-FR" ) & " du CA net" )
+    )
+
+// Lecture des couleurs et montant des produits frais, vendus sans marque.
+Message marques =
+VAR SansMarque = CALCULATE ( [CA net], REMOVEFILTERS ( dim_product[brand] ), dim_product[brand] = "Produits frais" )
+RETURN
+    IF (
+        ISBLANK ( CALCULATE ( [CA net], REMOVEFILTERS ( dim_product[brand] ) ) ),
+        "Aucune vente pour cette sélection",
+        "Marque maison en marine." & IF ( SansMarque > 0, " Produits frais sans marque exclus (" & FORMAT ( SansMarque, "#,0 $", "fr-FR" ) & ")." )
+    )
+
+// Marine pour une marque maison, bleu pour les autres.
+Couleur marque =
+IF ( CALCULATE ( COUNTROWS ( dim_product ), KEEPFILTERS ( dim_product[is_private_label] = TRUE () ) ) > 0, "#002B68", "#0054C8" )
+
+// Rang de la catégorie par CA net du mois, parmi les catégories de la sélection. Se lit au premier jour de chaque mois complet ; sans date, rend le rang du dernier mois, qui sert au tri.
+// Format : 0
+Rang mensuel catégorie =
+VAR Jour = IF ( ISINSCOPE ( dim_date[date] ), SELECTEDVALUE ( dim_date[date] ), EOMONTH ( [Dernière commande], -2 ) + 1 )
+RETURN
+    IF (
+        ISINSCOPE ( dim_product[category_label] ) && DAY ( Jour ) = 1,
+        CALCULATE (
+            IF (
+                [Mois complet à afficher] = 1 && [CA net] > 0,
+                RANKX ( ALLSELECTED ( dim_product[category_label] ), CALCULATE ( [CA net] ),, DESC, SKIP )
+            ),
+            REMOVEFILTERS ( dim_date ),
+            DATESBETWEEN ( dim_date[date], Jour, EOMONTH ( Jour, 0 ) )
+        )
+    )
+
+// Nombre de catégories présentes dans la sélection, clics sur une marque ou un produit compris.
+// Format : 0
+Catégories retenues =
+CALCULATE ( COUNTROWS ( VALUES ( dim_product[category_label] ) ), ALLSELECTED ( dim_product[category_label] ) )
+
+// Rang du mois, ou CA net du mois lorsqu'une seule catégorie est retenue.
+Cellule historique catégorie =
+VAR Rang = [Rang mensuel catégorie]
+VAR Jour = IF ( ISINSCOPE ( dim_date[date] ), SELECTEDVALUE ( dim_date[date] ), EOMONTH ( [Dernière commande], -2 ) + 1 )
+RETURN
+    IF (
+        NOT ISBLANK ( Rang ),
+        IF (
+            [Catégories retenues] = 1,
+            FORMAT ( CALCULATE ( [CA net], REMOVEFILTERS ( dim_date ), DATESBETWEEN ( dim_date[date], Jour, EOMONTH ( Jour, 0 ) ) ), "#,0 $", "fr-FR" ),
+            FORMAT ( Rang, "0" )
+        )
+    )
+
+// Fond de la grille des rangs : bleu pour le premier, bleu pâle pour le deuxième, blanc ensuite.
+Couleur rang =
+VAR Rang = [Rang mensuel catégorie]
+RETURN
+    SWITCH ( TRUE (), ISBLANK ( Rang ), BLANK (), [Catégories retenues] = 1, "#FFFFFF", Rang = 1, "#0054C8", Rang = 2, "#BFDCFB", "#FFFFFF" )
+
+// Texte blanc sur le premier rang, encre ailleurs.
+Couleur texte rang =
+VAR Rang = [Rang mensuel catégorie]
+RETURN
+    IF ( NOT ISBLANK ( Rang ), IF ( Rang = 1 && [Catégories retenues] > 1, "#FFFFFF", "#101820" ) )
+
+// Titre de la grille, adapté au nombre de catégories retenues.
+Titre historique catégories =
+IF ( COUNTROWS ( VALUES ( dim_product[category_label] ) ) = 1, "CA net mensuel de la catégorie choisie", "Rang mensuel des catégories par CA net" )
+
+// Catégorie en tête du dernier mois complet, depuis quand et combien de fois première.
+Message rang catégories =
+CALCULATE (
+    VAR Mois =
+        FILTER (
+            ADDCOLUMNS ( VALUES ( dim_date[year_month] ), "@m", [Mois complet à afficher], "@fin", CALCULATE ( MAX ( dim_date[date] ) ), "@c", [CA net] ),
+            [@m] = 1 && [@c] > 0
+        )
+    VAR Tetes =
+        ADDCOLUMNS (
+            Mois,
+            "@tete", CALCULATE ( MAXX ( TOPN ( 1, VALUES ( dim_product[category_label] ), [CA net], DESC, dim_product[category_label], ASC ), dim_product[category_label] ) )
+        )
+    VAR FinDernier = MAXX ( Tetes, [@fin] )
+    VAR EnTete = MAXX ( FILTER ( Tetes, [@fin] = FinDernier ), [@tete] )
+    VAR FinAutre = MAXX ( FILTER ( Tetes, [@tete] <> EnTete ), [@fin] )
+    VAR Depuis = MINX ( FILTER ( Tetes, [@fin] > FinAutre ), [@fin] )
+    VAR Fois = COUNTROWS ( FILTER ( Tetes, [@tete] = EnTete ) )
+    RETURN
+        SWITCH (
+            TRUE (),
+            ISEMPTY ( Tetes ), "Aucune vente mensuelle pour cette sélection",
+            COUNTROWS ( VALUES ( dim_product[category_label] ) ) = 1, "Une seule catégorie retenue : la grille affiche son CA net",
+            EnTete & " en tête depuis " & FORMAT ( Depuis, "mmmm yyyy", "fr-FR" ) & ", première " & Fois & " mois sur " & COUNTROWS ( Tetes )
+        ),
+    REMOVEFILTERS ( dim_date )
+)
+
+// CA net du dernier mois complet, sans effet du filtre Période.
+// Format : #,0 $
+CA net du dernier mois complet =
+VAR Fin = EOMONTH ( [Dernière commande], -1 )
+RETURN
+    CALCULATE ( [CA net], REMOVEFILTERS ( dim_date ), DATESBETWEEN ( dim_date[date], EOMONTH ( Fin, -1 ) + 1, Fin ) )
+
+// Dernier mois complet comparé au mois d'avant, sans effet du filtre Période.
+// Format : ▲ +0.0 %;▼ −0.0 %;0.0 %
+Évolution du dernier mois complet =
+VAR Fin = EOMONTH ( [Dernière commande], -1 )
+VAR Avant = CALCULATE ( [CA net], REMOVEFILTERS ( dim_date ), DATESBETWEEN ( dim_date[date], EOMONTH ( Fin, -2 ) + 1, EOMONTH ( Fin, -1 ) ) )
+RETURN
+    DIVIDE ( [CA net du dernier mois complet] - Avant, Avant )
+
+// Nom du dernier mois complet et du mois auquel il est comparé.
+Titre dernier mois =
+VAR Fin = EOMONTH ( [Dernière commande], -1 )
+VAR Mois = FORMAT ( Fin, "mmmm yyyy", "fr-FR" )
+RETURN
+    UPPER ( LEFT ( Mois, 1 ) ) & MID ( Mois, 2, 30 ) & " face à " & FORMAT ( EOMONTH ( Fin, -1 ), "mmmm yyyy", "fr-FR" )
+
+// CA net des marques, sans les produits frais vendus sans marque.
+// Format : #,0 $
+CA par marque =
+IF ( SELECTEDVALUE ( dim_product[brand] ) <> "Produits frais", [CA net] )
+
+// Mot « maison » à côté du montant des marques de l'enseigne.
+Mention maison =
+IF ( CALCULATE ( COUNTROWS ( dim_product ), KEEPFILTERS ( dim_product[is_private_label] = TRUE () ) ) > 0, "maison" )
+
+// Catégorie en tête et portée des mois complets, sous le titre de la grille.
+Sous-titre rangs =
+[Message rang catégories] & ". " & [Portée historique] & "."
+
+// Fin de l'axe des marques : laisse la place au montant et à la mention « maison ».
+// Format : #,0
+Borne marques =
+MAXX ( VALUES ( dim_product[brand] ), [CA par marque] ) * 1.4
+
+
+// ======================================================================
+// Clients et horaires
+// ======================================================================
+
+// Deuxième ligne de la carte Acheteurs.
+Évolution acheteurs =
+VAR N = [Jours de comparaison]
+VAR Avant = SELECTCOLUMNS ( VALUES ( dim_date[date] ), "Jour", dim_date[date] - N )
+VAR C1 = [Clients acheteurs]
+VAR C0 = IF ( NOT ISBLANK ( N ), CALCULATE ( [Clients acheteurs], REMOVEFILTERS ( dim_date ), TREATAS ( Avant, dim_date[date] ) ) )
+VAR D = COALESCE ( C1, 0 ) - C0
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( C1 ) && ISBLANK ( C0 ), "",
+        ISBLANK ( C0 ), "Comparaison indisponible",
+        D = 0, "Autant que la période précédente",
+        FORMAT ( D, "▲ +#,0;▼ −#,0", "fr-FR" ) & IF ( ABS ( D ) = 1, " acheteur", " acheteurs" ) & FORMAT ( DIVIDE ( D, C0 ), " (+0.0 %); (−0.0 %); (0.0 %)", "fr-FR" )
+    )
+
+// CA net moyen par acheteur identifié sur la période.
+// Format : #,0.00 $
+CA par acheteur =
+DIVIDE ( [CA net], [Clients acheteurs] )
+
+// Nombre moyen de commandes payées par acheteur.
+// Format : #,0.0
+Commandes par acheteur =
+DIVIDE ( [Commandes payées], [Clients acheteurs] )
+
+// Acheteurs ayant passé au moins deux commandes payées pendant la période.
+// Format : #,0
+Acheteurs récurrents =
+VAR Nombre = COUNTROWS ( FILTER ( VALUES ( fact_orders[customer_id] ), NOT ISBLANK ( fact_orders[customer_id] ) && [Commandes payées] >= 2 ) )
+RETURN
+    IF ( [Clients acheteurs] > 0, Nombre + 0 )
+
+// Effectifs derrière le taux de réachat.
+Détail récurrents =
+IF (
+    [Clients acheteurs] > 0,
+    FORMAT ( [Acheteurs récurrents], "#,0", "fr-FR" ) & " sur " & FORMAT ( [Clients acheteurs], "#,0", "fr-FR" ) & ", 2 commandes ou plus",
+    ""
+)
+
+// Variation, en points, de la part du CA net réalisée en ligne.
+Évolution part en ligne =
+VAR N = [Jours de comparaison]
+VAR Avant = SELECTCOLUMNS ( VALUES ( dim_date[date] ), "Jour", dim_date[date] - N )
+VAR P1 = [Part en ligne]
+VAR P0 = IF ( NOT ISBLANK ( N ), CALCULATE ( [Part en ligne], REMOVEFILTERS ( dim_date ), TREATAS ( Avant, dim_date[date] ) ) )
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( P1 ), "Canal en ligne non retenu",
+        ISBLANK ( P0 ), "Comparaison indisponible",
+        FORMAT ( 100 * ( P1 - P0 ), "▲ +0.0 pt;▼ −0.0 pt;0.0 pt", "fr-FR" ) & " (" & FORMAT ( P0, "0.0 %", "fr-FR" ) & " avant)"
+    )
+
+// Commandes en ligne annulées et passées.
+Détail annulations en ligne =
+VAR Passees = CALCULATE ( [Commandes passées], KEEPFILTERS ( dim_order_profile[order_channel] = "Online" ) )
+VAR Annulees = CALCULATE ( [Commandes passées], KEEPFILTERS ( dim_order_profile[order_channel] = "Online" ), KEEPFILTERS ( dim_order_profile[order_status] = "Cancelled" ) ) + 0
+RETURN
+    IF (
+        Passees > 0,
+        FORMAT ( Annulees, "#,0", "fr-FR" ) & IF ( Annulees > 1, " annulées", " annulée" ) & " sur " & FORMAT ( Passees, "#,0", "fr-FR" ) & " passées en ligne",
+        "Canal en ligne non retenu"
+    )
+
+// Ce que cumule chaque case de la matrice : durée, provinces, canaux et heure locale.
+Portée créneaux =
+VAR Jours = COUNTROWS ( VALUES ( dim_date[date] ) )
+VAR Semaines = DIVIDE ( Jours, 7 )
+VAR Provinces = COUNTROWS ( VALUES ( dim_store[store_province] ) )
+RETURN
+    "Cumul sur " & IF ( Semaines = INT ( Semaines ), Semaines & IF ( Semaines > 1, " semaines", " semaine" ), Jours & IF ( Jours > 1, " jours", " jour" ) )
+        & ", " & SWITCH ( TRUE (), NOT ISFILTERED ( dim_store[store_province] ), "réseau canadien", Provinces = 1, SELECTEDVALUE ( dim_store[store_province] ), Provinces & " provinces" )
+        & ", " & SWITCH ( SELECTEDVALUE ( dim_order_profile[channel_label] ), "En ligne", "commandes en ligne", "En magasin", "commandes en magasin", "tous canaux" )
+        & ", heure locale du magasin."
+
+// Commandes du créneau rapportées au nombre réel de jours concernés, jours sans commande compris.
+// Format : #,0.0
+Moyenne par jour du créneau =
+VAR Debut = INT ( CALCULATE ( MIN ( fact_orders[order_timestamp] ), REMOVEFILTERS () ) )
+VAR Fin = INT ( [Dernière commande] )
+VAR Jours = COUNTROWS ( FILTER ( VALUES ( dim_date[date] ), dim_date[date] >= Debut && dim_date[date] <= Fin ) )
+RETURN
+    DIVIDE ( [Commandes par créneau], Jours )
+
+// Les deux créneaux les plus chargés, leur moyenne par jour et le poids de l'heure de pointe.
+Message créneaux =
+VAR T =
+    FILTER (
+        ADDCOLUMNS (
+            CROSSJOIN ( SUMMARIZE ( dim_date, dim_date[day_of_week], dim_date[day_name] ), SUMMARIZE ( dim_time, dim_time[time_key], dim_time[hour_label] ) ),
+            "@n", [Commandes payées],
+            "@m", [Moyenne par jour du créneau]
+        ),
+        [@n] > 0
+    )
+VAR Tete = TOPN ( 2, T, [@n], DESC, dim_date[day_of_week], ASC, dim_time[time_key], DESC )
+VAR Premier = TOPN ( 1, Tete, [@n], DESC, dim_date[day_of_week], ASC, dim_time[time_key], DESC )
+VAR Second = EXCEPT ( Tete, Premier )
+VAR Pointe = DIVIDE ( CALCULATE ( [Commandes payées], KEEPFILTERS ( dim_time[day_part] = "Heure de pointe" ) ), [Commandes payées] )
+RETURN
+    IF (
+        COUNTROWS ( T ) > 1,
+        "Pics : " & MAXX ( Premier, LOWER ( dim_date[day_name] ) & " à " & dim_time[time_key] & " h" ) & " (" & SUMX ( Premier, [@n] ) & IF ( SUMX ( Premier, [@n] ) > 1, " commandes, ", " commande, " ) & FORMAT ( SUMX ( Premier, [@m] ), "0.0", "fr-FR" ) & " par "
+            & MAXX ( Premier, LOWER ( dim_date[day_name] ) ) & ") et " & MAXX ( Second, LOWER ( dim_date[day_name] ) & " à " & dim_time[time_key] & " h" ) & " (" & SUMX ( Second, [@n] ) & "). "
+            & IF ( Pointe > 0, FORMAT ( Pointe, "0 %" ) & " des commandes entre 17 h et 20 h." )
+    )
+
+// Poids des acheteurs les plus fréquents dans le CA net.
+Message fréquence =
+VAR T = ADDCOLUMNS ( FILTER ( VALUES ( fact_orders[customer_id] ), NOT ISBLANK ( fact_orders[customer_id] ) ), "@q", [Commandes payées], "@c", [CA net] )
+VAR Fideles = FILTER ( T, [@q] >= 6 )
+VAR Nombre = COUNTROWS ( Fideles )
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( [Clients acheteurs] ), "Aucune vente pour cette sélection",
+        ISBLANK ( Nombre ), "Aucun acheteur à 6 commandes ou plus",
+        FORMAT ( DIVIDE ( Nombre, [Clients acheteurs] ), "0 %" ) & " des acheteurs (6 commandes ou plus) font " & FORMAT ( DIVIDE ( SUMX ( Fideles, [@c] ), [CA net] ), "0 %" ) & " du CA net"
+    )
+
+// Part du CA net réalisée en ligne, pour les mois complets.
+// Format : 0.0 %
+Part en ligne mensuelle =
+IF ( [Mois complet à afficher] = 1, [Part en ligne] )
+
+// Dernier mois complet situé dans l'historique des mois complets.
+Message part en ligne =
+VAR Fin = EOMONTH ( [Dernière commande], -1 )
+VAR T =
+    CALCULATETABLE (
+        FILTER ( ADDCOLUMNS ( VALUES ( dim_date[year_month] ), "@p", [Part en ligne mensuelle] ), NOT ISBLANK ( [@p] ) ),
+        REMOVEFILTERS ( dim_date )
+    )
+VAR Nombre = COUNTROWS ( T )
+VAR Dernier = CALCULATE ( [Part en ligne], REMOVEFILTERS ( dim_date ), DATESBETWEEN ( dim_date[date], EOMONTH ( Fin, -1 ) + 1, Fin ) )
+VAR Precedent = CALCULATE ( [Part en ligne], REMOVEFILTERS ( dim_date ), DATESBETWEEN ( dim_date[date], EOMONTH ( Fin, -2 ) + 1, EOMONTH ( Fin, -1 ) ) )
+VAR Mois = FORMAT ( Fin, "mmmm yyyy", "fr-FR" )
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( Dernier ), "Hors périmètre : le canal en ligne n’est pas retenu",
+        FORMAT ( Dernier, "0.0 %", "fr-FR" ) & " en " & Mois
+            & SWITCH (
+                TRUE (),
+                ROUND ( Dernier, 6 ) <= ROUND ( MINX ( T, [@p] ), 6 ), ", plus bas niveau en " & Nombre & " mois",
+                ROUND ( Dernier, 6 ) >= ROUND ( MAXX ( T, [@p] ), 6 ), ", plus haut niveau en " & Nombre & " mois",
+                ", contre " & FORMAT ( Precedent, "0.0 %", "fr-FR" ) & " le mois d’avant"
+            )
+    )
+
+// Chiffres de la matrice horaire : gris pour zéro, blanc sur les bleus foncés, encre ailleurs.
+Couleur texte créneau =
+VAR V = [Commandes par créneau]
+VAR Plafond =
+    MAXX (
+        CROSSJOIN ( ALLSELECTED ( dim_date[day_of_week], dim_date[day_name] ), ALLSELECTED ( dim_time[time_key], dim_time[hour_label] ) ),
+        [Commandes par créneau]
+    )
+RETURN
+    SWITCH ( TRUE (), ISBLANK ( V ), BLANK (), V = 0, "#66798F", V > 0.73 * Plafond, "#FFFFFF", "#101820" )
+
+// Portée du cumul puis créneaux les plus chargés, au-dessus de la matrice horaire.
+Sous-titre créneaux =
+[Portée créneaux] & " " & [Message créneaux]
+
+// Part du CA net réalisée en ligne pendant un mois complet. Se lit au premier jour du mois.
+// Format : 0.0 %
+Part en ligne du mois =
+VAR Jour = SELECTEDVALUE ( dim_date[date] )
+RETURN
+    IF (
+        DAY ( Jour ) = 1,
+        CALCULATE ( [Part en ligne mensuelle], REMOVEFILTERS ( dim_date ), DATESBETWEEN ( dim_date[date], Jour, EOMONTH ( Jour, 0 ) ) )
+    )
+
+// Dernier point de la courbe, le seul à porter sa valeur.
+// Format : 0.0 %
+Part en ligne du dernier mois =
+IF ( SELECTEDVALUE ( dim_date[date] ) = EOMONTH ( [Dernière commande], -2 ) + 1, [Part en ligne du mois] )
+
+// Niveau du dernier mois complet et rappel de portée.
+Sous-titre part en ligne =
+[Message part en ligne] & ". Hors filtre Période."
+
+// Écart de panier moyen entre les achats en ligne et en magasin.
+Message canaux =
+VAR EnLigne = CALCULATE ( [Panier moyen], KEEPFILTERS ( dim_order_profile[channel_label] = "En ligne" ) )
+VAR EnMagasin = CALCULATE ( [Panier moyen], KEEPFILTERS ( dim_order_profile[channel_label] = "En magasin" ) )
+VAR D = EnLigne - EnMagasin
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( EnLigne ) && ISBLANK ( EnMagasin ), "Aucune vente pour cette sélection",
+        ISBLANK ( EnLigne ), "Achats en magasin seulement",
+        ISBLANK ( EnMagasin ), "Achats en ligne seulement",
+        "Le panier en ligne vaut " & FORMAT ( ABS ( D ), "#,0.00 $", "fr-FR" ) & IF ( D < 0, " de moins", " de plus" ) & " qu’en magasin"
+    )

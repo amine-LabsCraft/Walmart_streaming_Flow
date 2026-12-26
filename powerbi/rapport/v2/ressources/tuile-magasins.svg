@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="212" viewBox="0 0 256 212" role="img" font-family="Segoe UI, sans-serif" aria-label="Magasins : Quels magasins se distinguent ?">
+<title>Magasins : Quels magasins se distinguent ?</title>
+<rect x="0.5" y="0.5" width="255" height="211" rx="16" fill="#FFFFFF" stroke="#DFE9F5"/>
+<rect x="20" y="20" width="52" height="52" rx="14" fill="#DCEBFF"/>
+<path d="M4 11V21H20V11 M2 8L5 3H19L22 8Q22 14 17 10Q14 14 12 10Q9 14 7 10Q2 14 2 8Z M9 21V15H15V21" transform="translate(32 32) scale(1.1666666666666667)" fill="none" stroke="#0054C8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M206 46h22M220 38l8 8-8 8" fill="none" stroke="#0054C8" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="20" y="116" font-size="23" fill="#101820" font-weight="600" >Magasins</text>
+<text x="20" y="152" font-size="16.5" fill="#425D7B" font-weight="400" >Quels magasins</text>
+<text x="20" y="176" font-size="16.5" fill="#425D7B" font-weight="400" >se distinguent ?</text>
+</svg>

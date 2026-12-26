@@ -1,0 +1,5 @@
+# Fichiers construits par v2/site/construire.mjs : GitHub les écarte de ses statistiques de langages
+Walmart_Streaming_Flow_V2.html linguist-generated=true
+v2/site/donnees.json linguist-generated=true
+# Le code des illustrations accompagne le rapport, il ne fait pas partie du pipeline
+v2/ressources/sources/*.mjs linguist-documentation=true

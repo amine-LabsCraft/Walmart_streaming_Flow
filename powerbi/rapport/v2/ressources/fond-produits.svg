@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="810" viewBox="0 0 1440 810" role="img" font-family="Segoe UI, sans-serif" aria-label="Fond de page, Produits">
+<title>Fond de page, Produits</title>
+<rect width="1440" height="810" fill="#F0F5FB"/>
+<rect width="1440" height="60" fill="#002B68"/>
+<g transform="translate(26 12)" stroke="#FFC220" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M1 5H6L10 24H31L35 10M13 12V17M19 8V17M25 4V17"/><circle cx="14" cy="31" r="2" fill="#FFC220"/><circle cx="28" cy="31" r="2" fill="#FFC220"/></g><text x="75" y="37" font-size="24" fill="#FFFFFF" font-weight="700">Walmart</text><path d="M183 17v24" stroke="#5379A8"/><text x="197" y="36" font-size="17.500" fill="#DBECFF" font-weight="600">Streaming Flow</text>
+<rect x="24" y="74" width="44" height="44" rx="12" fill="#DCEBFF"/>
+<path d="M3 7L12 2L21 7V17L12 22L3 17Z M3 7L12 12L21 7 M12 12V22 M8 5L17 10" transform="translate(34 84) scale(1)" fill="none" stroke="#0054C8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24.5" y="136.5" width="1391" height="107" rx="14" fill="#FFFFFF" stroke="#DFE9F5"/>
+<rect x="24" y="136" width="400" height="108" rx="14" fill="#0054C8"/>
+<path d="M250 156V224" stroke="#FFFFFF" stroke-opacity=".34"/>
+<path d="M756 158V222" stroke="#DCE6F3"/>
+<path d="M1088 158V222" stroke="#DCE6F3"/>
+<rect x="24.5" y="260.5" width="891" height="295" rx="14" fill="#FFFFFF" stroke="#DFE9F5"/><rect x="932.5" y="260.5" width="483" height="295" rx="14" fill="#FFFFFF" stroke="#DFE9F5"/><rect x="24.5" y="572.5" width="1391" height="203" rx="14" fill="#FFFFFF" stroke="#DFE9F5"/>
+</svg>
