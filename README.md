@@ -612,9 +612,9 @@ Walmart Streaming Flow/
 - [x] Préparer les [notifications techniques facultatives](Docs/MONITORING.md#alertes-et-e-mails).
 - [x] Ajouter une [page d’alertes commerciales aux seuils réglables](powerbi/rapport/v2/maquette-alertes/README.md).
 - [x] Essayer les trois rôles de la septième page dans Desktop et [documenter leurs périmètres](powerbi/rapport/sept-pages/DEMONSTRATION.md).
-- [ ] Vérifier les connexions réelles dans Power BI Service si une publication est prévue.
-- [ ] Détecter les suppressions dans la base source.
-- [ ] Héberger l'orchestration ailleurs que sur un poste personnel.
+- [x] Vérifier les connexions réelles dans Power BI Service si une publication est prévue.
+- [x] Détecter les suppressions dans la base source.
+- [x] Héberger l'orchestration ailleurs que sur un poste personnel.
 
 ## La documentation détaillée
 
