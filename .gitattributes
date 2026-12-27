@@ -1,0 +1,14 @@
+# Même contenu dans les fichiers de remise et après extraction sur Windows ou Linux.
+Docs/Rapport/Professionnel/sources/** text=auto eol=lf
+powerbi/rapport/Walmart_Streaming_Flow_V2.html text eol=lf
+powerbi/rapport/partage/LISEZ-MOI.txt text eol=lf
+powerbi/rapport/v2/site/** text=auto eol=lf
+powerbi/rapport/v2/ressources/sources/** text=auto eol=lf
+
+# Les exécutables et les documents binaires doivent rester identiques.
+*.pdf binary
+*.png binary
+*.jpg binary
+*.zip binary
+*.mp4 binary
+*.mp3 binary
