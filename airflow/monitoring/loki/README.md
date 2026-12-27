@@ -1,8 +1,51 @@
-[Projet](../../../README.md) / [airflow](../..) / [monitoring](..) / **loki**
+[Magasin](../../../README.md) / [airflow](../../README.md) / [monitoring](../README.md) / **loki**
 
-# Journaux avec Loki
+# Retrouver la ligne d’erreur
+
+Après avoir repéré un incident dans le temps, utilisez le nom du service et quelques mots du message pour retrouver le journal transmis par Alloy.
+
+[![Allée 6 · Superviser — Message Docker → Index par service → Recherche Grafana](../../../Docs/images/dossiers/visite-loki.svg)](../../../README.md#6-superviser-la-plateforme)
+
+<!-- visite:loki -->
+
+**[▶ Film · 1 min 21 s](../../../Docs/film.html#loki)** · [Guide interactif](../../../Docs/visite.html#loki) · [Dossier suivant →](../grafana/provisioning/README.md)
+
+> **[Chapitre 4 · Les 42 $ disparus](../../../Docs/README.md#chapitre-4)** · Étape 11 sur 16
+>
+> Dans les journaux, on peut isoler le service et la fenêtre du lot de 11 h. Un message isolé ne donne pas encore le résultat final de l’exécution.
+
+### Reconstituer une tentative
+
+Dans Grafana, sélectionnez Loki, le service concerné et l’intervalle du lot. Lisez les messages avant et après l’erreur. Une nouvelle tentative peut avoir réussi quelques minutes plus tard.
+
+<details>
+<summary><b>Une mémoire limitée</b></summary>
+
+La configuration conserve les journaux sept jours sur un volume local. Au-delà, une absence de message ne permet plus de déduire le résultat. Il faut consulter une autre trace disponible.
+
+</details>
+
+[Ouvrir `loki.yml`](loki.yml) · [Repérer les étiquettes du conteneur](../alloy/README.md)
+
+### Testez votre lecture
+
+<!-- /visite -->
+
+<details>
+<summary><b>Une recherche sur un incident ancien ne donne rien. Est-ce suffisant pour écarter l’erreur ?</b></summary>
+
+Les journaux locaux sont conservés sept jours. Vérifiez la fenêtre temporelle et les étiquettes du conteneur avant de conclure.
+
+[Consulter `loki.yml`](loki.yml)
+
+</details>
+
+<details>
+<summary><b>Voir le schéma détaillé</b></summary>
 
 ![Journaux avec Loki](../../../Docs/images/dossiers/loki.png)
+
+</details>
 
 [loki.yml](loki.yml) configure le stockage des journaux.
 
@@ -21,3 +64,26 @@ Dans Grafana, ouvrez **Explore**, choisissez **Loki**, puis saisissez :
 ```
 
 Les journaux arrivent par [alloy](../alloy).
+
+---
+
+[Plan des allées](../../../Docs/README.md#visiter-les-dossiers) · Voir aussi [Quatre tableaux pour un diagnostic](../grafana/dashboards/README.md)
+
+<!-- histoire -->
+
+## La suite du ticket
+
+Les tableaux sont absents du menu. Faut-il changer l’adresse de Loki ?
+
+**[Suite · Grafana au démarrage →](../grafana/provisioning/README.md)**
+
+[← Les deux circuits d’Alloy](../alloy/README.md) · [Sommaire du chapitre](../../../Docs/README.md#chapitre-4) · [Racine](../../../README.md#le-ticket-de-42-dollars)
+
+<details>
+<summary>Revoir les treize scènes en 2 min 26</summary>
+
+[Film sous-titré](../../../Docs/ticket-42-parcours.mp4) · [Audio](../../../Docs/ticket-42-parcours.mp3) · [Transcription](../../../Docs/films/README.md)
+
+</details>
+
+<!-- /histoire -->

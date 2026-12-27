@@ -11,16 +11,23 @@ retried run is idempotent.
 The watermark is read back with a small overlap: a source transaction gets its
 cursor value before COMMIT, so it can become visible after a newer one. The
 overlap re-reads those late rows instead of skipping them for ever.
+
+Limits of this method (Docs/RUNBOOK.md, "Limites de la copie"):
+- a transaction still open while more than CHANGE_VERSION_OVERLAP versions, or
+  TIMESTAMP_OVERLAP, go by is committed too late to be re-read;
+- a row physically deleted from the source stays in bronze. Its absence from a
+  batch proves nothing: a batch only holds the rows that changed.
 """
 
 from __future__ import annotations
 
 from datetime import date, datetime, timedelta
 from decimal import Decimal
-from typing import Any, Iterable
+from typing import Any
 
 import psycopg2
-from databricks import sql
+
+from databricks_client import connect
 
 
 # table -> (primary key, cursor column, bronze column definitions)
@@ -115,32 +122,76 @@ def column_casts(definition: str) -> list[tuple[str, str]]:
     return pairs
 
 
-def batches(rows: list[tuple], size: int) -> Iterable[list[tuple]]:
-    for start in range(0, len(rows), size):
-        yield rows[start:start + size]
+def source_query(table: str, watermark: Any) -> tuple[str, tuple]:
+    """Query that reads the rows changed since the bronze watermark."""
+    key, cursor_column, definition = TABLES[table]
+    columns = ", ".join(name for name, _ in column_casts(definition))
+    query = f"SELECT {columns} FROM raw.{table}"
+    parameters: tuple = ()
+    if watermark is not None:
+        # Timestamps use >= so rows sharing the watermark are not lost; the
+        # MERGE makes the overlap harmless.
+        if cursor_column == "change_version":
+            query += " WHERE change_version > %s"
+            parameters = (watermark - CHANGE_VERSION_OVERLAP,)
+        else:
+            query += f" WHERE {cursor_column} >= %s"
+            parameters = (watermark.replace(tzinfo=None) - TIMESTAMP_OVERLAP,)
+    # The key gives rows with the same timestamp one order, on every run.
+    return f"{query} ORDER BY {cursor_column}, {key}", parameters
 
 
-def check_source_not_reset(source, target_cursor, catalog: str, schema: str) -> None:
+def merge_statement(target: str, table: str, rows: list[tuple]) -> str:
+    """Upsert one batch. Rows re-read by the overlap without any change are left
+    untouched: Delta does not rewrite them, and the counts stay meaningful.
+
+    The first load uses the same statement: a batch sent twice adds nothing.
+    """
+    key, _, definition = TABLES[table]
+    casts = column_casts(definition)
+    select_list = ", ".join(f"CAST({name} AS {cast}) AS {name}" for name, cast in casts)
+    values = ",\n".join(
+        "(" + ", ".join(sql_literal(value) for value in row) + ")" for row in rows
+    )
+    unchanged = " AND ".join(
+        f"target.{name} <=> source.{name}" for name, _ in casts if name != key
+    )
+    return (
+        f"MERGE INTO {target} AS target "
+        f"USING (SELECT {select_list} FROM VALUES {values} "
+        f"AS source({', '.join(name for name, _ in casts)})) AS source "
+        f"ON target.{key} = source.{key} "
+        f"WHEN MATCHED AND NOT ({unchanged}) THEN UPDATE SET * "
+        "WHEN NOT MATCHED THEN INSERT *"
+    )
+
+
+def merge_counts(target_cursor) -> dict[str, int]:
+    """Rows the last MERGE really inserted and updated, when it reports them."""
+    names = [column[0] for column in target_cursor.description or ()]
+    if "num_inserted_rows" not in names:
+        return {}
+    row = target_cursor.fetchone()
+    return {
+        "inserted": int(row[names.index("num_inserted_rows")]),
+        "updated": int(row[names.index("num_updated_rows")]),
+    }
+
+
+def check_source_not_reset(source, watermarks: dict[str, Any]) -> None:
     """Raise SourceResetError if a change_version table restarted below bronze.
 
     A re-created source restarts its sequence below the bronze watermark: new
     orders would be skipped and reused order_ids would overwrite old ones.
     """
-    for table, (_, cursor_column, _) in TABLES.items():
-        if cursor_column != "change_version":
-            continue
-        target_cursor.execute(
-            f"SELECT MAX(change_version) FROM {catalog}.{schema}.{table}"
-        )
-        watermark = target_cursor.fetchone()[0]
-        if watermark is None:
+    for table, watermark in watermarks.items():
+        if TABLES[table][1] != "change_version" or watermark is None:
             continue
         with source.cursor() as source_cursor:
             source_cursor.execute(
                 f"SELECT COALESCE(MAX(change_version), 0) FROM raw.{table}"
             )
             source_max = source_cursor.fetchone()[0]
-        source.rollback()
         if source_max < watermark:
             raise SourceResetError(
                 f"raw.{table} max change_version {source_max} is below bronze "
@@ -150,6 +201,40 @@ def check_source_not_reset(source, target_cursor, catalog: str, schema: str) -> 
             )
 
 
+def open_source_cursors(source, watermarks: dict[str, Any]) -> dict[str, Any]:
+    """Freeze the changed rows of every table, then end the source transaction.
+
+    REPEATABLE READ shows the six tables at the same instant: a line cannot
+    arrive without its order while the generator keeps writing. WITH HOLD keeps
+    the results in PostgreSQL after COMMIT: rows are then fetched batch by batch,
+    with no transaction left open on the source during the remote writes.
+    """
+    source.set_session(isolation_level="REPEATABLE READ", readonly=True)
+    check_source_not_reset(source, watermarks)
+    cursors = {}
+    for table, watermark in watermarks.items():
+        cursors[table] = source.cursor(name=f"changed_{table}", withhold=True)
+        cursors[table].execute(*source_query(table, watermark))
+    source.commit()
+    return cursors
+
+
+def copy_batches(source_cursor, target_cursor, target: str, table: str) -> dict[str, int]:
+    """Write one table without ever holding more than a batch or two in memory.
+
+    Batches follow the cursor order: after a failure, everything still missing
+    is above the new watermark, so the next run resumes where this one stopped.
+    """
+    counts = {"read": 0}
+    while rows := source_cursor.fetchmany(BATCH_SIZE):
+        target_cursor.execute(merge_statement(target, table, rows))
+        counts["read"] += len(rows)
+        for name, value in merge_counts(target_cursor).items():
+            counts[name] = counts.get(name, 0) + value
+    source_cursor.close()
+    return counts
+
+
 def sync_source_to_bronze(
     source_url: str,
     server_hostname: str,
@@ -157,97 +242,44 @@ def sync_source_to_bronze(
     access_token: str,
     catalog: str = "walmart",
     schema: str = "bronze_local",
-) -> dict[str, int]:
-    """Copy new or changed source rows into ``catalog.schema``."""
-    synced: dict[str, int] = {}
+) -> dict[str, dict[str, int]]:
+    """Copy new or changed source rows into ``catalog.schema``.
+
+    Returns, for each table, the rows read (overlap included) and the rows
+    really inserted or updated.
+    """
+    targets = {table: f"{catalog}.{schema}.{table}" for table in TABLES}
+    synced: dict[str, dict[str, int]] = {}
+    # The source comes first: when it is down, the SQL Warehouse stays asleep.
     source = psycopg2.connect(
         source_url,
         connect_timeout=15,
+        application_name="walmart-ingestion",
         options="-c statement_timeout=120000",
     )
-    source.set_session(readonly=True)
-
     try:
-        with sql.connect(
-            server_hostname=server_hostname.removeprefix("https://"),
-            http_path=http_path,
-            access_token=access_token,
-            # Fail fast on a stalled connection; Airflow retries the task.
-            _socket_timeout=120,
-            _retry_stop_after_attempts_count=5,
-            _retry_stop_after_attempts_duration=300,
-        ) as databricks:
+        with connect(server_hostname, http_path, access_token) as databricks:
             target_cursor = databricks.cursor()
-            target_cursor.execute(
-                f"CREATE SCHEMA IF NOT EXISTS {catalog}.{schema}"
-            )
+            target_cursor.execute(f"CREATE SCHEMA IF NOT EXISTS {catalog}.{schema}")
 
+            watermarks = {}
             for table, (_, cursor_column, definition) in TABLES.items():
                 target_cursor.execute(
-                    f"CREATE TABLE IF NOT EXISTS {catalog}.{schema}.{table} "
-                    f"({definition})"
+                    f"CREATE TABLE IF NOT EXISTS {targets[table]} ({definition})"
                 )
-            # Checked for every table before the first write, so a reset
-            # source leaves bronze untouched.
-            check_source_not_reset(source, target_cursor, catalog, schema)
+                target_cursor.execute(f"SELECT MAX({cursor_column}) FROM {targets[table]}")
+                watermarks[table] = target_cursor.fetchone()[0]
 
-            for table, (key, cursor_column, definition) in TABLES.items():
-                target = f"{catalog}.{schema}.{table}"
-                target_cursor.execute(
-                    f"SELECT MAX({cursor_column}) FROM {target}"
+            # Every table is checked before the first write, so a reset source
+            # leaves bronze untouched.
+            for table, source_cursor in open_source_cursors(source, watermarks).items():
+                synced[table] = copy_batches(
+                    source_cursor, target_cursor, targets[table], table
                 )
-                watermark = target_cursor.fetchone()[0]
-
-                casts = column_casts(definition)
-                columns = [name for name, _ in casts]
-                query = f"SELECT {', '.join(columns)} FROM raw.{table}"
-                parameters: tuple = ()
-                if watermark is not None:
-                    # Timestamps use >= so rows sharing the watermark are not
-                    # lost; the MERGE makes the overlap harmless.
-                    if cursor_column == "change_version":
-                        operator = ">"
-                        start = watermark - CHANGE_VERSION_OVERLAP
-                    else:
-                        operator = ">="
-                        start = watermark.replace(tzinfo=None) - TIMESTAMP_OVERLAP
-                    query += f" WHERE {cursor_column} {operator} %s"
-                    parameters = (start,)
-                query += f" ORDER BY {cursor_column}"
-
-                with source.cursor() as source_cursor:
-                    source_cursor.execute(query, parameters)
-                    rows = source_cursor.fetchall()
-                source.rollback()
-
-                select_list = ", ".join(
-                    f"CAST({name} AS {cast_type}) AS {name}"
-                    for name, cast_type in casts
-                )
-                for batch in batches(rows, BATCH_SIZE):
-                    values = ",\n".join(
-                        "(" + ", ".join(sql_literal(value) for value in row) + ")"
-                        for row in batch
-                    )
-                    staged = (
-                        f"SELECT {select_list} FROM VALUES {values} "
-                        f"AS source({', '.join(columns)})"
-                    )
-                    if watermark is None:
-                        statement = f"INSERT INTO {target} {staged}"
-                    else:
-                        statement = (
-                            f"MERGE INTO {target} AS target "
-                            f"USING ({staged}) AS source "
-                            f"ON target.{key} = source.{key} "
-                            "WHEN MATCHED THEN UPDATE SET * "
-                            "WHEN NOT MATCHED THEN INSERT *"
-                        )
-                    target_cursor.execute(statement)
-
-                synced[table] = len(rows)
-                print(f"{target}: {len(rows)} row(s) synchronised")
+                counts = ", ".join(f"{value} {name}" for name, value in synced[table].items())
+                print(f"{targets[table]}: {counts}")
     finally:
+        # Closing the connection also drops the cursors left open by an error.
         source.close()
 
     return synced

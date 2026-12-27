@@ -1,29 +1,103 @@
+# Containers need a few minutes after "docker compose up": nothing is reported
+# during the first five minutes of Prometheus.
 groups:
   - name: walmart-platform
     rules:
-      - alert: WalmartEndpointUnavailable
-        expr: probe_success{job="blackbox-http"} == 0
+      - alert: AirflowMetadataDatabaseUnavailable
+        expr: |
+          max(last_over_time(pg_up{job="airflow-postgres"}[1h])) == 0
+          and on () time() - process_start_time_seconds{job="prometheus"} > 300
         for: 2m
         labels:
           severity: critical
+          component: airflow
         annotations:
-          summary: "Endpoint {{ $labels.service }} unavailable"
-          description: "The endpoint has failed its HTTP probe for more than two minutes."
+          summary: "La base interne d'Airflow ne répond plus"
+          description: "Le conteneur postgres, où Airflow garde son historique et ses tâches, est injoignable."
+          threshold: "2 minutes sans réponse"
+          impact: "Aucun run ne peut démarrer ni avancer. Les données déjà publiées ne changent pas."
+          action: "Relancez la plateforme avec la commande habituelle du terminal 1. Ne supprimez aucun volume."
+          diagnostic: "docker compose -f airflow/docker-compose.yaml logs --tail 100 postgres"
+          resolution: "La base interne répond de nouveau. Airflow reprend ses tâches."
+          runbook: "1. Démarrer la plateforme (terminal 1)"
+
+      - alert: WalmartEndpointUnavailable
+        # One minute more than the database above, which stops both services.
+        expr: |
+          last_over_time(probe_success{job="blackbox-http", service=~"airflow-.+"}[1h]) == 0
+          and on () time() - process_start_time_seconds{job="prometheus"} > 300
+        for: 3m
+        labels:
+          severity: critical
+          component: airflow
+        annotations:
+          summary: "{{ if eq $labels.service \"airflow-scheduler\" }}Le scheduler d'Airflow ne répond plus{{ else }}Airflow signale une panne{{ end }}"
+          description: "{{ if eq $labels.service \"airflow-scheduler\" }}Le service qui déclenche les runs est injoignable.{{ else }}L'interface d'Airflow est injoignable, ou elle annonce qu'un de ses services est arrêté.{{ end }}"
+          threshold: "3 minutes sans réponse correcte"
+          impact: "Le run horaire peut ne pas démarrer ou rester bloqué. Les données déjà publiées ne changent pas."
+          action: "Relancez la plateforme avec la commande habituelle du terminal 1."
+          diagnostic: "docker compose -f airflow/docker-compose.yaml ps, puis logs --tail 100 {{ if eq $labels.service \"airflow-scheduler\" }}airflow-scheduler{{ else }}airflow-apiserver airflow-dag-processor{{ end }}"
+          resolution: "Airflow répond de nouveau."
+          runbook: "1. Démarrer la plateforme (terminal 1)"
 
       - alert: WalmartExporterUnavailable
-        expr: up{job="walmart-exporter"} == 0
+        expr: |
+          up{job="walmart-exporter"} == 0
+          and on () time() - process_start_time_seconds{job="prometheus"} > 300
         for: 2m
         labels:
           severity: critical
+          component: supervision
         annotations:
-          summary: "Walmart exporter unavailable"
-          description: "Prometheus cannot collect the read-only project metrics."
+          summary: "Les contrôles de la source, du DAG et de Gold sont interrompus"
+          description: "L'exporter du projet ne répond plus à Prometheus."
+          threshold: "2 minutes sans réponse"
+          impact: "Aucun effet sur les données. Une panne de la source, du DAG ou de Gold ne serait plus signalée."
+          action: "Relancez la plateforme avec la commande habituelle du terminal 1."
+          diagnostic: "docker logs --tail 100 airflow-walmart-exporter-1"
+          resolution: "Les contrôles ont repris."
+          runbook: "Dépannage"
 
-      - alert: AirflowMetadataDatabaseUnavailable
-        expr: pg_up{job="airflow-postgres"} == 0
-        for: 2m
+      - alert: WalmartMonitoringIncomplete
+        expr: |
+          (
+            probe_success{job="blackbox-http", service=~"grafana|loki"} == 0
+            or up{job=~"airflow-postgres|blackbox-exporter|alertmanager"} == 0
+          )
+          and on () time() - process_start_time_seconds{job="prometheus"} > 300
+        for: 5m
         labels:
-          severity: critical
+          severity: warning
+          component: supervision
         annotations:
-          summary: "Airflow metadata PostgreSQL unavailable"
-          description: "The Airflow PostgreSQL exporter cannot reach its database."
+          summary: "Un outil de supervision ne répond plus : {{ if $labels.service }}{{ $labels.service }}{{ else }}{{ $labels.job }}{{ end }}"
+          description: "Une partie des mesures, des journaux ou des écrans n'est plus disponible."
+          threshold: "5 minutes sans réponse"
+          impact: "Aucun effet sur les données ni sur le pipeline."
+          action: "Relancez la plateforme avec la commande habituelle du terminal 1."
+          diagnostic: "Ouvrez http://127.0.0.1:9090/targets pour voir la cible en défaut."
+          resolution: "L'outil répond de nouveau."
+          runbook: "Dépannage"
+
+  # Never sent: Alertmanager sends "severity: none" to no one.
+  - name: walmart-notifications
+    rules:
+      - alert: WalmartNotificationsPaused
+        # While it is active, Alertmanager holds back every other alert. The end
+        # of the pause is the value, so the pause outlives a stopped exporter.
+        expr: max(last_over_time(walmart_notifications_paused_until_timestamp_seconds[12h])) > time()
+        labels:
+          severity: none
+          component: supervision
+        annotations:
+          summary: "Notifications en pause"
+          description: 'Pause demandée avec .\scripts\session-alertes.ps1 Pause. Elle finit seule, ou avec Reprendre.'
+
+      - alert: WalmartEmailDeliveryFailed
+        expr: sum(increase(alertmanager_notifications_failed_total{integration="email"}[15m])) > 0
+        labels:
+          severity: none
+          component: supervision
+        annotations:
+          summary: "Le serveur SMTP refuse ou ne reçoit pas les e-mails"
+          description: "Alertmanager réessaie tant que l'incident dure. La cause est dans son journal."

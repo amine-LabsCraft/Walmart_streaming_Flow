@@ -48,6 +48,56 @@ services:
       retries: 10
       start_period: 20s
 
+  # Writes the Alertmanager configuration, then stops. Alertmanager does not
+  # read environment variables, and .env.alertes.local is private: this file is
+  # optional, and nothing is sent until it says so (see Docs/MONITORING.md).
+  alertmanager-config:
+    image: python:3.12-slim
+    profiles: [observability]
+    command:
+      - python
+      - /etc/alertmanager/walmart/render_config.py
+      - --output
+      - /etc/alertmanager/generated/alertmanager.yml
+    environment:
+      PYTHONDONTWRITEBYTECODE: "1"
+    env_file:
+      - path: ./monitoring/.env.alertes.local
+        required: false
+    network_mode: none
+    volumes:
+      - ./monitoring/alertmanager:/etc/alertmanager/walmart:ro
+      - alertmanager-config:/etc/alertmanager/generated
+    restart: "no"
+
+  alertmanager:
+    image: prom/alertmanager:v0.35.1
+    profiles: [observability]
+    command:
+      - --config.file=/etc/alertmanager/generated/alertmanager.yml
+      - --storage.path=/alertmanager
+      - --web.external-url=http://127.0.0.1:9093
+      - --cluster.listen-address=
+    environment:
+      TZ: Africa/Casablanca
+    ports:
+      - "127.0.0.1:9093:9093"
+    volumes:
+      - ./monitoring/alertmanager:/etc/alertmanager/walmart:ro
+      - alertmanager-config:/etc/alertmanager/generated:ro
+      # Remembers what was already sent: a restart does not send it again.
+      - alertmanager-data:/alertmanager
+    depends_on:
+      alertmanager-config:
+        condition: service_completed_successfully
+    restart: unless-stopped
+    healthcheck:
+      test: [CMD, wget, --spider, -q, http://localhost:9093/-/ready]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
   grafana:
     image: grafana/grafana:13.1.0
     profiles: [observability]
@@ -148,7 +198,8 @@ services:
     build:
       context: ./monitoring/exporters/walmart-exporter
       dockerfile: Dockerfile
-    image: walmart-observability-exporter:1.0.0
+    # A new version is built by the usual start command; the same one is not.
+    image: walmart-observability-exporter:1.1.0
     profiles: [observability]
     env_file:
       - ${ENV_FILE_PATH:-.env}
@@ -160,6 +211,9 @@ services:
       WALMART_GOLD_CACHE_SECONDS: ${WALMART_GOLD_CACHE_SECONDS:-900}
       WALMART_DATABRICKS_METRICS_ENABLED: ${WALMART_DATABRICKS_METRICS_ENABLED:-false}
       WALMART_GOLD_TABLE: ${WALMART_GOLD_TABLE:-walmart.gold.fact_orders}
+      WALMART_SESSION_FILE: /app/runtime/session.json
+    volumes:
+      - ./monitoring/runtime:/app/runtime:ro
     depends_on:
       postgres:
         condition: service_healthy
@@ -179,6 +233,8 @@ services:
 
 volumes:
   prometheus-data:
+  alertmanager-config:
+  alertmanager-data:
   grafana-data:
   alloy-data:
   loki-data:

@@ -1,28 +1,92 @@
+# Order Pulse has its own terminal, which may stay closed. It is only expected
+# after scripts/session-alertes.ps1 said so: its discovery file outlives it and
+# proves nothing. A generation the user started is watched in every case.
+#
+# "for" is longer here than for the source database (2m), so that Alertmanager
+# can hide these effects behind their cause (see ../../alertmanager).
 groups:
   - name: walmart-generator
     rules:
       - alert: WalmartGeneratorUnavailable
-        expr: up{job="walmart-generator"} == 0
+        # Needs no metric of Order Pulse: a closed application has none left.
+        # The first three minutes are left for starting it.
+        expr: |
+          (
+            max(last_over_time(walmart_session_order_pulse_expected_until_timestamp_seconds[1h])) > time()
+            and
+            max(last_over_time(walmart_session_order_pulse_expected_since_timestamp_seconds[1h])) < time() - 180
+          )
+          unless on () max(up{job="walmart-generator"}) == 1
         for: 2m
         labels:
           severity: warning
+          component: order-pulse
         annotations:
-          summary: "Order generator metrics unavailable"
-          description: "The generator was discovered but Prometheus cannot scrape it."
+          summary: "Order Pulse ne répond plus"
+          description: "Order Pulse est déclaré attendu pour cette session, mais aucune application ne répond."
+          threshold: "2 minutes sans réponse"
+          impact: "Aucune nouvelle commande n'entre dans la base source. Les données déjà copiées ne changent pas."
+          action: 'Relancez Order Pulse dans le terminal 2. S''il doit rester fermé, lancez .\scripts\session-alertes.ps1 Liberer.'
+          diagnostic: "Lisez le dernier message du terminal 2 et le port qu'il affiche, entre 5050 et 5099."
+          resolution: "Order Pulse répond de nouveau, ou n'est plus attendu."
+          runbook: "2. Lancer le générateur (terminal 2)"
+
+      - alert: WalmartGeneratorFailed
+        expr: max(walmart_generator_mode{mode="error"}) == 1
+        for: 3m
+        labels:
+          severity: warning
+          component: order-pulse
+        annotations:
+          summary: "La génération s'est arrêtée sur une erreur"
+          description: "Order Pulse répond, mais la génération de commandes s'est arrêtée toute seule."
+          threshold: "3 minutes en erreur"
+          impact: "Aucune nouvelle commande n'est créée. La commande en cours a été annulée en entier : la base source reste cohérente."
+          action: "Corrigez la cause affichée dans Order Pulse, puis cliquez sur Démarrer."
+          diagnostic: "Le message d'erreur est affiché dans la page d'Order Pulse. Vérifiez d'abord que walmart-source-db est en marche."
+          resolution: "La génération a repris, ou Order Pulse a été fermé."
+          runbook: "2. Lancer le générateur (terminal 2)"
 
       - alert: WalmartGeneratorStalled
-        expr: walmart_generator_mode{mode="running"} == 1 and time() - walmart_generator_last_order_timestamp_seconds > 2 * walmart_generator_interval_seconds + 30
-        for: 1m
+        # "and" must compare the target only: "mode" exists on one side.
+        # The value is the age of the last order. Order Pulse must have been
+        # visible for the last five minutes, not just back from a sleeping PC.
+        expr: |
+          max(
+            time() - walmart_generator_last_order_timestamp_seconds
+              > 2 * walmart_generator_interval_seconds + 30
+            and on (job, instance) walmart_generator_mode{mode="running"} == 1
+            and on (job, instance) count_over_time(up{job="walmart-generator"}[5m]) >= 16
+          )
+        for: 3m
         labels:
           severity: warning
+          component: order-pulse
         annotations:
-          summary: "Running generator has stopped producing orders"
-          description: "The generator is running but has missed at least two scheduled orders."
+          summary: "La génération est active, mais ne crée plus de commandes"
+          description: "Order Pulse se dit en marche, mais au moins deux commandes prévues ne sont pas arrivées."
+          value: "Dernière commande il y a {{ $value | humanizeDuration }}"
+          threshold: "Deux intervalles manqués et 30 secondes, pendant 3 minutes"
+          impact: "Les ventes de la période manquent dans la base source. Elles ne seront pas rattrapées."
+          action: "Dans Order Pulse, cliquez sur Arrêter puis sur Démarrer."
+          diagnostic: "Cherchez une transaction bloquée dans la base source, puis lisez le dernier message du terminal 2."
+          resolution: "Les commandes arrivent de nouveau, ou la génération a été arrêtée."
+          runbook: "2. Lancer le générateur (terminal 2)"
 
       - alert: WalmartGeneratorErrors
-        expr: increase(walmart_generator_errors_total[5m]) > 0
+        # An error on an order stops the generation: see WalmartGeneratorFailed.
+        expr: sum(increase(walmart_generator_errors_total{event_type!="order"}[10m])) > 0
+        for: 3m
         labels:
           severity: warning
+          component: order-pulse
         annotations:
-          summary: "Generator error detected"
-          description: "At least one order or customer signup error occurred during the last five minutes."
+          summary: "Une inscription de client a échoué"
+          description: "Order Pulse n'a pas pu enregistrer au moins un nouveau client."
+          value: '{{ $value | printf "%.0f" }} erreur(s) en 10 minutes'
+          threshold: "Au moins une erreur"
+          impact: "Le client n'a pas été créé. Aucune commande n'est touchée."
+          action: "Recommencez l'inscription dans Order Pulse."
+          diagnostic: "Vérifiez que walmart-source-db est en marche, puis lisez le dernier message du terminal 2."
+          resolution: "Aucune nouvelle erreur depuis 10 minutes."
+          runbook: "2. Lancer le générateur (terminal 2)"

@@ -75,7 +75,9 @@ models:
               arguments:
                 value: 0
       - name: net_sales_amount
-        description: Montant de la ligne si la commande est payée, sinon 0.
+        description: >-
+          Montant de la ligne si la commande est payée et si la commande et la
+          ligne sont actives, sinon 0.
         data_tests: [not_null]
       - name: returned_amount
         description: Montant de la ligne si la commande a été retournée, sinon 0.

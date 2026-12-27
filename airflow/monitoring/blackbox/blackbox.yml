@@ -6,3 +6,7 @@ modules:
       method: GET
       preferred_ip_protocol: ip4
       follow_redirects: true
+      # Airflow answers 200 even when its scheduler or DAG processor is stopped:
+      # the failure is only written in the body.
+      fail_if_body_matches_regexp:
+        - '"status": ?"unhealthy"'

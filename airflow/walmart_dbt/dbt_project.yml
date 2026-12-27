@@ -27,13 +27,16 @@ models:
     silver_b:
       +materialized: table
       +schema: silver_b
+    # The DAG builds gold_candidate instead when WALMART_GOLD_MODE asks for a
+    # tested publication (see dags/gold_publication.py).
     gold:
       +materialized: table
-      +schema: gold
+      +schema: "{{ env_var('WALMART_GOLD_SCHEMA', 'gold') }}"
       ephemeral:
         +materialized: ephemeral
 
-# SCD2 history lives outside the star schema, in its own schema.
+# SCD2 history lives outside the star schema, in its own schema. It is the
+# same for gold and gold_candidate.
 snapshots:
   walmart_dbt:
     +database: walmart

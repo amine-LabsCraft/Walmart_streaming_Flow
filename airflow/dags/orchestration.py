@@ -3,9 +3,18 @@ import os
 from datetime import datetime, timedelta
 
 from airflow.sdk.exceptions import AirflowFailException
-from airflow.sdk import dag, task
+from airflow.sdk import dag, get_current_context, task
 from airflow.providers.standard.operators.bash import BashOperator
 
+from databricks_client import connect_from_environment
+from gold_publication import (
+    CANDIDATE_SCHEMA,
+    PUBLICATION_TARGETS,
+    GoldPublisher,
+    PublicationError,
+    gold_mode,
+    parse_versions,
+)
 from walmart_ingestion import SourceResetError, sync_source_to_bronze
 
 
@@ -19,6 +28,20 @@ DEFAULT_ARGS = {
     "retry_delay": timedelta(minutes=2),
     "retry_exponential_backoff": True,
     "execution_timeout": timedelta(minutes=20),
+}
+
+# Where dbt builds the star schema (WALMART_GOLD_MODE, see Docs/RUNBOOK.md):
+# - direct (default): in gold, which readers see before the tests have run;
+# - rehearsal, publish: in gold_candidate. An eleventh task, publish_gold, then
+#   copies the tested version to gold_rehearsal (nobody reads it) or to gold.
+GOLD_MODE = gold_mode()
+GOLD_TARGET = PUBLICATION_TARGETS[GOLD_MODE]
+PUBLICATION_COMMAND = "python /opt/airflow/dags/gold_publication.py"
+
+DBT_TASK = {
+    "cwd": "/opt/airflow/walmart_dbt",
+    "env": {"WALMART_GOLD_SCHEMA": CANDIDATE_SCHEMA if GOLD_TARGET else "gold"},
+    "append_env": True,
 }
 
 
@@ -88,14 +111,18 @@ def orchestrate():
 
     silver_technical = BashOperator(
         task_id="silver_technical",
-        cwd="/opt/airflow/walmart_dbt",
+        **DBT_TASK,
         bash_command="dbt run --select silver_t",
     )
 
+    # By default dbt also runs every test that reads a selected model, even when
+    # the test needs Gold as well. Gold is not rebuilt yet at this point: the
+    # Silver-to-Gold reconciliations would compare new orders with the fact table
+    # of the previous run. "buildable" leaves them to gold_facts_tests.
     silver_technical_tests = BashOperator(
         task_id="silver_technical_tests",
-        cwd="/opt/airflow/walmart_dbt",
-        bash_command="dbt test --select silver_t",
+        **DBT_TASK,
+        bash_command="dbt test --select silver_t --indirect-selection buildable",
     )
 
     # ============================================================
@@ -104,28 +131,35 @@ def orchestrate():
 
     silver_business = BashOperator(
         task_id="silver_business",
-        cwd="/opt/airflow/walmart_dbt",
+        **DBT_TASK,
         bash_command="dbt run --select silver_b",
     )
 
     silver_business_tests = BashOperator(
         task_id="silver_business_tests",
-        cwd="/opt/airflow/walmart_dbt",
-        bash_command="dbt test --select silver_b",
+        **DBT_TASK,
+        bash_command="dbt test --select silver_b --indirect-selection buildable",
     )
 
     # ============================================================
     # GOLD - DIMENSIONS
     # 1. dbt snapshot records the SCD2 history (walmart.snapshots),
     #    compiling the ephemeral models inline.
+    #    The history is shared by every mode: it only depends on the
+    #    Silver data tested above, and a retry adds nothing to it.
     # 2. The star-schema dimensions read the current version of
     #    each snapshot, plus the date, time and order-profile dims.
+    # With a candidate, a copy interrupted during an earlier run is
+    # repaired first, so readers do not wait for the next success.
     # ============================================================
 
     gold_dimensions = BashOperator(
         task_id="gold_dimensions",
-        cwd="/opt/airflow/walmart_dbt",
-        bash_command="dbt snapshot && dbt run --select path:models/gold/dim",
+        **DBT_TASK,
+        bash_command=(
+            (f"{PUBLICATION_COMMAND} repair && " if GOLD_TARGET else "")
+            + "dbt snapshot && dbt run --select path:models/gold/dim"
+        ),
     )
 
     # ============================================================
@@ -134,15 +168,44 @@ def orchestrate():
 
     gold_facts = BashOperator(
         task_id="gold_facts",
-        cwd="/opt/airflow/walmart_dbt",
+        **DBT_TASK,
         bash_command="dbt run --select path:models/gold/fact",
     )
 
+    # The versions are printed only when every blocking test has passed. They
+    # are the last line of the output, which Airflow hands to publish_gold.
     gold_facts_tests = BashOperator(
         task_id="gold_facts_tests",
-        cwd="/opt/airflow/walmart_dbt",
-        bash_command="dbt test --select path:models/gold",
+        **DBT_TASK,
+        bash_command=(
+            "dbt test --select path:models/gold"
+            + (f" && {PUBLICATION_COMMAND} versions" if GOLD_TARGET else "")
+        ),
     )
+
+    # ============================================================
+    # GOLD - PUBLICATION
+    # ============================================================
+
+    @task
+    def publish_gold(tested_versions: str):
+        """
+        Copy the tested candidate to the schema the readers use.
+        """
+        try:
+            versions = parse_versions(tested_versions)
+        except PublicationError as error:
+            # A retry would find the same missing proof: publish nothing.
+            raise AirflowFailException(str(error)) from error
+
+        dag_run = get_current_context()["dag_run"]
+        with connect_from_environment() as connection:
+            publisher = GoldPublisher(
+                connection.cursor(), GOLD_TARGET, os.environ.get("DBT_CATALOG", "walmart")
+            )
+            message = publisher.publish(dag_run.run_id, dag_run.run_after, versions)
+        print(message)
+        return message
 
     # ============================================================
     # DAG DEPENDENCIES
@@ -160,6 +223,9 @@ def orchestrate():
         >> gold_facts
         >> gold_facts_tests
     )
+
+    if GOLD_TARGET:
+        publish_gold(gold_facts_tests.output)
 
 
 # Instantiate DAG

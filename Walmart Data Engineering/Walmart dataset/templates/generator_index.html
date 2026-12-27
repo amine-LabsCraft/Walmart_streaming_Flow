@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Console opérationnelle des événements source Walmart.">
-  <meta name="theme-color" content="#071a36">
+  <meta name="theme-color" content="#002b63">
   <title>Order Pulse · Pilotage source</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='generator_styles.css') }}">
 </head>
@@ -42,11 +42,11 @@
       <div class="source-card">
         <span class="source-card-icon" aria-hidden="true">PG</span>
         <div>
+          <span class="source-card-label">Base configurée</span>
           <strong>PostgreSQL local</strong>
-          <small>localhost:5433 · schéma raw</small>
+          <small>localhost:5433</small>
+          <small>schéma raw</small>
         </div>
-        <span class="source-check" aria-hidden="true">✓</span>
-        <span class="visually-hidden">Connexion configurée</span>
       </div>
     </aside>
 
@@ -58,6 +58,7 @@
         </div>
         <div class="connection-state" id="connection-state" role="status" aria-live="polite">
           <span class="status-dot" aria-hidden="true"></span>
+          <span class="state-caption">État</span>
           <span id="connection-label">Prêt</span>
         </div>
       </header>
@@ -85,7 +86,7 @@
             <span><strong>Power BI</strong><small>tableaux de bord</small></span>
           </li>
         </ol>
-        <span class="pipeline-schedule">Traitement toutes les heures</span>
+        <span class="pipeline-schedule">Traitement prévu toutes les heures</span>
       </section>
 
       <section class="metrics" aria-label="Résumé de la session">
@@ -112,10 +113,7 @@
           <section class="control-panel" id="orders-panel" data-panel="orders"
                    role="tabpanel" aria-labelledby="orders-tab orders-title" tabindex="0">
             <div class="panel-heading">
-              <div>
-                <span class="panel-kicker">Événement 1</span>
-                <h2 id="orders-title">Générer des commandes</h2>
-              </div>
+              <h2 id="orders-title">Générer des commandes</h2>
               <span class="panel-table" title="Tables écrites">orders + order_items</span>
             </div>
 
@@ -169,10 +167,7 @@
           <section class="control-panel" id="signup-panel" data-panel="signup"
                    role="tabpanel" aria-labelledby="signup-tab signup-title" tabindex="0" hidden>
             <div class="panel-heading">
-              <div>
-                <span class="panel-kicker yellow">Événement 2</span>
-                <h2 id="signup-title">Inscrire un client</h2>
-              </div>
+              <h2 id="signup-title">Inscrire un client</h2>
               <span class="panel-table" title="Table écrite">customers</span>
             </div>
 
@@ -198,6 +193,11 @@
               </dl>
             </div>
 
+            <button class="signup-button" id="signup-button" type="button">
+              <span aria-hidden="true">+</span> Inscrire un client
+            </button>
+            <p class="feedback" id="signup-feedback" role="status" aria-live="polite"></p>
+
             <div class="last-signup" id="last-signup-preview" hidden>
               <div class="last-signup-avatar" id="signup-preview-initials" aria-hidden="true">—</div>
               <div>
@@ -210,11 +210,6 @@
                 <small id="signup-preview-phone">—</small>
               </div>
             </div>
-
-            <button class="signup-button" id="signup-button" type="button">
-              <span aria-hidden="true">+</span> Inscrire un client
-            </button>
-            <p class="feedback" id="signup-feedback" role="status" aria-live="polite"></p>
           </section>
         </div>
 

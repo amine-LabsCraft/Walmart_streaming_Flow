@@ -1,0 +1,160 @@
+{{/* E-mails of the project: subject, HTML and plain text. The sentences come from
+     the annotations of ../../prometheus/rules; only the layout is here. */}}
+
+{{ define "walmart.component" -}}
+{{ $c := .GroupLabels.component -}}
+{{ if eq $c "source" }}Base source PostgreSQL
+{{- else if eq $c "airflow" }}Airflow
+{{- else if eq $c "gold" }}Gold
+{{- else if eq $c "order-pulse" }}Order Pulse
+{{- else if eq $c "supervision" }}Supervision
+{{- else }}{{ $c }}{{ end -}}
+{{ end }}
+
+{{/* Highest severity of the open alerts, or of the solved ones when none is open. */}}
+{{ define "walmart.severity" -}}
+{{ $alerts := .Alerts.Firing }}{{ if not $alerts }}{{ $alerts = .Alerts.Resolved }}{{ end -}}
+{{ $severity := "Avertissement" }}{{ range $alerts }}{{ if eq .Labels.severity "critical" }}{{ $severity = "Critique" }}{{ end }}{{ end -}}
+{{ $severity -}}
+{{ end }}
+
+{{ define "walmart.state" }}{{ if eq .Status "firing" }}incident en cours{{ else }}retour à la normale{{ end }}{{ end }}
+
+{{ define "walmart.subject" -}}
+[Walmart Streaming Flow] {{ template "walmart.severity" . }} : {{ template "walmart.component" . }}, {{ template "walmart.state" . }}
+{{- end }}
+
+{{/* Time zone of the container (TZ), always written next to the time. */}}
+{{ define "walmart.time" }}{{ .Local.Format "02/01/2006 à 15:04" }} (UTC{{ .Local.Format "-07:00" }}){{ end }}
+
+{{/* "1h 42m 3s", as Prometheus writes it, becomes "1 h 42 min 3 s". */}}
+{{ define "walmart.units" -}}
+{{ reReplaceAll "(\\d+)(\\.\\d+)?s\\b" "$1 s" (reReplaceAll "(\\d+)m\\b" "$1 min" (reReplaceAll "(\\d+)h\\b" "$1 h" (reReplaceAll "(\\d+)d\\b" "$1 j" .))) -}}
+{{ end }}
+
+{{ define "walmart.duration" }}{{ template "walmart.units" humanizeDuration (.EndsAt.Sub .StartsAt).Seconds }}{{ end }}
+
+{{/* ---------------------------------------------------------------- Text -- */}}
+
+{{ define "walmart.text" -}}
+Walmart Streaming Flow
+{{ template "walmart.severity" . }} : {{ template "walmart.component" . }}, {{ template "walmart.state" . }}
+{{ range .Alerts.Firing }}
+----------------------------------------
+{{ .Annotations.summary }}
+
+{{ .Annotations.description }}
+
+Début : {{ template "walmart.time" .StartsAt }}
+Gravité : {{ if eq .Labels.severity "critical" }}Critique{{ else }}Avertissement{{ end }}
+{{- with .Annotations.value }}
+Valeur mesurée : {{ template "walmart.units" trimSpace . }}
+{{- end }}
+Seuil : {{ .Annotations.threshold }}
+
+Effet sur les données : {{ .Annotations.impact }}
+
+À faire : {{ .Annotations.action }}
+
+Diagnostic : {{ .Annotations.diagnostic }}
+
+Procédure : Docs/RUNBOOK.md, « {{ .Annotations.runbook }} »
+{{ end }}
+{{- range .Alerts.Resolved }}
+----------------------------------------
+Résolu : {{ .Annotations.summary }}
+
+{{ .Annotations.resolution }}
+
+Début : {{ template "walmart.time" .StartsAt }}
+Fin : {{ template "walmart.time" .EndsAt }}
+Durée de l'incident : {{ template "walmart.duration" . }}
+Gravité : {{ if eq .Labels.severity "critical" }}Critique{{ else }}Avertissement{{ end }}
+{{ end }}
+----------------------------------------
+Écrans, accessibles uniquement sur le PC du projet :
+- Airflow : http://127.0.0.1:8080
+- Grafana : http://127.0.0.1:3000
+- Alertes : http://127.0.0.1:9093
+
+Message automatique. Avant une maintenance, mettez les notifications en pause :
+.\scripts\session-alertes.ps1 Pause
+{{ end }}
+
+{{/* ---------------------------------------------------------------- HTML -- */}}
+
+{{ define "walmart.row" }}<tr><td style="padding:6px 12px 6px 0;color:#395592;font-size:14px;line-height:20px;vertical-align:top;width:34%">{{ .name }}</td><td style="padding:6px 0;color:#0b1f63;font-size:14px;line-height:20px;vertical-align:top;font-weight:bold">{{ template "walmart.units" .value }}</td></tr>{{ end }}
+
+{{ define "walmart.block" }}<p style="margin:16px 0 0;font-size:15px;line-height:23px;color:#22304f"><strong style="color:#1447d4">{{ .name }}</strong><br>{{ .value }}</p>{{ end }}
+
+{{ define "walmart.html" -}}
+{{ $open := eq .Status "firing" -}}
+{{ $severity := "Avertissement" }}{{ range .Alerts.Firing }}{{ if eq .Labels.severity "critical" }}{{ $severity = "Critique" }}{{ end }}{{ end -}}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>{{ template "walmart.subject" . }}</title>
+</head>
+<body style="margin:0;padding:0;background-color:#edf4ff">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#edf4ff">
+<tr><td align="center" style="padding:24px 12px">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background-color:#ffffff;font-family:'Segoe UI',Arial,sans-serif">
+
+<tr><td style="background-color:#0b1f63;border-bottom:5px solid #ffc220;padding:18px 28px;color:#ffffff;font-size:16px;line-height:22px;font-weight:bold">Walmart Streaming Flow</td></tr>
+
+<tr><td style="padding:26px 28px 4px">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+{{ if not $open }}<td style="background-color:#147a3f;color:#ffffff;padding:4px 12px;font-size:14px;line-height:20px;font-weight:bold">Résolu</td>
+{{ else if eq $severity "Critique" }}<td style="background-color:#b42318;color:#ffffff;padding:4px 12px;font-size:14px;line-height:20px;font-weight:bold">Critique</td>
+{{ else }}<td style="background-color:#ffc220;color:#0b1f63;padding:4px 12px;font-size:14px;line-height:20px;font-weight:bold">Avertissement</td>
+{{ end }}</tr></table>
+<h1 style="margin:14px 0 0;font-size:24px;line-height:31px;color:#0b1f63">{{ template "walmart.component" . }} : {{ template "walmart.state" . }}</h1>
+</td></tr>
+
+{{ range .Alerts.Firing }}
+<tr><td style="padding:18px 28px 6px">
+<h2 style="margin:0;font-size:18px;line-height:25px;color:#0b1f63">{{ .Annotations.summary }}</h2>
+<p style="margin:8px 0 12px;font-size:15px;line-height:23px;color:#22304f">{{ .Annotations.description }}</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid #b6d4ff;border-bottom:1px solid #b6d4ff">
+<tr><td style="padding:6px 12px 6px 0;color:#395592;font-size:14px;line-height:20px;vertical-align:top;width:34%">Début</td><td style="padding:6px 0;color:#0b1f63;font-size:14px;line-height:20px;vertical-align:top;font-weight:bold">{{ template "walmart.time" .StartsAt }}</td></tr>
+{{ if eq .Labels.severity "critical" }}{{ template "walmart.row" dict "name" "Gravité" "value" "Critique" }}{{ else }}{{ template "walmart.row" dict "name" "Gravité" "value" "Avertissement" }}{{ end }}
+{{ with .Annotations.value }}{{ template "walmart.row" dict "name" "Valeur mesurée" "value" . }}{{ end }}
+{{ template "walmart.row" dict "name" "Seuil" "value" .Annotations.threshold }}
+</table>
+{{ template "walmart.block" dict "name" "Effet sur les données" "value" .Annotations.impact }}
+{{ template "walmart.block" dict "name" "À faire" "value" .Annotations.action }}
+{{ template "walmart.block" dict "name" "Diagnostic" "value" .Annotations.diagnostic }}
+<p style="margin:16px 0 0;font-size:14px;line-height:21px;color:#395592">Procédure : Docs/RUNBOOK.md, « {{ .Annotations.runbook }} »</p>
+</td></tr>
+{{ end }}
+
+{{ range .Alerts.Resolved }}
+<tr><td style="padding:18px 28px 6px">
+<h2 style="margin:0;font-size:18px;line-height:25px;color:#0b1f63">{{ if $open }}Résolu : {{ end }}{{ .Annotations.summary }}</h2>
+<p style="margin:8px 0 12px;font-size:15px;line-height:23px;color:#22304f">{{ .Annotations.resolution }}</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid #b6d4ff;border-bottom:1px solid #b6d4ff">
+<tr><td style="padding:6px 12px 6px 0;color:#395592;font-size:14px;line-height:20px;vertical-align:top;width:34%">Durée de l'incident</td><td style="padding:6px 0;color:#0b1f63;font-size:14px;line-height:20px;vertical-align:top;font-weight:bold">{{ template "walmart.duration" . }}</td></tr>
+<tr><td style="padding:6px 12px 6px 0;color:#395592;font-size:14px;line-height:20px;vertical-align:top;width:34%">Début</td><td style="padding:6px 0;color:#0b1f63;font-size:14px;line-height:20px;vertical-align:top;font-weight:bold">{{ template "walmart.time" .StartsAt }}</td></tr>
+<tr><td style="padding:6px 12px 6px 0;color:#395592;font-size:14px;line-height:20px;vertical-align:top;width:34%">Fin</td><td style="padding:6px 0;color:#0b1f63;font-size:14px;line-height:20px;vertical-align:top;font-weight:bold">{{ template "walmart.time" .EndsAt }}</td></tr>
+{{ if eq .Labels.severity "critical" }}{{ template "walmart.row" dict "name" "Gravité" "value" "Critique" }}{{ else }}{{ template "walmart.row" dict "name" "Gravité" "value" "Avertissement" }}{{ end }}
+</table>
+</td></tr>
+{{ end }}
+
+<tr><td style="padding:22px 28px 26px">
+<p style="margin:0;padding-top:16px;border-top:1px solid #b6d4ff;font-size:13px;line-height:20px;color:#395592">Ces écrans s'ouvrent uniquement sur le PC du projet :
+<a href="http://127.0.0.1:8080" style="color:#1447d4">Airflow</a>,
+<a href="http://127.0.0.1:3000" style="color:#1447d4">Grafana</a>,
+<a href="http://127.0.0.1:9093" style="color:#1447d4">alertes en cours</a>.</p>
+<p style="margin:8px 0 0;font-size:13px;line-height:20px;color:#395592">Message automatique. Avant une maintenance, mettez les notifications en pause avec <span style="font-family:Consolas,monospace">.\scripts\session-alertes.ps1 Pause</span>.</p>
+</td></tr>
+
+</table>
+</td></tr>
+</table>
+</body>
+</html>
+{{ end }}

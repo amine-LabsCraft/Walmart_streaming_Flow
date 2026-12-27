@@ -1,15 +1,21 @@
-"""Read-only Prometheus exporter for Walmart pipeline freshness and quality."""
+"""Read-only Prometheus exporter for Walmart pipeline freshness and quality.
+
+A value that could not be measured is left out instead of being published as 0.
+A zero would read as "no anomaly" and close an alert that is still true.
+"""
 
 from __future__ import annotations
 
+import json
 import logging
 import os
 import threading
 import time
 from contextlib import closing
 from dataclasses import dataclass
-from datetime import datetime, timezone
-from typing import Any, Callable
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from typing import Any, Callable, Iterator
 
 import psycopg2
 import requests
@@ -20,6 +26,51 @@ LOGGER = logging.getLogger("walmart-exporter")
 logging.basicConfig(
     level=os.getenv("LOG_LEVEL", "INFO"),
     format="%(asctime)s %(levelname)s %(name)s %(message)s",
+)
+
+
+DAG_ID = "orchestrate"
+# Longest possible run: dagrun_timeout in dags/orchestration.py, plus the time
+# the scheduler needs to notice it. A failed run that lasted longer was cut by
+# a stopped platform or a sleeping PC: the stop is not an incident.
+LONGEST_RUN = timedelta(minutes=57)
+# Task name published when a run fails without any failed task.
+RUN_TIMEOUT = "dagrun_timeout"
+
+# (metric, key of the collected value, help text)
+SOURCE_METRICS = (
+    ("walmart_source_up", "up", "Source PostgreSQL connection status."),
+    ("walmart_source_orders", "orders", "Rows in raw.orders."),
+    ("walmart_source_order_items", "order_items", "Rows in raw.order_items."),
+    ("walmart_source_customers", "customers", "Rows in raw.customers."),
+    ("walmart_source_max_order_id", "max_order_id", "Highest source order identifier."),
+    ("walmart_source_last_order_timestamp_seconds", "last_order", "Newest source order timestamp."),
+    ("walmart_source_last_change_timestamp_seconds", "last_source_change", "Newest source insert or update timestamp."),
+    ("walmart_source_future_orders", "future_orders", "Source orders whose business timestamp is in the future."),
+    ("walmart_source_orders_without_items", "orders_without_items", "Orders without matching order items."),
+    ("walmart_source_collection_duration_seconds", "duration", "Source collection duration."),
+)
+AIRFLOW_METRICS = (
+    ("walmart_airflow_metadata_up", "up", "Airflow metadata connection status."),
+    ("walmart_airflow_last_success_timestamp_seconds", "last_success", "Last successful orchestrate DAG run (0: none yet)."),
+    ("walmart_airflow_last_failure_timestamp_seconds", "last_failure", "Last failed orchestrate DAG run (0: none yet)."),
+    ("walmart_airflow_running_dag_runs", "running", "Currently running orchestrate DAG runs."),
+    ("walmart_airflow_dag_paused", "paused", "Whether the orchestrate DAG is paused in Airflow."),
+)
+GOLD_METRICS = (
+    ("walmart_gold_monitoring_enabled", "enabled", "Whether Databricks SQL monitoring is enabled."),
+    ("walmart_gold_up", "up", "Databricks Gold query status."),
+    ("walmart_gold_fact_rows", "rows", "Rows in the monitored Gold fact."),
+    ("walmart_gold_last_order_timestamp_seconds", "last_order", "Newest business event in Gold."),
+    ("walmart_gold_last_processed_timestamp_seconds", "last_processed", "Newest Gold processing timestamp."),
+    ("walmart_gold_null_order_item_rows", "null_order_items", "Gold rows with null order_item_id."),
+    ("walmart_gold_collection_duration_seconds", "duration", "Databricks collection duration."),
+)
+# Written by scripts/session-alertes.ps1; the keys are those of the file.
+SESSION_METRICS = (
+    ("walmart_session_order_pulse_expected_since_timestamp_seconds", "order_pulse_expected_since", "When Order Pulse was declared expected (0: it is not)."),
+    ("walmart_session_order_pulse_expected_until_timestamp_seconds", "order_pulse_expected_until", "Until when Order Pulse is expected (0: it is not)."),
+    ("walmart_notifications_paused_until_timestamp_seconds", "notifications_paused_until", "Until when notifications are paused (0: they are not)."),
 )
 
 
@@ -171,21 +222,75 @@ class CachedCollector:
                         SELECT
                             MAX(end_date) FILTER (WHERE state = 'success'),
                             MAX(end_date) FILTER (WHERE state = 'failed'),
-                            COUNT(*) FILTER (WHERE state = 'running')
+                            COUNT(*) FILTER (WHERE state = 'running'),
+                            (SELECT is_paused FROM dag WHERE dag_id = %(dag)s)
                         FROM dag_run
-                        WHERE dag_id = 'orchestrate'
-                        """
+                        WHERE dag_id = %(dag)s
+                        """,
+                        {"dag": DAG_ID},
                     )
-                    last_success, last_failure, running = cursor.fetchone()
-            return {
+                    last_success, last_failure, running, paused = cursor.fetchone()
+                    failed_tasks = self._failed_tasks(cursor)
+            values = {
                 "up": 1.0,
                 "last_success": as_epoch(last_success),
                 "last_failure": as_epoch(last_failure),
                 "running": float(running or 0),
+                "failed_tasks": failed_tasks,
             }
+            if paused is not None:
+                values["paused"] = float(paused)
+            return values
         except Exception:
             LOGGER.exception("Airflow metadata metrics collection failed")
             return {"up": 0.0}
+
+    @staticmethod
+    def _failed_tasks(cursor: Any) -> dict[str, float]:
+        """1 for each task that made the latest run fail, 0 for the others.
+
+        Airflow keeps a run "running" while a task is being retried, so a failed
+        run is final. Empty when nothing can be said: no run yet, a run that is
+        being played again by hand, a run cut by a stop of the platform, or a
+        failure of an earlier session while the first run of this one goes on.
+        """
+        cursor.execute(
+            """
+            SELECT run_id, state, end_date - start_date, end_date < pg_postmaster_start_time()
+            FROM dag_run
+            WHERE dag_id = %s AND (state IN ('success', 'failed') OR clear_number > 0)
+            ORDER BY run_after DESC, id DESC
+            LIMIT 1
+            """,
+            (DAG_ID,),
+        )
+        run_id, state, duration, before_this_session = cursor.fetchone() or (None,) * 4
+        if state not in ("success", "failed"):
+            return {}
+        run_failed = state == "failed"
+        if run_failed and (before_this_session or (duration and duration > LONGEST_RUN)):
+            return {}
+        cursor.execute(
+            "SELECT task_id, state = 'failed' FROM task_instance WHERE dag_id = %s AND run_id = %s",
+            (DAG_ID, run_id),
+        )
+        tasks = {task: float(run_failed and bool(failed)) for task, failed in cursor.fetchall()}
+        tasks[RUN_TIMEOUT] = float(run_failed and not any(tasks.values()))
+        return tasks
+
+    @staticmethod
+    def _session_values() -> dict[str, float]:
+        """What the user declared for this session; by default nothing is expected."""
+        path = Path(os.getenv("WALMART_SESSION_FILE", "/app/runtime/session.json"))
+        nothing = {key: 0.0 for _, key, _ in SESSION_METRICS}
+        if not path.exists():
+            return nothing
+        try:
+            saved = json.loads(path.read_text(encoding="utf-8-sig"))
+            return {key: float(saved.get(key) or 0) for key in nothing}
+        except (OSError, ValueError, TypeError, AttributeError):
+            LOGGER.warning("%s cannot be read: nothing is expected, nothing is paused", path)
+            return nothing
 
     def _gold_values(self) -> dict[str, float]:
         if not enabled("WALMART_DATABRICKS_METRICS_ENABLED"):
@@ -298,39 +403,27 @@ class CachedCollector:
             }
 
     @staticmethod
-    def gauge(name: str, help_text: str, value: float) -> GaugeMetricFamily:
-        metric = GaugeMetricFamily(name, help_text)
-        metric.add_metric([], value)
-        return metric
+    def gauges(values: dict[str, Any], metrics: tuple) -> Iterator[GaugeMetricFamily]:
+        for name, key, help_text in metrics:
+            if key in values:
+                yield GaugeMetricFamily(name, help_text, value=values[key])
 
-    def collect(self):
-        source = self._cached("source", self._source_values)
-        yield self.gauge("walmart_source_up", "Source PostgreSQL connection status.", source.get("up", 0.0))
-        yield self.gauge("walmart_source_orders", "Rows in raw.orders.", source.get("orders", 0.0))
-        yield self.gauge("walmart_source_order_items", "Rows in raw.order_items.", source.get("order_items", 0.0))
-        yield self.gauge("walmart_source_customers", "Rows in raw.customers.", source.get("customers", 0.0))
-        yield self.gauge("walmart_source_max_order_id", "Highest source order identifier.", source.get("max_order_id", 0.0))
-        yield self.gauge("walmart_source_last_order_timestamp_seconds", "Newest source order timestamp.", source.get("last_order", 0.0))
-        yield self.gauge("walmart_source_last_change_timestamp_seconds", "Newest source insert or update timestamp.", source.get("last_source_change", 0.0))
-        yield self.gauge("walmart_source_future_orders", "Source orders whose business timestamp is in the future.", source.get("future_orders", 0.0))
-        yield self.gauge("walmart_source_orders_without_items", "Orders without matching order items.", source.get("orders_without_items", 0.0))
-        yield self.gauge("walmart_source_collection_duration_seconds", "Source collection duration.", source.get("duration", 0.0))
+    def collect(self) -> Iterator[GaugeMetricFamily]:
+        yield from self.gauges(self._cached("source", self._source_values), SOURCE_METRICS)
 
         airflow = self._cached("airflow", self._airflow_values)
-        yield self.gauge("walmart_airflow_metadata_up", "Airflow metadata connection status.", airflow.get("up", 0.0))
-        yield self.gauge("walmart_airflow_last_success_timestamp_seconds", "Last successful orchestrate DAG run.", airflow.get("last_success", 0.0))
-        yield self.gauge("walmart_airflow_last_failure_timestamp_seconds", "Last failed orchestrate DAG run.", airflow.get("last_failure", 0.0))
-        yield self.gauge("walmart_airflow_running_dag_runs", "Currently running orchestrate DAG runs.", airflow.get("running", 0.0))
+        yield from self.gauges(airflow, AIRFLOW_METRICS)
+        failed_tasks = GaugeMetricFamily(
+            "walmart_airflow_last_run_failed",
+            "Tasks that made the latest orchestrate run fail, all retries included.",
+            labels=("task_id",),
+        )
+        for task, failed in sorted(airflow.get("failed_tasks", {}).items()):
+            failed_tasks.add_metric([task], failed)
+        yield failed_tasks
 
-        gold = self._cached("gold", self._gold_values, self._gold_cache_seconds)
-        yield self.gauge("walmart_gold_monitoring_enabled", "Whether Databricks SQL monitoring is enabled.", gold.get("enabled", 0.0))
-        if gold.get("enabled", 0.0):
-            yield self.gauge("walmart_gold_up", "Databricks Gold query status.", gold.get("up", 0.0))
-            yield self.gauge("walmart_gold_fact_rows", "Rows in the monitored Gold fact.", gold.get("rows", 0.0))
-            yield self.gauge("walmart_gold_last_order_timestamp_seconds", "Newest business event in Gold.", gold.get("last_order", 0.0))
-            yield self.gauge("walmart_gold_last_processed_timestamp_seconds", "Newest Gold processing timestamp.", gold.get("last_processed", 0.0))
-            yield self.gauge("walmart_gold_null_order_item_rows", "Gold rows with null order_item_id.", gold.get("null_order_items", 0.0))
-            yield self.gauge("walmart_gold_collection_duration_seconds", "Databricks collection duration.", gold.get("duration", 0.0))
+        yield from self.gauges(self._cached("gold", self._gold_values, self._gold_cache_seconds), GOLD_METRICS)
+        yield from self.gauges(self._session_values(), SESSION_METRICS)
 
 
 def main() -> None:

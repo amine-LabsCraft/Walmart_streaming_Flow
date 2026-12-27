@@ -55,6 +55,10 @@ GENERATOR_ERRORS = Counter(
     "Total number of generator errors by event type.",
     ("event_type",),
 )
+# Both series start at 0. Without this, the first error creates its series and
+# Prometheus sees no increase: the first incident would go unnoticed.
+for _event_type in ("order", "customer_signup"):
+    GENERATOR_ERRORS.labels(event_type=_event_type)
 GENERATOR_MODE = Gauge(
     "walmart_generator_mode",
     "Current generator mode represented as one-hot gauges.",

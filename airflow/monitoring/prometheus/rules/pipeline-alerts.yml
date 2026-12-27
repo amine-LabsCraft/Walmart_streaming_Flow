@@ -1,47 +1,159 @@
+# last_over_time(...[1h]) keeps the last measured value for an hour when the
+# exporter or its target stops answering: "not measured" is not "back to normal".
 groups:
   - name: walmart-pipeline
     rules:
       - alert: WalmartSourceUnavailable
-        expr: walmart_source_up == 0
+        expr: |
+          max(last_over_time(walmart_source_up[1h])) == 0
+          and on () time() - process_start_time_seconds{job="prometheus"} > 300
         for: 2m
         labels:
           severity: critical
+          component: source
         annotations:
-          summary: "Source PostgreSQL unavailable"
-          description: "The read-only source check has failed for more than two minutes."
-
-      - alert: WalmartHourlyPipelineLate
-        expr: time() - walmart_airflow_last_success_timestamp_seconds > 5400
-        for: 10m
-        labels:
-          severity: warning
-        annotations:
-          summary: "Hourly pipeline has not succeeded recently"
-          description: "No successful orchestrate DAG run has been observed for more than 90 minutes."
+          summary: "La base source ne répond plus"
+          description: "Le contrôle en lecture seule de PostgreSQL échoue."
+          threshold: "2 minutes sans réponse"
+          impact: "Order Pulse ne peut plus enregistrer de commandes et le prochain run ne pourra rien copier. Gold garde sa dernière version."
+          action: "Relancez la plateforme avec la commande habituelle du terminal 1. Ne supprimez aucun volume."
+          diagnostic: "docker compose -f airflow/docker-compose.yaml logs --tail 100 walmart-source-db"
+          resolution: "La base source répond de nouveau. Le prochain run reprend la copie là où elle s'était arrêtée."
+          runbook: "1. Démarrer la plateforme (terminal 1)"
 
       - alert: WalmartOrdersWithoutItems
-        expr: walmart_source_orders_without_items > 0
+        expr: max(last_over_time(walmart_source_orders_without_items[1h])) > 0
         for: 5m
         labels:
           severity: critical
+          component: source
         annotations:
-          summary: "Source orders without order items detected"
-          description: "At least one raw order has no matching raw.order_items row."
+          summary: "Des commandes n'ont aucune ligne"
+          description: "La base source contient des commandes sans article."
+          value: '{{ $value | printf "%.0f" }} commande(s)'
+          threshold: "Au moins une commande, pendant 5 minutes"
+          impact: "Leur montant n'est rattaché à aucun produit : les totaux par commande et par produit ne concordent plus."
+          action: "Arrêtez la génération, puis retrouvez l'origine des commandes avant le prochain run."
+          diagnostic: "Comptez les commandes de raw.orders sans correspondance dans raw.order_items, puis regardez leur heure de création."
+          resolution: "Toutes les commandes ont de nouveau au moins une ligne."
+          runbook: "4. Contrôler les résultats"
 
-      - alert: WalmartSourceToGoldLag
-        expr: (walmart_gold_monitoring_enabled == 1) and (walmart_source_last_change_timestamp_seconds - walmart_gold_last_processed_timestamp_seconds > 5400)
+      # Airflow keeps a run "running" while it retries a task: a failed run is
+      # final. The exporter leaves out the runs cut by a stop of the platform.
+      # These three alerts carry no task_id label, so that the same incident
+      # stays the same alert; the name of the task is read in the annotation.
+      - alert: WalmartPipelineFailed
+        expr: max(last_over_time(walmart_airflow_last_run_failed{task_id!~"gold_facts_tests|publish_gold"}[1h])) == 1
+        labels:
+          severity: critical
+          component: airflow
+        annotations:
+          summary: "Le DAG a échoué après toutes ses tentatives"
+          description: "Le dernier run du DAG orchestrate est en échec définitif."
+          value: |-
+            Tâche en échec : {{ range query "last_over_time(walmart_airflow_last_run_failed{task_id!~'gold_facts_tests|publish_gold'}[1h]) == 1" }}{{ .Labels.task_id }} {{ end }}
+          threshold: "Une tâche en échec après 2 nouvelles tentatives, ou un run de plus de 55 minutes"
+          impact: "Les dernières ventes ne sont pas dans Gold ni dans Power BI. Les données déjà publiées restent lisibles."
+          action: "Corrigez la cause, puis relancez le run dans Airflow. Sinon, le run suivant reprendra la copie."
+          diagnostic: "Dans Airflow, ouvrez le dernier run de orchestrate, puis le journal de la tâche en rouge."
+          resolution: "Un run complet a réussi depuis."
+          runbook: "Dépannage"
+
+      - alert: WalmartGoldRejected
+        expr: max(last_over_time(walmart_airflow_last_run_failed{task_id="gold_facts_tests"}[1h])) == 1
+        labels:
+          severity: critical
+          component: gold
+        annotations:
+          summary: "Les tests refusent la dernière version de Gold"
+          description: "La tâche gold_facts_tests a échoué après toutes ses tentatives : la version construite n'est pas validée."
+          threshold: "Un test bloquant en échec après 2 nouvelles tentatives"
+          impact: "En mode direct (par défaut), les tables Gold sont déjà remplacées : leurs chiffres ne sont pas sûrs. En mode publish, Power BI garde la version précédente."
+          action: "N'actualisez pas Power BI. Corrigez la cause, puis relancez tout le run."
+          diagnostic: "Le journal de gold_facts_tests nomme le test et les numéros de commande ou de ligne à comparer."
+          resolution: "Un run complet a réussi : Gold est de nouveau validé."
+          runbook: "Dépannage"
+
+      - alert: WalmartGoldPublicationFailed
+        expr: max(last_over_time(walmart_airflow_last_run_failed{task_id="publish_gold"}[1h])) == 1
+        labels:
+          severity: critical
+          component: gold
+        annotations:
+          summary: "La publication de Gold a échoué"
+          description: "La version testée n'a pas pu être copiée en entier vers les tables lues par Power BI."
+          threshold: "La tâche publish_gold en échec après 2 nouvelles tentatives"
+          impact: "La version précédente est remise en place. Si cette remise en place a échoué aussi, les tables peuvent mélanger deux versions."
+          action: "N'actualisez pas Power BI. Lisez l'état du journal avec status, puis lancez repair si sa dernière ligne est replacing."
+          diagnostic: "Le journal de publish_gold indique la table qui a échoué."
+          resolution: "Une version testée a été publiée en entier."
+          runbook: "Publier Gold après validation (facultatif)"
+
+      - alert: WalmartHourlyPipelineLate
+        # "Late" needs a scheduler that could work: it must have answered for 75
+        # of the last 90 minutes (300 probes, one every 15 s). A night off, a
+        # sleeping PC, the first run of the day or a paused DAG are not delays.
+        expr: |
+          (
+            time() - max(last_over_time(walmart_airflow_last_success_timestamp_seconds[1h])) > 5400
+            and on ()
+            sum_over_time(probe_success{job="blackbox-http", service="airflow-scheduler"}[90m]) >= 300
+          )
+          unless on () max(last_over_time(walmart_airflow_dag_paused[1h])) == 1
         for: 10m
         labels:
           severity: warning
+          component: airflow
         annotations:
-          summary: "Source-to-Gold lag exceeds 90 minutes"
-          description: "Gold processing is behind the newest source insert or update by more than the hourly SLA."
+          summary: "Le run horaire est en retard"
+          description: "Airflow fonctionne, mais aucun run complet n'a réussi récemment."
+          value: "{{ if gt $value 1e9 }}Aucun succès enregistré{{ else }}Dernier succès il y a {{ $value | humanizeDuration }}{{ end }}"
+          threshold: "90 minutes, pendant 10 minutes"
+          impact: "Gold et Power BI n'ont pas les dernières ventes."
+          action: "Regardez si un run est bloqué ou en attente dans Airflow."
+          diagnostic: "docker compose -f airflow/docker-compose.yaml logs --tail 100 airflow-scheduler airflow-worker"
+          resolution: "Un run complet a réussi."
+          runbook: "3. Exécuter le pipeline"
+
+      - alert: WalmartSourceToGoldLag
+        # A change already present in the source 90 minutes ago must be in Gold.
+        # Comparing with the newest change would report the first sale after a
+        # night off as a delay. The value is the age of the change.
+        expr: |
+          time() - (
+            max(walmart_source_last_change_timestamp_seconds offset 90m)
+            > max(last_over_time(walmart_gold_last_processed_timestamp_seconds[1h]))
+          )
+          and on () walmart_gold_monitoring_enabled == 1
+          unless on () max(last_over_time(walmart_airflow_dag_paused[1h])) == 1
+        for: 10m
+        labels:
+          severity: warning
+          component: gold
+        annotations:
+          summary: "Gold est en retard sur la base source"
+          description: "Une modification présente dans la base source n'est toujours pas dans Gold."
+          value: "Modification faite il y a {{ $value | humanizeDuration }}"
+          threshold: "90 minutes, pendant 10 minutes"
+          impact: "Power BI ne montre pas les dernières ventes."
+          action: "Vérifiez le dernier run dans Airflow et relancez-le si besoin."
+          diagnostic: "Comparez l'heure du dernier succès dans Airflow avec celle de la dernière commande dans Order Pulse."
+          resolution: "Gold contient de nouveau les modifications récentes."
+          runbook: "3. Exécuter le pipeline"
 
       - alert: WalmartGoldOrderItemNull
-        expr: walmart_gold_null_order_item_rows > 0
+        expr: max(last_over_time(walmart_gold_null_order_item_rows[1h])) > 0
         for: 5m
         labels:
           severity: critical
+          component: gold
         annotations:
-          summary: "Gold rows with null order_item_id detected"
-          description: "The monitored Gold fact contains at least one null order_item_id."
+          summary: "Des lignes de Gold n'ont pas d'identifiant"
+          description: "La table fact_orders contient des lignes sans order_item_id."
+          value: '{{ $value | printf "%.0f" }} ligne(s)'
+          threshold: "Au moins une ligne, pendant 5 minutes"
+          impact: "Ces ventes ne peuvent pas être rapprochées de Silver : les montants de Power BI ne sont pas sûrs."
+          action: "N'actualisez pas Power BI. Vérifiez le dernier résultat de gold_facts_tests dans Airflow."
+          diagnostic: "Cherchez dans order_items_t les commandes sans ligne ou les identifiants vides."
+          resolution: "Toutes les lignes de Gold ont un identifiant."
+          runbook: "Dépannage"

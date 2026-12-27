@@ -12,3 +12,15 @@ dependencies = [
     "prometheus-client>=0.22.1",
     "psycopg2>=2.9.12",
 ]
+
+# Local checks only (scripts/verifier-projet.ps1, tests/README.md):
+#   uv sync --group verification --inexact
+# The usual commands never install this group.
+[dependency-groups]
+verification = [
+    "aiosmtpd==1.4.6",
+    "duckdb==2.0.1",
+    "pgserver==0.1.4 ; python_full_version < '3.13'",
+    "pytest==9.2.0",
+    "sqlglot==30.41.0",
+]

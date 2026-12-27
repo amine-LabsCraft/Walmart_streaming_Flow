@@ -1,0 +1,53 @@
+# Who is told, how often, and what is held back.
+#
+# render_config.py completes this file at each start: it sets the reminder delay
+# and adds the "global" (SMTP) and "receivers" sections. Neither the addresses
+# nor the password are ever written here.
+templates:
+  - TEMPLATES
+
+route:
+  receiver: team
+  # One message per component: related alerts travel together.
+  group_by: [component]
+  group_wait: 30s       # time for the cause to join its effects
+  group_interval: 5m    # before telling that an open incident has changed
+  repeat_interval: REPEAT_INTERVAL
+  routes:
+    - receiver: nobody
+      matchers: ['severity = "none"']
+
+# An alert on the left holds back those on the right: one failure, one message.
+# The effects wait longer than their cause before firing (see ../prometheus/rules).
+inhibit_rules:
+  # Pause requested by the user.
+  - source_matchers: ['alertname = "WalmartNotificationsPaused"']
+    target_matchers: ['alertname != "WalmartNotificationsPaused"']
+
+  # Without the source, no order, no signup and no copy.
+  - source_matchers: ['alertname = "WalmartSourceUnavailable"']
+    target_matchers:
+      - 'alertname =~ "WalmartOrdersWithoutItems|WalmartGenerator(Failed|Stalled|Errors)|WalmartPipelineFailed|WalmartHourlyPipelineLate|WalmartSourceToGoldLag"'
+
+  # Without its database, Airflow answers nothing and runs nothing.
+  - source_matchers: ['alertname = "AirflowMetadataDatabaseUnavailable"']
+    target_matchers:
+      - 'alertname =~ "WalmartEndpointUnavailable|WalmartPipelineFailed|WalmartHourlyPipelineLate|WalmartSourceToGoldLag"'
+
+  # The API reports the scheduler as down: the scheduler alert says it all.
+  - source_matchers: ['alertname = "WalmartEndpointUnavailable"', 'service = "airflow-scheduler"']
+    target_matchers: ['alertname = "WalmartEndpointUnavailable"', 'service = "airflow-api"']
+  - source_matchers: ['alertname = "WalmartEndpointUnavailable"']
+    target_matchers: ['alertname =~ "WalmartHourlyPipelineLate|WalmartSourceToGoldLag"']
+
+  # A failed run explains the delay that follows.
+  - source_matchers: ['alertname =~ "WalmartPipelineFailed|WalmartGoldRejected|WalmartGoldPublicationFailed"']
+    target_matchers: ['alertname =~ "WalmartHourlyPipelineLate|WalmartSourceToGoldLag"']
+  - source_matchers: ['alertname = "WalmartHourlyPipelineLate"']
+    target_matchers: ['alertname = "WalmartSourceToGoldLag"']
+
+  # Without the exporter these alerts are no longer measured. They must not be
+  # announced as solved when their last known value expires.
+  - source_matchers: ['alertname = "WalmartExporterUnavailable"']
+    target_matchers:
+      - 'alertname =~ "WalmartSourceUnavailable|WalmartOrdersWithoutItems|WalmartPipelineFailed|WalmartGold.+|WalmartHourlyPipelineLate|WalmartSourceToGoldLag|WalmartGeneratorUnavailable"'
