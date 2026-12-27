@@ -1,0 +1,893 @@
+// Page Alertes du rapport V2, table fact_orders.
+// 1. 63 mesures, en plus des 66 de mesures-ajoutees.dax et des 100 de v2/mesures-v2.dax.
+// 2. Les quatre tables de réglage. Elles n'ont aucune relation avec les tables métier.
+// Les rôles de sécurité, les comptes et la connexion n'apparaissent pas dans ce fichier.
+// Les textes placent une espace insécable avant $ et %.
+// Dossiers : 1 Seuils (7), 2 Règle (6), 3 Synthèse (13), 4 Liste (3), 5 Statuts (4), 6 Détail (27), 7 Périmètre du compte (3).
+
+
+// ======================================================================
+// Alertes, 1 Seuils
+// ======================================================================
+
+// Baisse du CA net au-delà de laquelle un magasin est critique. Paramètre de simulation, 30 % par défaut.
+Seuil critique =
+DIVIDE ( SELECTEDVALUE ( param_seuil_critique[baisse_critique], 30 ), 100 )
+
+// Baisse du CA net à partir de laquelle un magasin est à surveiller. Paramètre de simulation, 20 % par défaut.
+Seuil surveillance =
+DIVIDE ( SELECTEDVALUE ( param_seuil_surveillance[baisse_surveillance], 20 ), 100 )
+
+// Taux de retour en valeur au-delà duquel un magasin est à surveiller. Paramètre de simulation, 5 % par défaut.
+Seuil retours =
+DIVIDE ( SELECTEDVALUE ( param_seuil_retours[taux_retours], 5 ), 100 )
+
+// 1 quand le seuil critique dépasse le seuil de surveillance. Sinon aucun statut n'est calculé.
+Seuils valides =
+IF ( [Seuil critique] > [Seuil surveillance], 1 )
+
+// Les trois seuils en vigueur, affichés sur le bouton de réglage.
+Seuils résumé =
+VAR R = 100 * [Seuil retours]
+RETURN
+    FORMAT ( [Seuil critique], "0 %", "fr-FR" ) & ", " & FORMAT ( [Seuil surveillance], "0 %", "fr-FR" ) & " et "
+        & FORMAT ( R, IF ( R = INT ( R ), "0", "0.0" ), "fr-FR" ) & " %"
+
+// Confirme le réglage ou explique pourquoi il est refusé.
+Seuils message =
+VAR C = FORMAT ( [Seuil critique], "0 %", "fr-FR" )
+VAR W = FORMAT ( [Seuil surveillance], "0 %", "fr-FR" )
+RETURN
+    IF (
+        [Seuils valides] = 1,
+        "Simulation sur cette page seulement. Les données ne changent pas.",
+        "Réglage impossible : la baisse critique (" & C & ") doit dépasser la baisse à surveiller (" & W & "). Aucun statut n’est calculé."
+    )
+
+// Rouge sombre quand le réglage est refusé.
+Seuils couleur message =
+IF ( [Seuils valides] = 1, "#425D7B", "#A81F33" )
+
+// ======================================================================
+// Alertes, 2 Règle
+// ======================================================================
+
+// Statut d'un seul magasin : 1 critique, 2 à surveiller, 3 sans alerte, 4 non comparable. Valeurs non arrondies, seuils courants, contexte du lecteur.
+Alerte niveau =
+VAR Avant = [CA net période précédente]
+// Une vente absente dans une période couverte vaut zéro : la baisse est alors de 100 %. L'arrondi à dix décimales retire seulement le bruit binaire.
+VAR Variation = IF ( Avant > 0, ROUND ( DIVIDE ( COALESCE ( [CA net], 0 ) - Avant, Avant ), 10 ) )
+VAR Retours = [Taux de retour en valeur]
+RETURN
+    IF (
+        HASONEVALUE ( dim_store[store_id] ) && [Seuils valides] = 1,
+        SWITCH (
+            TRUE (),
+            NOT ISBLANK ( Variation ) && Variation < - [Seuil critique], 1,
+            NOT ISBLANK ( Variation ) && Variation <= - [Seuil surveillance], 2,
+            NOT ISBLANK ( Retours ) && ROUND ( Retours, 10 ) > [Seuil retours], 2,
+            NOT ISBLANK ( Variation ), 3,
+            4
+        )
+    )
+
+// Nom du statut d'un magasin.
+Alerte statut =
+SWITCH ( [Alerte niveau], 1, "Critique", 2, "À surveiller", 3, "Sans alerte", 4, "Non comparable" )
+
+// Clé de tri de la liste : gravité, puis baisse en dollars, puis taux de retour. La plus petite valeur passe en premier.
+Alerte ordre =
+VAR Niveau = [Alerte niveau]
+RETURN
+    IF ( NOT ISBLANK ( Niveau ), Niveau * 1E8 - ROUND ( MAX ( 0, - [Écart CA] ), 2 ) - 0.009 * [Taux de retour en valeur] )
+
+// 1 quand le magasin appartient au statut choisi dans la page. Filtre la liste, jamais la synthèse.
+Alerte visible =
+VAR Niveau = [Alerte niveau]
+RETURN
+    IF (
+        NOT ISBLANK ( Niveau )
+            && SWITCH (
+                SELECTEDVALUE ( param_affichage[affichage], "En alerte" ),
+                "Tous", TRUE (),
+                "Critiques", Niveau = 1,
+                "À surveiller", Niveau = 2,
+                "Sans alerte", Niveau = 3,
+                "Non comparables", Niveau = 4,
+                Niveau <= 2
+            ),
+        1
+    )
+
+// Priorité d'un magasin dans la liste affichée : 1 pour le premier à examiner.
+Alerte rang =
+VAR Cle = [Alerte ordre]
+VAR Nom = SELECTEDVALUE ( dim_store[store_name] )
+RETURN
+    IF (
+        NOT ISBLANK ( Cle ),
+        // À égalité, l'ordre alphabétique départage
+        CALCULATE (
+            COUNTROWS ( FILTER ( VALUES ( dim_store[store_name] ), [Alerte visible] = 1 && VAR O = [Alerte ordre] RETURN O < Cle || ( O = Cle && dim_store[store_name] < Nom ) ) ),
+            REMOVEFILTERS ( dim_store[store_name], dim_store[store_id] )
+        ) + 1
+    )
+
+// Seuils dépassés par un magasin. Les deux motifs s'affichent quand ils sont réunis.
+Alerte motif =
+VAR Avant = [CA net période précédente]
+VAR V = IF ( Avant > 0, ROUND ( DIVIDE ( COALESCE ( [CA net], 0 ) - Avant, Avant ), 10 ) )
+VAR R = [Taux de retour en valeur]
+VAR R0 = 100 * [Seuil retours]
+VAR SeuilR = FORMAT ( R0, IF ( R0 = INT ( R0 ), "0", "0.0" ), "fr-FR" ) & " %"
+VAR MotifCA =
+    SWITCH (
+        TRUE (),
+        ISBLANK ( V ), BLANK (),
+        V < - [Seuil critique], "CA en baisse de " & FORMAT ( - V, "0.0 %", "fr-FR" ) & ", au-delà du seuil critique de " & FORMAT ( [Seuil critique], "0 %", "fr-FR" ),
+        V <= - [Seuil surveillance], "CA en baisse de " & FORMAT ( - V, "0.0 %", "fr-FR" ) & ", seuil de surveillance de " & FORMAT ( [Seuil surveillance], "0 %", "fr-FR" ) & " atteint"
+    )
+VAR MotifRetours = IF ( NOT ISBLANK ( R ) && ROUND ( R, 10 ) > [Seuil retours], "Retours à " & FORMAT ( R, "0.0 %", "fr-FR" ) & " des ventes, au-delà du seuil de " & SeuilR )
+RETURN
+    SWITCH (
+        TRUE (),
+        NOT ISBLANK ( MotifCA ) && NOT ISBLANK ( MotifRetours ), "Deux motifs : CA −" & FORMAT ( - V, "0.0 %", "fr-FR" ) & " et retours à " & FORMAT ( R, "0.0 %", "fr-FR" ) & " (seuil " & SeuilR & ")",
+        NOT ISBLANK ( MotifCA ), MotifCA,
+        NOT ISBLANK ( MotifRetours ), MotifRetours,
+        ISBLANK ( V ), "Pas de référence exploitable, évolution non calculée",
+        "Aucun seuil dépassé"
+    )
+
+// ======================================================================
+// Alertes, 3 Synthèse
+// ======================================================================
+
+// Magasins visibles par le lecteur avec les filtres de la page. Sert de dénominateur.
+Alertes magasins suivis =
+COUNTROWS ( VALUES ( dim_store[store_id] ) )
+
+// Magasins au statut critique, évalués un par un.
+Alertes critiques =
+VAR Suivis = VALUES ( dim_store[store_id] )
+RETURN
+    IF ( NOT ISEMPTY ( Suivis ) && [Seuils valides] = 1, COUNTROWS ( FILTER ( Suivis, [Alerte niveau] = 1 ) ) + 0 )
+
+// Magasins à surveiller, évalués un par un. Un magasin critique n'y est jamais recompté.
+Alertes à surveiller =
+VAR Suivis = VALUES ( dim_store[store_id] )
+RETURN
+    IF ( NOT ISEMPTY ( Suivis ) && [Seuils valides] = 1, COUNTROWS ( FILTER ( Suivis, [Alerte niveau] = 2 ) ) + 0 )
+
+// Magasins comparables sous tous les seuils.
+Alertes sans alerte =
+VAR Suivis = VALUES ( dim_store[store_id] )
+RETURN
+    IF ( NOT ISEMPTY ( Suivis ) && [Seuils valides] = 1, COUNTROWS ( FILTER ( Suivis, [Alerte niveau] = 3 ) ) + 0 )
+
+// Magasins sans alerte observable et sans référence exploitable.
+Alertes non comparables =
+VAR Suivis = VALUES ( dim_store[store_id] )
+RETURN
+    IF ( NOT ISEMPTY ( Suivis ) && [Seuils valides] = 1, COUNTROWS ( FILTER ( Suivis, [Alerte niveau] = 4 ) ) + 0 )
+
+// Magasins critiques ou à surveiller. Chaque magasin compte une fois.
+Magasins en alerte =
+VAR Suivis = VALUES ( dim_store[store_id] )
+RETURN
+    IF ( NOT ISEMPTY ( Suivis ) && [Seuils valides] = 1, COUNTROWS ( FILTER ( Suivis, [Alerte niveau] IN { 1, 2 } ) ) + 0 )
+
+// Magasins en alerte et nombre de magasins visibles.
+Magasins en alerte sur total =
+IF ( NOT ISBLANK ( [Magasins en alerte] ), [Magasins en alerte] & " / " & [Alertes magasins suivis] )
+
+// Somme des écarts négatifs des magasins en alerte, en valeur absolue. Les hausses ne compensent rien : ce n'est ni une perte nette ni une prévision.
+Baisses de CA cumulées =
+VAR Suivis = VALUES ( dim_store[store_id] )
+RETURN
+    IF (
+        NOT ISEMPTY ( Suivis ) && [Seuils valides] = 1,
+        SUMX ( FILTER ( Suivis, [Alerte niveau] IN { 1, 2 } ), MAX ( 0, - [Écart CA] ) ) + 0
+    )
+
+// Magasins en alerte dont le CA net baisse.
+Magasins en recul parmi les alertes =
+VAR Suivis = VALUES ( dim_store[store_id] )
+RETURN
+    IF (
+        NOT ISEMPTY ( Suivis ) && [Seuils valides] = 1,
+        COUNTROWS ( FILTER ( Suivis, [Alerte niveau] IN { 1, 2 } && [Écart CA] < 0 ) ) + 0
+    )
+
+// Nombre de magasins derrière les baisses cumulées.
+Détail baisses cumulées =
+VAR N = [Magasins en recul parmi les alertes]
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( [Alertes magasins suivis] ), "Aucun magasin visible",
+        ISBLANK ( N ), "Seuils à corriger",
+        [Alertes non comparables] = [Alertes magasins suivis], "Comparaison indisponible",
+        N = 0, "Aucun recul parmi les alertes",
+        N = 1, "1 magasin en recul parmi les alertes",
+        N & " magasins en recul parmi les alertes"
+    )
+
+// Part des deux plus fortes baisses dans les baisses cumulées. Vide avec moins de trois magasins en recul.
+Poids des deux plus fortes baisses =
+VAR Baisses =
+    FILTER (
+        ADDCOLUMNS ( FILTER ( VALUES ( dim_store[store_id] ), [Alerte niveau] IN { 1, 2 } ), "@baisse", MAX ( 0, - [Écart CA] ) ),
+        [@baisse] > 0
+    )
+VAR Deux = TOPN ( 2, Baisses, [@baisse], DESC, dim_store[store_id], ASC )
+RETURN
+    IF ( COUNTROWS ( Baisses ) >= 3, DIVIDE ( SUMX ( Deux, [@baisse] ), SUMX ( Baisses, [@baisse] ) ) )
+
+// Phrase sous la liste, vide quand elle n'apporte rien.
+Message deux baisses =
+VAR Poids = [Poids des deux plus fortes baisses]
+VAR Baisses =
+    FILTER (
+        ADDCOLUMNS ( FILTER ( VALUES ( dim_store[store_id] ), [Alerte niveau] IN { 1, 2 } ), "@baisse", MAX ( 0, - [Écart CA] ), "@nom", [Magasin court] ),
+        [@baisse] > 0
+    )
+VAR Deux = TOPN ( 2, Baisses, [@baisse], DESC, dim_store[store_id], ASC )
+RETURN
+    IF (
+        NOT ISBLANK ( Poids ),
+        CONCATENATEX ( Deux, [@nom], " et ", [@baisse], DESC ) & " représentent " & FORMAT ( Poids, "0.0 %", "fr-FR" ) & " du recul cumulé des magasins en alerte.",
+        ""
+    )
+
+// Période choisie et période de comparaison de la page Alertes.
+Portée alertes =
+VAR N = [Jours de comparaison]
+VAR Debut = MIN ( dim_date[date] )
+VAR Fin = MAX ( dim_date[date] )
+VAR JourDebut = IF ( DAY ( Debut ) = 1, "1er", FORMAT ( DAY ( Debut ), "0" ) )
+VAR JourFin = IF ( DAY ( Fin ) = 1, "1er", FORMAT ( DAY ( Fin ), "0" ) )
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( [Alertes magasins suivis] ), "Aucun magasin visible avec ce compte et ces filtres.",
+        ISBLANK ( Debut ), "Aucune date choisie.",
+        IF (
+            Debut = Fin,
+            "Le ",
+            "Du " & JourDebut & IF ( YEAR ( Debut ) <> YEAR ( Fin ), FORMAT ( Debut, " mmmm yyyy", "fr-FR" ), FORMAT ( Debut, " mmmm", "fr-FR" ) ) & " au "
+        )
+            & JourFin & FORMAT ( Fin, " mmmm yyyy", "fr-FR" )
+            & SWITCH ( TRUE (), ISBLANK ( N ), ", comparaison indisponible", N = 1, ", comparé à la veille", ", comparé aux " & N & " jours précédents" )
+    )
+
+// ======================================================================
+// Alertes, 4 Liste
+// ======================================================================
+
+// Nombre de magasins affichés dans la liste et nom du choix.
+Titre liste alertes =
+VAR Choix = SELECTEDVALUE ( param_affichage[affichage], "En alerte" )
+VAR N =
+    SWITCH (
+        Choix,
+        "Tous", [Alertes magasins suivis],
+        "Critiques", [Alertes critiques],
+        "À surveiller", [Alertes à surveiller],
+        "Sans alerte", [Alertes sans alerte],
+        "Non comparables", [Alertes non comparables],
+        [Magasins en alerte]
+    )
+VAR S = IF ( N > 1, "s" )
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( [Alertes magasins suivis] ), "Aucun magasin visible",
+        [Seuils valides] <> 1, "Statuts non calculés",
+        N = 0, SWITCH ( Choix, "Critiques", "Aucun magasin critique", "À surveiller", "Aucun magasin à surveiller", "Sans alerte", "Aucun magasin sans alerte", "Non comparables", "Aucun magasin non comparable", "Aucun magasin en alerte" ),
+        N & " magasin" & S
+            & SWITCH ( Choix, "Tous", " suivi" & S, "Critiques", " critique" & S, "À surveiller", " à surveiller", "Sans alerte", " sans alerte", "Non comparables", " non comparable" & S, " à examiner" )
+    )
+
+// Explique une liste vide. Rien ne s'affiche quand la liste contient au moins un magasin.
+Message liste vide =
+VAR Affiches = COUNTROWS ( FILTER ( VALUES ( dim_store[store_id] ), [Alerte visible] = 1 ) )
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( [Alertes magasins suivis] ), "Aucun magasin n’est visible avec ce compte et ces filtres.",
+        [Seuils valides] <> 1, "La baisse critique doit dépasser la baisse à surveiller. Ouvrez « Seuils d’alerte » pour corriger le réglage.",
+        ISBLANK ( Affiches ) && SELECTEDVALUE ( param_affichage[affichage], "En alerte" ) = "En alerte", "Aucun magasin ne dépasse les seuils. Choisissez « Tous » pour voir les autres.",
+        ISBLANK ( Affiches ), "Aucun magasin dans ce statut. Choisissez « En alerte » ou « Tous ».",
+        ""
+    )
+
+// Ligne de la liste dessinée pour chaque magasin : statut, nom, ventes par semaine, CA net, écart, évolution et retours.
+Alerte ligne =
+VAR Niveau = [Alerte niveau]
+VAR CA = [CA net]
+VAR Avant = [CA net période précédente]
+VAR Ecart = [Écart CA]
+VAR Evolution = IF ( Avant > 0, DIVIDE ( COALESCE ( CA, 0 ) - Avant, Avant ) )
+VAR Retours = [Taux de retour en valeur]
+VAR TropRetours = NOT ISBLANK ( Retours ) && ROUND ( Retours, 10 ) > [Seuil retours]
+VAR Encre = SWITCH ( Niveau, 1, "%23A81F33", 2, "%237F4B00", 3, "%23186557", "%23425D7B" )
+VAR Fond = SWITCH ( Niveau, 1, "%23FDE9EC", 2, "%23FFF0D0", 3, "%23E2F3EF", "%23E9EEF5" )
+VAR Statut = [Alerte statut]
+VAR Largeur = SWITCH ( Niveau, 1, 88, 2, 112, 3, 108, 128 )
+VAR TailleStatut = IF ( Niveau = 4, "12", "13" )
+VAR Icone =
+    SWITCH (
+        Niveau,
+        1, "<path d='M12 3.500L22 20.500H2Z M12 9.500V14.500 M12 17.400V17.500'/>",
+        2, "<path d='M2 12Q6.500 5 12 5T22 12Q17.500 19 12 19T2 12Z'/><circle cx='12' cy='12' r='3'/>",
+        3, "<circle cx='12' cy='12' r='9.500'/><path d='M7.800 12.400L10.800 15.300L16.300 9.200'/>",
+        "<circle cx='12' cy='12' r='9.500'/><path d='M7.500 12H16.500'/>"
+    )
+// Barre d'écart à l'échelle du plus grand écart des magasins visibles
+VAR Echelle = CALCULATE ( MAXX ( VALUES ( dim_store[store_id] ), ABS ( [Écart CA] ) ), ALLSELECTED ( dim_store ) )
+VAR Barre = ROUND ( 78 * DIVIDE ( ABS ( Ecart ), Echelle, 0 ), 1 )
+VAR CouleurBarre = SWITCH ( TRUE (), Evolution < - [Seuil critique], "%23C93A4C", NOT ISBLANK ( Evolution ) && ROUND ( Evolution, 10 ) <= - [Seuil surveillance], "%23DB9417", "%234C93E0" )
+VAR CouleurEvolution = SWITCH ( TRUE (), Evolution < - [Seuil critique], "%23A81F33", NOT ISBLANK ( Evolution ) && ROUND ( Evolution, 10 ) <= - [Seuil surveillance], "%237F4B00", "%23101820" )
+// Tendance : la mesure hebdomadaire de la V2, à l'échelle du magasin
+VAR Points = FILTER ( ADDCOLUMNS ( VALUES ( dim_date[date] ), "@v", [CA net hebdo] ), NOT ISBLANK ( [@v] ) )
+VAR Debut = MINX ( Points, dim_date[date] )
+VAR Fin = MAXX ( Points, dim_date[date] )
+VAR Haut = MAX ( 1, MAXX ( Points, [@v] ) )
+VAR Trace =
+    CONCATENATEX (
+        Points,
+        FORMAT ( 398 + 90 * DIVIDE ( INT ( dim_date[date] ) - INT ( Debut ), INT ( Fin ) - INT ( Debut ), 0.5 ), "0.0", "en-US" ) & "," & FORMAT ( 36 - 26 * DIVIDE ( MAX ( 0, [@v] ), Haut ), "0.0", "en-US" ),
+        " ",
+        dim_date[date], ASC
+    )
+VAR DernierPoint = FORMAT ( 36 - 26 * DIVIDE ( MAX ( 0, MAXX ( FILTER ( Points, dim_date[date] = Fin ), [@v] ) ), Haut ), "0.0", "en-US" )
+VAR XDernier = IF ( Fin = Debut, "443", "488" )
+VAR Court = [Magasin court]
+VAR Nom = SUBSTITUTE ( Court, "&", "&amp;" )
+VAR TailleNom = IF ( LEN ( Court ) > 26, "13", "14.500" )
+VAR T = "<text font-family='Segoe UI,sans-serif' font-size='14' y='28' text-anchor='end' "
+RETURN
+    IF (
+        NOT ISBLANK ( Niveau ),
+        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='895' height='46' viewBox='0 0 895 46' preserveAspectRatio='xMinYMid meet'>"
+            & "<path d='M0 45.500H895' stroke='%23E1E9F2'/>"
+            & "<rect x='16' y='10' width='" & Largeur & "' height='26' rx='6' fill='" & Fond & "'/>"
+            & "<g transform='translate(24 15.500) scale(.625)' fill='none' stroke='" & Encre & "' stroke-width='2.200' stroke-linecap='round' stroke-linejoin='round'>" & Icone & "</g>"
+            & "<text x='45' y='27.800' font-family='Segoe UI,sans-serif' font-size='" & TailleStatut & "' font-weight='600' fill='" & Encre & "'>" & Statut & "</text>"
+            & "<text x='156' y='20' font-family='Segoe UI,sans-serif' font-size='" & TailleNom & "' font-weight='600' fill='%23101820'>" & Nom & "</text>"
+            & "<text x='156' y='37' font-family='Segoe UI,sans-serif' font-size='12' fill='%23425D7B'>" & SELECTEDVALUE ( dim_store[store_province] ) & "</text>"
+            & IF ( Fin > Debut, "<polygon points='398,38 " & Trace & " 488,38' fill='%23DCEBFF' fill-opacity='.6'/><polyline points='" & Trace & "' fill='none' stroke='%230054C8' stroke-width='1.600' stroke-linejoin='round'/>" )
+            & IF ( NOT ISEMPTY ( Points ), "<circle cx='" & XDernier & "' cy='" & DernierPoint & "' r='2.600' fill='%23002B68'/>" )
+            & T & "x='584' fill='%23101820'>" & IF ( ISBLANK ( CA ), IF ( Avant > 0, "0 $", "—" ), FORMAT ( CA, "#,0 $", "fr-FR" ) ) & "</text>"
+            & "<text font-family='Segoe UI,sans-serif' font-size='14' y='23' text-anchor='end' x='694' font-weight='600' fill='%23101820'>" & IF ( ISBLANK ( Evolution ), "—", FORMAT ( Ecart, "+#,0 $;−#,0 $;0 $", "fr-FR" ) ) & "</text>"
+            & IF ( NOT ISBLANK ( Evolution ), "<rect x='616' y='31' width='78' height='4' rx='2' fill='%23E1E9F2'/><rect x='" & FORMAT ( 694 - Barre, "0.0", "en-US" ) & "' y='31' width='" & FORMAT ( Barre, "0.0", "en-US" ) & "' height='4' rx='2' fill='" & CouleurBarre & "'/>" )
+            & T & "x='780' font-weight='600' fill='" & CouleurEvolution & "'>" & IF ( ISBLANK ( Evolution ), "—", SUBSTITUTE ( FORMAT ( Evolution, "+0.0 %;−0.0 %;0.0 %", "fr-FR" ), "%", "%25" ) ) & "</text>"
+            & T & "x='856' " & IF ( TropRetours, "font-weight='700' fill='%237F4B00'>", "fill='%23101820'>" ) & IF ( ISBLANK ( Retours ), "—", SUBSTITUTE ( FORMAT ( Retours, "0.0 %", "fr-FR" ), "%", "%25" ) ) & "</text>"
+            & "<path d='M873 17.500L878.500 23L873 28.500' fill='none' stroke='%23557397' stroke-width='1.800' stroke-linecap='round' stroke-linejoin='round'/>"
+            & "</svg>"
+    )
+
+// ======================================================================
+// Alertes, 5 Statuts
+// ======================================================================
+
+// Nombre de magasins du statut porté par la tuile.
+Alerte tuile compte =
+VAR N =
+    SWITCH (
+        SELECTEDVALUE ( param_affichage[affichage] ),
+        "Critiques", [Alertes critiques],
+        "À surveiller", [Alertes à surveiller],
+        "Sans alerte", [Alertes sans alerte],
+        "Non comparables", [Alertes non comparables],
+        "Tous", [Alertes magasins suivis],
+        [Magasins en alerte]
+    )
+RETURN
+    IF ( ISBLANK ( N ), "—", FORMAT ( N, "#,0", "fr-FR" ) )
+
+// Les trois statuts restent affichés. « Non comparables » apparaît dès qu'il y en a un.
+Alerte tuile visible =
+IF ( SELECTEDVALUE ( param_affichage[affichage] ) <> "Non comparables" || [Alertes non comparables] > 0, 1 )
+
+// Tuile d'un statut : nom, nombre, règle et pictogramme.
+Alerte tuile =
+VAR Choix = SELECTEDVALUE ( param_affichage[affichage] )
+VAR C = SUBSTITUTE ( FORMAT ( [Seuil critique], "0 %", "fr-FR" ), "%", "%25" )
+VAR W = FORMAT ( 100 * [Seuil surveillance], "0", "fr-FR" )
+VAR R0 = 100 * [Seuil retours]
+VAR R = FORMAT ( R0, IF ( R0 = INT ( R0 ), "0", "0.0" ), "fr-FR" ) & " %25"
+VAR Regle =
+    IF ( [Seuils valides] <> 1, "Seuils à corriger", SWITCH (
+        Choix,
+        "Critiques", "Baisse du CA &gt; " & C,
+        "À surveiller", "Recul de " & W & " à " & C & " ou retours &gt; " & R,
+        "Sans alerte", "Sous les seuils définis",
+        "Référence absente ou nulle"
+    ) )
+// Une quatrième tuile apparaît dès qu'un magasin n'est pas comparable : les quatre se partagent alors la même largeur
+VAR L = IF ( [Alertes non comparables] > 0, 192, 256 )
+VAR RegleCourte = IF ( L = 192 && Choix = "À surveiller", "≥ " & W & " %25 ou retours &gt; " & R, IF ( L = 192 && Choix = "Sans alerte", "Sous les seuils", IF ( L = 192 && Choix = "Non comparables", "Sans référence", Regle ) ) )
+VAR Encre = SWITCH ( Choix, "Critiques", "%23A81F33", "À surveiller", "%237F4B00", "Sans alerte", "%23186557", "%23425D7B" )
+VAR Fond = SWITCH ( Choix, "Critiques", "%23FDE9EC", "À surveiller", "%23FFF0D0", "Sans alerte", "%23E2F3EF", "%23E9EEF5" )
+VAR Icone =
+    SWITCH (
+        Choix,
+        "Critiques", "<path d='M12 3.500L22 20.500H2Z M12 9.500V14.500 M12 17.400V17.500'/>",
+        "À surveiller", "<path d='M2 12Q6.500 5 12 5T22 12Q17.500 19 12 19T2 12Z'/><circle cx='12' cy='12' r='3'/>",
+        "Sans alerte", "<circle cx='12' cy='12' r='9.500'/><path d='M7.800 12.400L10.800 15.300L16.300 9.200'/>",
+        "<circle cx='12' cy='12' r='9.500'/><path d='M7.500 12H16.500'/>"
+    )
+RETURN
+    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='" & L & "' height='102' viewBox='0 0 " & L & " 102'>"
+        & "<path d='M.5 20V84' stroke='%23DCE6F3'/>"
+        & "<text x='20' y='24' font-family='Segoe UI,sans-serif' font-size='15.300' fill='%23425D7B'>" & Choix & "</text>"
+        & "<text x='20' y='62' font-family='Segoe UI,sans-serif' font-size='34.600' font-weight='600' fill='%23101820'>" & [Alerte tuile compte] & "</text>"
+        & "<text x='20' y='87' font-family='Segoe UI,sans-serif' font-size='13' fill='%23425D7B'>" & RegleCourte & "</text>"
+        & "<circle cx='" & L - 34 & "' cy='30' r='17' fill='" & Fond & "'/><g transform='translate(" & L - 44 & " 20) scale(.8333)' fill='none' stroke='" & Encre & "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>" & Icone & "</g>"
+        & "</svg>"
+
+// Un segment par magasin visible, coloré selon le statut et classé par gravité.
+Alerte segments =
+VAR A = [Alertes critiques]
+VAR B = [Alertes à surveiller]
+VAR D = [Alertes sans alerte]
+VAR N = [Alertes magasins suivis]
+VAR Pas = MIN ( 20, DIVIDE ( 236, N ) )
+RETURN
+    IF (
+        N > 0,
+        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='236' height='10' viewBox='0 0 236 10'>"
+            & CONCATENATEX (
+                GENERATESERIES ( 1, N, 1 ),
+                "<rect x='" & FORMAT ( ( [Value] - 1 ) * Pas, "0.00", "en-US" ) & "' y='1' width='" & FORMAT ( Pas - MIN ( 3, Pas * 0.3 ), "0.00", "en-US" ) & "' height='8' rx='2' fill='"
+                    & SWITCH ( TRUE (), ISBLANK ( A ), "%23C9D7E6", [Value] <= A, "%23C93A4C", [Value] <= A + B, "%23E8A11C", [Value] <= A + B + D, "%239CC3EA", "%23C9D7E6" ) & "'/>",
+                "",
+                [Value], ASC
+            ) & "</svg>",
+        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='236' height='10' viewBox='0 0 236 10'></svg>"
+    )
+
+// ======================================================================
+// Alertes, 6 Détail
+// ======================================================================
+
+// Nom du magasin décrit à droite, ou explication quand la liste est vide.
+Alerte détail magasin =
+VAR Magasin = [Alerte magasin détaillé]
+RETURN
+    SWITCH (
+        TRUE (),
+        NOT ISBLANK ( Magasin ), CALCULATE ( [Magasin court], REMOVEFILTERS ( dim_store[store_name] ), dim_store[store_id] = Magasin ),
+        [Seuils valides] <> 1, "Seuils à corriger",
+        "Aucun magasin à détailler"
+    )
+
+// Province et priorité du magasin dans la liste affichée.
+Alerte détail repère =
+VAR Magasin = [Alerte magasin détaillé]
+VAR Total = CALCULATE ( COUNTROWS ( FILTER ( VALUES ( dim_store[store_id] ), [Alerte visible] = 1 ) ), REMOVEFILTERS ( dim_store[store_name] ) )
+VAR Defaut = IF ( [Alerte ligne choisie] <> 1, " (affiché par défaut)" )
+RETURN
+    IF (
+        NOT ISBLANK ( Magasin ),
+        CALCULATE (
+            SELECTEDVALUE ( dim_store[store_province] ) & IF ( [Alerte niveau] <= 2, ", priorité ", ", rang " ) & [Alerte rang] & " sur " & Total & Defaut,
+            REMOVEFILTERS ( dim_store[store_name] ),
+            dim_store[store_id] = Magasin
+        ),
+        ""
+    )
+
+// Pastille de statut du magasin détaillé. Image vide quand aucun magasin n'est décrit.
+Alerte détail statut =
+VAR Magasin = [Alerte magasin détaillé]
+RETURN
+    IF (
+        NOT ISBLANK ( Magasin ),
+        CALCULATE (
+            VAR Niveau = [Alerte niveau]
+            VAR Encre = SWITCH ( Niveau, 1, "%23A81F33", 2, "%237F4B00", 3, "%23186557", "%23425D7B" )
+            VAR Fond = SWITCH ( Niveau, 1, "%23FDE9EC", 2, "%23FFF0D0", 3, "%23E2F3EF", "%23E9EEF5" )
+            VAR Largeur = SWITCH ( Niveau, 1, 88, 2, 112, 3, 108, 128 )
+            VAR TailleStatut = IF ( Niveau = 4, "12", "13" )
+            VAR Icone =
+                SWITCH (
+                    Niveau,
+                    1, "<path d='M12 3.500L22 20.500H2Z M12 9.500V14.500 M12 17.400V17.500'/>",
+                    2, "<path d='M2 12Q6.500 5 12 5T22 12Q17.500 19 12 19T2 12Z'/><circle cx='12' cy='12' r='3'/>",
+                    3, "<circle cx='12' cy='12' r='9.500'/><path d='M7.800 12.400L10.800 15.300L16.300 9.200'/>",
+                    "<circle cx='12' cy='12' r='9.500'/><path d='M7.500 12H16.500'/>"
+                )
+            RETURN
+                "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='136' height='26' viewBox='0 0 136 26'>"
+                    & IF (
+                        NOT ISBLANK ( Niveau ),
+                        "<g transform='translate(" & 136 - Largeur & " 0)'><rect width='" & Largeur & "' height='26' rx='6' fill='" & Fond & "'/><g transform='translate(8 5.500) scale(.625)' fill='none' stroke='" & Encre & "' stroke-width='2.200' stroke-linecap='round' stroke-linejoin='round'>" & Icone
+                            & "</g><text x='29' y='17.800' font-family='Segoe UI,sans-serif' font-size='" & TailleStatut & "' font-weight='600' fill='" & Encre & "'>" & [Alerte statut] & "</text></g>"
+                    ) & "</svg>",
+            REMOVEFILTERS ( dim_store[store_name] ),
+            dim_store[store_id] = Magasin
+        ),
+        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='136' height='26' viewBox='0 0 136 26'></svg>"
+    )
+
+// CA net du magasin détaillé. Zéro quand rien n'a été vendu alors que la période précédente a des ventes.
+Alerte détail CA =
+VAR Magasin = [Alerte magasin détaillé]
+RETURN
+    IF (
+        NOT ISBLANK ( Magasin ),
+        CALCULATE (
+            IF ( [CA net période précédente] > 0, COALESCE ( [CA net], 0 ), [CA net] ),
+            REMOVEFILTERS ( dim_store[store_name] ),
+            dim_store[store_id] = Magasin
+        )
+    )
+
+// Écart de CA net du magasin détaillé avec la période précédente.
+Alerte détail écart =
+VAR Magasin = [Alerte magasin détaillé]
+RETURN
+    IF (
+        NOT ISBLANK ( Magasin ),
+        CALCULATE (
+            IF ( [CA net période précédente] > 0, [Écart CA] ),
+            REMOVEFILTERS ( dim_store[store_name] ),
+            dim_store[store_id] = Magasin
+        )
+    )
+
+// Évolution relative du CA net du magasin détaillé.
+Alerte détail évolution =
+VAR Magasin = [Alerte magasin détaillé]
+RETURN
+    IF (
+        NOT ISBLANK ( Magasin ),
+        CALCULATE (
+            VAR Avant = [CA net période précédente]
+            RETURN
+                IF ( Avant > 0, FORMAT ( DIVIDE ( [Écart CA], Avant ), "▲ +0.0 %;▼ −0.0 %;0.0 %", "fr-FR" ), "Référence absente ou nulle" ),
+            REMOVEFILTERS ( dim_store[store_name] ),
+            dim_store[store_id] = Magasin
+        ),
+        ""
+    )
+
+// Seuils dépassés par le magasin détaillé.
+Alerte détail motif =
+VAR Magasin = [Alerte magasin détaillé]
+RETURN
+    IF (
+        NOT ISBLANK ( Magasin ),
+        CALCULATE (
+            [Alerte motif],
+            REMOVEFILTERS ( dim_store[store_name] ),
+            dim_store[store_id] = Magasin
+        ),
+        ""
+    )
+
+// Couleur du motif selon le statut.
+Alerte détail couleur =
+VAR Magasin = [Alerte magasin détaillé]
+RETURN
+    IF (
+        NOT ISBLANK ( Magasin ),
+        CALCULATE (
+            SWITCH ( [Alerte niveau], 1, "#A81F33", 2, "#7F4B00", 3, "#186557", "#425D7B" ),
+            REMOVEFILTERS ( dim_store[store_name] ),
+            dim_store[store_id] = Magasin
+        ),
+        "#425D7B"
+    )
+
+// CA net par semaine du magasin détaillé.
+Alerte détail hebdo =
+// Le magasin se choisit sur la période entière, une seule fois par début de semaine
+VAR Jour = MAX ( dim_date[date] )
+VAR Debut = MINX ( ALLSELECTED ( dim_date ), dim_date[date] )
+VAR Magasin = IF ( HASONEVALUE ( dim_date[date] ) && Jour = MAX ( Jour - WEEKDAY ( Jour, 2 ) + 1, Debut ), CALCULATE ( [Alerte magasin détaillé], ALLSELECTED ( dim_date ) ) )
+RETURN
+    IF (
+        NOT ISBLANK ( Magasin ),
+        CALCULATE (
+            COALESCE ( [CA net hebdo], IF ( CALCULATE ( [CA net période précédente], ALLSELECTED ( dim_date ) ) > 0, 0 ) ),
+            REMOVEFILTERS ( dim_store[store_name] ),
+            dim_store[store_id] = Magasin
+        )
+    )
+
+// CA net de la semaine équivalente de la période précédente.
+Alerte détail hebdo période précédente =
+VAR Jour = MAX ( dim_date[date] )
+VAR Debut = MINX ( ALLSELECTED ( dim_date ), dim_date[date] )
+VAR Magasin = IF ( HASONEVALUE ( dim_date[date] ) && Jour = MAX ( Jour - WEEKDAY ( Jour, 2 ) + 1, Debut ), CALCULATE ( [Alerte magasin détaillé], ALLSELECTED ( dim_date ) ) )
+RETURN
+    IF ( NOT ISBLANK ( Magasin ), CALCULATE ( [CA net hebdo période précédente], REMOVEFILTERS ( dim_store[store_name] ), dim_store[store_id] = Magasin ) )
+
+// Commandes payées du magasin détaillé. Zéro confirmé quand la période précédente a des ventes.
+Alerte détail commandes =
+VAR Magasin = [Alerte magasin détaillé]
+RETURN
+    IF (
+        NOT ISBLANK ( Magasin ),
+        CALCULATE (
+            IF ( [CA net période précédente] > 0, COALESCE ( [Commandes payées], 0 ), [Commandes payées] ),
+            REMOVEFILTERS ( dim_store[store_name] ),
+            dim_store[store_id] = Magasin
+        )
+    )
+
+// Panier moyen du magasin détaillé.
+Alerte détail panier =
+VAR Magasin = [Alerte magasin détaillé]
+RETURN
+    IF (
+        NOT ISBLANK ( Magasin ),
+        CALCULATE (
+            [Panier moyen],
+            REMOVEFILTERS ( dim_store[store_name] ),
+            dim_store[store_id] = Magasin
+        )
+    )
+
+// Taux de retour en valeur du magasin détaillé.
+Alerte détail retours =
+VAR Magasin = [Alerte magasin détaillé]
+RETURN
+    IF (
+        NOT ISBLANK ( Magasin ),
+        CALCULATE (
+            [Taux de retour en valeur],
+            REMOVEFILTERS ( dim_store[store_name] ),
+            dim_store[store_id] = Magasin
+        )
+    )
+
+// Évolution relative des commandes du magasin détaillé.
+Alerte évolution commandes =
+VAR Magasin = [Alerte magasin détaillé]
+RETURN
+    IF (
+        NOT ISBLANK ( Magasin ),
+        CALCULATE (
+            IF ( ISBLANK ( [Écart commandes %] ), "Sans référence", FORMAT ( [Écart commandes %], "▲ +0.0 %;▼ −0.0 %;0.0 %", "fr-FR" ) ),
+            REMOVEFILTERS ( dim_store[store_name] ),
+            dim_store[store_id] = Magasin
+        ),
+        ""
+    )
+
+// Évolution relative du panier moyen du magasin détaillé.
+Alerte évolution panier =
+VAR Magasin = [Alerte magasin détaillé]
+RETURN
+    IF (
+        NOT ISBLANK ( Magasin ),
+        CALCULATE (
+            IF ( ISBLANK ( [Écart panier %] ), IF ( [CA net période précédente] > 0, "Aucune commande", "Sans référence" ), FORMAT ( [Écart panier %], "▲ +0.0 %;▼ −0.0 %;0.0 %", "fr-FR" ) ),
+            REMOVEFILTERS ( dim_store[store_name] ),
+            dim_store[store_id] = Magasin
+        ),
+        ""
+    )
+
+// Montant retourné du magasin détaillé.
+Alerte montant retourné =
+VAR Magasin = [Alerte magasin détaillé]
+RETURN
+    IF (
+        NOT ISBLANK ( Magasin ),
+        CALCULATE (
+            VAR X = [Montant retourné]
+            RETURN
+                IF ( NOT ISBLANK ( [Taux de retour en valeur] ), IF ( X > 0, FORMAT ( X, "#,0 $", "fr-FR" ) & IF ( X >= 2, " retournés", " retourné" ), "Aucun retour" ), "" ),
+            REMOVEFILTERS ( dim_store[store_name] ),
+            dim_store[store_id] = Magasin
+        ),
+        ""
+    )
+
+// Ce qui est observé : part du panier moyen et du nombre de commandes dans l'écart de CA net.
+Alerte constat =
+VAR Magasin = [Alerte magasin détaillé]
+RETURN
+    IF (
+        NOT ISBLANK ( Magasin ),
+        CALCULATE (
+            VAR P = [Effet panier]
+            VAR Q = [Effet volume]
+            VAR E = [Écart CA]
+            VAR TP = FORMAT ( ABS ( P ), "#,0 $", "fr-FR" )
+            VAR TQ = FORMAT ( ABS ( Q ), "#,0 $", "fr-FR" )
+            RETURN
+                SWITCH (
+                    TRUE (),
+                    ISBLANK ( [Jours de comparaison] ), "Observé : la période choisie ne permet pas de comparer les ventes.",
+                    NOT ( [CA net période précédente] > 0 ) && ISBLANK ( [CA net] ), "Observé : aucune vente, ni sur la période choisie ni sur la période comparée.",
+                    NOT ( [CA net période précédente] > 0 ), "Observé : aucune vente de référence sur la période comparée.",
+                    ISBLANK ( [CA net] ), "Observé : aucune vente sur la période choisie.",
+                    ISBLANK ( P ) || ISBLANK ( Q ), "Observé : décomposition impossible, une des deux périodes n’a aucune commande payée.",
+                    P < 0 && Q < 0, "Observé : le panier moyen explique " & TP & " de baisse et le nombre de commandes " & TQ & ".",
+                    P >= 0 && Q >= 0, "Observé : le panier moyen apporte " & TP & " et le nombre de commandes " & TQ & ".",
+                    P < 0, "Observé : le panier moyen retire " & TP & ", le nombre de commandes en apporte " & TQ & ".",
+                    "Observé : le nombre de commandes retire " & TQ & ", le panier moyen en apporte " & TP & "."
+                ),
+            REMOVEFILTERS ( dim_store[store_name] ),
+            dim_store[store_id] = Magasin
+        ),
+        ""
+    )
+
+// Piste à examiner avant d'agir. Elle ne conclut pas sur la cause.
+Alerte à vérifier =
+VAR Magasin = [Alerte magasin détaillé]
+RETURN
+    IF (
+        NOT ISBLANK ( Magasin ),
+        CALCULATE (
+            VAR Niveau = [Alerte niveau]
+            VAR P = [Effet panier]
+            VAR Q = [Effet volume]
+            VAR R = [Taux de retour en valeur]
+            VAR Baisse = [CA net période précédente] > 0 && [Écart CA] < 0
+            VAR TropRetours = NOT ISBLANK ( R ) && ROUND ( R, 10 ) > [Seuil retours]
+            RETURN
+                SWITCH (
+                    TRUE (),
+                    Niveau = 4 && ISBLANK ( [Jours de comparaison] ), "À vérifier : la période, qui doit être terminée et précédée d’un historique aussi long.",
+                    Niveau = 4, "À vérifier : la date d’ouverture du magasin et les filtres choisis.",
+                    Niveau = 3, "Rien à vérifier en priorité avec ces seuils.",
+                    TropRetours && Baisse, "À vérifier : les produits retournés, puis les articles par commande et les prix vendus.",
+                    TropRetours, "À vérifier : les produits retournés et le motif des retours.",
+                    ISBLANK ( [CA net] ), "À vérifier : l’ouverture du magasin et la remontée de ses ventes.",
+                    P < Q, "À vérifier : les articles par commande, les prix vendus et les gros achats de la période précédente.",
+                    "À vérifier : la fréquentation et la fréquence d’achat des clients."
+                ),
+            REMOVEFILTERS ( dim_store[store_name] ),
+            dim_store[store_id] = Magasin
+        ),
+        ""
+    )
+
+// Libellé du bouton d'accès à la fiche.
+Alerte libellé bouton =
+SWITCH (
+    TRUE (),
+    [Alerte ligne choisie] = 1, "Ouvrir la fiche magasin",
+    NOT ISBLANK ( [Alerte magasin détaillé] ), "Cliquez sur sa ligne pour ouvrir sa fiche",
+    "Aucune fiche à ouvrir"
+)
+
+// Bleu quand la fiche est accessible, gris sinon.
+Alerte couleur bouton =
+IF ( [Alerte ligne choisie] = 1, "#0054C8", "#5F7389" )
+
+// CA net de la période précédente du magasin détaillé.
+Alerte détail référence =
+VAR Magasin = [Alerte magasin détaillé]
+RETURN
+    IF (
+        NOT ISBLANK ( Magasin ),
+        CALCULATE (
+            VAR Avant = [CA net période précédente]
+            RETURN
+                IF ( Avant > 0, "contre " & FORMAT ( Avant, "#,0 $", "fr-FR" ), "Aucune référence" ),
+            REMOVEFILTERS ( dim_store[store_name] ),
+            dim_store[store_id] = Magasin
+        ),
+        ""
+    )
+
+// 1 quand une ligne de la liste affichée est choisie. Le bouton de la fiche n'est actif que dans ce cas.
+Alerte ligne choisie =
+IF ( HASONEVALUE ( dim_store[store_id] ) && [Alerte visible] = 1, 1 )
+
+// Identifiant du magasin décrit à droite : la ligne choisie si elle est affichée, sinon le premier de la liste du lecteur.
+Alerte magasin détaillé =
+VAR Choisi = IF ( [Alerte ligne choisie] = 1, SELECTEDVALUE ( dim_store[store_id] ) )
+VAR Liste =
+    CALCULATETABLE (
+        FILTER ( ADDCOLUMNS ( SUMMARIZE ( dim_store, dim_store[store_id], dim_store[store_name] ), "@vu", [Alerte visible], "@ordre", [Alerte ordre] ), [@vu] = 1 ),
+        REMOVEFILTERS ( dim_store[store_name] )
+    )
+RETURN
+    COALESCE ( Choisi, MAXX ( TOPN ( 1, Liste, [@ordre], ASC, dim_store[store_name], ASC ), dim_store[store_id] ) )
+
+// Rouge ou ambre seulement quand la baisse du CA net dépasse un seuil.
+Alerte détail couleur écart =
+VAR Magasin = [Alerte magasin détaillé]
+RETURN
+    IF (
+        NOT ISBLANK ( Magasin ),
+        CALCULATE (
+            VAR Avant = [CA net période précédente]
+            VAR V = IF ( Avant > 0, ROUND ( DIVIDE ( COALESCE ( [CA net], 0 ) - Avant, Avant ), 10 ) )
+            RETURN
+                SWITCH ( TRUE (), ISBLANK ( V ), "#101820", V < - [Seuil critique], "#A81F33", V <= - [Seuil surveillance], "#7F4B00", "#101820" ),
+            REMOVEFILTERS ( dim_store[store_name] ),
+            dim_store[store_id] = Magasin
+        ),
+        "#101820"
+    )
+
+// Ambre seulement quand le taux de retour dépasse le seuil.
+Alerte détail couleur retours =
+VAR Magasin = [Alerte magasin détaillé]
+RETURN
+    IF (
+        NOT ISBLANK ( Magasin ),
+        CALCULATE (
+            VAR R = [Taux de retour en valeur]
+            RETURN
+                IF ( NOT ISBLANK ( R ) && ROUND ( R, 10 ) > [Seuil retours], "#7F4B00", "#101820" ),
+            REMOVEFILTERS ( dim_store[store_name] ),
+            dim_store[store_id] = Magasin
+        ),
+        "#101820"
+    )
+
+// Signet « Voir la fiche » quand une ligne est choisie. Vide sinon : le bouton ne peut pas ouvrir un autre magasin.
+Alerte signet fiche =
+IF ( [Alerte ligne choisie] = 1, "bd9c1a5b7a03283ea808" )
+
+// Marine au survol quand la fiche est accessible, gris inchangé sinon.
+Alerte couleur bouton survol =
+IF ( [Alerte ligne choisie] = 1, "#002B68", "#5F7389" )
+
+// ======================================================================
+// Alertes, 7 Périmètre du compte
+// ======================================================================
+
+// Nombre de magasins visibles avec le compte connecté, quels que soient les filtres. Les rôles RLS restent toujours appliqués.
+Magasins visibles =
+COUNTROWS ( ALLNOBLANKROW ( dim_store[store_id] ) )
+
+// Nom du périmètre du compte connecté : un magasin, une province ou le réseau canadien.
+Périmètre visible =
+VAR N = [Magasins visibles]
+VAR Provinces = ALLNOBLANKROW ( dim_store[store_province] )
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( N ), "aucun magasin visible",
+        N = 1, SUBSTITUTE ( MAXX ( ALLNOBLANKROW ( dim_store[store_name] ), dim_store[store_name] ), "Walmart Supercentre ", "" ),
+        COUNTROWS ( Provinces ) = 1, MAXX ( Provinces, dim_store[store_province] ),
+        "réseau canadien"
+    )
+
+// Titre de la page Ventes selon les magasins visibles avec le compte connecté.
+Titre ventes =
+VAR N = [Magasins visibles]
+RETURN
+    SWITCH (
+        TRUE (),
+        N = 1, "Performance de votre magasin",
+        COUNTROWS ( ALLNOBLANKROW ( dim_store[store_province] ) ) = 1, "Performance de vos " & N & " magasins",
+        "Performance du réseau"
+    )
+
+// ======================================================================
+// Tables de réglage
+// ======================================================================
+
+// Paramètre de simulation : baisse du CA net, en pour cent, au-delà de laquelle un magasin est critique. Aucun lien avec les tables métier.
+// Colonne : baisse_critique.
+param_seuil_critique =
+GENERATESERIES ( 1, 99, 1 )
+
+// Paramètre de simulation : baisse du CA net, en pour cent, à partir de laquelle un magasin est à surveiller. Aucun lien avec les tables métier.
+// Colonne : baisse_surveillance.
+param_seuil_surveillance =
+GENERATESERIES ( 1, 98, 1 )
+
+// Paramètre de simulation : taux de retour en valeur, en pour cent, au-delà duquel un magasin est à surveiller. Aucun lien avec les tables métier.
+// Colonne : taux_retours.
+param_seuil_retours =
+GENERATESERIES ( 0, 100, 0.5 )
+
+// Choix d'affichage de la liste des alertes. Aucun lien avec les tables métier.
+// Colonnes : affichage, ordre, genre.
+param_affichage =
+DATATABLE ( "affichage", STRING, "ordre", INTEGER, "genre", STRING, { { "En alerte", 1, "mode" }, { "Tous", 2, "mode" }, { "Critiques", 3, "statut" }, { "À surveiller", 4, "statut" }, { "Sans alerte", 5, "statut" }, { "Non comparables", 6, "statut" } } )

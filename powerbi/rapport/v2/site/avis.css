@@ -1,0 +1,104 @@
+
+/* Recueil d'avis : ajouté seulement à la version équipe */
+main { padding-bottom: 86px; }
+.avis-ouvrir { position: fixed; z-index: 12; right: 24px; bottom: 20px; display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 22px 0 18px; border: 2px solid var(--blanc); border-radius: 24px; background: var(--marine); color: var(--blanc); font-weight: 600; box-shadow: 0 6px 20px rgb(0 43 104 / .3); }
+.avis-ouvrir:hover { background: #1B437D; }
+.avis-ouvrir:focus-visible { outline-color: var(--jaune); outline-offset: 0; }
+.avis-ouvert .avis-ouvrir { display: none; }
+.avis svg, .avis-ouvrir svg, .commenter svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.avis-invite { margin: -14px 0 18px 24px; color: var(--texte); font-size: 16px; }
+
+.commenter { display: grid; flex: none; place-items: center; width: 34px; height: 29px; padding: 0; border: 1px solid #C9DBF0; border-radius: 8px; background: var(--blanc); color: var(--bleu); }
+.commenter svg { width: 17px; height: 17px; }
+.commenter:hover { background: var(--tete); }
+.commenter.fait { border-color: var(--bleu); background: var(--pale); }
+.panneau header > div:first-child { flex: 1; }
+.panneau header > .commenter:not(:nth-child(2)) { margin-left: -8px; }
+
+.avis { position: fixed; z-index: 14; top: 0; right: 0; bottom: 0; display: flex; flex-direction: column; width: 376px; border-left: 1px solid #C9DBF0; background: var(--blanc); box-shadow: -10px 0 30px rgb(0 43 104 / .12); }
+.avis[hidden] { display: none; }
+.avis > header { display: flex; align-items: center; gap: 8px; padding: 13px 12px 11px 20px; border-bottom: 1px solid var(--bord); }
+.avis h2 { flex: 1; font-size: 20px; font-weight: 600; }
+.avis h2:focus { outline: none; }
+.avis-croix, .avis-retour { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--texte); }
+.avis-croix:hover, .avis-retour:hover { background: var(--tete); color: var(--bleu); }
+.avis-retour { margin-left: -10px; }
+.avis-corps > p { color: var(--texte); font-size: 14.5px; }
+.avis-corps { flex: 1; min-height: 0; padding: 16px 20px 20px; overflow-y: auto; overscroll-behavior: contain; }
+.avis fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.avis legend { padding: 0; font-size: 16px; }
+.avis legend b { display: block; margin-bottom: 1px; color: var(--bleu); font-size: 14.5px; font-weight: 600; }
+.avis-choix { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+.avis-choix input { position: absolute; opacity: 0; pointer-events: none; }
+.avis-choix span { display: grid; place-items: center; height: 42px; border: 1px solid #B9CCE2; border-radius: 9px; font-weight: 600; cursor: pointer; }
+.avis-choix span:hover { border-color: var(--bleu); background: var(--tete); }
+.avis-choix input:checked + span { border-color: var(--bleu); background: var(--bleu); color: var(--blanc); }
+.avis-choix input:focus-visible + span { outline: 2.5px solid var(--bleu); outline-offset: 2px; }
+.avis form { display: grid; gap: 8px; margin-top: 22px; }
+.avis label { color: var(--texte); font-size: 14.5px; }
+.avis-choix label { color: var(--encre); font-size: inherit; }
+.avis input:not([type]), .avis select, .avis textarea { width: 100%; padding: 8px 10px; border: 1px solid #B9CCE2; border-radius: 9px; background: var(--blanc); color: var(--encre); font: inherit; font-size: 15px; }
+.avis select { height: 40px; padding: 0 6px; text-overflow: ellipsis; }
+.avis textarea { display: block; min-height: 84px; resize: vertical; }
+.avis textarea[readonly] { background: #F7FAFE; color: var(--titre); font-size: 14px; line-height: 1.5; }
+.avis-envoi { display: grid; align-content: start; gap: 14px; }
+.avis-envoi label { display: grid; gap: 5px; }
+.avis-principal, .avis-second { min-height: 42px; padding: 0 16px; border: 1px solid var(--bleu); border-radius: 9px; font-weight: 600; }
+.avis-principal { width: 100%; background: var(--bleu); color: var(--blanc); }
+.avis-principal:hover { background: #0047AB; }
+.avis-second { background: var(--blanc); color: var(--bleu); }
+.avis-second:hover { background: var(--tete); }
+.avis-autres { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; }
+.avis-lien { justify-self: center; padding: 2px 8px; border: 0; background: none; color: var(--texte); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+.avis-lien:hover { color: var(--bleu); }
+.avis > footer { display: grid; gap: 9px; padding: 12px 20px 16px; border-top: 1px solid var(--bord); }
+.avis-etat { font-size: 14.5px; font-weight: 600; }
+.avis-etat:empty { position: absolute; }
+.avis-etat button, .avis-liste button { padding: 0; border: 0; background: none; color: var(--bleu); font-size: 14px; font-weight: 600; }
+.avis-etat button:hover, .avis-liste button:hover { text-decoration: underline; text-underline-offset: 3px; }
+.avis-reste { color: var(--texte); font-size: 14px; }
+.avis a { color: var(--bleu); text-decoration-color: #A9C4E6; text-underline-offset: 3px; }
+.avis-liste { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--bord); }
+.avis-liste h3 { margin: 0 0 6px; font-size: 16px; font-weight: 600; }
+.avis-liste li { padding: 9px 0; }
+.avis-liste li + li { border-top: 1px solid var(--trait); }
+.avis-liste li > p { display: flex; justify-content: space-between; gap: 12px; font-weight: 600; }
+.avis-liste li > div { margin-top: 6px; padding: 9px 12px 8px; border-radius: 9px; background: var(--fond); font-size: 14.5px; }
+.avis-liste strong, .avis-liste span, .avis-liste em { display: block; overflow-wrap: anywhere; }
+.avis-liste strong { font-weight: 600; }
+.avis-liste span { white-space: pre-line; }
+.avis-liste em { margin-top: 2px; color: var(--texte); font-size: 13.5px; font-style: normal; }
+.avis-liste div button { margin: 5px 16px 0 0; }
+
+/* Grand écran : la page se resserre à côté du tiroir et reprend la mise en page de la largeur qui lui reste */
+@media (min-width: 1241px) {
+  body:not(.p-accueil) .avis { top: 60px; box-shadow: none; }
+  .avis-ouvert body:not(.p-accueil) > main { margin-right: 376px; }
+  .avis-ouvert body:not(.p-accueil) > .barre .cadre { margin-left: max(0px, (100% - 1816px) / 2); }
+}
+@media (min-width: 1241px) and (max-width: 1756px) { .avis-ouvert .kpi:not(.vedette) { padding-left: 17px; padding-right: 14px; } .avis-ouvert .equation .kpi:not(.vedette) { padding-left: 82px; } }
+@media (min-width: 1496px) and (max-width: 1756px) { .avis-ouvert .alertes .tendance { display: none; } }
+@media (min-width: 1241px) and (max-width: 1495px) {
+  .avis-ouvert .bandeau.synthese { grid-template-columns: repeat(12, 1fr); }
+  .avis-ouvert .synthese > * { grid-column: span 4; }
+  .avis-ouvert .synthese > :nth-child(-n + 2) { grid-column: span 6; }
+  .avis-ouvert .quatre > :nth-child(n + 3) { grid-column: span 3; }
+  .avis-ouvert .grille { grid-template-columns: none; }
+  .avis-ouvert .bandeau { grid-template-columns: repeat(3, 1fr); }
+  .avis-ouvert .bandeau.equation { grid-template-columns: 1fr 1fr; }
+  .avis-ouvert .vedette { grid-column: 1 / -1; justify-content: flex-start; gap: 40px; }
+  .avis-ouvert .vedette dl { display: flex; flex: 1; align-items: center; justify-content: space-around; }
+  .avis-ouvert .bandeau:not(.equation) .kpi:nth-child(2)::before { display: none; }
+  .avis-ouvert .ecarts td { min-width: 0; }
+}
+@media (max-width: 760px) {
+  .avis-ouvrir { right: 14px; bottom: 14px; }
+  .avis-invite { margin-left: 6px; }
+  .avis { top: auto; left: 0; width: auto; height: min(88vh, 720px); height: min(88dvh, 720px); border: 0; border-radius: 18px 18px 0 0; box-shadow: 0 -10px 40px rgb(0 43 104 / .3); }
+  .avis input:not([type]), .avis select, .avis textarea { font-size: 16px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .avis { animation: avis-entree .16s ease-out; }
+  @keyframes avis-entree { from { transform: translateX(28px); opacity: 0; } }
+}
+@media print { .avis, .avis-ouvrir, .commenter, .avis-invite { display: none !important; } }

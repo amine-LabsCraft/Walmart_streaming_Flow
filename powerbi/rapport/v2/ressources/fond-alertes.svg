@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="810" viewBox="0 0 1440 810" role="img" font-family="Segoe UI, sans-serif" aria-label="Fond de page, Alertes">
+<title>Fond de page, Alertes</title>
+<rect width="1440" height="810" fill="#F0F5FB"/>
+<rect width="1440" height="60" fill="#002B68"/>
+<g transform="translate(26 12)" stroke="#FFC220" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M1 5H6L10 24H31L35 10M13 12V17M19 8V17M25 4V17"/><circle cx="14" cy="31" r="2" fill="#FFC220"/><circle cx="28" cy="31" r="2" fill="#FFC220"/></g><text x="75" y="37" font-size="24" fill="#FFFFFF" font-weight="700">Walmart</text>
+<rect x="24" y="74" width="44" height="44" rx="12" fill="#DCEBFF"/>
+<path d="M6 9A6 6 0 0 1 18 9C18 15 20.500 17 20.500 17H3.500C3.500 17 6 15 6 9Z M10 20.500Q12 22.300 14 20.500" transform="translate(34 84) scale(1)" fill="none" stroke="#0054C8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24.5" y="136.5" width="1391" height="107" rx="14" fill="#FFFFFF" stroke="#DFE9F5"/>
+<rect x="24" y="136" width="332" height="108" rx="14" fill="#0054C8"/>
+<path d="M3 6L10 13L14 9L21 17 M21 10V17H14" transform="translate(316 150) scale(0.9166666666666666)" fill="none" stroke="#FFC220" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24.5" y="260.5" width="911" height="525" rx="14" fill="#FFFFFF" stroke="#DFE9F5"/>
+<rect x="25" y="304" width="910" height="28" fill="#EDF4FD"/>
+<text x="41" y="323" font-size="14" fill="#163050" font-weight="600" text-anchor="start">Statut</text>
+<text x="181" y="323" font-size="14" fill="#163050" font-weight="600" text-anchor="start">Magasin</text>
+<text x="468" y="323" font-size="14" fill="#163050" font-weight="600" text-anchor="middle">CA par semaine</text>
+<text x="609" y="323" font-size="14" fill="#163050" font-weight="600" text-anchor="end">CA net</text>
+<text x="719" y="323" font-size="14" fill="#163050" font-weight="600" text-anchor="end">Écart</text>
+<text x="805" y="323" font-size="14" fill="#163050" font-weight="600" text-anchor="end">Évolution</text>
+<text x="881" y="323" font-size="14" fill="#163050" font-weight="600" text-anchor="end">Retours</text>
+<rect x="952.5" y="260.5" width="463" height="525" rx="14" fill="#FFFFFF" stroke="#DFE9F5"/>
+</svg>

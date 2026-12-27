@@ -1,0 +1,20 @@
+/// Paramètre de simulation : baisse du CA net, en pour cent, au-delà de laquelle un magasin est critique. Aucun lien avec les tables métier.
+table param_seuil_critique
+	lineageTag: 20ad4d6f-267a-5879-8bd9-aeb8aab3ef03
+
+	column baisse_critique
+		formatString: 0
+		lineageTag: 6e2bdcc0-56fa-5dd9-999f-dca4c6db1d60
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition param_seuil_critique = calculated
+		mode: import
+		source = GENERATESERIES ( 1, 99, 1 )

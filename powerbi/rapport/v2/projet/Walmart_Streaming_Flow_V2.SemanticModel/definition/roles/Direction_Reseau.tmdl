@@ -1,0 +1,6 @@
+role Direction_Reseau
+	modelPermission: read
+
+	tablePermission dim_store = VAR Titulaire = "direction@exemple.test" RETURN LEN(Titulaire) > 0 && LOWER(TRIM(USERPRINCIPALNAME())) = Titulaire && NOT ISBLANK('dim_store'[store_id])
+
+	annotation PBI_Id = cd5fdeac0f45494494c868ed897a2471

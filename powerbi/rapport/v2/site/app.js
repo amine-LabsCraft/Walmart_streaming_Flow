@@ -36,7 +36,7 @@ const SLUGS = Object.fromEntries(Object.entries(LISTES).map(([k, l]) => [k, l.ma
 const PAGES = {
   accueil: ['Accueil'], ventes: ['Ventes', 'Performance du réseau', 'Comment évolue le CA net ?'], ecarts: ['Écarts', 'Origine de la variation du CA', 'Quel rôle jouent les commandes et le panier ?'],
   magasins: ['Magasins', 'Magasins', 'Quels magasins se distinguent ?'], produits: ['Produits', 'Produits et marques', 'Quels articles génèrent le plus de CA ?'],
-  clients: ['Clients et horaires', 'Clients et horaires', 'Quand et à quelle fréquence achète-t-on ?'],
+  clients: ['Clients et horaires', 'Clients et horaires', 'Quand et à quelle fréquence achète-t-on ?'], alertes: ['Alertes', 'Alertes magasins', 'Quel magasin examiner en premier ?'],
 };
 let E = { page: 'accueil', vue: '', m: -1, p: 0, c: 0, g: 0 };
 let tri = { col: 2, sens: -1 }, branche = { c: 2, g: 0 };
@@ -47,12 +47,12 @@ function lireAdresse() {
   const e = { page: PAGES[page] ? page : 'accueil', vue: '', m: -1 };
   for (const k in CLES) e[k] = SLUGS[k].indexOf(q.get(CLES[k])) + 1;
   if (page === 'magasins' && vue) { e.vue = 'fiche'; e.m = SLUGM.indexOf(vue); }
-  if (page === 'produits' && vue === 'quantites') e.vue = 'quantites';
+  if ((page === 'produits' && vue === 'quantites') || (page === 'alertes' && AL_VUES.includes(vue))) e.vue = vue;
   return e;
 }
 function adresse(x = {}) {
   const e = { ...E, ...x }, q = Object.keys(CLES).filter(k => e[k]).map(k => CLES[k] + '=' + SLUGS[k][e[k] - 1]).join('&');
-  const vue = e.page === 'magasins' && e.vue === 'fiche' ? '/' + (SLUGM[e.m] ?? 'fiche') : e.page === 'produits' && e.vue === 'quantites' ? '/quantites' : '';
+  const vue = e.page === 'magasins' && e.vue === 'fiche' ? '/' + (SLUGM[e.m] ?? 'fiche') : ['produits', 'alertes'].includes(e.page) && e.vue ? '/' + e.vue : '';
   return '#' + e.page + vue + (q ? '?' + q : '');
 }
 const aller = x => { location.hash = adresse(x); };
@@ -69,11 +69,14 @@ const icone = (nom, c = '') => `<svg class="icone ${c}" viewBox="0 0 24 24" aria
 const FLECHE = '<svg class="aller" viewBox="0 0 26 18" aria-hidden="true"><path d="M2 9H23M15 1l8 8-8 8"/></svg>';
 const CADDIE = '<svg class="caddie" viewBox="0 0 38 35" aria-hidden="true"><path d="M2 5H7L11 24H32L36 10M14 12V17M20 8V17M26 4V17"/><circle cx="15" cy="31" r="2"/><circle cx="29" cy="31" r="2"/></svg>';
 
+// La copie web est figée : le bouton de l'accueil dit de quand datent les chiffres, il n'actualise rien
+const instant = (iso, zone) => iso ? [`${iso.slice(8, 10)}/${iso.slice(5, 7)}/${iso.slice(0, 4)}`, 'à', iso.slice(11, 16), ...zone].join(NB) : 'Non disponible';
+const fraicheur = () => `<details class="fraicheur"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3V7M17 3V7M4 10H20M5 5H19A1 1 0 0 1 20 6V20H4V6A1 1 0 0 1 5 5Z"/></svg>Données de l’export</summary><section aria-label="Données de l’export"><h2>Données de l’export</h2><p>Cette page est une copie figée du rapport Power BI. Elle ne se connecte à aucune source.</p><dl><div><dt>Modèle actualisé</dt><dd>${instant(D.meta.modele, ['UTC'])}</dd></div><div><dt>Dernier lot Gold</dt><dd>${instant(D.meta.lot, ['UTC'])}</dd></div><div><dt>Dernière commande</dt><dd>${instant(D.meta.derniere, [])}</dd></div></dl><p>De nouvelles ventes demandent un nouvel export depuis Power BI Desktop, puis la reconstruction de ce fichier.</p><button type="button" data-ferme>Fermer</button></section></details>`;
 function barre() {
-  const marque = `<a class="marque" href="#accueil" aria-label="Walmart Streaming Flow, accueil">${CADDIE}<b>Walmart</b><span>Streaming Flow</span></a>`;
-  if (E.page === 'accueil') return `<div class="cadre">${marque}</div>`;
-  const actif = E.p || E.c || E.g || E.m >= 0 || E.vue;
-  return `<div class="cadre">${marque}<nav aria-label="Pages du rapport"><ul>${Object.entries(PAGES).map(([k, t]) => `<li><a href="${k === 'accueil' ? '#accueil' : vers(k)}"${k === E.page ? ' aria-current="page"' : ''}>${t[0]}</a></li>`).join('')}</ul></nav>
+  const marque = `<a class="marque" href="#accueil" aria-label="Walmart, accueil">${CADDIE}<b>Walmart</b></a>`;
+  if (E.page === 'accueil') return `<div class="cadre">${marque}${fraicheur()}</div>`;
+  const actif = E.p || E.c || E.g || E.m >= 0 || E.vue || alModifie();
+  return `<div class="cadre">${marque}<nav aria-label="Pages du rapport"><ul>${Object.entries(PAGES).map(([k, t]) => `<li><a href="${k === 'accueil' ? '#accueil' : vers(k)}"${k === E.page ? ' aria-current="page"' : ''}>${k === 'alertes' ? icone(k) : ''}${t[0]}</a></li>`).join('')}</ul></nav>
     <button class="remise" data-k="remise" data-remise${actif ? '' : ' disabled'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9H15A5 5 0 0 1 15 19H9M8 4L3 9L8 14"/></svg><span>Réinitialiser</span></button></div>`;
 }
 const periode = () => `<div class="champ fixe"><span>Période</span><p>${PERIODE}</p></div>`;
@@ -130,9 +133,9 @@ const courbe = (pts, c) => { let d = '', leve = true; for (const p of pts) { if 
 const bouton = (k, f, nom, choisi) => `role="button" tabindex="0" data-k="${k}" data-f="${f}" aria-label="${ech(nom)}"${choisi == null ? '' : ` aria-pressed="${!!choisi}"`}`;
 
 // Deux courbes de CA par semaine et, si demandé, les écarts dessous : chaque série garde son échelle et rien ne se superpose
-function semaines(w, serie, avecEcarts, h = 0) {
+function semaines(w, serie, avecEcarts, h = 0, mini = 206) {
   const n = serie.length, G = 64, pas = (w - G - 8) / n, X = i => G + pas * (i + .5), compare = serie.some(x => x[1] != null), ec = serie.map(x => x[1] == null ? null : x[0] - x[1]), bas = avecEcarts && compare;
-  const HA = Math.max(bas ? 150 : 206, h - 44 - (bas ? 146 : 0)), H = 14 + HA + (bas ? 146 : 0) + 30, tous = serie.flat().filter(v => v != null), y = echelle(Math.min(0, ...tous), Math.max(...tous), 14 + HA, 14, bas ? 3 : 4);
+  const HA = Math.max(bas ? 150 : mini, h - 44 - (bas ? 146 : 0)), H = 14 + HA + (bas ? 146 : 0) + 30, tous = serie.flat().filter(v => v != null), y = echelle(Math.min(0, ...tous), Math.max(...tous), 14 + HA, 14, bas ? 3 : 4);
   let s = y.t.map(t => `<path class="grille" d="M${G} ${n1(y(t))}H${w}"/>` + texte(G - 10, y(t) + 4, argent(t), 'axe', 'end')).join('');
   const saut = Math.ceil(56 / pas), v = echelle(Math.min(0, ...ec), Math.max(0, ...ec), 14 + HA + 128, 14 + HA + 42), z = v(0);
   const forts = [...ec.keys()].sort((a, b) => Math.abs(ec[b] ?? 0) - Math.abs(ec[a] ?? 0)).slice(0, 2);
@@ -176,6 +179,7 @@ const lignesEffets = () => {
 const GRAPHES = {
   hebdo: (w, h) => semaines(w, bloc().w, true, h),
   semfiche: (w, h) => semaines(w, fiche().w, false, h),
+  semalerte: (w, h) => semaines(w, D.F[alDetaille + '-' + E.c].w, false, h, 96),
   provinces: (w, h) => barresSignees(w, h, 'Écart de CA par province', bloc({ p: 0 }).pr.filter(x => x[1] != null).sort((a, b) => a[1] - b[1]).map(x => ({ nom: D.prov[x[0]], v: x[1], pc: x[2], f: 'p:' + (x[0] + 1), k: 'pr-' + x[0], choisi: E.p === x[0] + 1, pale: E.p && E.p !== x[0] + 1, b: bulleEcart(D.prov[x[0]], x) }))),
   effets(w) {
     const groupes = lignesEffets(), l = groupes.flatMap(g => g[1]); if (!l.length) return '<p class="rien">Comparaison indisponible : aucune vente pendant la période précédente.</p>';
@@ -297,8 +301,10 @@ const nomMagasin = i => `<a href="${lienFiche(i)}" data-k="lm-${i}">${ech(D.mag[
 
 /* ---------- Pages ---------- */
 const VUES = {
-  accueil: () => `<section class="hero"><div class="cadre"><div class="accroche"><p>Bienvenue</p><h1 tabindex="-1">Performance commerciale</h1><p class="perimetre">Réseau canadien de ${D.mag.length} supercentres. Données simulées.</p></div>${SCENE}</div></section>
-    <section class="cadre choix"><h2>Choisissez une analyse</h2><ul>${Object.entries(PAGES).slice(1).map(([k, t]) => `<li><a href="#${k}"><span class="pastille">${icone(k)}</span>${FLECHE}<strong>${t[0]}</strong><span>${t[2].replace(' ?', NB + '?')}</span></a></li>`).join('')}</ul></section>`,
+  accueil: () => `<section class="hero"><div class="cadre"><div class="accroche"><p>Bienvenue</p><h1 tabindex="-1">Performance commerciale</h1><p class="perimetre">Réseau canadien de ${D.mag.length} supercentres. Données simulées.</p><p class="date-export">Données de l’export : ${instant(D.meta.modele, ['UTC'])}</p></div>${SCENE}</div></section>
+    <section class="cadre choix"><h2>Choisissez une analyse</h2><ul>${Object.entries(PAGES).slice(1, 6).map(([k, t]) => `<li><a href="#${k}"><span class="pastille">${icone(k)}</span>${FLECHE}<strong>${t[0]}</strong><span>${t[2].replace(' ?', NB + '?')}</span></a></li>`).join('')}</ul><a class="acces" href="#alertes">${icone('alertes')}<strong>${PAGES.alertes[1]}</strong><span>${PAGES.alertes[2].replace(' ?', NB + '?')}</span>${FLECHE}</a></section>`,
+
+  alertes: () => vueAlertes(),
 
   ventes() {
     const b = bloc(), pires = b.st.map((x, i) => [...x, i]).filter(x => x[2] != null).sort((a, c) => a[2] - c[2]).slice(0, 5), ec = pires.map(x => x[2]);
@@ -340,10 +346,10 @@ const VUES = {
     return entete(PAGES.produits[1], val('Portée comparaison')) + bandeau([
       vedette('Part des 10 premiers', part(val('Part des 10 premiers produits')), val('Évolution concentration'), [['CA de ces 10 produits', argent(val('CA des 10 premiers produits'))], ['Références vendues', nombre(val('Références vendues'))]]),
       kpi('Articles vendus', nombre(val('Articles vendus')), val('Évolution articles')), kpi('Prix moyen vendu', argent(val('Prix moyen vendu'), 2), val('Évolution prix moyen')), kpi('Part des marques maison', part(val('Part marques maison')), val('Évolution marques maison'))])
-      + `<div class="grille g-produits">${panneau({ id: 'produits', titre, sous: val(q ? 'Message premières quantités' : 'Message premiers produits'), outils: onglets('Classement des produits', [['CA net', adresse({ vue: '' }), !q], ['Quantités', adresse({ vue: 'quantites' }), q]]), corps: tableau(titre, q ? [nom, col('Articles', x => jauge(x[3], mca, nombre(x[3]))), col('CA net', x => argent(x[1])), evo, prix] : [nom, col('CA net', x => jauge(x[1], mca, argent(x[1]))), evo, col('Articles', x => nombre(x[3])), prix], l) })}
-      ${b.br.length ? panneau({ id: 'marques', titre: b.br.length < 8 ? 'Marques vendues, par CA net' : 'Les 8 premières marques par CA net', sous: val('Message marques'), table: () => tableau('Marques par CA net', [col('Marque', x => ech(D.marques[x[0]][0]), false), col('Type', x => D.marques[x[0]][1] ? 'Marque maison' : 'Marque nationale', false), col('CA net', x => argent(x[1]))], b.br) }) : panneau({ id: 'marques', titre: 'Marques vendues, par CA net', corps: '<p class="rien">Ces ventes concernent seulement des produits frais, vendus sans marque.</p>' })}
-      ${panneau({ id: 'rangs', titre: mens('Titre historique catégories'), sous: mens('Sous-titre rangs'), corps: grilleRangs() })}
-      ${panneau({ id: 'mois', titre: mens('Titre dernier mois'), sous: 'CA net du mois complet et évolution sur le mois d’avant', corps: tableau(mens('Titre dernier mois'), [col('Catégorie', x => ech(D.cats[x[0]]), false), col('CA net', x => jauge(x[1], mdm, argent(x[1]))), col('Évolution', x => fleche(x[2])), col('CA par mois', x => mini(b.cm[x[0]] ?? [], 84))], dm, { c: 'serre' }) })}</div>`;
+      + `<div class="grille g-produits">${panneau({ id: 'produits', titre, outils: onglets('Classement des produits', [['CA net', adresse({ vue: '' }), !q], ['Quantités', adresse({ vue: 'quantites' }), q]]), corps: tableau(titre, q ? [nom, col('Articles', x => jauge(x[3], mca, nombre(x[3]))), col('CA net', x => argent(x[1])), evo, prix] : [nom, col('CA net', x => jauge(x[1], mca, argent(x[1]))), evo, col('Articles', x => nombre(x[3])), prix], l) })}
+      ${b.br.length ? panneau({ id: 'marques', titre: b.br.length < 8 ? 'Marques vendues, par CA net' : 'Les 8 premières marques par CA net', table: () => tableau('Marques par CA net', [col('Marque', x => ech(D.marques[x[0]][0]), false), col('Type', x => D.marques[x[0]][1] ? 'Marque maison' : 'Marque nationale', false), col('CA net', x => argent(x[1]))], b.br) }) : panneau({ id: 'marques', titre: 'Marques vendues, par CA net', corps: '<p class="rien">Ces ventes concernent seulement des produits frais, vendus sans marque.</p>' })}
+      ${panneau({ id: 'rangs', titre: mens('Titre historique catégories'), corps: grilleRangs() })}
+      ${panneau({ id: 'mois', titre: mens('Titre dernier mois'), corps: tableau(mens('Titre dernier mois'), [col('Catégorie', x => ech(D.cats[x[0]]), false), col('CA net', x => jauge(x[1], mdm, argent(x[1]))), col('Évolution', x => fleche(x[2])), col('CA par mois', x => mini(b.cm[x[0]] ?? [], 84))], dm, { c: 'serre' }) })}</div>`;
   },
 
   clients() {
@@ -379,7 +385,6 @@ function pageVide() {
   const l = Object.keys(CLES).filter(k => E[k]), av = val('CA net période précédente');
   return entete(PAGES[E.page][1], `Du ${PERIODE}`) + `<section class="vide"><h2>Aucune vente pour cette sélection</h2><p>${l.map(k => ech(LISTES[k][E[k] - 1])).join(', ')} : aucune commande payée du ${PERIODE}.${av ? ` La période précédente comptait ${argent(av)} de CA net.` : ''}</p><p>Retirez un filtre pour continuer :</p><div>${l.map(k => `<button data-k="v-${k}" data-f="${k}:0">${ech(LISTES[k][E[k] - 1])}</button>`).join('')}</div></section>`;
 }
-const pied = () => `<div class="cadre"><p>Du ${PERIODE}, montants en dollars canadiens. Données simulées.</p><p>Version web figée le ${quantieme(date(D.meta.export))} ${MOIS[date(D.meta.export).getUTCMonth()]} ${D.meta.export.slice(0, 4)}. Dernière commande du modèle : ${D.meta.derniere.slice(8, 10)}/${D.meta.derniere.slice(5, 7)}/${D.meta.derniere.slice(0, 4)} ${D.meta.derniere.slice(11)}.</p></div>`;
 
 /* ---------- Affichage ---------- */
 function dessiner() {
@@ -390,20 +395,20 @@ function dessiner() {
   if (k) $(`[data-g] [data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true });
 }
 function rendre(nouvellePage) {
-  const k = document.activeElement?.closest?.('[data-k]')?.dataset.k, vide = !['accueil'].includes(E.page) && !(E.page === 'magasins' && E.vue === 'fiche') && val('CA net') == null;
+  const k = document.activeElement?.closest?.('[data-k]')?.dataset.k, vide = !['accueil', 'alertes'].includes(E.page) && !(E.page === 'magasins' && E.vue === 'fiche') && val('CA net') == null;
   document.body.className = 'p-' + E.page;
-  $('#barre').innerHTML = barre(); $('#contenu').innerHTML = `<div class="${E.page === 'accueil' ? '' : 'cadre'}">${vide ? pageVide() : VUES[E.page]()}</div>`; $('#pied').innerHTML = pied();
-  document.title = (E.page === 'accueil' ? '' : (E.vue === 'fiche' && E.m >= 0 ? D.mag[E.m][0] : PAGES[E.page][0]) + ', ') + 'Walmart Streaming Flow';
+  $('#barre').innerHTML = barre(); $('#contenu').innerHTML = `<div class="${E.page === 'accueil' ? '' : 'cadre'}">${vide ? pageVide() : VUES[E.page]()}</div>`;
+  document.title = (E.page === 'accueil' ? '' : (E.vue === 'fiche' && E.m >= 0 ? D.mag[E.m][0] : PAGES[E.page][0]) + ', ') + 'Walmart · Rapport à 7 pages';
   cacher(); dessiner(); const mh = $('.horaire')?.parentElement; if (mh) mh.scrollLeft = 7 * $('.horaire td').nextElementSibling.offsetWidth / 7;
   $('.barre [aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
   if (nouvellePage) { scrollTo(0, 0); $('h1')?.focus({ preventScroll: true }); }
   else if (k) ($(`[data-k="${CSS.escape(k)}"]:not([disabled])`) ?? $('h1'))?.focus({ preventScroll: true });
 }
 function surAdresse() {
-  const avant = E; E = lireAdresse();
+  const avant = E; E = lireAdresse(); if (E.page !== 'alertes') alOuvert = false;
   const change = avant.page !== E.page || (E.page === 'magasins' && (avant.vue !== E.vue || avant.m !== E.m));
   rendre(change);
-  if (!change) $('#annonce').textContent = E.page === 'accueil' ? '' : `${Object.keys(CLES).filter(k => E[k]).map(k => LISTES[k][E[k] - 1]).join(', ') || 'Tous les filtres sont retirés'}. CA net : ${argent(E.m >= 0 ? vf('Fiche CA net') : val('CA net'))}.`;
+  if (!change) $('#annonce').textContent = E.page === 'accueil' ? '' : `${Object.keys(CLES).filter(k => E[k]).map(k => LISTES[k][E[k] - 1]).join(', ') || 'Tous les filtres sont retirés'}. ${E.page === 'alertes' ? alTitre(alMagasins()) : 'CA net : ' + argent(E.m >= 0 ? vf('Fiche CA net') : val('CA net'))}.`;
 }
 
 /* ---------- Gestes ---------- */
@@ -426,10 +431,12 @@ document.addEventListener('click', e => {
   else if (d.table) { enTableau.has(d.table) ? enTableau.delete(d.table) : enTableau.add(d.table); rendre(); }
   else if (d.tri) { const i = +d.tri; tri = tri.col === i ? { col: i, sens: -tri.sens } : { col: i, sens: i < 2 ? 1 : -1 }; rendre(); }
   else if (d.a) { const [k, v] = d.a.split(':'); branche = k === 'c' ? { c: branche.c === +v ? 0 : +v, g: 0 } : { ...branche, g: branche.g === +v ? 0 : +v }; rendre(); }
-  else { enTableau.clear(); tri = { col: 2, sens: -1 }; branche = { c: 2, g: 0 }; const a = adresse({ vue: '', m: -1, p: 0, c: 0, g: 0 }); a === location.hash ? rendre() : location.hash = a; }
+  else { enTableau.clear(); alReinitialiser(); tri = { col: 2, sens: -1 }; branche = { c: 2, g: 0 }; const a = adresse({ vue: '', m: -1, p: 0, c: 0, g: 0 }); a === location.hash ? rendre() : location.hash = a; }
 });
+const fermer = retour => { const d = $('.fraicheur[open]'); if (d) { d.open = false; if (retour) $('summary', d).focus(); } };
+document.addEventListener('click', e => { if (e.target.closest('[data-ferme]')) fermer(true); else if (!e.target.closest('.fraicheur')) fermer(false); });
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') cacher();
+  if (e.key === 'Escape') { cacher(); fermer(true); }
   if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('g[role="button"]')) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent('click', { bubbles: true })); }
 });
 document.addEventListener('change', e => { const k = e.target.dataset?.s; if (k) aller(k === 'm' ? { vue: 'fiche', m: +e.target.value } : { [k]: +e.target.value }); });

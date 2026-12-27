@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "f3c892cf4bab7ca6b458",
+  "position": {
+    "x": 948,
+    "y": 62,
+    "z": 12000,
+    "height": 442,
+    "width": 468,
+    "tabOrder": 0
+  },
+  "visualGroup": {
+    "displayName": "Aide actualisation",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

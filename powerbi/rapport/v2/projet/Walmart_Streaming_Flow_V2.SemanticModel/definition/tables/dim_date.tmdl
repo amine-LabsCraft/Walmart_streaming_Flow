@@ -1,0 +1,144 @@
+table dim_date
+	lineageTag: 07d3f4e7-23a5-4104-b456-b69d86dc1496
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 62cd4b5a-97d1-4b69-a079-8642abab9b01
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 64ed7604-1e87-461a-8318-8dd69135b754
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 43bd0a12-81a5-4755-87b0-595a203b3883
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 1515b69b-2a41-4628-8da9-df530e8750b9
+		summarizeBy: sum
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter_label
+		dataType: string
+		lineageTag: edac6c87-5304-4acf-8d3a-d941a490825b
+		summarizeBy: none
+		sourceColumn: quarter_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_number
+		dataType: int64
+		formatString: 0
+		lineageTag: f56e92d6-697b-456b-97fe-02f3ca1bd18b
+		summarizeBy: sum
+		sourceColumn: month_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_name
+		dataType: string
+		lineageTag: 705eb90c-afa6-4cd4-ad6e-d6f433b46ecc
+		summarizeBy: none
+		sourceColumn: month_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column year_month
+		dataType: string
+		lineageTag: 1ec8b8cd-c2ae-4f72-905f-9988312eb10d
+		summarizeBy: none
+		sourceColumn: year_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column iso_week
+		dataType: int64
+		formatString: 0
+		lineageTag: 5a1fb386-7056-4490-ad44-eda24111d3a6
+		summarizeBy: sum
+		sourceColumn: iso_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_month
+		dataType: int64
+		formatString: 0
+		lineageTag: f9f51f2d-c2a6-4de2-9378-512ce4c7489b
+		summarizeBy: sum
+		sourceColumn: day_of_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_week
+		dataType: int64
+		formatString: 0
+		lineageTag: 1ed33248-6501-41ed-b3d4-04bd3ee94f88
+		summarizeBy: sum
+		sourceColumn: day_of_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_name
+		dataType: string
+		lineageTag: 40ebada0-5f4b-4b2c-a381-4c215ee3dd5f
+		summarizeBy: none
+		sourceColumn: day_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_weekend
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 3ebd0bbd-b48d-4223-a3e2-59a22cf3b795
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+		annotation SummarizationSetBy = Automatic
+
+	column holiday_name
+		dataType: string
+		lineageTag: d9a9a84b-3c92-446d-b880-a80e344f9f90
+		summarizeBy: none
+		sourceColumn: holiday_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column retail_event
+		dataType: string
+		lineageTag: d4abc050-a965-4907-b926-bbbddcbe6bb6
+		summarizeBy: none
+		sourceColumn: retail_event
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = DatabricksMultiCloud.Catalogs("hote-databricks.exemple.test", "/sql/1.0/warehouses/a-renseigner", [Catalog=null, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation="2.0", Protocol=null]),
+				    walmart_Database = Source{[Name="walmart",Kind="Database"]}[Data],
+				    gold_Schema = walmart_Database{[Name="gold",Kind="Schema"]}[Data],
+				    dim_date_Table = gold_Schema{[Name="dim_date",Kind="Table"]}[Data]
+				in
+				    dim_date_Table

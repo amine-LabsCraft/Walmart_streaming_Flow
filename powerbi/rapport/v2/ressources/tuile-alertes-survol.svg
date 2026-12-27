@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1344" height="48" viewBox="0 0 1344 48" role="img" font-family="Segoe UI, sans-serif" aria-label="Alertes magasins : quel magasin examiner en premier ?">
+<title>Alertes magasins : quel magasin examiner en premier ?</title>
+<rect x="0.5" y="0.5" width="1343" height="47" rx="12" fill="#0054C8" stroke="#0054C8"/>
+<path d="M6 9A6 6 0 0 1 18 9C18 15 20.500 17 20.500 17H3.500C3.500 17 6 15 6 9Z M10 20.500Q12 22.300 14 20.500" transform="translate(20 12) scale(1)" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="58" y="30.5" font-size="17" fill="#FFFFFF" font-weight="600" >Alertes magasins</text>
+<text x="208" y="30.5" font-size="16" fill="#EAF3FF" font-weight="400" >Quel magasin examiner en premier ?</text>
+<path d="M1306 24h22M1320 16l8 8-8 8" fill="none" stroke="#FFC220" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

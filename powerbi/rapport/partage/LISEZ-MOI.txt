@@ -1,0 +1,40 @@
+﻿RAPPORT INTERACTIF WALMART STREAMING FLOW
+Sept pages avec Alertes. Données simulées.
+
+
+SUR ORDINATEUR
+
+1. Extrayez d'abord l'archive : clic droit, puis « Extraire tout ».
+
+2. Ouvrez Walmart_Streaming_Flow_V2.html d'un double clic.
+   Le rapport s'affiche dans Edge ou Chrome. Rien à installer, aucune connexion.
+
+3. Cliquez sur une carte de l'accueil ou sur un onglet du haut.
+   Le logo Walmart ramène toujours à l'accueil.
+
+Les sept pages : Accueil, Ventes, Écarts, Magasins, Produits,
+Clients et horaires, Alertes.
+
+
+UN PARCOURS DE DEUX MINUTES
+
+Accueil      Cliquez sur « Produits » : la page « Produits et marques » s'ouvre.
+Magasins     Cliquez sur le nom d'un magasin pour ouvrir sa fiche.
+Alertes      Neuf magasins sur 25 sont à examiner. Choisissez une ligne
+             pour lire le motif, puis essayez d'autres seuils.
+
+
+SUR TÉLÉPHONE OU SUR PAPIER
+
+Ouvrez Walmart_Streaming_Flow_V2.pdf. Le sommaire, les onglets et les noms
+de magasins sont cliquables. Les filtres existent seulement dans la page web.
+
+
+À SAVOIR
+
+- Période : du 13 juillet au 11 octobre 2026, comparée aux 91 jours précédents.
+- Montants en dollars canadiens.
+- Chiffres relevés dans Power BI après actualisation du modèle Import.
+  Ces fichiers ne se mettent pas à jour.
+- Les 25 magasins sont visibles par toute personne qui ouvre ces fichiers.
+  L'accès limité par responsable se montre dans Power BI Desktop.

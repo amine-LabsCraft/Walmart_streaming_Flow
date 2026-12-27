@@ -1,6 +1,6 @@
-﻿# Exporte, en lecture seule, les totaux affichés par le rapport V2 pour chaque combinaison de filtres.
+﻿# Exporte, en lecture seule, les totaux affichés par le rapport V2 à sept pages pour chaque combinaison de filtres.
 # Aucune ligne de commande et aucun client ne sort du modèle.
-# 1. Ouvrir Walmart_Streaming_Flow_V2.pbix dans Power BI Desktop.
+# 1. Ouvrir la copie privée Walmart_Streaming_Flow_V2.pbix dans Power BI Desktop et l'actualiser.
 # 2. .\exporter-donnees.ps1 -Sortie <dossier vide>      (285 combinaisons ; -Reprendre après une coupure)
 # 3. node construire.mjs <dossier>
 # Pour aller plus vite : deux consoles, avec -Lots 2 -Lot 0 et -Lots 2 -Lot 1.
@@ -20,9 +20,10 @@ function Lire($texte) {
   do {
     $lignes = New-Object Collections.ArrayList
     while ($r.Read()) {
+      # Un taux garde 8 décimales : arrondi trop tôt, 1,249977 % s'afficherait 1,3 % au lieu de 1,2 %.
       $l = New-Object object[] $r.FieldCount
       for ($i = 0; $i -lt $r.FieldCount; $i++) { $v = $r.GetValue($i)
-        if ($v -is [double] -or $v -is [decimal]) { $l[$i] = [Math]::Round([double]$v, 5) } elseif ($v -is [DateTime]) { $l[$i] = $v.ToString('yyyy-MM-dd', $ci) } elseif ($v -is [DBNull]) { $l[$i] = $null } else { $l[$i] = $v } }
+        if ($v -is [double] -or $v -is [decimal]) { $l[$i] = [Math]::Round([double]$v, $(if ([Math]::Abs($v) -lt 10) { 8 } else { 5 })) } elseif ($v -is [DateTime]) { $l[$i] = $v.ToString('yyyy-MM-dd', $ci) } elseif ($v -is [DBNull]) { $l[$i] = $null } else { $l[$i] = $v } }
       [void]$lignes.Add($l) }
     [void]$tout.Add($lignes)
   } while ($r.NextResult())
@@ -30,9 +31,9 @@ function Lire($texte) {
 }
 function Json($o) { if ($null -eq $o) { 'null' } elseif ($o -is [string]) { '"' + $o.Replace('\', '\\').Replace('"', '\"').Replace("`r", '').Replace("`n", '\n') + '"' } elseif ($o -is [Collections.IEnumerable]) { '[' + (($o | ForEach-Object { Json $_ }) -join ',') + ']' } elseif ($o -is [bool]) { "$o".ToLower() } else { ([IFormattable]$o).ToString($null, $ci) } }
 $per = "DATESBETWEEN ( dim_date[date], DATE ( $($Debut.ToString('yyyy, M, d', $ci)) ), DATE ( $($Fin.ToString('yyyy, M, d', $ci)) ) )"
-# Repères affichés en bas du site : périodes comparées, dernière commande du modèle, jour de l'export
-$derniere = [string](Lire 'EVALUATE ROW ( "d", FORMAT ( [Dernière commande], "yyyy-mm-dd hh:nn" ) )')[0][0][0]
-[IO.File]::WriteAllText("$Sortie\meta.json", '{"periode":["' + $Debut.ToString('yyyy-MM-dd', $ci) + '","' + $Fin.ToString('yyyy-MM-dd', $ci) + '"],"derniere":"' + $derniere + '","export":"' + (Get-Date).ToString('yyyy-MM-dd', $ci) + '"}', $u)
+# Repères affichés sur l'accueil : période, dernière commande, lecture de Gold par le modèle, lot Gold, jour de l'export
+$rep = (Lire 'EVALUATE CALCULATETABLE ( ROW ( "d", FORMAT ( [Dernière commande], "yyyy-mm-dd hh:nn" ), "m", FORMAT ( MAX ( fact_orders[actualise_le_utc] ), "yyyy-mm-dd hh:nn" ), "l", FORMAT ( MAX ( fact_orders[processed_at] ), "yyyy-mm-dd hh:nn" ) ), REMOVEFILTERS () )')[0][0]
+[IO.File]::WriteAllText("$Sortie\meta.json", '{"periode":["' + $Debut.ToString('yyyy-MM-dd', $ci) + '","' + $Fin.ToString('yyyy-MM-dd', $ci) + '"],"derniere":"' + $rep[0] + '","modele":"' + $rep[1] + '","lot":"' + $rep[2] + '","export":"' + (Get-Date).ToString('yyyy-MM-dd', $ci) + '"}', $u)
 $dims = Lire "EVALUATE SUMMARIZE ( dim_store, dim_store[store_province] ) ORDER BY dim_store[store_province] EVALUATE SUMMARIZE ( dim_product, dim_product[category_label] ) ORDER BY dim_product[category_label] EVALUATE SUMMARIZE ( dim_store, dim_store[store_name] ) ORDER BY dim_store[store_name]"
 $prov = @($null) + @($dims[0] | ForEach-Object { $_[0] }); $cats = @($null) + @($dims[1] | ForEach-Object { $_[0] }); $mags = @($dims[2] | ForEach-Object { $_[0] }); $can = @($null, 'En magasin', 'En ligne')
 $travaux = New-Object Collections.ArrayList

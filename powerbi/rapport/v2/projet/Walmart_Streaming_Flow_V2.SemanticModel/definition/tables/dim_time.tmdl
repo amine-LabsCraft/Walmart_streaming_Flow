@@ -1,0 +1,49 @@
+table dim_time
+	lineageTag: c8f46aac-3ac9-437d-8d7c-d96e8b7a1af3
+
+	column time_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 7d0b7252-7b22-485d-984d-8855f6bb5934
+		summarizeBy: none
+		sourceColumn: time_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column hour_label
+		dataType: string
+		lineageTag: 82f801c7-b82d-4a23-a447-d1f959a2992a
+		summarizeBy: none
+		sourceColumn: hour_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_part
+		dataType: string
+		lineageTag: 1a54dd18-c39b-4b10-85ab-fa75d21b9c03
+		summarizeBy: none
+		sourceColumn: day_part
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_store_open
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 961c0364-6c9a-468e-a7a3-1d4f08e8184e
+		summarizeBy: none
+		sourceColumn: is_store_open
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_time = m
+		mode: import
+		source =
+				let
+				    Source = DatabricksMultiCloud.Catalogs("hote-databricks.exemple.test", "/sql/1.0/warehouses/a-renseigner", [Catalog=null, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation="2.0", Protocol=null]),
+				    walmart_Database = Source{[Name="walmart",Kind="Database"]}[Data],
+				    gold_Schema = walmart_Database{[Name="gold",Kind="Schema"]}[Data],
+				    dim_time_Table = gold_Schema{[Name="dim_time",Kind="Table"]}[Data]
+				in
+				    dim_time_Table
+
+	annotation PBI_ResultType = Table

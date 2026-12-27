@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="810" viewBox="0 0 1440 810" role="img" font-family="Segoe UI, sans-serif" aria-label="Fond de canevas — Accueil">
+<title>Accueil • Walmart Streaming Flow</title>
+<defs><clipPath id="ticket"><rect x="24" y="136" width="398" height="108" rx="12"/></clipPath></defs>
+
+<rect x="0" y="0" width="1440" height="810" rx="0" fill="#F0F5FB"/>
+<rect x="0" y="0" width="1440" height="437" rx="0" fill="#0054C8"/>
+<g transform="translate(26 13)" stroke="#FFC220" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<path d="M1 5H6L10 24H31L35 10M13 12V17M19 8V17M25 4V17"/><circle cx="14" cy="31" r="2" fill="#FFC220"/><circle cx="28" cy="31" r="2" fill="#FFC220"/></g>
+<text x="75" y="39" font-size="24" fill="#FFFFFF" font-weight="700" text-anchor="start">Walmart</text>
+<path d="M183 19L183 43" stroke="#5379A8" stroke-width="1" />
+<text x="198" y="38" font-size="18" fill="#DBECFF" font-weight="500" text-anchor="start">Streaming Flow</text>
+
+<text x="1224" y="38" font-size="18" fill="#FFFFFF" font-weight="600">Réseau canadien</text>
+<rect x="48" y="126" width="72" height="6" rx="3" fill="#FFC220"/>
+<text x="45" y="225" font-size="84" fill="#FFFFFF" font-weight="700">Bienvenue</text>
+<text x="48" y="286" font-size="38" fill="#FFFFFF" font-weight="600">Performance commerciale</text>
+<text x="49" y="329" font-size="23" fill="#EAF3FF" font-weight="400">Explorez les ventes du réseau canadien.</text>
+<g id="quartier">
+<path d="M594 437 L887 332 L1211 302 L1440 350 V437Z" fill="#003E9F" />
+<path d="M700 420L914 341L1167 326L1440 371V437H742Z" fill="#0046AD" />
+<rect x="785" y="180" width="53" height="152" rx="0" fill="#1267DA"/>
+<rect x="792" y="189" width="5" height="135" rx="0" fill="#2876E0"/>
+<rect x="807" y="189" width="5" height="135" rx="0" fill="#2876E0"/>
+<rect x="822" y="189" width="5" height="135" rx="0" fill="#2876E0"/>
+<rect x="848" y="129" width="53" height="160" rx="0" fill="#1267DA"/>
+<rect x="855" y="138" width="5" height="143" rx="0" fill="#2876E0"/>
+<rect x="870" y="138" width="5" height="143" rx="0" fill="#2876E0"/>
+<rect x="885" y="138" width="5" height="143" rx="0" fill="#2876E0"/>
+<rect x="914" y="164" width="53" height="128" rx="0" fill="#1267DA"/>
+<rect x="921" y="173" width="5" height="111" rx="0" fill="#2876E0"/>
+<rect x="936" y="173" width="5" height="111" rx="0" fill="#2876E0"/>
+<rect x="951" y="173" width="5" height="111" rx="0" fill="#2876E0"/>
+<rect x="1001" y="118" width="53" height="159" rx="0" fill="#1267DA"/>
+<rect x="1008" y="127" width="5" height="142" rx="0" fill="#2876E0"/>
+<rect x="1023" y="127" width="5" height="142" rx="0" fill="#2876E0"/>
+<rect x="1038" y="127" width="5" height="142" rx="0" fill="#2876E0"/>
+<rect x="1068" y="161" width="53" height="89" rx="0" fill="#1267DA"/>
+<rect x="1075" y="170" width="5" height="72" rx="0" fill="#2876E0"/>
+<rect x="1090" y="170" width="5" height="72" rx="0" fill="#2876E0"/>
+<rect x="1105" y="170" width="5" height="72" rx="0" fill="#2876E0"/>
+<rect x="1307" y="130" width="53" height="160" rx="0" fill="#1267DA"/>
+<rect x="1314" y="139" width="5" height="143" rx="0" fill="#2876E0"/>
+<rect x="1329" y="139" width="5" height="143" rx="0" fill="#2876E0"/>
+<rect x="1344" y="139" width="5" height="143" rx="0" fill="#2876E0"/>
+<rect x="1373" y="167" width="53" height="134" rx="0" fill="#1267DA"/>
+<rect x="1380" y="176" width="5" height="117" rx="0" fill="#2876E0"/>
+<rect x="1395" y="176" width="5" height="117" rx="0" fill="#2876E0"/>
+<rect x="1410" y="176" width="5" height="117" rx="0" fill="#2876E0"/>
+<rect x="1430" y="117" width="53" height="156" rx="0" fill="#1267DA"/>
+<rect x="1437" y="126" width="5" height="139" rx="0" fill="#2876E0"/>
+<rect x="1452" y="126" width="5" height="139" rx="0" fill="#2876E0"/>
+<rect x="1467" y="126" width="5" height="139" rx="0" fill="#2876E0"/>
+<path d="M1203 191L1210 78L1217 191" fill="#679FEF" />
+<rect x="1208" y="37" width="3" height="52" rx="0" fill="#82AEF0"/>
+<path d="M1194 105H1226L1221 117H1199Z" fill="#92BFFA" />
+<rect x="1198" y="100" width="24" height="5" rx="0" fill="#FFFFFF"/>
+<circle cx="1326" cy="90" r="33" fill="#FFC220"/>
+<rect x="720" y="289" width="5" height="65" rx="0" fill="#002B68"/>
+<path d="M699 308l23 -47 23 47Z" fill="#2476E0" />
+<path d="M699 283l23 -47 23 47Z" fill="#2476E0" />
+<path d="M699 261l23 -47 23 47Z" fill="#5298F0" />
+<rect x="768" y="289" width="5" height="65" rx="0" fill="#002B68"/>
+<path d="M747 308l23 -47 23 47Z" fill="#2476E0" />
+<path d="M747 283l23 -47 23 47Z" fill="#2476E0" />
+<path d="M747 261l23 -47 23 47Z" fill="#5298F0" />
+<rect x="1387" y="289" width="5" height="65" rx="0" fill="#002B68"/>
+<path d="M1366 308l23 -47 23 47Z" fill="#2476E0" />
+<path d="M1366 283l23 -47 23 47Z" fill="#2476E0" />
+<path d="M1366 261l23 -47 23 47Z" fill="#5298F0" />
+<rect x="1422" y="289" width="5" height="65" rx="0" fill="#002B68"/>
+<path d="M1401 308l23 -47 23 47Z" fill="#2476E0" />
+<path d="M1401 283l23 -47 23 47Z" fill="#2476E0" />
+<path d="M1401 261l23 -47 23 47Z" fill="#5298F0" />
+<path d="M742 353L1090 421L1396 331L1064 256Z" fill="#002E77" />
+<path d="M806 344L1100 400L1350 326L1050 277Z" fill="#86B7F2" />
+<path d="M806 197L1100 239V380L806 330Z" fill="#F8FBFF" />
+<path d="M1100 239L1350 180V312L1100 380Z" fill="#A9D2FF" />
+<path d="M806 197L1050 144L1350 180L1100 239Z" fill="#DCEEFF" />
+<path d="M842 193L1052 151L1313 181L1100 229Z" fill="#ABCEF8" />
+<path d="M935 189l36 -8 35 4 -36 9Z" fill="#FFFFFF" />
+<path d="M1002 189l36 -8 35 4 -36 9Z" fill="#FFFFFF" />
+<path d="M1069 189l36 -8 35 4 -36 9Z" fill="#FFFFFF" />
+<path d="M796 186L1100 229L1359 169L1359 182L1100 243L796 200Z" fill="#FFFFFF" />
+<path d="M796 200L1100 243V251L796 208Z" fill="#FFC220" />
+<path d="M1359 182L1100 243V251L1359 190Z" fill="#ECA600" />
+<path d="M806 278L1100 325V380L806 330Z" fill="#002B68" />
+<path d="M1100 325L1350 266V312L1100 380Z" fill="#124D9B" />
+<path d="M818 283l21 3.3v40l-21 -3.5Z" fill="#508FE5" />
+<path d="M843 287.1l21 3.3v40l-21 -3.5Z" fill="#97C8FC" />
+<path d="M868 291.2l21 3.3v40l-21 -3.5Z" fill="#97C8FC" />
+<path d="M893 295.3l21 3.3v40l-21 -3.5Z" fill="#97C8FC" />
+<path d="M918 299.4l21 3.3v40l-21 -3.5Z" fill="#508FE5" />
+<path d="M943 303.5l21 3.3v40l-21 -3.5Z" fill="#97C8FC" />
+<path d="M968 307.6l21 3.3v40l-21 -3.5Z" fill="#97C8FC" />
+<path d="M993 311.7l21 3.3v40l-21 -3.5Z" fill="#97C8FC" />
+<path d="M1018 315.8l21 3.3v40l-21 -3.5Z" fill="#508FE5" />
+<path d="M1043 319.9l21 3.3v40l-21 -3.5Z" fill="#97C8FC" />
+<path d="M1068 324l21 3.3v40l-21 -3.5Z" fill="#97C8FC" />
+<path d="M1112 328l21 -5v42l-21 5.7Z" fill="#4884D1" />
+<path d="M1138 321.7l21 -5v42l-21 5.7Z" fill="#75B2F8" />
+<path d="M1164 315.4l21 -5v42l-21 5.7Z" fill="#75B2F8" />
+<path d="M1190 309.1l21 -5v42l-21 5.7Z" fill="#4884D1" />
+<path d="M1216 302.8l21 -5v42l-21 5.7Z" fill="#75B2F8" />
+<path d="M1242 296.5l21 -5v42l-21 5.7Z" fill="#75B2F8" />
+<path d="M1268 290.2l21 -5v42l-21 5.7Z" fill="#4884D1" />
+<path d="M1294 283.9l21 -5v42l-21 5.7Z" fill="#75B2F8" />
+<path d="M1320 277.6l21 -5v42l-21 5.7Z" fill="#75B2F8" />
+<path d="M788 269L1099 317L1361 254L1350 267L1100 331L806 284Z" fill="#277DE3" />
+<path d="M872 198L1015 219V369L873 344Z" fill="#002B68" />
+<path d="M872 198L888 193L1030 213L1015 219Z" fill="#4B92EE" />
+<path d="M1015 219L1030 213V363L1015 369Z" fill="#00357B" />
+<g transform="matrix(1 .15 0 1 885 235)">
+<text x="0" y="15" font-size="29" fill="#FFFFFF" font-weight="700">Walmart</text>
+<rect x="8" y="48" width="94" height="57" rx="0" fill="#84BFFF"/>
+<rect x="6" y="42" width="98" height="8" rx="0" fill="#FFC220"/>
+<rect x="7" y="50" width="3" height="56" rx="0" fill="#002B68"/>
+<rect x="30" y="50" width="3" height="56" rx="0" fill="#002B68"/>
+<rect x="53" y="50" width="3" height="56" rx="0" fill="#002B68"/>
+<rect x="76" y="50" width="3" height="56" rx="0" fill="#002B68"/>
+<rect x="99" y="50" width="3" height="56" rx="0" fill="#002B68"/>
+</g>
+<path d="M825 363l16 3 -56 24 -16 -3Z" fill="#8BBFF8" />
+<path d="M851 367.8l16 3 -56 24 -16 -3Z" fill="#8BBFF8" />
+<path d="M877 372.6l16 3 -56 24 -16 -3Z" fill="#8BBFF8" />
+<path d="M903 377.4l16 3 -56 24 -16 -3Z" fill="#8BBFF8" />
+</g>
+<text x="48" y="495" font-size="29" fill="#101820" font-weight="650">Choisissez une analyse</text>
+<rect x="48" y="522" width="256" height="212" rx="14" fill="#FFFFFF"/>
+<rect x="69" y="542" width="48" height="48" rx="12" fill="#FFC220"/>
+<path d="M2 20H22M3 15L9 9L13 13L21 4M14 4H21V11" fill="none" transform="translate(79 552) scale(1.18)" stroke="#002B68" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M253 565h22m-8 -8 8 8 -8 8" fill="none" stroke="#0054C8" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="68" y="635" font-size="25" fill="#101820" font-weight="650">Ventes</text>
+<text x="69" y="674" font-size="18" fill="#425D7B" font-weight="400">Suivre le chiffre</text>
+<text x="69" y="699" font-size="18" fill="#425D7B" font-weight="400">d’affaires et le panier</text>
+<rect x="320" y="522" width="256" height="212" rx="14" fill="#FFFFFF"/>
+<rect x="341" y="542" width="48" height="48" rx="12" fill="#DFEEFF"/>
+<path d="M3 20V10H7V20ZM10 14V4H14V14ZM17 20V15H21V20Z" fill="none" transform="translate(351 552) scale(1.18)" stroke="#0054C8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M525 565h22m-8 -8 8 8 -8 8" fill="none" stroke="#0054C8" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="340" y="635" font-size="25" fill="#101820" font-weight="650">Écarts</text>
+<text x="341" y="674" font-size="18" fill="#425D7B" font-weight="400">Expliquer la variation</text>
+<text x="341" y="699" font-size="18" fill="#425D7B" font-weight="400">des ventes</text>
+<rect x="592" y="522" width="256" height="212" rx="14" fill="#FFFFFF"/>
+<rect x="613" y="542" width="48" height="48" rx="12" fill="#DFEEFF"/>
+<path d="M4 11V21H20V11 M2 8L5 3H19L22 8 Q22 14 17 10 Q14 14 12 10 Q9 14 7 10 Q2 14 2 8Z M9 21V15H15V21" fill="none" transform="translate(623 552) scale(1.18)" stroke="#0054C8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M797 565h22m-8 -8 8 8 -8 8" fill="none" stroke="#0054C8" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="612" y="635" font-size="25" fill="#101820" font-weight="650">Magasins</text>
+<text x="613" y="674" font-size="18" fill="#425D7B" font-weight="400">Comparer les points</text>
+<text x="613" y="699" font-size="18" fill="#425D7B" font-weight="400">de vente du réseau</text>
+<rect x="864" y="522" width="256" height="212" rx="14" fill="#FFFFFF"/>
+<rect x="885" y="542" width="48" height="48" rx="12" fill="#DFEEFF"/>
+<path d="M3 7L12 2 21 7V17L12 22 3 17Z M3 7L12 12 21 7 M12 12V22 M8 5L17 10" fill="none" transform="translate(895 552) scale(1.18)" stroke="#0054C8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1069 565h22m-8 -8 8 8 -8 8" fill="none" stroke="#0054C8" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="884" y="635" font-size="25" fill="#101820" font-weight="650">Produits</text>
+<text x="885" y="674" font-size="18" fill="#425D7B" font-weight="400">Identifier les meilleures</text>
+<text x="885" y="699" font-size="18" fill="#425D7B" font-weight="400">ventes par marque</text>
+<rect x="1136" y="522" width="256" height="212" rx="14" fill="#FFFFFF"/>
+<rect x="1157" y="542" width="48" height="48" rx="12" fill="#DFEEFF"/>
+<path d="M10 8A4 4 0 1 1 2 8A4 4 0 1 1 10 8 M1 20V18Q1 14 6 14Q9 14 10 16 M23 15A6 6 0 1 1 11 15A6 6 0 1 1 23 15 M17 12V15L19 16" fill="none" transform="translate(1167 552) scale(1.18)" stroke="#0054C8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1341 565h22m-8 -8 8 8 -8 8" fill="none" stroke="#0054C8" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1156" y="635" font-size="22" fill="#101820" font-weight="650">Clients et horaires</text>
+<text x="1157" y="674" font-size="18" fill="#425D7B" font-weight="400">Repérer les habitudes</text>
+<text x="1157" y="699" font-size="18" fill="#425D7B" font-weight="400">et les heures de pointe</text>
+</svg>

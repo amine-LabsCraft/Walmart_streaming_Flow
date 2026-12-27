@@ -1,0 +1,27 @@
+relationship AutoDetected_488bf225-0500-4d33-b5bb-b3b44c4f97dd
+	fromColumn: fact_orders.customer_id
+	toColumn: dim_customer.customer_id
+
+relationship AutoDetected_404bed7a-3aff-4b05-bc79-030d322a649c
+	fromColumn: fact_orders.date_key
+	toColumn: dim_date.date_key
+
+relationship AutoDetected_b1ac4cd9-181a-4ffb-bc3d-248775f2f3b1
+	fromColumn: fact_orders.employee_id
+	toColumn: dim_employee.employee_id
+
+relationship AutoDetected_9308ee77-8e37-4733-8d55-dbfb33ee5d8a
+	fromColumn: fact_orders.order_profile_key
+	toColumn: dim_order_profile.order_profile_key
+
+relationship AutoDetected_b4c43225-fdf9-4c7b-bc6f-cb8da37b47a0
+	fromColumn: fact_orders.product_id
+	toColumn: dim_product.product_id
+
+relationship AutoDetected_2460357a-0f4b-4600-b40e-18a9d27fed0b
+	fromColumn: fact_orders.store_id
+	toColumn: dim_store.store_id
+
+relationship AutoDetected_c247b7db-e6d0-4834-8247-708d2b68931d
+	fromColumn: fact_orders.time_key
+	toColumn: dim_time.time_key

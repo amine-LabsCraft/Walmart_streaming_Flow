@@ -1,0 +1,264 @@
+// Bibliothèque de mesures indépendantes. Adapter les noms au modèle ouvert.
+// Ajouter uniquement les mesures nécessaires, une par une et dans cet ordre.
+// Aucune table ni colonne calculée. N'exécuter aucun lot de remplacement.
+// Hypothèse Gold à contrôler : les lignes de vente actives ont un montant strictement positif.
+
+CA net =
+SUM ( fact_orders[net_sales_amount] )
+
+Commandes passées =
+DISTINCTCOUNTNOBLANK ( fact_orders[order_id] )
+
+Commandes payées =
+CALCULATE (
+    [Commandes passées],
+    KEEPFILTERS ( dim_order_profile[is_net_sale] = TRUE () ),
+    KEEPFILTERS ( fact_orders[net_sales_amount] > 0 )
+)
+
+Articles vendus =
+CALCULATE (
+    SUM ( fact_orders[quantity] ),
+    KEEPFILTERS ( dim_order_profile[is_net_sale] = TRUE () ),
+    KEEPFILTERS ( fact_orders[net_sales_amount] > 0 )
+)
+
+Panier moyen =
+DIVIDE ( [CA net], [Commandes payées] )
+
+Prix moyen vendu =
+DIVIDE ( [CA net], [Articles vendus] )
+
+CA moyen par magasin avec ventes =
+AVERAGEX (
+    FILTER ( VALUES ( dim_store[store_id] ), [Commandes payées] > 0 ),
+    [CA net]
+)
+
+Montant retourné =
+SUM ( fact_orders[returned_amount] )
+
+Taux de retour en valeur =
+DIVIDE ( [Montant retourné], [CA net] + [Montant retourné] )
+
+CA marques maison =
+CALCULATE ( [CA net], KEEPFILTERS ( dim_product[is_private_label] = TRUE () ) )
+
+CA autres marques =
+CALCULATE ( [CA net], KEEPFILTERS ( dim_product[is_private_label] == FALSE () ) )
+
+Part marques maison =
+DIVIDE ( COALESCE ( [CA marques maison], 0 ), [CA net] )
+
+// Le total réseau conserve les filtres période et canal. Utilisation sans segment catégorie dans le détail de la page 4.
+Part du CA =
+DIVIDE ( [CA net], CALCULATE ( [CA net], REMOVEFILTERS ( dim_product ) ) )
+
+Part du CA réseau =
+CALCULATE ( [Part du CA], REMOVEFILTERS ( dim_store ) )
+
+Écart de part en points =
+VAR LocalShare = [Part du CA]
+VAR NetworkShare = [Part du CA réseau]
+RETURN
+    IF ( NOT ISBLANK ( LocalShare ) && NOT ISBLANK ( NetworkShare ), 100 * ( LocalShare - NetworkShare ) )
+
+Clients acheteurs =
+CALCULATE (
+    DISTINCTCOUNTNOBLANK ( fact_orders[customer_id] ),
+    KEEPFILTERS ( dim_order_profile[is_net_sale] = TRUE () ),
+    KEEPFILTERS ( fact_orders[net_sales_amount] > 0 )
+)
+
+Clients récurrents % =
+VAR RepeatBuyers =
+    COUNTROWS (
+        FILTER (
+            VALUES ( fact_orders[customer_id] ),
+            NOT ISBLANK ( fact_orders[customer_id] ) && [Commandes payées] >= 2
+        )
+    )
+RETURN DIVIDE ( COALESCE ( RepeatBuyers, 0 ), [Clients acheteurs] )
+
+// Part réseau du web dans le périmètre géographique, produit et temporel.
+// On neutralise seulement le canal pour ce ratio. Masquer si le web est exclu.
+Part en ligne =
+VAR WebVisible = CONTAINS ( VALUES ( dim_order_profile[order_channel] ), dim_order_profile[order_channel], "Online" )
+VAR WebCA = CALCULATE ( [CA net], KEEPFILTERS ( dim_order_profile[order_channel] = "Online" ) )
+VAR AllChannelsCA =
+    CALCULATE (
+        [CA net],
+        REMOVEFILTERS ( dim_order_profile[channel_label], dim_order_profile[order_channel] )
+    )
+RETURN IF ( WebVisible, DIVIDE ( COALESCE ( WebCA, 0 ), AllChannelsCA ) )
+
+Taux d'annulation en ligne =
+VAR WebOrders = CALCULATE ( [Commandes passées], KEEPFILTERS ( dim_order_profile[order_channel] = "Online" ) )
+VAR CancelledWebOrders =
+    CALCULATE (
+        [Commandes passées],
+        KEEPFILTERS ( dim_order_profile[order_channel] = "Online" ),
+        KEEPFILTERS ( dim_order_profile[order_status] = "Cancelled" )
+    )
+RETURN DIVIDE ( COALESCE ( CancelledWebOrders, 0 ), WebOrders )
+
+Dernière commande =
+CALCULATE ( MAX ( fact_orders[order_timestamp] ), REMOVEFILTERS () )
+
+Période affichée =
+VAR FirstDay = MIN ( dim_date[date] )
+VAR LastDay = MAX ( dim_date[date] )
+RETURN
+    IF ( NOT ISBLANK ( FirstDay ),
+        FORMAT ( FirstDay, "dd/MM/yyyy" ) & " – " & FORMAT ( LastDay, "dd/MM/yyyy" ) & "   ·   CAD"
+    )
+
+Magasin choisi =
+IF ( HASONEVALUE ( dim_store[store_id] ), SELECTEDVALUE ( dim_store[store_name] ), "Choisissez un magasin" )
+
+Libellé panier =
+IF ( ISFILTERED ( dim_product ), "Dépense par commande filtrée", "Panier moyen" )
+
+// P et P-1 ont la même longueur. La largeur est prise sur la sélection externe.
+// Les dates décalées sont celles de chaque point de courbe ou du total courant.
+Jours de comparaison =
+VAR WindowDates = ALLSELECTED ( dim_date )
+VAR FirstDay = MINX ( WindowDates, dim_date[date] )
+VAR LastDay = MAXX ( WindowDates, dim_date[date] )
+VAR DayCount = COUNTROWS ( WindowDates )
+VAR FirstOrder = CALCULATE ( MIN ( fact_orders[order_timestamp] ), REMOVEFILTERS () )
+VAR LastOrder = [Dernière commande]
+VAR FirstCalendarDay = CALCULATE ( MIN ( dim_date[date] ), REMOVEFILTERS () )
+RETURN
+    IF (
+        DayCount > 0 && NOT ISBLANK ( FirstOrder )
+            && DayCount = DATEDIFF ( FirstDay, LastDay, DAY ) + 1
+            && FirstDay - DayCount >= MAX ( INT ( FirstOrder ), FirstCalendarDay )
+            && LastDay < INT ( LastOrder ),
+        DayCount
+    )
+
+CA net période précédente =
+VAR N = [Jours de comparaison]
+VAR PriorDates = SELECTCOLUMNS ( VALUES ( dim_date[date] ), "Jour", dim_date[date] - N )
+RETURN IF ( NOT ISBLANK ( N ),
+    CALCULATE ( [CA net], REMOVEFILTERS ( dim_date ), TREATAS ( PriorDates, dim_date[date] ) )
+)
+
+Commandes payées période précédente =
+VAR N = [Jours de comparaison]
+VAR PriorDates = SELECTCOLUMNS ( VALUES ( dim_date[date] ), "Jour", dim_date[date] - N )
+RETURN IF ( NOT ISBLANK ( N ),
+    CALCULATE ( [Commandes payées], REMOVEFILTERS ( dim_date ), TREATAS ( PriorDates, dim_date[date] ) )
+)
+
+Panier moyen période précédente =
+DIVIDE ( [CA net période précédente], [Commandes payées période précédente] )
+
+// Sous couverture complète, une catégorie absente sur un seul côté contribue pour zéro de ce côté.
+Écart CA =
+VAR CurrentCA = [CA net]
+VAR PriorCA = [CA net période précédente]
+RETURN
+    IF ( NOT ISBLANK ( [Jours de comparaison] )
+        && ( NOT ISBLANK ( CurrentCA ) || NOT ISBLANK ( PriorCA ) ),
+        COALESCE ( CurrentCA, 0 ) - COALESCE ( PriorCA, 0 )
+    )
+
+Écart CA % =
+DIVIDE ( [Écart CA], [CA net période précédente] )
+
+Écart commandes % =
+VAR Prev = [Commandes payées période précédente]
+RETURN DIVIDE ( COALESCE ( [Commandes payées], 0 ) - Prev, Prev )
+
+Écart panier % =
+VAR Prev = [Panier moyen période précédente]
+RETURN IF ( NOT ISBLANK ( [Panier moyen] ), DIVIDE ( [Panier moyen] - Prev, Prev ) )
+
+Effet volume =
+VAR Q0 = [Commandes payées période précédente]
+VAR Q1 = [Commandes payées]
+RETURN IF ( Q0 > 0 && Q1 > 0, ( Q1 - Q0 ) * [Panier moyen période précédente] )
+
+Effet panier =
+VAR Q0 = [Commandes payées période précédente]
+VAR Q1 = [Commandes payées]
+RETURN IF ( Q0 > 0 && Q1 > 0, Q1 * ( [Panier moyen] - [Panier moyen période précédente] ) )
+
+// Pour les graphiques mensuels uniquement, sur dim_date[year_month] sans interaction du segment Période.
+// Ce filtre écarte par prudence le mois de la première vente et celui de la dernière.
+Mois complet à afficher =
+VAR FirstOrder = CALCULATE ( MIN ( fact_orders[order_timestamp] ), REMOVEFILTERS () )
+VAR LastOrder = [Dernière commande]
+VAR MonthEnd = EOMONTH ( MAX ( dim_date[date] ), 0 )
+RETURN IF (
+    NOT ISBLANK ( FirstOrder )
+        && MonthEnd > EOMONTH ( FirstOrder, 0 )
+        && MonthEnd >= EOMONTH ( LastOrder, -12 )
+        && MonthEnd <= EOMONTH ( LastOrder, -1 ),
+    1
+)
+
+// Facultatif pour la page 6 si le modèle ne possède pas d'axe de fréquence.
+// Renommer pour ce visuel en 1, 2, 3, 4, 5, 6+ et conserver cet ordre.
+
+Acheteurs 1 commande =
+VAR Buyers =
+    COUNTROWS (
+        FILTER (
+            VALUES ( fact_orders[customer_id] ),
+            NOT ISBLANK ( fact_orders[customer_id] ) && [Commandes payées] = 1
+        )
+    )
+RETURN IF ( [Clients acheteurs] > 0, COALESCE ( Buyers, 0 ) )
+
+Acheteurs 2 commandes =
+VAR Buyers =
+    COUNTROWS (
+        FILTER (
+            VALUES ( fact_orders[customer_id] ),
+            NOT ISBLANK ( fact_orders[customer_id] ) && [Commandes payées] = 2
+        )
+    )
+RETURN IF ( [Clients acheteurs] > 0, COALESCE ( Buyers, 0 ) )
+
+Acheteurs 3 commandes =
+VAR Buyers =
+    COUNTROWS (
+        FILTER (
+            VALUES ( fact_orders[customer_id] ),
+            NOT ISBLANK ( fact_orders[customer_id] ) && [Commandes payées] = 3
+        )
+    )
+RETURN IF ( [Clients acheteurs] > 0, COALESCE ( Buyers, 0 ) )
+
+Acheteurs 4 commandes =
+VAR Buyers =
+    COUNTROWS (
+        FILTER (
+            VALUES ( fact_orders[customer_id] ),
+            NOT ISBLANK ( fact_orders[customer_id] ) && [Commandes payées] = 4
+        )
+    )
+RETURN IF ( [Clients acheteurs] > 0, COALESCE ( Buyers, 0 ) )
+
+Acheteurs 5 commandes =
+VAR Buyers =
+    COUNTROWS (
+        FILTER (
+            VALUES ( fact_orders[customer_id] ),
+            NOT ISBLANK ( fact_orders[customer_id] ) && [Commandes payées] = 5
+        )
+    )
+RETURN IF ( [Clients acheteurs] > 0, COALESCE ( Buyers, 0 ) )
+
+Acheteurs 6 commandes ou plus =
+VAR Buyers =
+    COUNTROWS (
+        FILTER (
+            VALUES ( fact_orders[customer_id] ),
+            NOT ISBLANK ( fact_orders[customer_id] ) && [Commandes payées] >= 6
+        )
+    )
+RETURN IF ( [Clients acheteurs] > 0, COALESCE ( Buyers, 0 ) )

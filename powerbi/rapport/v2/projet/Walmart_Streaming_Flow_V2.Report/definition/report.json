@@ -1,0 +1,206 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.5.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "Fluent2-CY26SU12",
+      "reportVersionAtImport": {
+        "visual": "2.16.0",
+        "report": "3.5.0",
+        "page": "2.4.0"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "Walmart-Canada-V2-6ebfaabb.json",
+      "reportVersionAtImport": {
+        "visual": "2.16.0",
+        "report": "3.5.0",
+        "page": "2.4.0"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          },
+          "visible": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "Fluent2-CY26SU12",
+          "path": "BaseThemes/Fluent2-CY26SU12.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "fond-accueil-a3b126f9.png",
+          "path": "fond-accueil-a3b126f9.png",
+          "type": "Image"
+        },
+        {
+          "name": "fond-alertes-510437ec.png",
+          "path": "fond-alertes-510437ec.png",
+          "type": "Image"
+        },
+        {
+          "name": "fond-clients-4f273806.png",
+          "path": "fond-clients-4f273806.png",
+          "type": "Image"
+        },
+        {
+          "name": "fond-ecarts-cccc1235.png",
+          "path": "fond-ecarts-cccc1235.png",
+          "type": "Image"
+        },
+        {
+          "name": "fond-magasins-79eafeb7.png",
+          "path": "fond-magasins-79eafeb7.png",
+          "type": "Image"
+        },
+        {
+          "name": "fond-produits-ff2d9ebf.png",
+          "path": "fond-produits-ff2d9ebf.png",
+          "type": "Image"
+        },
+        {
+          "name": "fond-ventes-15a715d0.png",
+          "path": "fond-ventes-15a715d0.png",
+          "type": "Image"
+        },
+        {
+          "name": "picto-actualiser-6e5a9187.png",
+          "path": "picto-actualiser-6e5a9187.png",
+          "type": "Image"
+        },
+        {
+          "name": "picto-cloche-active-39d2a2bb.png",
+          "path": "picto-cloche-active-39d2a2bb.png",
+          "type": "Image"
+        },
+        {
+          "name": "picto-cloche-c0ca0264.png",
+          "path": "picto-cloche-c0ca0264.png",
+          "type": "Image"
+        },
+        {
+          "name": "picto-reglages-f10d06d3.png",
+          "path": "picto-reglages-f10d06d3.png",
+          "type": "Image"
+        },
+        {
+          "name": "tuile-alertes-e3e885bd.png",
+          "path": "tuile-alertes-e3e885bd.png",
+          "type": "Image"
+        },
+        {
+          "name": "tuile-alertes-survol-149910f3.png",
+          "path": "tuile-alertes-survol-149910f3.png",
+          "type": "Image"
+        },
+        {
+          "name": "tuile-clients-bdfbf844.png",
+          "path": "tuile-clients-bdfbf844.png",
+          "type": "Image"
+        },
+        {
+          "name": "tuile-clients-survol-892ba914.png",
+          "path": "tuile-clients-survol-892ba914.png",
+          "type": "Image"
+        },
+        {
+          "name": "tuile-ecarts-f8e870e7.png",
+          "path": "tuile-ecarts-f8e870e7.png",
+          "type": "Image"
+        },
+        {
+          "name": "tuile-ecarts-survol-937c1046.png",
+          "path": "tuile-ecarts-survol-937c1046.png",
+          "type": "Image"
+        },
+        {
+          "name": "tuile-magasins-09329f90.png",
+          "path": "tuile-magasins-09329f90.png",
+          "type": "Image"
+        },
+        {
+          "name": "tuile-magasins-survol-9a1382ac.png",
+          "path": "tuile-magasins-survol-9a1382ac.png",
+          "type": "Image"
+        },
+        {
+          "name": "tuile-produits-88602a68.png",
+          "path": "tuile-produits-88602a68.png",
+          "type": "Image"
+        },
+        {
+          "name": "tuile-produits-survol-248fdcd3.png",
+          "path": "tuile-produits-survol-248fdcd3.png",
+          "type": "Image"
+        },
+        {
+          "name": "tuile-ventes-63ea01e1.png",
+          "path": "tuile-ventes-63ea01e1.png",
+          "type": "Image"
+        },
+        {
+          "name": "tuile-ventes-survol-95ef2b25.png",
+          "path": "tuile-ventes-survol-95ef2b25.png",
+          "type": "Image"
+        },
+        {
+          "name": "Walmart-Canada-V2-6ebfaabb.json",
+          "path": "Walmart-Canada-V2-6ebfaabb.json",
+          "type": "CustomTheme"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true
+  },
+  "linguisticSchemaSyncVersion": 2
+}

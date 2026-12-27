@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="810" viewBox="0 0 1440 810" role="img" font-family="Segoe UI, sans-serif" aria-label="Fond de canevas — Produits">
+<title>Produits • Walmart Streaming Flow</title>
+<defs><clipPath id="ticket"><rect x="24" y="136" width="398" height="108" rx="12"/></clipPath></defs>
+<rect x="0" y="0" width="1440" height="810" rx="0" fill="#F0F5FB" />
+<rect x="0" y="0" width="1440" height="62" rx="0" fill="#002B68" />
+<g transform="translate(26 13)" stroke="#FFC220" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<path d="M1 5H6L10 24H31L35 10M13 12V17M19 8V17M25 4V17"/><circle cx="14" cy="31" r="2" fill="#FFC220"/><circle cx="28" cy="31" r="2" fill="#FFC220"/></g>
+<text x="75" y="39" font-size="24" fill="#FFFFFF" font-weight="700" text-anchor="start">Walmart</text>
+<path d="M183 19L183 43" stroke="#5379A8" stroke-width="1" />
+<text x="198" y="38" font-size="18" fill="#DBECFF" font-weight="500" text-anchor="start">Streaming Flow</text>
+<rect x="24" y="78" width="40" height="40" rx="11" fill="#DCEBFF" />
+<path d="M3 7L12 2 21 7V17L12 22 3 17Z M3 7L12 12 21 7 M12 12V22 M8 5L17 10" transform="translate(32 86)" fill="none" stroke="#0054C8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="136" width="1392" height="108" rx="12" fill="#FFFFFF" />
+<g clip-path="url(#ticket)">
+<rect x="24" y="136" width="398" height="108" rx="0" fill="#0054C8" />
+<path d="M335 244L414 136H425V244Z" fill="#0048B0"/>
+<path d="M309 245L389 135" stroke="#3479D5" stroke-width="1" />
+<path d="M316 245L396 135" stroke="#3479D5" stroke-width="1" />
+<path d="M323 245L403 135" stroke="#3479D5" stroke-width="1" />
+<path d="M330 245L410 135" stroke="#3479D5" stroke-width="1" />
+<path d="M337 245L417 135" stroke="#3479D5" stroke-width="1" />
+<path d="M344 245L424 135" stroke="#3479D5" stroke-width="1" />
+<path d="M351 245L431 135" stroke="#3479D5" stroke-width="1" />
+<path d="M358 245L438 135" stroke="#3479D5" stroke-width="1" />
+<rect x="389" y="155" width="5" height="30" rx="2.5" fill="#FFC220" />
+<rect x="379" y="165" width="5" height="20" rx="2.5" fill="#FFC220" />
+<rect x="369" y="174" width="5" height="11" rx="2.5" fill="#FFC220" />
+</g>
+<path d="M753 156L753 224" stroke="#DCE6F3" stroke-width="1" />
+<path d="M1085 156L1085 224" stroke="#DCE6F3" stroke-width="1" />
+<rect x="24" y="260" width="920" height="228" rx="12" fill="#FFFFFF" />
+<rect x="960" y="260" width="456" height="228" rx="12" fill="#FFFFFF" />
+<rect x="24" y="504" width="1392" height="272" rx="12" fill="#FFFFFF" />
+</svg>

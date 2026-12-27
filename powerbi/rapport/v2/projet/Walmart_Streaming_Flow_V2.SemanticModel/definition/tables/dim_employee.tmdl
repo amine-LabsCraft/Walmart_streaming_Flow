@@ -1,0 +1,67 @@
+table dim_employee
+	lineageTag: 85bc4681-59a1-4a85-b10c-0ec184a2a3dd
+
+	column employee_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 2b6857bf-8bab-43eb-8937-28af63db7bd8
+		summarizeBy: none
+		sourceColumn: employee_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column job_title
+		dataType: string
+		lineageTag: 5399b14c-90bc-435a-9f88-fda9c5b3cb3b
+		summarizeBy: none
+		sourceColumn: job_title
+
+		annotation SummarizationSetBy = Automatic
+
+	column role_group
+		dataType: string
+		lineageTag: bc70f2a1-8d25-42df-a0c7-4cad29690ee8
+		summarizeBy: none
+		sourceColumn: role_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column employee_store_id
+		dataType: int64
+		formatString: 0
+		lineageTag: f97976ce-8260-4cc6-8187-e2a7b920ab86
+		summarizeBy: sum
+		sourceColumn: employee_store_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column hired_on
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 5bf3e399-6a59-429c-892e-89b4bd1b1a62
+		summarizeBy: none
+		sourceColumn: hired_on
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column employee_is_active
+		dataType: string
+		lineageTag: c19f7a8d-0224-494b-bc5b-8878af2195ba
+		summarizeBy: none
+		sourceColumn: employee_is_active
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_employee = m
+		mode: import
+		source =
+				let
+				    Source = DatabricksMultiCloud.Catalogs("hote-databricks.exemple.test", "/sql/1.0/warehouses/a-renseigner", [Catalog=null, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation="2.0", Protocol=null]),
+				    walmart_Database = Source{[Name="walmart",Kind="Database"]}[Data],
+				    gold_Schema = walmart_Database{[Name="gold",Kind="Schema"]}[Data],
+				    dim_employee_Table = gold_Schema{[Name="dim_employee",Kind="Table"]}[Data],
+				    Colonnes_utiles = Table.SelectColumns(dim_employee_Table, {"employee_id", "job_title", "role_group", "employee_store_id", "hired_on", "employee_is_active"})
+				in
+				    Colonnes_utiles

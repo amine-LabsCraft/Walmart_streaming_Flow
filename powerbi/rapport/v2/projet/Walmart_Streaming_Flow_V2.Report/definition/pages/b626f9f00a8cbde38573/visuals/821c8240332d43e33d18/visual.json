@@ -1,0 +1,87 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "821c8240332d43e33d18",
+  "position": {
+    "x": 410,
+    "y": 84,
+    "z": 5000,
+    "height": 90,
+    "width": 292,
+    "tabOrder": 23000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_orders"
+                    }
+                  },
+                  "Property": "CA moyen par magasin avec ventes"
+                }
+              },
+              "queryRef": "fact_orders.CA moyen par magasin avec ventes",
+              "nativeQueryRef": "CA net moyen par magasin",
+              "displayName": "CA net moyen par magasin"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "referenceLabel": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_orders"
+                    }
+                  },
+                  "Property": "Étendue CA magasins"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 0
+                }
+              }
+            ],
+            "metadata": "fact_orders.CA moyen par magasin avec ventes",
+            "id": "field-ceec79fd-d42d-5710-9c62-5b34c7740c50",
+            "order": 0
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'CA net moyen par magasin, avec le plus petit et le plus grand magasin'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "parentGroupName": "6f264f81e4c7a78c9b37"
+}

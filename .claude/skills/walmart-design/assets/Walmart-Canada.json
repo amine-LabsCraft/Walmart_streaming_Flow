@@ -1,0 +1,33 @@
+{
+  "name": "Walmart Streaming Flow | Canada",
+  "dataColors": ["#0054C8", "#557397", "#FFC220", "#002B68", "#0084E6", "#151C26", "#8DBEEF", "#38517A"],
+  "foreground": "#101820",
+  "background": "#FFFFFF",
+  "secondaryBackground": "#F0F5FB",
+  "tableAccent": "#0054C8",
+  "good": "#0054C8",
+  "neutral": "#61748C",
+  "bad": "#101820",
+  "minimum": "#E7F2FF",
+  "center": "#72ACEA",
+  "maximum": "#003A87",
+  "null": "#F0F5FB",
+  "textClasses": {
+    "title": {"fontFace": "Segoe UI Semibold", "fontSize": 14, "color": "#101820"},
+    "header": {"fontFace": "Segoe UI Semibold", "fontSize": 11, "color": "#163050"},
+    "callout": {"fontFace": "Segoe UI Semibold", "fontSize": 26, "color": "#101820"},
+    "label": {"fontFace": "Segoe UI", "fontSize": 11, "color": "#344B66"}
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{"show": false}],
+        "border": [{"show": false}],
+        "dropShadow": [{"show": false}],
+        "title": [{"fontFamily": "Segoe UI Semibold", "fontSize": 14, "fontColor": {"solid":{"color":"#101820"}}, "alignment": "left"}],
+        "subTitle": [{"show": false}]
+      }
+    },
+    "page": {"*": {"background": [{"color": {"solid": {"color": "#F0F5FB"}}, "transparency": 0}]}}
+  }
+}

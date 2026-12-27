@@ -1,0 +1,82 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "1b843bcb0f34559a49a1",
+  "position": {
+    "x": 258,
+    "y": 146,
+    "z": 20000,
+    "height": 90,
+    "width": 160,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_orders"
+                    }
+                  },
+                  "Property": "CA par acheteur"
+                }
+              },
+              "queryRef": "fact_orders.CA par acheteur",
+              "nativeQueryRef": "CA net par acheteur",
+              "displayName": "CA net par acheteur"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_orders"
+                    }
+                  },
+                  "Property": "Commandes par acheteur"
+                }
+              },
+              "queryRef": "fact_orders.Commandes par acheteur",
+              "nativeQueryRef": "Commandes par acheteur",
+              "displayName": "Commandes par acheteur"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "stylePreset": [
+        {
+          "properties": {
+            "name": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Appui'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'CA net moyen et nombre moyen de commandes par acheteur'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,92 @@
+table dim_store
+	lineageTag: c6c40ace-cb5c-4f7c-9b12-35233aa7865d
+
+	column store_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 47c37298-7b09-4020-adca-94b72988ef0e
+		summarizeBy: none
+		sourceColumn: store_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_name
+		dataType: string
+		lineageTag: 2acfea69-03bd-493d-b47c-ffd11e647438
+		summarizeBy: none
+		sourceColumn: store_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_city
+		dataType: string
+		lineageTag: 400cedf9-95f0-4c17-8cc6-17998b984ebd
+		summarizeBy: none
+		sourceColumn: store_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_province
+		dataType: string
+		lineageTag: 329af479-6ee7-43c7-a5c8-5d87c49210a9
+		summarizeBy: none
+		sourceColumn: store_province
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_country
+		dataType: string
+		lineageTag: b3d90c10-ff99-4882-a205-256c9626a3c9
+		summarizeBy: none
+		sourceColumn: store_country
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_timezone
+		dataType: string
+		lineageTag: 1c6f834e-ce56-4d92-9906-d1e65629c774
+		summarizeBy: none
+		sourceColumn: store_timezone
+
+		annotation SummarizationSetBy = Automatic
+
+	column opening_hours
+		dataType: string
+		lineageTag: 4bf5c4cc-b71a-495d-a074-fc03188198de
+		summarizeBy: none
+		sourceColumn: opening_hours
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_opened_on
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 41b6e432-b0a6-488e-91e1-c059534b68f0
+		summarizeBy: none
+		sourceColumn: store_opened_on
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column store_is_active
+		dataType: string
+		lineageTag: 5eee4d35-b994-431c-9dcd-88d75b79d856
+		summarizeBy: none
+		sourceColumn: store_is_active
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_store = m
+		mode: import
+		source =
+				let
+				    Source = DatabricksMultiCloud.Catalogs("hote-databricks.exemple.test", "/sql/1.0/warehouses/a-renseigner", [Catalog=null, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation="2.0", Protocol=null]),
+				    walmart_Database = Source{[Name="walmart",Kind="Database"]}[Data],
+				    gold_Schema = walmart_Database{[Name="gold",Kind="Schema"]}[Data],
+				    dim_store_Table = gold_Schema{[Name="dim_store",Kind="Table"]}[Data],
+				    Colonnes_utiles = Table.SelectColumns(dim_store_Table, {"store_id", "store_name", "store_city", "store_province", "store_country", "store_timezone", "opening_hours", "store_opened_on", "store_is_active"})
+				in
+				    Colonnes_utiles
+
+	annotation PBI_ResultType = Table

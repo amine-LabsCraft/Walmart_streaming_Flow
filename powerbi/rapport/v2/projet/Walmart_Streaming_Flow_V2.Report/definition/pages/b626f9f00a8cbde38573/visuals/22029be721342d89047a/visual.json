@@ -1,0 +1,105 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "22029be721342d89047a",
+  "position": {
+    "x": 1074,
+    "y": 84,
+    "z": 2000,
+    "height": 90,
+    "width": 290,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_orders"
+                    }
+                  },
+                  "Property": "Fiche taux de retour"
+                }
+              },
+              "queryRef": "fact_orders.Fiche taux de retour",
+              "nativeQueryRef": "Taux de retour en valeur",
+              "displayName": "Taux de retour en valeur"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "referenceLabel": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_orders"
+                    }
+                  },
+                  "Property": "Fiche détail retours"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 0
+                }
+              }
+            ],
+            "metadata": "fact_orders.Fiche taux de retour",
+            "id": "field-13c0aa90-4848-5467-82a1-c4cf22113cb6",
+            "order": 0
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Taux de retour du magasin choisi, montant retourné et variation'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "parentGroupName": "a2a5fbbc370e9294b703",
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "477aecd6e8980be4d042",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_orders"
+              }
+            },
+            "Property": "Fiche taux de retour"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

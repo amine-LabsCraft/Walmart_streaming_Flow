@@ -1,0 +1,101 @@
+table dim_product
+	lineageTag: ca1a34e2-b629-478d-bd1e-e4d5c16cf33a
+
+	column product_id
+		dataType: int64
+		formatString: 0
+		lineageTag: d7ca096c-e97e-4e9e-a88c-6d86bc3348f1
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_name
+		dataType: string
+		lineageTag: 3133c275-b4a0-43fe-966c-01819da35ea3
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: e6c5abc5-14c2-4624-9eea-6840116f8eff
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_label
+		dataType: string
+		lineageTag: 3ad5d016-2d3e-48e2-9036-0aabf4f9a7fd
+		summarizeBy: none
+		sourceColumn: category_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column brand
+		dataType: string
+		lineageTag: 37ad0e64-5e9c-4658-8fa6-a0c1335cdc3e
+		summarizeBy: none
+		sourceColumn: brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_private_label
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 9167dc71-fa2f-467d-b27a-f878b0f58afd
+		summarizeBy: none
+		sourceColumn: is_private_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column current_price
+		dataType: double
+		lineageTag: 2171df51-d807-455b-b2a7-a9d5aa2123c7
+		summarizeBy: sum
+		sourceColumn: current_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column price_band
+		dataType: string
+		lineageTag: 3aac5334-9dc8-4a8f-a57a-1c1a51ff4996
+		summarizeBy: none
+		sourceColumn: price_band
+
+		annotation SummarizationSetBy = Automatic
+
+	column listed_since
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 5a1c6d4e-bb65-4ddf-a9e3-b4840fdfe82b
+		summarizeBy: none
+		sourceColumn: listed_since
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column product_is_active
+		dataType: string
+		lineageTag: 9e66233a-b665-4060-8169-a0375a1d41ae
+		summarizeBy: none
+		sourceColumn: product_is_active
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_product = m
+		mode: import
+		source =
+				let
+				    Source = DatabricksMultiCloud.Catalogs("hote-databricks.exemple.test", "/sql/1.0/warehouses/a-renseigner", [Catalog=null, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation="2.0", Protocol=null]),
+				    walmart_Database = Source{[Name="walmart",Kind="Database"]}[Data],
+				    gold_Schema = walmart_Database{[Name="gold",Kind="Schema"]}[Data],
+				    dim_product_Table = gold_Schema{[Name="dim_product",Kind="Table"]}[Data],
+				    Colonnes_utiles = Table.SelectColumns(dim_product_Table, {"product_id", "product_name", "category", "category_label", "brand", "is_private_label", "current_price", "price_band", "listed_since", "product_is_active"})
+				in
+				    Colonnes_utiles

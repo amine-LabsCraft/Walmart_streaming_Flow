@@ -1,5 +1,5 @@
-// Mesures ajoutées à la copie de travail Walmart_Streaming_Flow.pbix, table fact_orders.
-// 66 mesures. Aucune table ni colonne calculée, aucune relation modifiée.
+// Mesures de base du rapport V2, table fact_orders.
+// 66 mesures. Les 163 autres sont dans v2/mesures-v2.dax et sept-pages/mesures-alertes.dax.
 // Montants en dollars canadiens. Commandes payées : lignes de vente actives au montant strictement positif.
 // Les formats placent une espace avant $ et %, insécable sauf pour les mesures « Fiche ». Elle est écrite ici comme une espace simple.
 
@@ -13,19 +13,25 @@ DISTINCTCOUNTNOBLANK ( fact_orders[order_id] )
 
 // Format : #,0
 Commandes payées =
-CALCULATE (
-    [Commandes passées],
-    KEEPFILTERS ( dim_order_profile[is_net_sale] = TRUE () ),
-    KEEPFILTERS ( fact_orders[net_sales_amount] > 0 )
-)
+VAR Payees =
+    CALCULATE (
+        [Commandes passées],
+        KEEPFILTERS ( dim_order_profile[is_net_sale] = TRUE () ),
+        KEEPFILTERS ( fact_orders[net_sales_amount] > 0 )
+    )
+RETURN
+    IF ( NOT ISBLANK ( [Commandes passées] ), COALESCE ( Payees, 0 ) )
 
 // Format : #,0
 Articles vendus =
-CALCULATE (
-    SUM ( fact_orders[quantity] ),
-    KEEPFILTERS ( dim_order_profile[is_net_sale] = TRUE () ),
-    KEEPFILTERS ( fact_orders[net_sales_amount] > 0 )
-)
+VAR Payees =
+    CALCULATE (
+        SUM ( fact_orders[quantity] ),
+        KEEPFILTERS ( dim_order_profile[is_net_sale] = TRUE () ),
+        KEEPFILTERS ( fact_orders[net_sales_amount] > 0 )
+    )
+RETURN
+    IF ( NOT ISBLANK ( [Commandes passées] ), COALESCE ( Payees, 0 ) )
 
 // Format : #,0.00 $
 Panier moyen =
@@ -68,7 +74,7 @@ DIVIDE ( [CA net], CALCULATE ( [CA net], REMOVEFILTERS ( dim_product ) ) )
 
 // Format : 0.0 %
 Part du CA réseau =
-CALCULATE ( [Part du CA], REMOVEFILTERS ( dim_store ) )
+IF ( [Magasins visibles] > 1, CALCULATE ( [Part du CA], REMOVEFILTERS ( dim_store ) ) )
 
 // Format : +0.0 "pt";-0.0 "pt";0.0 "pt"
 Écart de part en points =
@@ -82,11 +88,14 @@ RETURN
 
 // Format : #,0
 Clients acheteurs =
-CALCULATE (
-    DISTINCTCOUNTNOBLANK ( fact_orders[customer_id] ),
-    KEEPFILTERS ( dim_order_profile[is_net_sale] = TRUE () ),
-    KEEPFILTERS ( fact_orders[net_sales_amount] > 0 )
-)
+VAR Payees =
+    CALCULATE (
+        DISTINCTCOUNTNOBLANK ( fact_orders[customer_id] ),
+        KEEPFILTERS ( dim_order_profile[is_net_sale] = TRUE () ),
+        KEEPFILTERS ( fact_orders[net_sales_amount] > 0 )
+    )
+RETURN
+    IF ( NOT ISBLANK ( [Commandes passées] ), COALESCE ( Payees, 0 ) )
 
 // Format : 0.0 %
 Clients récurrents % =
@@ -156,7 +165,7 @@ IF (
     SUBSTITUTE ( SELECTEDVALUE ( dim_store[store_name] ), "Walmart Supercentre ", "" ),
     IF (
         ISEMPTY ( VALUES ( dim_store[store_id] ) ),
-        "Deux magasins en conflit",
+        SWITCH ( TRUE (), ISBLANK ( [Magasins visibles] ), "Aucun magasin visible", [Magasins visibles] = 1, "Magasin hors périmètre", "Deux magasins en conflit" ),
         "Choisissez un magasin"
     )
 )

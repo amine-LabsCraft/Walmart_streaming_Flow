@@ -1,0 +1,66 @@
+table dim_customer
+	lineageTag: e2c8f356-c68f-4ef7-ad08-54e9df94e94c
+
+	column customer_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 57d210e2-dd1d-4cf2-b92b-63f18545b6a2
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_city
+		dataType: string
+		lineageTag: 27b14210-9c56-491a-8d43-7dd9d99f3c7c
+		summarizeBy: none
+		sourceColumn: customer_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_province
+		dataType: string
+		lineageTag: d3ddb863-f5d1-4304-b6d5-41cebeec94a6
+		summarizeBy: none
+		sourceColumn: customer_province
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_country
+		dataType: string
+		lineageTag: b4ff935e-dcc4-4542-873b-51b5c3c919d2
+		summarizeBy: none
+		sourceColumn: customer_country
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_since
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f234fc5d-1afb-4f59-a005-00d593e1bbab
+		summarizeBy: none
+		sourceColumn: customer_since
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column customer_is_active
+		dataType: string
+		lineageTag: 4049a8f2-ea16-4f6a-b402-b9a1cf6978a6
+		summarizeBy: none
+		sourceColumn: customer_is_active
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_customer = m
+		mode: import
+		source =
+				let
+				    Source = DatabricksMultiCloud.Catalogs("hote-databricks.exemple.test", "/sql/1.0/warehouses/a-renseigner", [Catalog=null, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation="2.0", Protocol=null]),
+				    walmart_Database = Source{[Name="walmart",Kind="Database"]}[Data],
+				    gold_Schema = walmart_Database{[Name="gold",Kind="Schema"]}[Data],
+				    dim_customer_Table = gold_Schema{[Name="dim_customer",Kind="Table"]}[Data],
+				    Colonnes_utiles = Table.SelectColumns(dim_customer_Table, {"customer_id", "customer_city", "customer_province", "customer_country", "customer_since", "customer_is_active"})
+				in
+				    Colonnes_utiles

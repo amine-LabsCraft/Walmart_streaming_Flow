@@ -1,0 +1,105 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "152cfddbb40e46225c05",
+  "position": {
+    "x": 742,
+    "y": 84,
+    "z": 1000,
+    "height": 90,
+    "width": 292,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_orders"
+                    }
+                  },
+                  "Property": "Fiche panier moyen"
+                }
+              },
+              "queryRef": "fact_orders.Fiche panier moyen",
+              "nativeQueryRef": "Panier moyen",
+              "displayName": "Panier moyen"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "referenceLabel": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_orders"
+                    }
+                  },
+                  "Property": "Fiche détail panier"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 0
+                }
+              }
+            ],
+            "metadata": "fact_orders.Fiche panier moyen",
+            "id": "field-8ad6d8c8-c31f-5b8e-a1a8-4fe60bcf2194",
+            "order": 0
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Panier moyen du magasin choisi et variation'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "parentGroupName": "a2a5fbbc370e9294b703",
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "7505485ec016046be323",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_orders"
+              }
+            },
+            "Property": "Fiche panier moyen"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

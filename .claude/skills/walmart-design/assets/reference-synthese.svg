@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="810" viewBox="0 0 1440 810" role="img" font-family="Segoe UI, sans-serif" aria-label="Étude graphique sans données — Ventes">
+<title>Ventes • Walmart Streaming Flow</title>
+<defs><clipPath id="ticket"><rect x="24" y="136" width="398" height="108" rx="12"/></clipPath></defs>
+<rect x="0" y="0" width="1440" height="810" rx="0" fill="#F0F5FB" />
+<rect x="0" y="0" width="1440" height="62" rx="0" fill="#002B68" />
+<g transform="translate(26 13)" stroke="#FFC220" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<path d="M1 5H6L10 24H31L35 10M13 12V17M19 8V17M25 4V17"/><circle cx="14" cy="31" r="2" fill="#FFC220"/><circle cx="28" cy="31" r="2" fill="#FFC220"/></g>
+<text x="75" y="39" font-size="24" fill="#FFFFFF" font-weight="700" text-anchor="start">Walmart</text>
+<path d="M183 19L183 43" stroke="#5379A8" stroke-width="1" />
+<text x="198" y="38" font-size="18" fill="#DBECFF" font-weight="500" text-anchor="start">Streaming Flow</text>
+<rect x="24" y="78" width="40" height="40" rx="11" fill="#DCEBFF" />
+<path d="M3 3H10V10H3Z M14 3H21V10H14Z M3 14H10V21H3Z M14 14H21V21H14Z" transform="translate(32 86)" fill="none" stroke="#0054C8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="136" width="1392" height="108" rx="12" fill="#FFFFFF" />
+<g clip-path="url(#ticket)">
+<rect x="24" y="136" width="398" height="108" rx="0" fill="#0054C8" />
+<path d="M335 244L414 136H425V244Z" fill="#0048B0"/>
+<path d="M309 245L389 135" stroke="#3479D5" stroke-width="1" />
+<path d="M316 245L396 135" stroke="#3479D5" stroke-width="1" />
+<path d="M323 245L403 135" stroke="#3479D5" stroke-width="1" />
+<path d="M330 245L410 135" stroke="#3479D5" stroke-width="1" />
+<path d="M337 245L417 135" stroke="#3479D5" stroke-width="1" />
+<path d="M344 245L424 135" stroke="#3479D5" stroke-width="1" />
+<path d="M351 245L431 135" stroke="#3479D5" stroke-width="1" />
+<path d="M358 245L438 135" stroke="#3479D5" stroke-width="1" />
+<rect x="389" y="155" width="5" height="30" rx="2.5" fill="#FFC220" />
+<rect x="379" y="165" width="5" height="20" rx="2.5" fill="#FFC220" />
+<rect x="369" y="174" width="5" height="11" rx="2.5" fill="#FFC220" />
+</g>
+<path d="M753 156L753 224" stroke="#DCE6F3" stroke-width="1" />
+<path d="M1085 156L1085 224" stroke="#DCE6F3" stroke-width="1" />
+<rect x="24" y="260" width="844" height="268" rx="12" fill="#FFFFFF" />
+<rect x="884" y="260" width="532" height="268" rx="12" fill="#FFFFFF" />
+<rect x="24" y="544" width="1392" height="232" rx="12" fill="#FFFFFF" />
+<g id="illustration-sans-donnees">
+<text x="433" y="37" font-size="16" fill="#E9F2FF" font-weight="600" text-anchor="middle">Accueil</text>
+<rect x="494" y="11" width="198" height="40" rx="8" fill="#FFC220" />
+<text x="593" y="37" font-size="16" fill="#002B68" font-weight="600" text-anchor="middle">Ventes</text>
+<text x="760" y="37" font-size="16" fill="#E9F2FF" font-weight="600" text-anchor="middle">Écarts</text>
+<text x="892" y="37" font-size="16" fill="#E9F2FF" font-weight="600" text-anchor="middle">Magasins</text>
+<text x="1056" y="37" font-size="16" fill="#E9F2FF" font-weight="600" text-anchor="middle">Produits</text>
+<text x="1238" y="37" font-size="16" fill="#E9F2FF" font-weight="600" text-anchor="middle">Clients et horaires</text>
+<path d="M1388 29a9 9 0 1 1 1 9M1387 22v8h8" fill="none" stroke="white" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="80" y="107" font-size="28" fill="#101820" font-weight="650" text-anchor="start">Performance du réseau</text>
+<text x="570" y="85" font-size="14" fill="#425D7B" font-weight="600" text-anchor="start">Période</text>
+<rect x="570" y="91" width="280" height="35" rx="6" fill="#FFFFFF" stroke="#CEDAEB"/>
+<text x="582" y="114" font-size="15" fill="#101820" font-weight="500" text-anchor="start">13 semaines complètes</text>
+<path d="M825 106l5 5 5-5" fill="none" stroke="#425D7B" stroke-width="1.6"/>
+<text x="866" y="85" font-size="14" fill="#425D7B" font-weight="600" text-anchor="start">Province</text>
+<rect x="866" y="91" width="180" height="35" rx="6" fill="#FFFFFF" stroke="#CEDAEB"/>
+<text x="878" y="114" font-size="15" fill="#101820" font-weight="500" text-anchor="start">Toutes</text>
+<path d="M1021 106l5 5 5-5" fill="none" stroke="#425D7B" stroke-width="1.6"/>
+<text x="1062" y="85" font-size="14" fill="#425D7B" font-weight="600" text-anchor="start">Canal</text>
+<rect x="1062" y="91" width="150" height="35" rx="6" fill="#FFFFFF" stroke="#CEDAEB"/>
+<text x="1074" y="114" font-size="15" fill="#101820" font-weight="500" text-anchor="start">Tous</text>
+<path d="M1187 106l5 5 5-5" fill="none" stroke="#425D7B" stroke-width="1.6"/>
+<text x="1228" y="85" font-size="14" fill="#425D7B" font-weight="600" text-anchor="start">Catégorie</text>
+<rect x="1228" y="91" width="188" height="35" rx="6" fill="#FFFFFF" stroke="#CEDAEB"/>
+<text x="1240" y="114" font-size="15" fill="#101820" font-weight="500" text-anchor="start">Toutes</text>
+<path d="M1391 106l5 5 5-5" fill="none" stroke="#425D7B" stroke-width="1.6"/>
+<text x="48" y="161" font-size="16" fill="#FFFFFF" font-weight="600" text-anchor="start">Chiffre d’affaires net</text>
+<text x="48" y="204" font-size="35" fill="#FFFFFF" font-weight="650" text-anchor="start">••• ••• $</text>
+<text x="48" y="229" font-size="14" fill="#F0F5FF" font-weight="400" text-anchor="start">Écart en % sur la période</text>
+<text x="450" y="161" font-size="16" fill="#425D7B" font-weight="600" text-anchor="start">Commandes payées</text>
+<text x="450" y="204" font-size="33" fill="#101820" font-weight="650" text-anchor="start">• •••</text>
+<text x="450" y="229" font-size="14" fill="#425D7B" font-weight="400" text-anchor="start">Écart en % sur la période</text>
+<text x="781" y="161" font-size="16" fill="#425D7B" font-weight="600" text-anchor="start">Panier moyen</text>
+<text x="781" y="204" font-size="33" fill="#101820" font-weight="650" text-anchor="start">••,•• $</text>
+<text x="781" y="229" font-size="14" fill="#425D7B" font-weight="400" text-anchor="start">Écart en % sur la période</text>
+<text x="1113" y="161" font-size="16" fill="#425D7B" font-weight="600" text-anchor="start">Taux de retour en valeur</text>
+<text x="1113" y="204" font-size="33" fill="#101820" font-weight="650" text-anchor="start">•,• %</text>
+<text x="1113" y="229" font-size="14" fill="#425D7B" font-weight="400" text-anchor="start">Montant retourné en $</text>
+<text x="46" y="294" font-size="20" fill="#101820" font-weight="650" text-anchor="start">CA net par semaine</text>
+<path d="M470 288L498 288" stroke="#0054C8" stroke-width="3" />
+<text x="506" y="293" font-size="14" fill="#425D7B" font-weight="400" text-anchor="start">Période choisie</text>
+<path d="M643 288L671 288" stroke="#557397" stroke-width="2.5" stroke-dasharray="6 4"/>
+<text x="679" y="293" font-size="14" fill="#425D7B" font-weight="400" text-anchor="start">Période précédente</text>
+<path d="M54 331L839 331" stroke="#DCE6F3" stroke-width="1" stroke-dasharray="4 4"/>
+<path d="M54 377L839 377" stroke="#DCE6F3" stroke-width="1" stroke-dasharray="4 4"/>
+<path d="M54 423L839 423" stroke="#DCE6F3" stroke-width="1" stroke-dasharray="4 4"/>
+<path d="M54 469L839 469" stroke="#DCE6F3" stroke-width="1" stroke-dasharray="4 4"/>
+<path d="M58,430L122,384L186,394L250,360L314,397L378,425L442,368L506,353L570,384L634,342L698,361L762,327L826,345L826 470H58Z" fill="#F0F6FF"/>
+<path d="M58 443L122 414L186 435L250 412L314 421L378 389L442 410L506 380L570 390L634 403L698 397L762 368L826 380" fill="none" stroke="#557397" stroke-width="2.5" stroke-dasharray="7 5"/>
+<path d="M58,430L122,384L186,394L250,360L314,397L378,425L442,368L506,353L570,384L634,342L698,361L762,327L826,345" fill="none" stroke="#0054C8" stroke-linejoin="round" stroke-width="3.5"/><circle cx="826" cy="345" r="6" stroke="#002B68" stroke-width="2.3" fill="#FFC220"/>
+<text x="58" y="499" font-size="14" fill="#425D7B" font-weight="500" text-anchor="middle">S1</text>
+<text x="186" y="499" font-size="14" fill="#425D7B" font-weight="500" text-anchor="middle">S3</text>
+<text x="314" y="499" font-size="14" fill="#425D7B" font-weight="500" text-anchor="middle">S5</text>
+<text x="442" y="499" font-size="14" fill="#425D7B" font-weight="500" text-anchor="middle">S7</text>
+<text x="570" y="499" font-size="14" fill="#425D7B" font-weight="500" text-anchor="middle">S9</text>
+<text x="698" y="499" font-size="14" fill="#425D7B" font-weight="500" text-anchor="middle">S11</text>
+<text x="826" y="499" font-size="14" fill="#425D7B" font-weight="500" text-anchor="middle">S13</text>
+<text x="906" y="294" font-size="20" fill="#101820" font-weight="650" text-anchor="start">Écart de CA par province</text>
+<path d="M906 331L1394 331" stroke="#DCE6F3" stroke-width="1" stroke-dasharray="4 4"/>
+<path d="M906 377L1394 377" stroke="#DCE6F3" stroke-width="1" stroke-dasharray="4 4"/>
+<path d="M906 423L1394 423" stroke="#DCE6F3" stroke-width="1" stroke-dasharray="4 4"/>
+<path d="M906 469L1394 469" stroke="#DCE6F3" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="910" y="402" width="34" height="67" rx="2" fill="#0054C8" />
+<path d="M944 402L959 402" stroke="#425D7B" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="927" y="499" font-size="14" fill="#425D7B" font-weight="500" text-anchor="middle">QC</text>
+<rect x="959" y="372" width="34" height="30" rx="2" fill="#0054C8" />
+<path d="M993 372L1008 372" stroke="#425D7B" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="976" y="499" font-size="14" fill="#425D7B" font-weight="500" text-anchor="middle">ON</text>
+<rect x="1008" y="332" width="34" height="40" rx="2" fill="#0054C8" />
+<path d="M1042 332L1057 332" stroke="#425D7B" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="1025" y="499" font-size="14" fill="#425D7B" font-weight="500" text-anchor="middle">C.-B.</text>
+<rect x="1057" y="332" width="34" height="22" rx="2" fill="#101820" />
+<path d="M1091 354L1106 354" stroke="#425D7B" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="1074" y="499" font-size="14" fill="#425D7B" font-weight="500" text-anchor="middle">AB</text>
+<rect x="1106" y="343" width="34" height="11" rx="2" fill="#0054C8" />
+<path d="M1140 343L1155 343" stroke="#425D7B" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="1123" y="499" font-size="14" fill="#425D7B" font-weight="500" text-anchor="middle">SK</text>
+<rect x="1155" y="343" width="34" height="25" rx="2" fill="#101820" />
+<path d="M1189 368L1204 368" stroke="#425D7B" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="1172" y="499" font-size="14" fill="#425D7B" font-weight="500" text-anchor="middle">MB</text>
+<rect x="1204" y="368" width="34" height="22" rx="2" fill="#101820" />
+<path d="M1238 390L1253 390" stroke="#425D7B" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="1221" y="499" font-size="14" fill="#425D7B" font-weight="500" text-anchor="middle">N.-É.</text>
+<rect x="1253" y="390" width="34" height="13" rx="2" fill="#101820" />
+<path d="M1287 403L1302 403" stroke="#425D7B" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="1270" y="499" font-size="14" fill="#425D7B" font-weight="500" text-anchor="middle">N.-B.</text>
+<rect x="1302" y="403" width="34" height="6" rx="2" fill="#101820" />
+<path d="M1336 409L1351 409" stroke="#425D7B" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="1319" y="499" font-size="14" fill="#425D7B" font-weight="500" text-anchor="middle">T.-N.</text>
+<rect x="1351" y="409" width="34" height="60" rx="2" fill="#002B68" />
+<text x="1368" y="499" font-size="14" fill="#425D7B" font-weight="500" text-anchor="middle">Total</text>
+<text x="46" y="578" font-size="20" fill="#101820" font-weight="650" text-anchor="start">Les cinq plus faibles écarts de CA</text>
+<text x="1392" y="577" font-size="14" fill="#425D7B" font-weight="400" text-anchor="end">Sélectionnez un magasin pour explorer ses ventes</text>
+<rect x="44" y="592" width="1352" height="29" rx="4" fill="#EDF4FD" />
+<text x="58" y="612" font-size="15" fill="#002B68" font-weight="600" text-anchor="start">Magasin</text>
+<text x="530" y="612" font-size="15" fill="#002B68" font-weight="600" text-anchor="end">CA net</text>
+<text x="905" y="612" font-size="15" fill="#002B68" font-weight="600" text-anchor="end">Écart en dollars</text>
+<text x="1110" y="612" font-size="15" fill="#002B68" font-weight="600" text-anchor="end">Écart en %</text>
+<text x="1380" y="612" font-size="15" fill="#002B68" font-weight="600" text-anchor="end">Commandes payées</text>
+<rect x="58" y="632" width="202" height="10" rx="4" fill="#DCE6F3" />
+<text x="530" y="643" font-size="15" fill="#425D7B" font-weight="500" text-anchor="end">—</text>
+<text x="905" y="643" font-size="15" fill="#425D7B" font-weight="500" text-anchor="end">—</text>
+<text x="1110" y="643" font-size="15" fill="#425D7B" font-weight="500" text-anchor="end">—</text>
+<text x="1380" y="643" font-size="15" fill="#425D7B" font-weight="500" text-anchor="end">—</text>
+<rect x="664" y="633" width="155" height="9" rx="2" fill="#557397" />
+<path d="M44 651L1396 651" stroke="#E3EBF5" stroke-width="1" />
+<rect x="58" y="660" width="158" height="10" rx="4" fill="#DCE6F3" />
+<text x="530" y="671" font-size="15" fill="#425D7B" font-weight="500" text-anchor="end">—</text>
+<text x="905" y="671" font-size="15" fill="#425D7B" font-weight="500" text-anchor="end">—</text>
+<text x="1110" y="671" font-size="15" fill="#425D7B" font-weight="500" text-anchor="end">—</text>
+<text x="1380" y="671" font-size="15" fill="#425D7B" font-weight="500" text-anchor="end">—</text>
+<rect x="695" y="661" width="124" height="9" rx="2" fill="#557397" />
+<path d="M44 679L1396 679" stroke="#E3EBF5" stroke-width="1" />
+<rect x="58" y="688" width="265" height="10" rx="4" fill="#DCE6F3" />
+<text x="530" y="699" font-size="15" fill="#425D7B" font-weight="500" text-anchor="end">—</text>
+<text x="905" y="699" font-size="15" fill="#425D7B" font-weight="500" text-anchor="end">—</text>
+<text x="1110" y="699" font-size="15" fill="#425D7B" font-weight="500" text-anchor="end">—</text>
+<text x="1380" y="699" font-size="15" fill="#425D7B" font-weight="500" text-anchor="end">—</text>
+<rect x="726" y="689" width="93" height="9" rx="2" fill="#557397" />
+<path d="M44 707L1396 707" stroke="#E3EBF5" stroke-width="1" />
+<rect x="58" y="716" width="194" height="10" rx="4" fill="#DCE6F3" />
+<text x="530" y="727" font-size="15" fill="#425D7B" font-weight="500" text-anchor="end">—</text>
+<text x="905" y="727" font-size="15" fill="#425D7B" font-weight="500" text-anchor="end">—</text>
+<text x="1110" y="727" font-size="15" fill="#425D7B" font-weight="500" text-anchor="end">—</text>
+<text x="1380" y="727" font-size="15" fill="#425D7B" font-weight="500" text-anchor="end">—</text>
+<rect x="757" y="717" width="62" height="9" rx="2" fill="#557397" />
+<path d="M44 735L1396 735" stroke="#E3EBF5" stroke-width="1" />
+<rect x="58" y="744" width="149" height="10" rx="4" fill="#DCE6F3" />
+<text x="530" y="755" font-size="15" fill="#425D7B" font-weight="500" text-anchor="end">—</text>
+<text x="905" y="755" font-size="15" fill="#425D7B" font-weight="500" text-anchor="end">—</text>
+<text x="1110" y="755" font-size="15" fill="#425D7B" font-weight="500" text-anchor="end">—</text>
+<text x="1380" y="755" font-size="15" fill="#425D7B" font-weight="500" text-anchor="end">—</text>
+<rect x="788" y="745" width="31" height="9" rx="2" fill="#557397" />
+<text x="24" y="799" font-size="14" fill="#002B68" font-weight="600" text-anchor="start">Étude graphique sans données réelles</text>
+<text x="1416" y="799" font-size="14" fill="#425D7B" font-weight="400" text-anchor="end">Les tracés illustrent la mise en page. Utiliser les visuels natifs dans Power BI.</text>
+</g>
+</svg>

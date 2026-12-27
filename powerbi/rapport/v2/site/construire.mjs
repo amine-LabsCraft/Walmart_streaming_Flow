@@ -1,17 +1,20 @@
-// Assemble la version web du rapport en un seul fichier HTML, sans dépendance ni appel réseau.
-// Usage : node construire.mjs [dossier des exports .jsonl]   (sans argument : reprend donnees.json)
+// Assemble le rapport interactif à sept pages en un seul fichier HTML, sans dépendance ni appel réseau.
+// Usage : node construire.mjs [dossier des exports .jsonl] [--avis]
+//   sans dossier : reprend donnees.json ; --avis : ajoute une copie qui recueille les remarques de l'équipe, à ne pas remettre au jury
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { supercentre, ville } from '../ressources/sources/illustration.mjs';
 import { ICONES } from '../ressources/sources/icones.mjs';
 
-const ICI = path.dirname(fileURLToPath(import.meta.url)), SORTIE = path.join(ICI, '../../Walmart_Streaming_Flow_V2.html');
+const ICI = path.dirname(fileURLToPath(import.meta.url));
 const lire = f => fs.readFileSync(path.join(ICI, f), 'utf8');
 
-if (process.argv[2]) {
-  const noms = JSON.parse(lire('mesures.json')), brut = process.argv[2];
-  const lignes = fs.readdirSync(brut).filter(f => /^export-.*\.jsonl$/.test(f)).flatMap(f => fs.readFileSync(path.join(brut, f), 'utf8').trim().split('\n').map(x => JSON.parse(x)));
+const equipe = process.argv.includes('--avis'), brut = process.argv.slice(2).find(a => !a.startsWith('--'));
+if (brut) {
+  const noms = JSON.parse(lire('mesures.json'));
+  const lignes = fs.readdirSync(brut).filter(f => /^export-.*\.jsonl$/.test(f)).flatMap(f => fs.readFileSync(path.join(brut, f), 'utf8').trim().split('\n'))
+    .sort().map(x => JSON.parse(x)); // un même export donne un même fichier, quel que soit le nombre de lots
   const tri = a => [...new Set(a)].sort((x, y) => x.localeCompare(y, 'fr'));
   const R = lignes.filter(l => l.t[0] === 'R'), F = lignes.filter(l => l.t[0] === 'F'), court = s => s.replace('Walmart Supercentre ', '');
   const total = R.find(l => !l.t[1] && !l.t[2] && !l.t[3]);
@@ -49,7 +52,12 @@ if (process.argv[2]) {
 
 const scene = `<svg class="scene" viewBox="664 6 790 486" aria-hidden="true" focusable="false">${`<circle cx="1176" cy="62" r="27" fill="#FFC220"/>`}${ville(1196, 300)}${supercentre({ ox: 990, oy: 102, u: 18.2 })}</svg>`;
 const favicon = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="11" fill="#0054C8"/><g transform="translate(6 6)" stroke="#FFC220" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M1 5H6L10 24H31L35 10M13 12V17M19 8V17M25 4V17"/><circle cx="14" cy="31" r="2" fill="#FFC220"/><circle cx="28" cy="31" r="2" fill="#FFC220"/></g></svg>');
-const morceaux = { STYLE: lire('style.css'), SCRIPT: `const SCENE = ${JSON.stringify(scene)}, ICONES = ${JSON.stringify(ICONES)};\n` + lire('app.js'), DONNEES: lire('donnees.json').replaceAll('<', '\\u003c'), FAVICON: favicon };
-const html = lire('gabarit.html').replace(/\{\{(\w+)\}\}/g, (_, k) => morceaux[k]);
-fs.writeFileSync(SORTIE, html);
-console.log(path.basename(SORTIE), Math.round(html.length / 1024) + ' Ko');
+const donnees = lire('donnees.json').replaceAll('<', '\\u003c'), dessins = `const SCENE = ${JSON.stringify(scene)}, ICONES = ${JSON.stringify(ICONES)};\n`;
+const versions = [['Walmart_Streaming_Flow_V2.html', ['style.css'], ['alertes.js', 'app.js'], 'Activez JavaScript pour afficher le rapport.']];
+if (equipe) versions.push(['partage/Walmart_Streaming_Flow_V2_avis.html', ['style.css', 'avis.css'], ['alertes.js', 'app.js', 'avis.js'], 'Cet aperçu ne peut pas afficher le rapport. Enregistrez le fichier, puis ouvrez-le dans Edge, Chrome, Firefox ou Safari.']);
+for (const [sortie, styles, scripts, sansScript] of versions) {
+  const morceaux = { STYLE: styles.map(lire).join(''), SCRIPT: dessins + scripts.map(lire).join(''), DONNEES: donnees, FAVICON: favicon, SANS_SCRIPT: sansScript }, fichier = path.join(ICI, '../..', sortie);
+  const html = lire('gabarit.html').replace(/\{\{(\w+)\}\}/g, (_, k) => morceaux[k]);
+  fs.mkdirSync(path.dirname(fichier), { recursive: true }); fs.writeFileSync(fichier, html);
+  console.log(sortie, Math.round(html.length / 1024) + ' Ko');
+}

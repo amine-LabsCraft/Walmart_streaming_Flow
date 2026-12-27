@@ -1,7 +1,7 @@
-// Mesures ajoutées dans Walmart_Streaming_Flow_V2.pbix, table fact_orders, dossier d'affichage V2.
-// 96 mesures, en plus de celles de mesures-ajoutees.dax. Aucune table ni colonne calculée, aucune relation modifiée.
+// Textes, titres et repères du rapport V2, table fact_orders, dossier d'affichage V2.
+// 100 mesures, en plus des 66 de mesures-ajoutees.dax et des 63 de sept-pages/mesures-alertes.dax.
 // Les formats et les textes placent une espace insécable avant $, % et dans les milliers.
-// Dossiers : Commun (4), Ventes (14), Écarts (7), Magasins (13), Fiche magasin (13), Produits (26), Clients et horaires (19).
+// Dossiers : Commun (4), Ventes (14), Écarts (7), Magasins (13), Fiche magasin (13), Produits (26), Clients et horaires (19), Actualisation (4).
 
 
 // ======================================================================
@@ -18,6 +18,7 @@ VAR JourFin = IF ( DAY ( Fin ) = 1, "1er", FORMAT ( DAY ( Fin ), "0" ) )
 RETURN
     SWITCH (
         TRUE (),
+        ISBLANK ( [Magasins visibles] ), "Aucun magasin visible avec ce compte.",
         ISBLANK ( [CA net] ), "Aucune vente pour cette sélection. Élargissez la période ou retirez un filtre.",
         ISBLANK ( N ) && COUNTROWS ( VALUES ( dim_date[date] ) ) <> DATEDIFF ( MIN ( dim_date[date] ), MAX ( dim_date[date] ), DAY ) + 1, "Comparaison indisponible : les jours choisis ne se suivent pas.",
         ISBLANK ( N ), "Comparaison indisponible : historique insuffisant ou journée en cours.",
@@ -42,7 +43,15 @@ RETURN
 
 // Périmètre du rapport affiché sur la page d'accueil.
 Sous-titre accueil =
-"Réseau canadien de " & COUNTROWS ( VALUES ( dim_store[store_id] ) ) & " supercentres. Données simulées."
+VAR N = [Magasins visibles]
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( N ), "Aucun magasin visible avec ce compte.",
+        COUNTROWS ( ALLNOBLANKROW ( dim_store[store_province] ) ) = 1, [Périmètre visible] & " : " & N & IF ( N = 1, " supercentre.", " supercentres." ),
+        "Réseau canadien de " & N & " supercentres."
+    )
+        & " Données simulées."
 
 // Période comparée en version courte, à côté des onglets de la page Magasins.
 Portée courte =
@@ -54,12 +63,12 @@ VAR JourFin = IF ( DAY ( Fin ) = 1, "1er", FORMAT ( DAY ( Fin ), "0" ) )
 RETURN
     SWITCH (
         TRUE (),
+        ISBLANK ( [Magasins visibles] ), "Aucun magasin visible avec ce compte",
         ISBLANK ( [CA net] ), "Aucune vente pour cette sélection",
         ISBLANK ( N ), "Comparaison indisponible",
         N = 1, "Comparé au " & JourFin & FORMAT ( Fin, " mmmm yyyy", "fr-FR" ),
         "Comparé au " & JourDebut & FORMAT ( Debut, " mmmm", "fr-FR" ) & " – " & JourFin & FORMAT ( Fin, " mmmm yyyy", "fr-FR" )
     )
-
 
 // ======================================================================
 // Ventes
@@ -80,12 +89,12 @@ RETURN
 // Deuxième ligne de la carte Commandes payées.
 Évolution commandes =
 VAR Q1 = [Commandes payées]
-VAR Q0 = [Commandes payées période précédente]
+VAR Q0 = IF ( NOT ISBLANK ( [Jours de comparaison] ), COALESCE ( [Commandes payées période précédente], 0 ) )
 VAR D = COALESCE ( Q1, 0 ) - Q0
 RETURN
     SWITCH (
         TRUE (),
-        ISBLANK ( Q1 ) && ISBLANK ( Q0 ), "",
+        ISBLANK ( Q1 ) && NOT ( Q0 > 0 ), "",
         ISBLANK ( Q0 ), "Comparaison indisponible",
         D = 0, "Autant que la période précédente",
         FORMAT ( D, "▲ +#,0;▼ −#,0", "fr-FR" ) & IF ( ABS ( D ) = 1, " commande", " commandes" )
@@ -100,7 +109,8 @@ RETURN
     SWITCH (
         TRUE (),
         ISBLANK ( P1 ), "",
-        ISBLANK ( P0 ), "Comparaison indisponible",
+        ISBLANK ( [Jours de comparaison] ), "Comparaison indisponible",
+        ISBLANK ( P0 ), "Aucune vente avant",
         FORMAT ( P1 - P0, "▲ +#,0.00 $;▼ −#,0.00 $;0.00 $", "fr-FR" ) & FORMAT ( DIVIDE ( P1 - P0, P0 ), " (+0.0 %); (−0.0 %); (0.0 %)", "fr-FR" )
     )
 
@@ -273,7 +283,9 @@ VAR A = [Effet panier]
 RETURN
     SWITCH (
         TRUE (),
-        ISBLANK ( E ) || ISBLANK ( A ), "Comparaison indisponible",
+        ISBLANK ( [Jours de comparaison] ), "Comparaison indisponible",
+        NOT ( Q1 > 0 ), "Aucune vente sur la période",
+        NOT ( Q0 > 0 ), "Aucune vente avant",
         "De " & FORMAT ( Q0, "#,0", "fr-FR" ) & " à " & FORMAT ( Q1, "#,0", "fr-FR" ) & IF ( Q1 > 1, " commandes", " commande" )
             & SWITCH (
                 TRUE (),
@@ -292,7 +304,9 @@ VAR A = [Effet volume]
 RETURN
     SWITCH (
         TRUE (),
-        ISBLANK ( E ) || ISBLANK ( A ), "Comparaison indisponible",
+        ISBLANK ( [Jours de comparaison] ), "Comparaison indisponible",
+        NOT ( P1 > 0 ), "Aucune vente sur la période",
+        NOT ( P0 > 0 ), "Aucune vente avant",
         "De " & FORMAT ( P0, "#,0.00 $", "fr-FR" ) & " à " & FORMAT ( P1, "#,0.00 $", "fr-FR" )
             & SWITCH (
                 TRUE (),
@@ -329,7 +343,7 @@ VAR Q1 = CALCULATE ( [Commandes payées], dim_order_profile[channel_label] = Can
 RETURN
     IF (
         ISEMPTY ( T ),
-        "Comparaison indisponible pour cette sélection",
+        IF ( ISBLANK ( [Jours de comparaison] ), "Comparaison indisponible pour cette sélection", "Aucun canal n’a de ventes sur les deux périodes" ),
         Canal & " : " & FORMAT ( SUMX ( Tete, [@e] ), "+#,0 $;−#,0 $;0 $", "fr-FR" )
             & IF (
                 ParPanier,
@@ -351,7 +365,7 @@ VAR Provinces =
     )
 VAR Bas = TOPN ( 1, Provinces, [@p], ASC, dim_store[store_province], ASC )
 VAR Haut = TOPN ( 1, Provinces, [@p], DESC, dim_store[store_province], ASC )
-VAR Bilan = IF ( Total < 0, " recule de ", " progresse de " ) & FORMAT ( ABS ( Total ), "#,0 $", "fr-FR" ) & "."
+VAR Bilan = IF ( ROUND ( Total, 0 ) = 0, " reste stable.", IF ( Total < 0, " recule de ", " progresse de " ) & FORMAT ( ABS ( Total ), "#,0 $", "fr-FR" ) & "." )
 RETURN
     IF (
         ISEMPTY ( Categories ),
@@ -363,7 +377,6 @@ RETURN
             Nom & Bilan
         )
     )
-
 
 // ======================================================================
 // Magasins
@@ -401,7 +414,7 @@ RETURN
     IF (
         [Magasins comparables] > 0,
         IF ( Recul = 0, "Aucun magasin en recul", "▼ " & Recul & " en recul" ) & IF ( SansReference > 0, ", " & SansReference & " sans référence" ),
-        "Comparaison indisponible"
+        IF ( ISBLANK ( [Jours de comparaison] ), "Comparaison indisponible", "Aucune vente avant" )
     )
 
 // Somme des écarts des magasins comparables ou non dont le CA progresse.
@@ -492,6 +505,7 @@ VAR Rang = COUNTROWS ( FILTER ( T, [@c] > CA ) ) + 1
 RETURN
     SWITCH (
         TRUE (),
+        ISBLANK ( [Magasins visibles] ), "Ce compte n’a accès à aucun magasin",
         ISEMPTY ( VALUES ( dim_store[store_id] ) ), "Cliquez sur « Effacer » pour continuer",
         NOT HASONEVALUE ( dim_store[store_id] ), "Choisissez-le dans la liste à droite",
         SELECTEDVALUE ( dim_store[store_province] ) & IF ( CA > 0, ", " & Rang & IF ( Rang = 1, "er", "e" ) & " CA sur " & COUNTROWS ( T ), ", aucune vente" )
@@ -517,11 +531,16 @@ RETURN
 Fiche rayon distinctif =
 VAR T = FILTER ( ADDCOLUMNS ( VALUES ( dim_product[category_label] ), "@p", [Part du CA], "@d", [Écart de part en points] ), NOT ISBLANK ( [@d] ) )
 VAR Tete = TOPN ( 1, T, ABS ( [@d] ), DESC, dim_product[category_label], ASC )
+VAR N = [Magasins visibles]
 RETURN
-    IF (
-        [Magasin unique] = 1 && NOT ISEMPTY ( T ),
-        MAXX ( Tete, dim_product[category_label] ) & " : " & FORMAT ( MAXX ( Tete, [@p] ), "0.0 %", "fr-FR" ) & " du CA, "
-            & FORMAT ( SUMX ( Tete, [@d] ), "+0.0;−0.0;0.0", "fr-FR" ) & " points par rapport au réseau",
+    SWITCH (
+        TRUE (),
+        [Magasin unique] <> 1, "",
+        N = 1, "Un seul magasin visible avec ce compte, sans comparaison au réseau",
+        NOT ISEMPTY ( T ),
+            MAXX ( Tete, dim_product[category_label] ) & " : " & FORMAT ( MAXX ( Tete, [@p] ), "0.0 %", "fr-FR" ) & " du CA, "
+                & FORMAT ( SUMX ( Tete, [@d] ), "+0.0;−0.0;0.0", "fr-FR" ) & " points par rapport "
+                & IF ( COUNTROWS ( ALLNOBLANKROW ( dim_store[store_province] ) ) = 1, "aux " & N & " magasins visibles", "au réseau" ),
         ""
     )
 
@@ -558,6 +577,8 @@ IF ( [Magasin unique] = 1, [Appui en ligne], "–" )
 Fiche message semaines =
 SWITCH (
     TRUE (),
+    ISBLANK ( [Magasins visibles] ), "Aucune vente à afficher : ce compte ne voit aucun magasin.",
+    ISEMPTY ( VALUES ( dim_store[store_id] ) ) && [Magasins visibles] = 1, "Ce compte ne voit pas le magasin choisi. Cliquez sur « Effacer » pour revenir au sien.",
     ISEMPTY ( VALUES ( dim_store[store_id] ) ), "Un autre magasin vient de la page précédente. Cliquez sur « Effacer » pour l’afficher.",
     NOT HASONEVALUE ( dim_store[store_id] ), "Choisissez un magasin dans la liste en haut de la page pour afficher ses ventes.",
     [Message semaine clé]
@@ -616,7 +637,8 @@ RETURN
     SWITCH (
         TRUE (),
         ISBLANK ( P1 ), "",
-        ISBLANK ( P0 ), "Comparaison indisponible",
+        ISBLANK ( N ), "Comparaison indisponible",
+        ISBLANK ( P0 ), "Aucune vente avant",
         FORMAT ( 100 * ( P1 - P0 ), "▲ +0.0 pt;▼ −0.0 pt;0.0 pt", "fr-FR" ) & " (" & FORMAT ( P0, "0.0 %", "fr-FR" ) & " avant)"
     )
 
@@ -625,12 +647,12 @@ RETURN
 VAR N = [Jours de comparaison]
 VAR Avant = SELECTCOLUMNS ( VALUES ( dim_date[date] ), "Jour", dim_date[date] - N )
 VAR Q1 = [Articles vendus]
-VAR Q0 = IF ( NOT ISBLANK ( N ), CALCULATE ( [Articles vendus], REMOVEFILTERS ( dim_date ), TREATAS ( Avant, dim_date[date] ) ) )
+VAR Q0 = IF ( NOT ISBLANK ( N ), COALESCE ( CALCULATE ( [Articles vendus], REMOVEFILTERS ( dim_date ), TREATAS ( Avant, dim_date[date] ) ), 0 ) )
 VAR D = COALESCE ( Q1, 0 ) - Q0
 RETURN
     SWITCH (
         TRUE (),
-        ISBLANK ( Q1 ) && ISBLANK ( Q0 ), "",
+        ISBLANK ( Q1 ) && NOT ( Q0 > 0 ), "",
         ISBLANK ( Q0 ), "Comparaison indisponible",
         D = 0, "Autant que la période précédente",
         FORMAT ( D, "▲ +#,0;▼ −#,0", "fr-FR" ) & IF ( ABS ( D ) = 1, " article", " articles" ) & FORMAT ( DIVIDE ( D, Q0 ), " (+0.0 %); (−0.0 %); (0.0 %)", "fr-FR" )
@@ -646,7 +668,8 @@ RETURN
     SWITCH (
         TRUE (),
         ISBLANK ( P1 ), "",
-        ISBLANK ( P0 ), "Comparaison indisponible",
+        ISBLANK ( N ), "Comparaison indisponible",
+        ISBLANK ( P0 ), "Aucune vente avant",
         FORMAT ( P1 - P0, "▲ +#,0.00 $;▼ −#,0.00 $;0.00 $", "fr-FR" ) & FORMAT ( DIVIDE ( P1 - P0, P0 ), " (+0.0 %); (−0.0 %); (0.0 %)", "fr-FR" )
     )
 
@@ -660,7 +683,8 @@ RETURN
     SWITCH (
         TRUE (),
         ISBLANK ( P1 ), "",
-        ISBLANK ( P0 ), "Comparaison indisponible",
+        ISBLANK ( N ), "Comparaison indisponible",
+        ISBLANK ( P0 ), "Aucune vente avant",
         FORMAT ( 100 * ( P1 - P0 ), "▲ +0.0 pt;▼ −0.0 pt;0.0 pt", "fr-FR" ) & " (" & FORMAT ( P0, "0.0 %", "fr-FR" ) & " avant)"
     )
 
@@ -834,12 +858,12 @@ MAXX ( VALUES ( dim_product[brand] ), [CA par marque] ) * 1.4
 VAR N = [Jours de comparaison]
 VAR Avant = SELECTCOLUMNS ( VALUES ( dim_date[date] ), "Jour", dim_date[date] - N )
 VAR C1 = [Clients acheteurs]
-VAR C0 = IF ( NOT ISBLANK ( N ), CALCULATE ( [Clients acheteurs], REMOVEFILTERS ( dim_date ), TREATAS ( Avant, dim_date[date] ) ) )
+VAR C0 = IF ( NOT ISBLANK ( N ), COALESCE ( CALCULATE ( [Clients acheteurs], REMOVEFILTERS ( dim_date ), TREATAS ( Avant, dim_date[date] ) ), 0 ) )
 VAR D = COALESCE ( C1, 0 ) - C0
 RETURN
     SWITCH (
         TRUE (),
-        ISBLANK ( C1 ) && ISBLANK ( C0 ), "",
+        ISBLANK ( C1 ) && NOT ( C0 > 0 ), "",
         ISBLANK ( C0 ), "Comparaison indisponible",
         D = 0, "Autant que la période précédente",
         FORMAT ( D, "▲ +#,0;▼ −#,0", "fr-FR" ) & IF ( ABS ( D ) = 1, " acheteur", " acheteurs" ) & FORMAT ( DIVIDE ( D, C0 ), " (+0.0 %); (−0.0 %); (0.0 %)", "fr-FR" )
@@ -872,6 +896,7 @@ IF (
 
 // Variation, en points, de la part du CA net réalisée en ligne.
 Évolution part en ligne =
+VAR WebRetenu = CONTAINS ( VALUES ( dim_order_profile[order_channel] ), dim_order_profile[order_channel], "Online" )
 VAR N = [Jours de comparaison]
 VAR Avant = SELECTCOLUMNS ( VALUES ( dim_date[date] ), "Jour", dim_date[date] - N )
 VAR P1 = [Part en ligne]
@@ -879,20 +904,24 @@ VAR P0 = IF ( NOT ISBLANK ( N ), CALCULATE ( [Part en ligne], REMOVEFILTERS ( di
 RETURN
     SWITCH (
         TRUE (),
-        ISBLANK ( P1 ), "Canal en ligne non retenu",
-        ISBLANK ( P0 ), "Comparaison indisponible",
+        NOT WebRetenu, "Canal en ligne non retenu",
+        ISBLANK ( P1 ), "Aucune vente sur la période",
+        ISBLANK ( N ), "Comparaison indisponible",
+        ISBLANK ( P0 ), "Aucune vente avant",
         FORMAT ( 100 * ( P1 - P0 ), "▲ +0.0 pt;▼ −0.0 pt;0.0 pt", "fr-FR" ) & " (" & FORMAT ( P0, "0.0 %", "fr-FR" ) & " avant)"
     )
 
 // Commandes en ligne annulées et passées.
 Détail annulations en ligne =
+VAR WebRetenu = CONTAINS ( VALUES ( dim_order_profile[order_channel] ), dim_order_profile[order_channel], "Online" )
 VAR Passees = CALCULATE ( [Commandes passées], KEEPFILTERS ( dim_order_profile[order_channel] = "Online" ) )
 VAR Annulees = CALCULATE ( [Commandes passées], KEEPFILTERS ( dim_order_profile[order_channel] = "Online" ), KEEPFILTERS ( dim_order_profile[order_status] = "Cancelled" ) ) + 0
 RETURN
-    IF (
-        Passees > 0,
-        FORMAT ( Annulees, "#,0", "fr-FR" ) & IF ( Annulees > 1, " annulées", " annulée" ) & " sur " & FORMAT ( Passees, "#,0", "fr-FR" ) & " passées en ligne",
-        "Canal en ligne non retenu"
+    SWITCH (
+        TRUE (),
+        NOT WebRetenu, "Canal en ligne non retenu",
+        NOT ( Passees > 0 ), "Aucune commande en ligne",
+        FORMAT ( Annulees, "#,0", "fr-FR" ) & IF ( Annulees > 1, " annulées", " annulée" ) & " sur " & FORMAT ( Passees, "#,0", "fr-FR" ) & " passées en ligne"
     )
 
 // Ce que cumule chaque case de la matrice : durée, provinces, canaux et heure locale.
@@ -902,7 +931,7 @@ VAR Semaines = DIVIDE ( Jours, 7 )
 VAR Provinces = COUNTROWS ( VALUES ( dim_store[store_province] ) )
 RETURN
     "Cumul sur " & IF ( Semaines = INT ( Semaines ), Semaines & IF ( Semaines > 1, " semaines", " semaine" ), Jours & IF ( Jours > 1, " jours", " jour" ) )
-        & ", " & SWITCH ( TRUE (), NOT ISFILTERED ( dim_store[store_province] ), "réseau canadien", Provinces = 1, SELECTEDVALUE ( dim_store[store_province] ), Provinces & " provinces" )
+        & ", " & SWITCH ( TRUE (), NOT ISFILTERED ( dim_store[store_province] ), [Périmètre visible], Provinces = 1, SELECTEDVALUE ( dim_store[store_province] ), Provinces & " provinces" )
         & ", " & SWITCH ( SELECTEDVALUE ( dim_order_profile[channel_label] ), "En ligne", "commandes en ligne", "En magasin", "commandes en magasin", "tous canaux" )
         & ", heure locale du magasin."
 
@@ -946,7 +975,7 @@ VAR Nombre = COUNTROWS ( Fideles )
 RETURN
     SWITCH (
         TRUE (),
-        ISBLANK ( [Clients acheteurs] ), "Aucune vente pour cette sélection",
+        NOT ( [Clients acheteurs] > 0 ), "Aucune vente pour cette sélection",
         ISBLANK ( Nombre ), "Aucun acheteur à 6 commandes ou plus",
         FORMAT ( DIVIDE ( Nombre, [Clients acheteurs] ), "0 %" ) & " des acheteurs (6 commandes ou plus) font " & FORMAT ( DIVIDE ( SUMX ( Fideles, [@c] ), [CA net] ), "0 %" ) & " du CA net"
     )
@@ -958,6 +987,7 @@ IF ( [Mois complet à afficher] = 1, [Part en ligne] )
 
 // Dernier mois complet situé dans l'historique des mois complets.
 Message part en ligne =
+VAR WebRetenu = CONTAINS ( VALUES ( dim_order_profile[order_channel] ), dim_order_profile[order_channel], "Online" )
 VAR Fin = EOMONTH ( [Dernière commande], -1 )
 VAR T =
     CALCULATETABLE (
@@ -971,7 +1001,9 @@ VAR Mois = FORMAT ( Fin, "mmmm yyyy", "fr-FR" )
 RETURN
     SWITCH (
         TRUE (),
-        ISBLANK ( Dernier ), "Hors périmètre : le canal en ligne n’est pas retenu",
+        ISBLANK ( [Magasins visibles] ), "Aucun magasin visible avec ce compte",
+        NOT WebRetenu, "Hors périmètre : le canal en ligne n’est pas retenu",
+        ISBLANK ( Dernier ), "Aucune vente en " & Mois,
         FORMAT ( Dernier, "0.0 %", "fr-FR" ) & " en " & Mois
             & SWITCH (
                 TRUE (),
@@ -1028,3 +1060,31 @@ RETURN
         ISBLANK ( EnMagasin ), "Achats en ligne seulement",
         "Le panier en ligne vaut " & FORMAT ( ABS ( D ), "#,0.00 $", "fr-FR" ) & IF ( D < 0, " de moins", " de plus" ) & " qu’en magasin"
     )
+
+// ======================================================================
+// Actualisation
+// ======================================================================
+
+// Instant UTC de la dernière lecture réussie de Gold, porté par les lignes chargées. Ni NOW ni l’heure d’ouverture.
+Modèle actualisé =
+VAR Instant = CALCULATE ( MAX ( fact_orders[actualise_le_utc] ), REMOVEFILTERS () )
+RETURN
+    IF ( ISBLANK ( Instant ), "Non disponible", FORMAT ( Instant, "dd/MM/yyyy", "fr-FR" ) & " à " & FORMAT ( Instant, "HH:mm", "fr-FR" ) & " UTC" )
+
+// Instant UTC auquel le pipeline a préparé le lot de ventes chargé.
+Dernier lot Gold =
+VAR Instant = CALCULATE ( MAX ( fact_orders[processed_at] ), REMOVEFILTERS () )
+RETURN
+    IF ( ISBLANK ( Instant ), "Non disponible", FORMAT ( Instant, "dd/MM/yyyy", "fr-FR" ) & " à " & FORMAT ( Instant, "HH:mm", "fr-FR" ) & " UTC" )
+
+// Date de la commande la plus récente du modèle, à l’heure du magasin. Une date ancienne n’indique pas une panne.
+Dernière commande reçue =
+VAR Instant = CALCULATE ( MAX ( fact_orders[order_timestamp] ), REMOVEFILTERS () )
+RETURN
+    IF ( ISBLANK ( Instant ), "Non disponible", FORMAT ( Instant, "dd/MM/yyyy", "fr-FR" ) & " à " & FORMAT ( Instant, "HH:mm", "fr-FR" ) )
+
+// Phrase de fraîcheur sous le titre de l’accueil.
+Fraîcheur accueil =
+VAR Instant = CALCULATE ( MAX ( fact_orders[actualise_le_utc] ), REMOVEFILTERS () )
+RETURN
+    IF ( ISBLANK ( Instant ), "Dernière actualisation : non disponible", "Données actualisées le " & FORMAT ( Instant, "dd/MM/yyyy", "fr-FR" ) & " à " & FORMAT ( Instant, "HH:mm", "fr-FR" ) & " UTC" )

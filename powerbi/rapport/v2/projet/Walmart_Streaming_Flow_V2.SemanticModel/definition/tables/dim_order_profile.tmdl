@@ -1,0 +1,79 @@
+table dim_order_profile
+	lineageTag: 55b3409a-a5f2-499e-8355-71dd050a81f0
+
+	column order_profile_key
+		dataType: int64
+		formatString: 0
+		lineageTag: d65bb26e-24a3-4f3b-b9fd-2c2e3f91b667
+		summarizeBy: none
+		sourceColumn: order_profile_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_channel
+		dataType: string
+		lineageTag: 1ee513c4-517e-4540-84a4-d97a75d0f157
+		summarizeBy: none
+		sourceColumn: order_channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel_label
+		dataType: string
+		lineageTag: 4b87f9bf-5411-404b-8e5b-02dbc3963318
+		summarizeBy: none
+		sourceColumn: channel_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_method
+		dataType: string
+		lineageTag: b14b52e6-96d3-4b35-a01e-5fbb180513f9
+		summarizeBy: none
+		sourceColumn: payment_method
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_label
+		dataType: string
+		lineageTag: 4c9acf77-4b5d-401a-b5bb-cd99559fc843
+		summarizeBy: none
+		sourceColumn: payment_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_status
+		dataType: string
+		lineageTag: fda842dd-d860-4718-a57c-bd486638ad5e
+		summarizeBy: none
+		sourceColumn: order_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column status_label
+		dataType: string
+		lineageTag: 391d7cc3-d4da-4174-a1dc-a8ce0a652dab
+		summarizeBy: none
+		sourceColumn: status_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_net_sale
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: bea7f10a-012d-4a2c-80d9-21593bb67d9c
+		summarizeBy: none
+		sourceColumn: is_net_sale
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_order_profile = m
+		mode: import
+		source =
+				let
+				    Source = DatabricksMultiCloud.Catalogs("hote-databricks.exemple.test", "/sql/1.0/warehouses/a-renseigner", [Catalog=null, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation="2.0", Protocol=null]),
+				    walmart_Database = Source{[Name="walmart",Kind="Database"]}[Data],
+				    gold_Schema = walmart_Database{[Name="gold",Kind="Schema"]}[Data],
+				    dim_order_profile_Table = gold_Schema{[Name="dim_order_profile",Kind="Table"]}[Data]
+				in
+				    dim_order_profile_Table

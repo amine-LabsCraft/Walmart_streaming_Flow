@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "6f264f81e4c7a78c9b37",
+  "position": {
+    "x": 38,
+    "y": 62,
+    "z": 5000,
+    "height": 709,
+    "width": 1378,
+    "tabOrder": 2000
+  },
+  "visualGroup": {
+    "displayName": "Comparatif",
+    "groupMode": "ScaleMode"
+  }
+}

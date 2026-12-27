@@ -1,0 +1,20 @@
+/// Paramètre de simulation : taux de retour en valeur, en pour cent, au-delà duquel un magasin est à surveiller. Aucun lien avec les tables métier.
+table param_seuil_retours
+	lineageTag: 08afc6d0-b372-5ebb-a2df-2c24462a4b2d
+
+	column taux_retours
+		formatString: 0.0
+		lineageTag: 692a30cc-59e9-5267-b6d9-d14fdcb42bdb
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition param_seuil_retours = calculated
+		mode: import
+		source = GENERATESERIES ( 0, 100, 0.5 )

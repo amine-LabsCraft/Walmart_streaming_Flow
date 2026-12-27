@@ -1,0 +1,6 @@
+role Responsable_Lebourgneuf
+	modelPermission: read
+
+	tablePermission dim_store = VAR Titulaire = "lebourgneuf@exemple.test" RETURN LEN(Titulaire) > 0 && LOWER(TRIM(USERPRINCIPALNAME())) = Titulaire && 'dim_store'[store_id] = 4 && 'dim_store'[store_province] = "Québec"
+
+	annotation PBI_Id = 157d434f4f0e45ca8f3ca440634663a1

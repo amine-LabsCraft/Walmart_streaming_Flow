@@ -1,0 +1,32 @@
+/// Choix d'affichage de la liste des alertes. Aucun lien avec les tables métier.
+table param_affichage
+	lineageTag: 578e8e36-7798-535f-a317-852a3f17f425
+
+	column affichage
+		lineageTag: 380c943e-4763-5e00-ac4a-d8328992de85
+		summarizeBy: none
+		sourceColumn: [affichage]
+		sortByColumn: ordre
+
+		annotation SummarizationSetBy = Automatic
+
+	column ordre
+		isHidden
+		formatString: 0
+		lineageTag: e9a6ca98-75d4-5ff5-8f75-a8a3b19bca76
+		summarizeBy: none
+		sourceColumn: [ordre]
+
+		annotation SummarizationSetBy = User
+
+	column genre
+		isHidden
+		lineageTag: 10dac8fb-560b-5437-bf25-e2056970c8f0
+		summarizeBy: none
+		sourceColumn: [genre]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition param_affichage = calculated
+		mode: import
+		source = DATATABLE ( "affichage", STRING, "ordre", INTEGER, "genre", STRING, { { "En alerte", 1, "mode" }, { "Tous", 2, "mode" }, { "Critiques", 3, "statut" }, { "À surveiller", 4, "statut" }, { "Sans alerte", 5, "statut" }, { "Non comparables", 6, "statut" } } )

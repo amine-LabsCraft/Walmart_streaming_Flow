@@ -1,0 +1,40 @@
+// Requête de lecture. Remplacer les noms si nécessaire.
+// Pour contrôler une fenêtre ou un segment, ajouter ses arguments de filtre
+// à CALCULATETABLE après fact_orders. Les valeurs doivent provenir du rapport.
+// Exemple de syntaxe : DATESBETWEEN(dim_date[date], DATE(AAAA,MM,JJ), DATE(AAAA,MM,JJ))
+// ou TREATAS({"nom exact affiché"}, dim_store[store_province]).
+// Utiliser les bornes explicites de P puis de P-1 dans deux exécutions distinctes.
+EVALUATE
+VAR Lignes = CALCULATETABLE ( fact_orders )
+VAR Payees =
+    FILTER ( Lignes, RELATED ( dim_order_profile[order_status] ) = "Completed" )
+VAR Actives =
+    FILTER ( Payees, fact_orders[net_sales_amount] > 0 )
+VAR Retours =
+    FILTER ( Lignes, RELATED ( dim_order_profile[order_status] ) = "Returned" )
+VAR Web =
+    FILTER ( Lignes, RELATED ( dim_order_profile[order_channel] ) = "Online" )
+VAR WebAnnulees =
+    FILTER ( Web, RELATED ( dim_order_profile[order_status] ) = "Cancelled" )
+VAR CA = SUMX ( Actives, fact_orders[sales_amount] )
+VAR N = COUNTROWS ( SUMMARIZE ( Actives, fact_orders[order_id] ) )
+VAR Unites = SUMX ( Actives, fact_orders[quantity] )
+VAR R = SUMX ( Retours, fact_orders[sales_amount] )
+VAR NWeb = COUNTROWS ( SUMMARIZE ( Web, fact_orders[order_id] ) )
+VAR Annulations = COUNTROWS ( SUMMARIZE ( WebAnnulees, fact_orders[order_id] ) )
+RETURN
+    ROW (
+        "CA actif témoin", CA,
+        "CA net des lignes Gold", SUMX ( Lignes, fact_orders[net_sales_amount] ),
+        "Commandes payées", N,
+        "Unités vendues", Unites,
+        "Panier", DIVIDE ( CA, N ),
+        "Prix moyen", DIVIDE ( CA, Unites ),
+        "Acheteurs", COUNTROWS ( SUMMARIZE ( FILTER ( Actives, NOT ISBLANK ( fact_orders[customer_id] ) ), fact_orders[customer_id] ) ),
+        "Montant retourné", COALESCE ( R, 0 ),
+        "Taux retour valeur", DIVIDE ( COALESCE ( R, 0 ), CA + R ),
+        "Commandes web", NWeb,
+        "Annulations web", COALESCE ( Annulations, 0 ),
+        "Taux annulation", DIVIDE ( COALESCE ( Annulations, 0 ), NWeb ),
+        "Lignes payées sans CA positif", COALESCE ( COUNTROWS ( Payees ) - COUNTROWS ( Actives ), 0 )
+    )
