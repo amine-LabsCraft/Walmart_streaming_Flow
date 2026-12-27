@@ -8,7 +8,7 @@ Prometheus conserve une série de valeurs datées pour chaque mesure. Les mêmes
 
 <!-- visite:prom -->
 
-**[▶ Film · 1 min 19 s](../../../Docs/film.html#prom)** · [Guide interactif](../../../Docs/visite.html#prom) · [Dossier suivant →](rules/README.md)
+**[▶ Film · 1 min 19 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#prom)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#prom) · [Dossier suivant →](rules/README.md)
 
 > **[Chapitre 4 · Les 42 $ disparus](../../../Docs/README.md#chapitre-4)** · Étape 7 sur 16
 >
@@ -90,7 +90,7 @@ Le dernier succès du DAG date de 91 minutes. L’alerte est-elle forcément act
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../../../Docs/ticket-42-parcours.mp4) · [Audio](../../../Docs/ticket-42-parcours.mp3) · [Transcription](../../../Docs/films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../../../Docs/films/README.md)
 
 </details>
 

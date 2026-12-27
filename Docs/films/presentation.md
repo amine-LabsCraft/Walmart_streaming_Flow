@@ -1,18 +1,18 @@
 # De la caisse aux alertes
 
-[Accueil du dépôt](../../README.md) · [Voir la présentation](presentation.mp4) · [Sous-titres français](presentation.vtt) · [Autres films](README.md)
+[Accueil du dépôt](../../README.md) · [Voir la présentation](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=films/presentation.mp4) · [Sous-titres français](presentation.vtt) · [Autres films](README.md)
 
 Un ticket de 42 $ disparaît des ventes nettes alors que la commande existe toujours. Pour comprendre pourquoi, suivez son numéro dans la base source, l’entrepôt et le rapport.
 
 | Repère | Ce qu’on voit | Pour aller plus loin |
 |---|---|---|
-| [00:00](presentation.mp4#t=0) | Les trois lignes du panier de Camille | [Refaire le calcul](../../README.md#le-ticket-de-42-dollars) |
-| [00:30](presentation.mp4#t=30) | Order Pulse, PostgreSQL, Airflow, dbt et Databricks | [Architecture](../ARCHITECTURE.md) |
-| [01:15](presentation.mp4#t=75) | Les sept pages de la V2 et les seuils d’alerte | [Captures du rapport](../../powerbi/rapport/v2/captures/README.md) |
-| [03:15](presentation.mp4#t=195) | Installation, deux terminaux et premier compteur | [Commandes à copier](#commandes-à-copier) |
-| [04:15](presentation.mp4#t=255) | Remboursement, actualisation et contribution | [Guide Power BI](../POWER_BI.md) |
+| [00:00](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=films/presentation.mp4#t=0) | Les trois lignes du panier de Camille | [Refaire le calcul](../../README.md#le-ticket-de-42-dollars) |
+| [00:30](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=films/presentation.mp4#t=30) | Order Pulse, PostgreSQL, Airflow, dbt et Databricks | [Architecture](../ARCHITECTURE.md) |
+| [01:15](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=films/presentation.mp4#t=75) | Les sept pages de la V2 et les seuils d’alerte | [Captures du rapport](../../powerbi/rapport/v2/captures/README.md) |
+| [03:15](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=films/presentation.mp4#t=195) | Installation, deux terminaux et premier compteur | [Commandes à copier](#commandes-à-copier) |
+| [04:15](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=films/presentation.mp4#t=255) | Remboursement, actualisation et contribution | [Guide Power BI](../POWER_BI.md) |
 
-Le MP4 contient les cinq chapitres et une piste française activable dans les lecteurs compatibles. Pour regarder hors ligne dans la [médiathèque](../index.html#videos), ouvrez **De la caisse aux alertes** et activez les sous-titres dans le lecteur.
+Le MP4 contient les cinq chapitres et une piste française activable dans les lecteurs compatibles. Dans la [médiathèque](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/index.html#videos), ouvrez **De la caisse aux alertes** et activez les sous-titres dans le lecteur.
 
 ## La démonstration en trois chiffres
 

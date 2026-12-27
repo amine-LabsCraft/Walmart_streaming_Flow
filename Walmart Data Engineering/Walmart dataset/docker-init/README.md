@@ -8,7 +8,7 @@ Au premier démarrage, PostgreSQL lit le script, crée les tables et charge les 
 
 <!-- visite:init -->
 
-**[▶ Film · 1 min 39 s](../../../Docs/film.html#init)** · [Guide interactif](../../../Docs/visite.html#init) · [Dossier suivant →](../templates/README.md)
+**[▶ Film · 1 min 39 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#init)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#init) · [Dossier suivant →](../templates/README.md)
 
 > **[Chapitre 1 · Un panier de 42 $](../../../Docs/README.md#chapitre-1)** · Étape 3 sur 7
 >
@@ -79,7 +79,7 @@ Où regarder si le bouton existe mais ne réagit plus ?
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../../../Docs/ticket-42-parcours.mp4) · [Audio](../../../Docs/ticket-42-parcours.mp3) · [Transcription](../../../Docs/films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../../../Docs/films/README.md)
 
 </details>
 

@@ -8,7 +8,7 @@ Ces cinq requêtes choisissent les colonnes à suivre à partir de Silver techni
 
 <!-- visite:eph -->
 
-**[▶ Film · 1 min 17 s](../../../../../Docs/film.html#eph)** · [Guide interactif](../../../../../Docs/visite.html#eph) · [Dossier suivant →](../../../snapshots/README.md)
+**[▶ Film · 1 min 17 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#eph)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#eph) · [Dossier suivant →](../../../snapshots/README.md)
 
 > **[Chapitre 3 · Un ticket, plusieurs lignes](../../../../../Docs/README.md#chapitre-3)** · Étape 10 sur 14
 >
@@ -78,7 +78,7 @@ Un prix bouge deux fois entre deux passages. Combien de nouveaux prix sont visib
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../../../../../Docs/ticket-42-parcours.mp4) · [Audio](../../../../../Docs/ticket-42-parcours.mp3) · [Transcription](../../../../../Docs/films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../../../../../Docs/films/README.md)
 
 </details>
 

@@ -8,7 +8,7 @@ Cette compétence locale renvoie au cahier des charges du projet et ordonne les 
 
 <!-- visite:mission -->
 
-**[▶ Film · 1 min 21 s](../../../Docs/film.html#mission)** · [Guide interactif](../../../Docs/visite.html#mission) · [Dossier suivant →](../walmart-kpi/README.md)
+**[▶ Film · 1 min 21 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#mission)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#mission) · [Dossier suivant →](../walmart-kpi/README.md)
 
 > **[Chapitre 5 · Ce que le rapport raconte](../../../Docs/README.md#chapitre-5)** · Étape 4 sur 10
 >
@@ -57,7 +57,7 @@ Que mesure le panier sous un filtre de catégorie ?
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../../../Docs/ticket-42-parcours.mp4) · [Audio](../../../Docs/ticket-42-parcours.mp3) · [Transcription](../../../Docs/films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../../../Docs/films/README.md)
 
 </details>
 

@@ -8,9 +8,9 @@ La caisse est fermée. Peut-on encore vérifier les 42 $ de Camille ? Oui, et sa
 
 <!-- visite:scripts -->
 
-**[▶ Film · 1 min 50 s](../Docs/film.html#scripts)** · [Guide interactif](../Docs/visite.html#scripts) · [Dossier suivant →](../tests/README.md)
+**[▶ Film · 1 min 50 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#scripts)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#scripts) · [Dossier suivant →](../tests/README.md)
 
-**Deux scripts, deux missions** · 16 s · [Voir la scène](../Docs/films/scripts.mp4) · [Écouter](../Docs/films/scripts.mp3) · [Lire la transcription](../Docs/films/README.md#scripts)
+**Deux scripts, deux missions** · 16 s · [Voir la scène](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=films/scripts.mp4) · [Écouter](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=films/scripts.mp3) · [Lire la transcription](../Docs/films/README.md#scripts)
 
 > **[Chapitre 7 · Les preuves derrière le ticket](../Docs/README.md#chapitre-7)** · Étape 2 sur 16
 >
@@ -141,7 +141,7 @@ Que prouve un test qui retrouve une ligne manquante ?
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../Docs/ticket-42-parcours.mp4) · [Audio](../Docs/ticket-42-parcours.mp3) · [Transcription](../Docs/films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../Docs/films/README.md)
 
 </details>
 

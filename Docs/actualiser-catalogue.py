@@ -3,7 +3,7 @@ from argparse import ArgumentParser
 from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urlsplit, unquote, quote
+from urllib.parse import urlsplit, unquote, quote, parse_qs
 import json
 import os
 import re
@@ -14,6 +14,7 @@ from markdown_it import MarkdownIt
 DOCS = Path(__file__).resolve().parent
 ROOT = DOCS.parent
 OUT = DOCS / 'lecteurs/catalogue.js'
+SITE = 'https://amine-labscraft.github.io/Walmart_streaming_Flow/'
 MD = MarkdownIt('commonmark').enable('table')
 
 
@@ -32,6 +33,20 @@ def url(p):
 def destination(base, link, image=False):
     """Les liens du lecteur partent de Docs et restent dans le projet."""
     parts = urlsplit(link)
+    if link.startswith(SITE) and not image:
+        # Même chapitre et même média dans la médiathèque sans accès Internet.
+        parts = urlsplit(link[len(SITE):])
+        params = parse_qs(parts.query)
+        if parts.path == 'Docs/' and 'media' in params:
+            target = (DOCS / params['media'][0]).resolve()
+            if target.suffix not in ('.mp3', '.mp4') or not target.is_relative_to(DOCS):
+                raise ValueError(link)
+            parts = parts._replace(query='')
+        else:
+            target = (ROOT / unquote(parts.path)).resolve()
+        if not target.is_relative_to(ROOT) or not target.is_file():
+            raise ValueError(link)
+        return url(target) + ('?' + parts.query if parts.query else '') + ('#' + parts.fragment if parts.fragment else '')
     if parts.scheme in ('https', 'http') and not image:
         return link
     if parts.scheme or parts.netloc:

@@ -8,7 +8,7 @@ Le style du rapport organise la typographie de la publication. La charte commune
 
 <!-- visite:styles -->
 
-**[▶ Film · 1 min 18 s](../../../../film.html#styles)** · [Guide interactif](../../../../visite.html#styles) · [Dossier suivant →](../../Audit/README.md)
+**[▶ Film · 1 min 18 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#styles)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#styles) · [Dossier suivant →](../../Audit/README.md)
 
 > **[Chapitre 7 · Les preuves derrière le ticket](../../../../README.md#chapitre-7)** · Étape 14 sur 16
 >
@@ -65,7 +65,7 @@ Quelle différence y a-t-il entre un contrôle local et un accès réel ?
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../../../../ticket-42-parcours.mp4) · [Audio](../../../../ticket-42-parcours.mp3) · [Transcription](../../../../films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../../../../films/README.md)
 
 </details>
 

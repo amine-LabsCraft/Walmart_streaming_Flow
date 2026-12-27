@@ -8,7 +8,7 @@ Le collecteur reçoit les métriques Airflow et lit les journaux Docker. Il envo
 
 <!-- visite:alloy -->
 
-**[▶ Film · 1 min 19 s](../../../Docs/film.html#alloy)** · [Guide interactif](../../../Docs/visite.html#alloy) · [Dossier suivant →](../loki/README.md)
+**[▶ Film · 1 min 19 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#alloy)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#alloy) · [Dossier suivant →](../loki/README.md)
 
 > **[Chapitre 4 · Les 42 $ disparus](../../../Docs/README.md#chapitre-4)** · Étape 10 sur 16
 >
@@ -77,7 +77,7 @@ Une recherche sur un incident ancien ne donne rien. Est-ce suffisant pour écart
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../../../Docs/ticket-42-parcours.mp4) · [Audio](../../../Docs/ticket-42-parcours.mp3) · [Transcription](../../../Docs/films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../../../Docs/films/README.md)
 
 </details>
 

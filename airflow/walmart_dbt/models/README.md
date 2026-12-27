@@ -8,7 +8,7 @@ Pour suivre une ligne de commande, partez de sa source Bronze. Retrouvez ensuite
 
 <!-- visite:modeles -->
 
-**[▶ Film · 1 min 25 s](../../../Docs/film.html#modeles)** · [Guide interactif](../../../Docs/visite.html#modeles) · [Dossier suivant →](silver_b/README.md)
+**[▶ Film · 1 min 25 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#modeles)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#modeles) · [Dossier suivant →](silver_b/README.md)
 
 > **[Chapitre 3 · Un ticket, plusieurs lignes](../../../Docs/README.md#chapitre-3)** · Étape 6 sur 14
 >
@@ -87,7 +87,7 @@ Une référence client manque. La ligne de vente disparaît-elle ?
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../../../Docs/ticket-42-parcours.mp4) · [Audio](../../../Docs/ticket-42-parcours.mp3) · [Transcription](../../../Docs/films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../../../Docs/films/README.md)
 
 </details>
 

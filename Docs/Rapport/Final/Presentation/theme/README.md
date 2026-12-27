@@ -8,7 +8,7 @@ Le thème Beamer définit la présentation des diapositives. Le style commun ras
 
 <!-- visite:beamer -->
 
-**[▶ Film · 1 min 16 s](../../../../film.html#beamer)** · [Guide interactif](../../../../visite.html#beamer) · [Dossier suivant →](../figures/README.md)
+**[▶ Film · 1 min 16 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#beamer)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#beamer) · [Dossier suivant →](../figures/README.md)
 
 > **[Chapitre 8 · La dernière question du jury](../../../../README.md#chapitre-8)** · Étape 1 sur 4
 >
@@ -65,7 +65,7 @@ Quel dessin explique quelle tâche prend le plus de temps ?
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../../../../ticket-42-parcours.mp4) · [Audio](../../../../ticket-42-parcours.mp3) · [Transcription](../../../../films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../../../../films/README.md)
 
 </details>
 

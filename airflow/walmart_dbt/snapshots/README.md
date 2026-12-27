@@ -8,7 +8,7 @@ Quand la source change, le prochain snapshot peut fermer la version précédente
 
 <!-- visite:snap -->
 
-**[▶ Film · 1 min 32 s](../../../Docs/film.html#snap)** · [Guide interactif](../../../Docs/visite.html#snap) · [Dossier suivant →](../models/gold/dim/README.md)
+**[▶ Film · 1 min 32 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#snap)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#snap) · [Dossier suivant →](../models/gold/dim/README.md)
 
 > **[Chapitre 3 · Un ticket, plusieurs lignes](../../../Docs/README.md#chapitre-3)** · Étape 11 sur 14
 >
@@ -98,7 +98,7 @@ Un produit change de prix. Faut-il recalculer les anciennes ventes avec son prix
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../../../Docs/ticket-42-parcours.mp4) · [Audio](../../../Docs/ticket-42-parcours.mp3) · [Transcription](../../../Docs/films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../../../Docs/films/README.md)
 
 </details>
 

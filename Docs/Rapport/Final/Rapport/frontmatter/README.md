@@ -8,7 +8,7 @@ La couverture identifie le projet. Les remerciements, le résumé et les acronym
 
 <!-- visite:ouverture -->
 
-**[▶ Film · 1 min 15 s](../../../../film.html#ouverture)** · [Guide interactif](../../../../visite.html#ouverture) · [Dossier suivant →](../chapters/README.md)
+**[▶ Film · 1 min 15 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#ouverture)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#ouverture) · [Dossier suivant →](../chapters/README.md)
 
 > **[Chapitre 7 · Les preuves derrière le ticket](../../../../README.md#chapitre-7)** · Étape 10 sur 16
 >
@@ -67,7 +67,7 @@ Où comparer la stratégie de copie aux résultats obtenus ?
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../../../../ticket-42-parcours.mp4) · [Audio](../../../../ticket-42-parcours.mp3) · [Transcription](../../../../films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../../../../films/README.md)
 
 </details>
 

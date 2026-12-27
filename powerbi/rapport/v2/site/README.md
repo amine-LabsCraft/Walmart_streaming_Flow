@@ -10,7 +10,7 @@ Le fichier contient les sept pages du rapport. Il s’ouvre sans Power BI Deskto
 
 <!-- visite:site -->
 
-**[▶ Film · 1 min 48 s](../../../../Docs/film.html#site)** · [Guide interactif](../../../../Docs/visite.html#site) · [Dossier suivant →](../maquette-alertes/README.md)
+**[▶ Film · 1 min 48 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#site)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#site) · [Dossier suivant →](../maquette-alertes/README.md)
 
 > **[Chapitre 6 · Le chiffre à l’épreuve](../../../../Docs/README.md#chapitre-6)** · Étape 7 sur 9
 >
@@ -51,7 +51,7 @@ Le fichier embarque des résultats agrégés. Les filtres retrouvent les totaux 
 
 ## Essayer la version web
 
-Depuis votre copie locale, ouvrez [le rapport à sept pages](../../Walmart_Streaming_Flow_V2.html). Notez les ventes du réseau, choisissez une province puis revenez à la vue initiale. Le navigateur peut effectuer ces changements même sans connexion.
+Depuis votre copie locale, ouvrez [le rapport à sept pages](https://amine-labscraft.github.io/Walmart_streaming_Flow/powerbi/rapport/Walmart_Streaming_Flow_V2.html). Notez les ventes du réseau, choisissez une province puis revenez à la vue initiale. Le navigateur peut effectuer ces changements même sans connexion.
 
 | Étape | Fichiers | Rôle |
 |---|---|---|
@@ -106,7 +106,7 @@ Pourquoi Montréal Marché Central apparaît-il dans la liste malgré des ventes
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../../../../Docs/ticket-42-parcours.mp4) · [Audio](../../../../Docs/ticket-42-parcours.mp3) · [Transcription](../../../../Docs/films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../../../../Docs/films/README.md)
 
 </details>
 

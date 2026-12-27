@@ -8,7 +8,7 @@ Le rapport professionnel présente le projet complet. Le mémoire de soutenance 
 
 <!-- visite:pfe -->
 
-**[▶ Film · 1 min 19 s](../film.html#pfe)** · [Guide interactif](../visite.html#pfe) · [Dossier suivant →](Final/Rapport/README.md)
+**[▶ Film · 1 min 19 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#pfe)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#pfe) · [Dossier suivant →](Final/Rapport/README.md)
 
 > **[Chapitre 7 · Les preuves derrière le ticket](../README.md#chapitre-7)** · Étape 8 sur 16
 >
@@ -85,7 +85,7 @@ Les fichiers de remise conservent leur état à la date de compilation. Pour les
 | Une question sur les résultats | [Vérification technique](Final/Audit/README.md) | La source et la date de chaque observation |
 | Le temps de lire le projet | [Mémoire de soutenance](Final/Rapport/Walmart_Streaming_Flow_Rapport_PFE.pdf) | Les choix techniques, les résultats et leurs limites |
 
-Pour recompiler le [rapport professionnel](Professionnel/sources/COMPILER.md), utilisez LuaLaTeX. Les [instructions pour le mémoire et les diapositives](Final/README.md#recompiler) utilisent Tectonic. [Revenir à la médiathèque](../index.html#rapports)
+Pour recompiler le [rapport professionnel](Professionnel/sources/COMPILER.md), utilisez LuaLaTeX. Les [instructions pour le mémoire et les diapositives](Final/README.md#recompiler) utilisent Tectonic. [Revenir à la médiathèque](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/index.html#rapports)
 
 ---
 
@@ -104,7 +104,7 @@ Où retrouver la place d’une figure ou d’une annexe ?
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../ticket-42-parcours.mp4) · [Audio](../ticket-42-parcours.mp3) · [Transcription](../films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../films/README.md)
 
 </details>
 

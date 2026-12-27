@@ -8,9 +8,9 @@ Un incident peut déclencher plusieurs signaux à la fois. Alertmanager les regr
 
 <!-- visite:session -->
 
-**[▶ Film · 1 min 37 s](../../../Docs/film.html#session)** · [Guide interactif](../../../Docs/visite.html#session) · [Dossier suivant →](../alloy/README.md)
+**[▶ Film · 1 min 37 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#session)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#session) · [Dossier suivant →](../alloy/README.md)
 
-**La caisse ferme pour la nuit** · 16 s · [Voir la scène](../../../Docs/films/session.mp4) · [Écouter](../../../Docs/films/session.mp3) · [Lire la transcription](../../../Docs/films/README.md#session)
+**La caisse ferme pour la nuit** · 16 s · [Voir la scène](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=films/session.mp4) · [Écouter](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=films/session.mp3) · [Lire la transcription](../../../Docs/films/README.md#session)
 
 > **[Chapitre 4 · Les 42 $ disparus](../../../Docs/README.md#chapitre-4)** · Étape 9 sur 16
 >
@@ -92,7 +92,7 @@ Les courbes sont à jour mais le journal est vide. Quel circuit suivre ?
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../../../Docs/ticket-42-parcours.mp4) · [Audio](../../../Docs/ticket-42-parcours.mp3) · [Transcription](../../../Docs/films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../../../Docs/films/README.md)
 
 </details>
 

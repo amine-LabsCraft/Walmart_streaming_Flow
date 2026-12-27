@@ -153,7 +153,7 @@ Ouvrez <http://127.0.0.1:3000> et le dossier **Walmart Streaming Flow** (voir [M
 
 ### Power BI
 
-Pour une présentation sur les données figées, ouvrez [le rapport web V2](../powerbi/rapport/Walmart_Streaming_Flow_V2.html) ou [la page Alertes](../powerbi/rapport/v2/maquette-alertes/Alertes.html). Aucun terminal n’est nécessaire pour cette lecture.
+Pour une présentation sur les données figées, ouvrez [le rapport web V2](https://amine-labscraft.github.io/Walmart_streaming_Flow/powerbi/rapport/Walmart_Streaming_Flow_V2.html) ou [la page Alertes](https://amine-labscraft.github.io/Walmart_streaming_Flow/powerbi/rapport/v2/maquette-alertes/Alertes.html). Aucun terminal n’est nécessaire pour cette lecture.
 
 Pour afficher de nouvelles commandes dans Desktop, vérifiez le mode de publication et le dernier lot réussi. En mode direct, attendez le succès de `gold_facts_tests`. En mode `publish`, attendez le succès de `publish_gold`. Une répétition dans `gold_rehearsal` laisse `gold` inchangé. L’actualisation du modèle Import et la génération d’un nouvel export HTML sont deux étapes distinctes. [Guide Power BI](POWER_BI.md)
 

@@ -12,7 +12,7 @@ import re
 import unicodedata
 from functools import cache
 from pathlib import Path
-from urllib.parse import unquote
+from urllib.parse import parse_qs, unquote, urlsplit
 from xml.etree import ElementTree
 
 import pytest
@@ -36,6 +36,29 @@ def files(*suffixes: str) -> list[str]:
             if name.endswith(suffixes) and not name.startswith((".env", "PROMPT"))
         ]
     return sorted(found)
+
+
+def test_github_media_links_open_the_player():
+    """The GitHub file viewer cannot play these files. Check each player link against its offline source."""
+    source = (ROOT / "Docs/lecteurs/catalogue.js").read_text(encoding="utf-8")
+    catalog = json.loads(source.split("window.mediatheque=", 1)[1].strip().removesuffix(";"))
+    media = {entry["path"] for entry in catalog["items"] if entry["group"] in ("audios", "videos")}
+    linked = set()
+    for name in files(".md"):
+        text = (ROOT / name).read_text(encoding="utf-8-sig")
+        for href in re.findall(r'(?:\]\(|href=")([^)"\n]+)[)"]', text):
+            link = urlsplit(href)
+            assert not link.path.lower().endswith((".mp3", ".mp4")), (name, href)
+            query = parse_qs(link.query)
+            if "media" in query:
+                assert link.netloc == "amine-labscraft.github.io"
+                assert link.path == "/Walmart_streaming_Flow/Docs/"
+                file, = query["media"]
+                assert file in media and (ROOT / "Docs" / file).is_file(), (name, href)
+                assert not link.fragment or re.fullmatch(r"t=\d+", link.fragment)
+                linked.add(file)
+    assert media == linked
+    assert {"ticket-42.mp4", "ticket-42-parcours.mp4", "films/presentation.mp4"} <= linked
 
 
 @pytest.mark.parametrize("name", files(".yml", ".yaml"))

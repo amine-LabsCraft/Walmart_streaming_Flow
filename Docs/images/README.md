@@ -8,7 +8,7 @@ La visite du magasin donne une vue d’ensemble. Les schémas techniques permett
 
 <!-- visite:images -->
 
-**[▶ Film · 1 min 29 s](../film.html#images)** · [Guide interactif](../visite.html#images) · [Dossier suivant →](dossiers/README.md)
+**[▶ Film · 1 min 29 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#images)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#images) · [Dossier suivant →](dossiers/README.md)
 
 > **[Chapitre 7 · Les preuves derrière le ticket](../README.md#chapitre-7)** · Étape 6 sur 16
 >
@@ -54,7 +54,7 @@ Le schéma en étoile place le fait au centre des dimensions. Le schéma du doss
 
 Les schémas techniques sont disponibles en SVG et en PNG. Les animations et les bandeaux des guides utilisent directement le SVG. Order Pulse apparaît sous forme de capture.
 
-[Feuilleter la galerie locale](../index.html#images) · [Retrouver les vidéos et leur transcription](../films/README.md)
+[Feuilleter la galerie locale](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/index.html#images) · [Retrouver les vidéos et leur transcription](../films/README.md)
 
 ## Schémas principaux
 
@@ -185,7 +185,7 @@ Un PNG et un SVG du même nom se contredisent. Que vérifier ?
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../ticket-42-parcours.mp4) · [Audio](../ticket-42-parcours.mp3) · [Transcription](../films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../films/README.md)
 
 </details>
 

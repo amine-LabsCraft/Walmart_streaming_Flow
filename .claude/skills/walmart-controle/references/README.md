@@ -8,7 +8,7 @@ La requête DAX rassemble des résultats agrégés pour comparer les ventes, les
 
 <!-- visite:temoin -->
 
-**[▶ Film · 1 min 14 s](../../../../Docs/film.html#temoin)** · [Guide interactif](../../../../Docs/visite.html#temoin) · [Dossier suivant →](../../../../powerbi/rapport/v2/README.md)
+**[▶ Film · 1 min 14 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#temoin)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#temoin) · [Dossier suivant →](../../../../powerbi/rapport/v2/README.md)
 
 > **[Chapitre 6 · Le chiffre à l’épreuve](../../../../Docs/README.md#chapitre-6)** · Étape 2 sur 9
 >
@@ -57,7 +57,7 @@ Comment contrôler le résultat affiché ?
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../../../../Docs/ticket-42-parcours.mp4) · [Audio](../../../../Docs/ticket-42-parcours.mp3) · [Transcription](../../../../Docs/films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../../../../Docs/films/README.md)
 
 </details>
 

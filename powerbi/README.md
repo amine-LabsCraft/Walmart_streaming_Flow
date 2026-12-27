@@ -10,7 +10,7 @@ La page **Alertes** complète ces cinq analyses. Avec l’accueil, le rapport co
 
 <!-- visite:power -->
 
-**[▶ Film · 1 min 24 s](../Docs/film.html#power)** · [Guide interactif](../Docs/visite.html#power) · [Dossier suivant →](../.claude/README.md)
+**[▶ Film · 1 min 24 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#power)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#power) · [Dossier suivant →](../.claude/README.md)
 
 > **[Chapitre 5 · Ce que le rapport raconte](../Docs/README.md#chapitre-5)** · Étape 1 sur 10
 >
@@ -57,7 +57,7 @@ Ouvrez Écarts pour séparer l’effet du volume et celui du panier. Comparez en
 
 ## Du réseau au magasin
 
-**[Télécharger le rapport interactif · 7 pages avec Alertes](rapport/partage/Walmart_Streaming_Flow_V2.zip?raw=true)** · [Page web](rapport/Walmart_Streaming_Flow_V2.html) · [PDF aux onglets cliquables](rapport/partage/Walmart_Streaming_Flow_V2.pdf)
+**[Télécharger le rapport interactif · 7 pages avec Alertes](rapport/partage/Walmart_Streaming_Flow_V2.zip?raw=true)** · [Page web](https://amine-labscraft.github.io/Walmart_streaming_Flow/powerbi/rapport/Walmart_Streaming_Flow_V2.html) · [PDF aux onglets cliquables](rapport/partage/Walmart_Streaming_Flow_V2.pdf)
 
 Sur la page Alertes, partez des **9 alertes sur 25 magasins**, choisissez le Québec et ouvrez Québec Lebourgneuf. Le panier moyen pèse davantage que le nombre de commandes dans son recul. Le [calcul détaillé](../Docs/ALERTES_MAGASINS.md) explique la différence entre une baisse locale et la variation nette du réseau.
 
@@ -94,7 +94,7 @@ Les règles locales suffisent-elles pour agir sur Power BI ?
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../Docs/ticket-42-parcours.mp4) · [Audio](../Docs/ticket-42-parcours.mp3) · [Transcription](../Docs/films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../Docs/films/README.md)
 
 </details>
 

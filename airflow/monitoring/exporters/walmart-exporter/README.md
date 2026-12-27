@@ -8,7 +8,7 @@ Le service mesure séparément l’état de la source, des exécutions et de la 
 
 <!-- visite:exporteur -->
 
-**[▶ Film · 1 min 42 s](../../../../Docs/film.html#exporteur)** · [Guide interactif](../../../../Docs/visite.html#exporteur) · [Dossier suivant →](../../prometheus/README.md)
+**[▶ Film · 1 min 42 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#exporteur)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#exporteur) · [Dossier suivant →](../../prometheus/README.md)
 
 > **[Chapitre 4 · Les 42 $ disparus](../../../../Docs/README.md#chapitre-4)** · Étape 6 sur 16
 >
@@ -94,7 +94,7 @@ La cible du générateur est UP. Produit-il des ventes ?
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../../../../Docs/ticket-42-parcours.mp4) · [Audio](../../../../Docs/ticket-42-parcours.mp3) · [Transcription](../../../../Docs/films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../../../../Docs/films/README.md)
 
 </details>
 

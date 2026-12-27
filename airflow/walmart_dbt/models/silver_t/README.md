@@ -8,7 +8,7 @@ Chaque modèle conserve la dernière version connue de ses lignes. Le premier pa
 
 <!-- visite:tech -->
 
-**[▶ Film · 1 min 20 s](../../../../Docs/film.html#tech)** · [Guide interactif](../../../../Docs/visite.html#tech) · [Dossier suivant →](../../seeds/README.md)
+**[▶ Film · 1 min 20 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#tech)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#tech) · [Dossier suivant →](../../seeds/README.md)
 
 > **[Chapitre 3 · Un ticket, plusieurs lignes](../../../../Docs/README.md#chapitre-3)** · Étape 4 sur 14
 >
@@ -81,7 +81,7 @@ Où sont les données de départ des magasins ?
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../../../../Docs/ticket-42-parcours.mp4) · [Audio](../../../../Docs/ticket-42-parcours.mp3) · [Transcription](../../../../Docs/films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../../../../Docs/films/README.md)
 
 </details>
 

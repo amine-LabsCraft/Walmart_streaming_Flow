@@ -1,0 +1,44 @@
+name: Médiathèque GitHub Pages
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/pages.yml'
+      - 'Docs/**'
+      - 'powerbi/rapport/**'
+      - '**/parcours.svg'
+      - 'airflow/monitoring/alertmanager/exemples/incident.png'
+
+permissions:
+  contents: read
+concurrency:
+  group: documentation-pages
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: python3 Docs/preparer-pages.py _site
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+          # Le site préparé ne contient que des ressources publiques sélectionnées.
+          # Certains bandeaux des guides ont un chemin commençant par .claude/.
+          include-hidden-files: true
+  deploy:
+    needs: prepare
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publication.outputs.page_url }}
+    steps:
+      - id: publication
+        uses: actions/deploy-pages@v4

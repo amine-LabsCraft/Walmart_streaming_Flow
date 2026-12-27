@@ -10,7 +10,7 @@ La V2 est la version à utiliser et à présenter. Elle réunit l’accueil, cin
 
 <!-- visite:v2 -->
 
-**[▶ Film · 1 min 11 s](../../../Docs/film.html#v2)** · [Guide interactif](../../../Docs/visite.html#v2) · [Dossier suivant →](projet/README.md)
+**[▶ Film · 1 min 11 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#v2)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#v2) · [Dossier suivant →](projet/README.md)
 
 > **[Chapitre 6 · Le chiffre à l’épreuve](../../../Docs/README.md#chapitre-6)** · Étape 3 sur 9
 >
@@ -59,7 +59,7 @@ Vérifiez les résultats sur les pages, puis contrôlez les mesures et les inter
 
 | Besoin | Dossier |
 |---|---|
-| Parcourir le rapport sans Power BI Desktop | [Page web à sept pages](../Walmart_Streaming_Flow_V2.html) et [sa fabrication](site/README.md) |
+| Parcourir le rapport sans Power BI Desktop | [Page web à sept pages](https://amine-labscraft.github.io/Walmart_streaming_Flow/powerbi/rapport/Walmart_Streaming_Flow_V2.html) et [sa fabrication](site/README.md) |
 | Comprendre ce qui a changé, page par page | [Améliorations](AMELIORATIONS.md) |
 | Étudier les pages et le modèle dans Power BI Desktop | [Projet sans données](projet/README.md) |
 | Comprendre la place des visuels sur le canevas | [Ressources](ressources/README.md) |
@@ -87,7 +87,7 @@ Où chercher si le montant est juste mais son emplacement doit changer ?
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../../../Docs/ticket-42-parcours.mp4) · [Audio](../../../Docs/ticket-42-parcours.mp3) · [Transcription](../../../Docs/films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../../../Docs/films/README.md)
 
 </details>
 

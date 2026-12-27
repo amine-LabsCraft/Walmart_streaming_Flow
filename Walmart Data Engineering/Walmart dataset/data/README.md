@@ -8,7 +8,7 @@ Pour lire un ticket, retrouvez son numéro dans les commandes, puis cherchez tou
 
 <!-- visite:csv -->
 
-**[▶ Film · 1 min 53 s](../../../Docs/film.html#csv)** · [Guide interactif](../../../Docs/visite.html#csv) · [Dossier suivant →](../docker-init/README.md)
+**[▶ Film · 1 min 53 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#csv)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#csv) · [Dossier suivant →](../docker-init/README.md)
 
 > **[Chapitre 1 · Un panier de 42 $](../../../Docs/README.md#chapitre-1)** · Étape 2 sur 7
 >
@@ -115,7 +115,7 @@ Je modifie un prix dans un CSV puis je redémarre Docker. Quel prix reste en bas
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../../../Docs/ticket-42-parcours.mp4) · [Audio](../../../Docs/ticket-42-parcours.mp3) · [Transcription](../../../Docs/films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../../../Docs/films/README.md)
 
 </details>
 

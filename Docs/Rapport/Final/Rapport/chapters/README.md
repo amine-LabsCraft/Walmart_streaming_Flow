@@ -8,7 +8,7 @@ Les fichiers suivent le chemin de la conception aux résultats. Pour retrouver u
 
 <!-- visite:chapitres -->
 
-**[▶ Film · 1 min 36 s](../../../../film.html#chapitres)** · [Guide interactif](../../../../visite.html#chapitres) · [Dossier suivant →](../figures/README.md)
+**[▶ Film · 1 min 36 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#chapitres)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#chapitres) · [Dossier suivant →](../figures/README.md)
 
 > **[Chapitre 7 · Les preuves derrière le ticket](../../../../README.md#chapitre-7)** · Étape 11 sur 16
 >
@@ -80,7 +80,7 @@ Quel dessin explique pourquoi la copie relit certaines versions ?
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../../../../ticket-42-parcours.mp4) · [Audio](../../../../ticket-42-parcours.mp3) · [Transcription](../../../../films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../../../../films/README.md)
 
 </details>
 

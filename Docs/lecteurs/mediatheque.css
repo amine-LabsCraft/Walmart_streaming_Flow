@@ -97,6 +97,10 @@ dialog::backdrop{background:#061e42ca}
 #content>img,#content>video{display:block;width:100%;max-height:calc(92dvh - 140px);object-fit:contain;background:#081e3f}
 #content>img{background:white}
 #content>audio{display:block;width:90%;margin:45px auto}
+#content:has(.start-media:not([hidden]))>video{max-height:calc(92dvh - 214px)}
+.start-media:not([hidden]){display:block;margin:10px auto 16px;padding:10px 22px;border-radius:8px;color:var(--ink);background:var(--gold);font-weight:700}
+.start-media:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+#content>p[role=alert]{padding:14px 24px}
 article{max-width:900px;padding:24px 35px 45px;margin:auto;line-height:1.65;overflow-wrap:anywhere}
 article img{max-width:100%;height:auto;vertical-align:middle}
 article h1{font-size:32px}

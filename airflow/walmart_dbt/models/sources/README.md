@@ -8,7 +8,7 @@ Le fichier YAML relie les noms utilisés par dbt aux six tables Bronze. Il défi
 
 <!-- visite:sources -->
 
-**[▶ Film · 1 min 23 s](../../../../Docs/film.html#sources)** · [Guide interactif](../../../../Docs/visite.html#sources) · [Dossier suivant →](../../macros/README.md)
+**[▶ Film · 1 min 23 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#sources)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#sources) · [Dossier suivant →](../../macros/README.md)
 
 > **[Chapitre 3 · Un ticket, plusieurs lignes](../../../../Docs/README.md#chapitre-3)** · Étape 2 sur 14
 >
@@ -77,7 +77,7 @@ Avec une version maximale de 5 000 et une marge de 1 000, la version 4 000 est-e
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../../../../Docs/ticket-42-parcours.mp4) · [Audio](../../../../Docs/ticket-42-parcours.mp3) · [Transcription](../../../../Docs/films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../../../../Docs/films/README.md)
 
 </details>
 

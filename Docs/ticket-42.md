@@ -1,8 +1,8 @@
 # Le ticket de 42 $ · Transcription
 
-Ce résumé dure 1 min 04. Pour suivre aussi la fermeture, les alertes et les essais sur le ticket, ouvrez [le montage de 2 min 26](ticket-42-parcours.mp4) ou [sa transcription en treize scènes](films/README.md).
+Ce résumé dure 1 min 04. Pour suivre aussi la fermeture, les alertes et les essais sur le ticket, ouvrez [le montage de 2 min 26](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) ou [sa transcription en treize scènes](films/README.md).
 
-[Voir le film](ticket-42.mp4) · [Écouter le récit](ticket-42.mp3) · [Version instrumentale](ticket-42-instrumental.mp3) · [Sous-titres français](ticket-42.vtt)
+[Voir le film](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42.mp4) · [Écouter le récit](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42.mp3) · [Version instrumentale](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-instrumental.mp3) · [Sous-titres français](ticket-42.vtt)
 
 **1 min 04 · Huit scènes.** Camille et son panier sont fictifs. Les trois prix illustrent le calcul des ventes nettes dans ce projet. Chaque titre mène au premier dossier du chapitre correspondant.
 
@@ -56,6 +56,6 @@ Alors, où sont passés les 42 dollars ? Dans les retours. À la caisse, le tick
 
 ---
 
-[Revenir au prologue](../README.md#le-ticket-de-42-dollars) · [Ouvrir la visite hors ligne](visite.html#source)
+[Revenir au prologue](../README.md#le-ticket-de-42-dollars) · [Ouvrir la visite interactive](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#source)
 
 *Voix de synthèse française, musique originale et bruitages créés avec Sound. Les sous-titres sont intégrés au film. Le fichier WebVTT reprend les paroles séparément.*

@@ -8,7 +8,7 @@ Chaque test SQL cherche des anomalies. Les lignes renvoyées indiquent ce qui en
 
 <!-- visite:tests -->
 
-**[▶ Film · 1 min 59 s](../../../Docs/film.html#tests)** · [Guide interactif](../../../Docs/visite.html#tests) · [Dossier suivant →](../models/gold/ephemeral/README.md)
+**[▶ Film · 1 min 59 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#tests)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#tests) · [Dossier suivant →](../models/gold/ephemeral/README.md)
 
 > **[Chapitre 3 · Un ticket, plusieurs lignes](../../../Docs/README.md#chapitre-3)** · Étape 9 sur 14
 >
@@ -112,7 +112,7 @@ Un client inscrit sans achat peut-il figurer dans son historique ?
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../../../Docs/ticket-42-parcours.mp4) · [Audio](../../../Docs/ticket-42-parcours.mp3) · [Transcription](../../../Docs/films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../../../Docs/films/README.md)
 
 </details>
 

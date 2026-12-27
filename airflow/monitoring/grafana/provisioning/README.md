@@ -8,7 +8,7 @@ Deux configurations travaillent ensemble. L’une indique où lire les données,
 
 <!-- visite:provision -->
 
-**[▶ Film · 1 min 20 s](../../../../Docs/film.html#provision)** · [Guide interactif](../../../../Docs/visite.html#provision) · [Dossier suivant →](dashboards/README.md)
+**[▶ Film · 1 min 20 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#provision)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#provision) · [Dossier suivant →](dashboards/README.md)
 
 > **[Chapitre 4 · Les 42 $ disparus](../../../../Docs/README.md#chapitre-4)** · Étape 12 sur 16
 >
@@ -69,7 +69,7 @@ Pourquoi une modification dans l’interface ne remplace-t-elle pas le fichier ?
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../../../../Docs/ticket-42-parcours.mp4) · [Audio](../../../../Docs/ticket-42-parcours.mp3) · [Transcription](../../../../Docs/films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../../../../Docs/films/README.md)
 
 </details>
 

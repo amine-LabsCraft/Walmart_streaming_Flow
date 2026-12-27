@@ -8,7 +8,7 @@ Ces notes relient les résultats annoncés au code, aux contrôles effectués et
 
 <!-- visite:audit -->
 
-**[▶ Film · 1 min 21 s](../../../film.html#audit)** · [Guide interactif](../../../visite.html#audit) · [Dossier suivant →](../README.md)
+**[▶ Film · 1 min 21 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#audit)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#audit) · [Dossier suivant →](../README.md)
 
 > **[Chapitre 7 · Les preuves derrière le ticket](../../../README.md#chapitre-7)** · Étape 15 sur 16
 >
@@ -63,7 +63,7 @@ Quel changement doit être reporté dans les deux documents ?
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../../../ticket-42-parcours.mp4) · [Audio](../../../ticket-42-parcours.mp3) · [Transcription](../../../films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../../../films/README.md)
 
 </details>
 

@@ -8,7 +8,7 @@ Le gabarit HTML fixe la place du dernier panier, des commandes et du journal. Le
 
 <!-- visite:page -->
 
-**[▶ Film · 1 min 20 s](../../../Docs/film.html#page)** · [Guide interactif](../../../Docs/visite.html#page) · [Dossier suivant →](../static/README.md)
+**[▶ Film · 1 min 20 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#page)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#page) · [Dossier suivant →](../static/README.md)
 
 > **[Chapitre 1 · Un panier de 42 $](../../../Docs/README.md#chapitre-1)** · Étape 4 sur 7
 >
@@ -76,7 +76,7 @@ Le compteur bouge chaque seconde. Une vente est-elle créée à chaque fois ?
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../../../Docs/ticket-42-parcours.mp4) · [Audio](../../../Docs/ticket-42-parcours.mp3) · [Transcription](../../../Docs/films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../../../Docs/films/README.md)
 
 </details>
 

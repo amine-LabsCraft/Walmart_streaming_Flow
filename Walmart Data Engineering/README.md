@@ -8,7 +8,7 @@ Une vente commence ici. Order Pulse compose un panier et PostgreSQL conserve la 
 
 <!-- visite:source -->
 
-**[▶ Film · 1 min 45 s](../Docs/film.html#source)** · [Guide interactif](../Docs/visite.html#source) · [Dossier suivant →](Walmart%20dataset/data/README.md)
+**[▶ Film · 1 min 45 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#source)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#source) · [Dossier suivant →](Walmart%20dataset/data/README.md)
 
 > **[Chapitre 1 · Un panier de 42 $](../Docs/README.md#chapitre-1)** · Étape 1 sur 7
 >
@@ -109,7 +109,7 @@ Pourquoi trouve-t-on trois fois plus de lignes que de commandes ?
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../Docs/ticket-42-parcours.mp4) · [Audio](../Docs/ticket-42-parcours.mp3) · [Transcription](../Docs/films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../Docs/films/README.md)
 
 </details>
 

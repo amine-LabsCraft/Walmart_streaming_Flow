@@ -2,9 +2,9 @@
 
 # Quel magasin examiner en premier ?
 
-[![Les magasins signalés sur la page Alertes](../powerbi/rapport/v2/captures/07-alertes.png)](../powerbi/rapport/v2/maquette-alertes/Alertes.html)
+[![Les magasins signalés sur la page Alertes](../powerbi/rapport/v2/captures/07-alertes.png)](https://amine-labscraft.github.io/Walmart_streaming_Flow/powerbi/rapport/v2/maquette-alertes/Alertes.html)
 
-[Ouvrir la page Alertes](../powerbi/rapport/v2/maquette-alertes/Alertes.html) · [Voir la page Power BI](../powerbi/rapport/sept-pages/README.md) · [Présenter en 90 secondes](../powerbi/rapport/sept-pages/DEMONSTRATION.md) · [Reprendre le film](film.html#alertes) · [Revoir les sept pages](../powerbi/rapport/v2/AMELIORATIONS.md)
+[Ouvrir la page Alertes](https://amine-labscraft.github.io/Walmart_streaming_Flow/powerbi/rapport/v2/maquette-alertes/Alertes.html) · [Voir la page Power BI](../powerbi/rapport/sept-pages/README.md) · [Présenter en 90 secondes](../powerbi/rapport/sept-pages/DEMONSTRATION.md) · [Reprendre le film](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#alertes) · [Revoir les sept pages](../powerbi/rapport/v2/AMELIORATIONS.md)
 
 Le ticket de Camille explique comment un retour peut modifier les ventes d’une journée passée. Ici, on change d’échelle. Le responsable compare 25 magasins sur treize semaines. Les montants proviennent des agrégats simulés de la V2. Aucune ligne ne permet d’attribuer une baisse au ticket pédagogique de 42 $.
 
@@ -55,7 +55,7 @@ Les six magasins en alerte dont les ventes reculent cumulent **15 916,93 $** de 
 1. Choisir **Québec** dans le filtre. Deux magasins sur sept demandent une vérification.
 2. Sélectionner **Québec Lebourgneuf**. Le panneau compare les mêmes treize semaines des deux périodes en les alignant par rang.
 3. Lire **3 327,24 $** de CA, contre **8 075,34 $** auparavant. Les commandes passent de 92 à 78 et le panier moyen de 87,78 $ à 42,66 $.
-4. Ouvrir la [fiche du magasin](../powerbi/rapport/Walmart_Streaming_Flow_V2.html#magasins/quebec-lebourgneuf) pour chercher quels produits ou créneaux méritent une analyse.
+4. Ouvrir la [fiche du magasin](https://amine-labscraft.github.io/Walmart_streaming_Flow/powerbi/rapport/Walmart_Streaming_Flow_V2.html#magasins/quebec-lebourgneuf) pour chercher quels produits ou créneaux méritent une analyse.
 
 | Calcul | Formule au niveau du magasin | Contribution |
 |---|---|---:|

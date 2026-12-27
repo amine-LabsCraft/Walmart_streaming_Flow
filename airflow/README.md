@@ -8,7 +8,7 @@ Le planificateur lance le parcours horaire. Le worker copie les changements, ex�
 
 <!-- visite:airflow -->
 
-**[▶ Film · 1 min 34 s](../Docs/film.html#airflow)** · [Guide interactif](../Docs/visite.html#airflow) · [Dossier suivant →](config/README.md)
+**[▶ Film · 1 min 34 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#airflow)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#airflow) · [Dossier suivant →](config/README.md)
 
 > **[Chapitre 2 · La livraison de 15 h](../Docs/README.md#chapitre-2)** · Étape 1 sur 6
 >
@@ -128,7 +128,7 @@ Où vérifier le chemin de configuration sans partager le fichier local ?
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../Docs/ticket-42-parcours.mp4) · [Audio](../Docs/ticket-42-parcours.mp3) · [Transcription](../Docs/films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../Docs/films/README.md)
 
 </details>
 

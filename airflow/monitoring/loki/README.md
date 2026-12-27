@@ -8,7 +8,7 @@ Après avoir repéré un incident dans le temps, utilisez le nom du service et q
 
 <!-- visite:loki -->
 
-**[▶ Film · 1 min 21 s](../../../Docs/film.html#loki)** · [Guide interactif](../../../Docs/visite.html#loki) · [Dossier suivant →](../grafana/provisioning/README.md)
+**[▶ Film · 1 min 21 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#loki)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#loki) · [Dossier suivant →](../grafana/provisioning/README.md)
 
 > **[Chapitre 4 · Les 42 $ disparus](../../../Docs/README.md#chapitre-4)** · Étape 11 sur 16
 >
@@ -82,7 +82,7 @@ Les tableaux sont absents du menu. Faut-il changer l’adresse de Loki ?
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../../../Docs/ticket-42-parcours.mp4) · [Audio](../../../Docs/ticket-42-parcours.mp3) · [Transcription](../../../Docs/films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../../../Docs/films/README.md)
 
 </details>
 

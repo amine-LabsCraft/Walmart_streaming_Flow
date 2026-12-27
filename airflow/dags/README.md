@@ -8,7 +8,7 @@ La première tâche lit le dernier repère connu de chaque table. Elle relit une
 
 <!-- visite:dag -->
 
-**[▶ Film · 2 min 24 s](../../Docs/film.html#dag)** · [Guide interactif](../../Docs/visite.html#dag) · [Dossier suivant →](../walmart_dbt/tools/README.md)
+**[▶ Film · 2 min 24 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#dag)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#dag) · [Dossier suivant →](../walmart_dbt/tools/README.md)
 
 > **[Chapitre 2 · La livraison de 15 h](../../Docs/README.md#chapitre-2)** · Étape 5 sur 6
 >
@@ -126,7 +126,7 @@ Quel est le premier contrôle avant de restaurer ?
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../../Docs/ticket-42-parcours.mp4) · [Audio](../../Docs/ticket-42-parcours.mp3) · [Transcription](../../Docs/films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../../Docs/films/README.md)
 
 </details>
 

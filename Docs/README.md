@@ -14,11 +14,11 @@ Suivez une commande depuis la caisse jusqu’aux alertes. Pour la soutenance, ou
 | Présenter au jury | [Diapositives](Rapport/Final/Presentation/Walmart_Streaming_Flow_Soutenance.pdf) | [Notes orales](Rapport/Final/Presentation/Notes_Orales.md) |
 | Montrer les sept pages | [Télécharger la démonstration](../powerbi/rapport/partage/Walmart_Streaming_Flow_V2.zip) | [Droits et alertes](ALERTES_MAGASINS.md) |
 | Reproduire les résultats | [Recette](RECETTE_CORRECTIONS.md) | [Preuves](Rapport/Final/Audit/README.md) |
-| Comprendre le pipeline | [Film de cinq minutes](films/presentation.mp4) | [Architecture](ARCHITECTURE.md) et [démarrage](RUNBOOK.md) |
+| Comprendre le pipeline | [Film de cinq minutes](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=films/presentation.mp4) | [Architecture](ARCHITECTURE.md) et [démarrage](RUNBOOK.md) |
 
 <!-- visite:docs -->
 
-**[▶ Film · 1 min 45 s](film.html#docs)** · [Guide interactif](visite.html#docs) · [Dossier suivant →](../scripts/README.md)
+**[▶ Film · 1 min 45 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#docs)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#docs) · [Dossier suivant →](../scripts/README.md)
 
 > **[Chapitre 7 · Les preuves derrière le ticket](README.md#chapitre-7)** · Étape 1 sur 16
 >
@@ -69,7 +69,7 @@ Comparez `order_id` et `order_item_id`. Plusieurs articles partagent normalement
 
 ## Ouvrir la médiathèque
 
-Dans la copie locale du projet, ouvrez **[index.html](index.html)** dans votre navigateur. Vous pouvez y chercher un sujet, feuilleter les guides, agrandir un schéma et regarder ou écouter le récit. La consultation fonctionne même quand les deux terminaux sont arrêtés.
+Ouvrez la **[médiathèque](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/index.html)** dans votre navigateur. Vous pouvez y chercher un sujet, feuilleter les guides, agrandir un schéma et regarder ou écouter le récit. La consultation fonctionne même quand les deux terminaux sont arrêtés.
 
 | Votre objectif | Point de départ | Pour approfondir |
 |---|---|---|
@@ -82,30 +82,30 @@ Dans la copie locale du projet, ouvrez **[index.html](index.html)** dans votre n
 
 | Si vous avez… | Essayez ce parcours |
 |---|---|
-| Une minute | [Le ticket de 42 $](ticket-42.mp4) puis [le calcul du retour](BUSINESS_RULES.md) |
-| Trois minutes | [Ventes](../powerbi/rapport/Walmart_Streaming_Flow_V2.html#ventes), [Alertes magasins](ALERTES_MAGASINS.md), puis [les périmètres RLS](ALERTES_MAGASINS.md#vérifier-le-périmètre-dans-power-bi) |
+| Une minute | [Le ticket de 42 $](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42.mp4) puis [le calcul du retour](BUSINESS_RULES.md) |
+| Trois minutes | [Ventes](https://amine-labscraft.github.io/Walmart_streaming_Flow/powerbi/rapport/Walmart_Streaming_Flow_V2.html#ventes), [Alertes magasins](ALERTES_MAGASINS.md), puis [les périmètres RLS](ALERTES_MAGASINS.md#vérifier-le-périmètre-dans-power-bi) |
 | Une question sur la fiabilité | [Les contrôles dbt](DATA_MODEL.md#tests-de-qualité), [les essais locaux](../tests/README.md) et [le mode de publication](RUNBOOK.md#publier-gold-après-validation-facultatif) |
 
-La [version web à sept pages](../powerbi/rapport/sept-pages/Walmart_Streaming_Flow_sept_pages.html) montre tout le réseau hors ligne. Pour voir les périmètres du Québec et du magasin, utilisez la [démonstration dans Power BI Desktop](../powerbi/rapport/sept-pages/DEMONSTRATION.md). Pour produire de nouvelles données, ouvrez le [guide des deux terminaux](RUNBOOK.md). Les notifications d’exploitation et les seuils commerciaux suivent des circuits séparés.
+La [version web à sept pages](https://amine-labscraft.github.io/Walmart_streaming_Flow/powerbi/rapport/sept-pages/Walmart_Streaming_Flow_sept_pages.html) montre tout le réseau hors ligne. Pour voir les périmètres du Québec et du magasin, utilisez la [démonstration dans Power BI Desktop](../powerbi/rapport/sept-pages/DEMONSTRATION.md). Pour produire de nouvelles données, ouvrez le [guide des deux terminaux](RUNBOOK.md). Les notifications d’exploitation et les seuils commerciaux suivent des circuits séparés.
 
 ## Visiter les dossiers
 
-**[Lire le prologue](../README.md#le-ticket-de-42-dollars)** · [Choisir un chapitre](#le-récit-par-chapitre) · [Explorer par sujet](#les-huit-allées) · [Ouvrir le guide interactif](visite.html#source)
+**[Lire le prologue](../README.md#le-ticket-de-42-dollars)** · [Choisir un chapitre](#le-récit-par-chapitre) · [Explorer par sujet](#les-huit-allées) · [Ouvrir le guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#source)
 
 Les **chapitres** suivent la commande de Camille, de la caisse à la soutenance. Les **allées** rapprochent les dossiers qui traitent du même sujet, quel que soit leur emplacement dans le récit.
 
-**[▶ Le film en treize scènes · 2 min 26](ticket-42-parcours.mp4)** · [Récit audio](ticket-42-parcours.mp3) · [Transcription et extraits](films/README.md) · [Sous-titres](ticket-42-parcours.vtt)
+**[▶ Le film en treize scènes · 2 min 26](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4)** · [Récit audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription et extraits](films/README.md) · [Sous-titres](ticket-42-parcours.vtt)
 
-À la fermeture, [la caisse cesse d’être attendue](film.html#session). Dans le rapport, [les retours de Montréal](film.html#alertes) attirent l’attention. Pour vérifier les chiffres devant le jury, [lancez les scripts](film.html#scripts), [cherchez les deux erreurs](film.html#locaux) et [comparez la copie au ticket témoin](film.html#fixtures).
+À la fermeture, [la caisse cesse d’être attendue](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#session). Dans le rapport, [les retours de Montréal](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#alertes) attirent l’attention. Pour vérifier les chiffres devant le jury, [lancez les scripts](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#scripts), [cherchez les deux erreurs](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#locaux) et [comparez la copie au ticket témoin](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#fixtures).
 
 <details>
 <summary><b>Utiliser le film, le résumé et la lecture vocale</b></summary>
 
-Ouvrez `Docs/film.html` dans le navigateur depuis la copie locale du projet. **Lancer le film** commence par le README racine. Le lecteur passe ensuite de dossier en dossier. Chaque explication a sa propre durée. Les flèches du clavier changent de passage. Ouvrir le schéma, le texte complet ou le sommaire met la lecture en pause.
+Ouvrez le [film continu](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#prologue) dans le navigateur. **Lancer le film** commence par le README racine. Le lecteur passe ensuite de dossier en dossier. Chaque explication a sa propre durée. Les flèches du clavier changent de passage. Ouvrir le schéma, le texte complet ou le sommaire met la lecture en pause.
 
 **Chapitres** permet de retrouver un fichier ou un sujet. Décochez **Enchaîner** pour faire une pause entre deux dossiers. Le bouton **Reprendre** retrouve le dernier passage lu si le navigateur a conservé la progression locale. Les treize scènes animées disposent de leur propre narration. La lecture vocale des explications entre les scènes dépend des voix françaises installées sur l’appareil.
 
-En **1 min 04**, suivez le ticket de Camille de la caisse au tableau de bord. [Voir le film sous-titré](ticket-42.mp4) · [Écouter le récit](ticket-42.mp3) · [Lire les huit scènes](ticket-42.md) · [Écouter la version instrumentale](ticket-42-instrumental.mp3)
+En **1 min 04**, suivez le ticket de Camille de la caisse au tableau de bord. [Voir le film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42.mp4) · [Écouter le récit](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42.mp3) · [Lire les huit scènes](ticket-42.md) · [Écouter la version instrumentale](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-instrumental.mp3)
 
 </details>
 
@@ -119,7 +119,7 @@ En **1 min 04**, suivez le ticket de Camille de la caisse au tableau de bord. [V
 
 ### Le récit par chapitre
 
-Dépliez un chapitre, puis choisissez un dossier. Le nom ouvre son README. La durée ouvre la scène correspondante dans le film local.
+Dépliez un chapitre, puis choisissez un dossier. Le nom ouvre son README. La durée ouvre la scène correspondante dans le film continu.
 
 <!-- chapitres-guides -->
 
@@ -130,17 +130,17 @@ Dépliez un chapitre, puis choisissez un dossier. Le nom ouvre son README. La du
 
 **Comment reconnaître un ticket parmi ses lignes ?**
 
-[Commencer la lecture](../Walmart%20Data%20Engineering/README.md) · [Lancer ce chapitre](film.html#source) · [Explorer les dossiers](visite.html#source)
+[Commencer la lecture](../Walmart%20Data%20Engineering/README.md) · [Lancer ce chapitre](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#source) · [Explorer les dossiers](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#source)
 
 | N° | Dossier | Film |
 |---:|---|---:|
-| 1 | [La caisse du magasin](../Walmart%20Data%20Engineering/README.md) | [1 min 45 s](film.html#source) |
-| 2 | [Les six fichiers de départ](../Walmart%20Data%20Engineering/Walmart%20dataset/data/README.md) | [1 min 53 s](film.html#csv) |
-| 3 | [Le premier remplissage](../Walmart%20Data%20Engineering/Walmart%20dataset/docker-init/README.md) | [1 min 39 s](film.html#init) |
-| 4 | [La façade d’Order Pulse](../Walmart%20Data%20Engineering/Walmart%20dataset/templates/README.md) | [1 min 20 s](film.html#page) |
-| 5 | [Du bouton au serveur](../Walmart%20Data%20Engineering/Walmart%20dataset/static/README.md) | [1 min 37 s](film.html#web) |
-| 6 | [Une commande dans Order Pulse](../Walmart%20Data%20Engineering/Walmart%20dataset/README.md) | [1 min 41 s](film.html#pulse) |
-| 7 | [La trace d’un changement](../Walmart%20Data%20Engineering/Walmart%20dataset/ddl/README.md) | [1 min 45 s](film.html#schema) |
+| 1 | [La caisse du magasin](../Walmart%20Data%20Engineering/README.md) | [1 min 45 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#source) |
+| 2 | [Les six fichiers de départ](../Walmart%20Data%20Engineering/Walmart%20dataset/data/README.md) | [1 min 53 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#csv) |
+| 3 | [Le premier remplissage](../Walmart%20Data%20Engineering/Walmart%20dataset/docker-init/README.md) | [1 min 39 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#init) |
+| 4 | [La façade d’Order Pulse](../Walmart%20Data%20Engineering/Walmart%20dataset/templates/README.md) | [1 min 20 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#page) |
+| 5 | [Du bouton au serveur](../Walmart%20Data%20Engineering/Walmart%20dataset/static/README.md) | [1 min 37 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#web) |
+| 6 | [Une commande dans Order Pulse](../Walmart%20Data%20Engineering/Walmart%20dataset/README.md) | [1 min 41 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#pulse) |
+| 7 | [La trace d’un changement](../Walmart%20Data%20Engineering/Walmart%20dataset/ddl/README.md) | [1 min 45 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#schema) |
 
 </details>
 
@@ -151,16 +151,16 @@ Dépliez un chapitre, puis choisissez un dossier. Le nom ouvre son README. La du
 
 **Quand la caisse transmet-elle un changement ?**
 
-[Commencer la lecture](../airflow/README.md) · [Lancer ce chapitre](film.html#airflow) · [Explorer les dossiers](visite.html#airflow)
+[Commencer la lecture](../airflow/README.md) · [Lancer ce chapitre](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#airflow) · [Explorer les dossiers](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#airflow)
 
 | N° | Dossier | Film |
 |---:|---|---:|
-| 8 | [Le quai de livraison](../airflow/README.md) | [1 min 34 s](film.html#airflow) |
-| 9 | [La configuration locale](../airflow/config/README.md) | [1 min 20 s](film.html#config) |
-| 10 | [Les extensions Airflow](../airflow/plugins/README.md) | [1 min 18 s](film.html#plugins) |
-| 11 | [Un poste disponible pour Airflow](../airflow/tools/README.md) | [1 min 20 s](film.html#veille) |
-| 12 | [La livraison des changements](../airflow/dags/README.md) | [2 min 24 s](film.html#dag) |
-| 13 | [La reprise après réinitialisation](../airflow/walmart_dbt/tools/README.md) | [1 min 49 s](film.html#restore) |
+| 8 | [Le quai de livraison](../airflow/README.md) | [1 min 34 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#airflow) |
+| 9 | [La configuration locale](../airflow/config/README.md) | [1 min 20 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#config) |
+| 10 | [Les extensions Airflow](../airflow/plugins/README.md) | [1 min 18 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#plugins) |
+| 11 | [Un poste disponible pour Airflow](../airflow/tools/README.md) | [1 min 20 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#veille) |
+| 12 | [La livraison des changements](../airflow/dags/README.md) | [2 min 24 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#dag) |
+| 13 | [La reprise après réinitialisation](../airflow/walmart_dbt/tools/README.md) | [1 min 49 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#restore) |
 
 </details>
 
@@ -171,24 +171,24 @@ Dépliez un chapitre, puis choisissez un dossier. Le nom ouvre son README. La du
 
 **Pourquoi trois lignes valent-elles 42 $ et non 126 $ ?**
 
-[Commencer la lecture](../airflow/walmart_dbt/README.md) · [Lancer ce chapitre](film.html#dbt) · [Explorer les dossiers](visite.html#dbt)
+[Commencer la lecture](../airflow/walmart_dbt/README.md) · [Lancer ce chapitre](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#dbt) · [Explorer les dossiers](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#dbt)
 
 | N° | Dossier | Film |
 |---:|---|---:|
-| 14 | [L’entrepôt dbt](../airflow/walmart_dbt/README.md) | [1 min 18 s](film.html#dbt) |
-| 15 | [La porte d’entrée de dbt](../airflow/walmart_dbt/models/sources/README.md) | [1 min 23 s](film.html#sources) |
-| 16 | [Les règles SQL partagées](../airflow/walmart_dbt/macros/README.md) | [1 min 31 s](film.html#macros) |
-| 17 | [Une version par clé](../airflow/walmart_dbt/models/silver_t/README.md) | [1 min 20 s](film.html#tech) |
-| 18 | [Les référentiels dbt](../airflow/walmart_dbt/seeds/README.md) | [1 min 27 s](film.html#seeds) |
-| 19 | [Le parcours des modèles](../airflow/walmart_dbt/models/README.md) | [1 min 25 s](film.html#modeles) |
-| 20 | [Le panier et son contexte](../airflow/walmart_dbt/models/silver_b/README.md) | [1 min 42 s](film.html#metier) |
-| 21 | [Les tests réutilisables](../airflow/walmart_dbt/tests/generic/README.md) | [1 min 26 s](film.html#generic) |
-| 22 | [Le contrôle des tickets](../airflow/walmart_dbt/tests/README.md) | [1 min 59 s](film.html#tests) |
-| 23 | [Avant la prise d’historique](../airflow/walmart_dbt/models/gold/ephemeral/README.md) | [1 min 17 s](film.html#eph) |
-| 24 | [L’historique des versions](../airflow/walmart_dbt/snapshots/README.md) | [1 min 32 s](film.html#snap) |
-| 25 | [Sept façons de lire une vente](../airflow/walmart_dbt/models/gold/dim/README.md) | [1 min 26 s](film.html#dim) |
-| 26 | [L’étoile des ventes](../airflow/walmart_dbt/models/gold/README.md) | [1 min 26 s](film.html#gold) |
-| 27 | [Du ticket au chiffre d’affaires](../airflow/walmart_dbt/models/gold/fact/README.md) | [2 min 14 s](film.html#fact) |
+| 14 | [L’entrepôt dbt](../airflow/walmart_dbt/README.md) | [1 min 18 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#dbt) |
+| 15 | [La porte d’entrée de dbt](../airflow/walmart_dbt/models/sources/README.md) | [1 min 23 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#sources) |
+| 16 | [Les règles SQL partagées](../airflow/walmart_dbt/macros/README.md) | [1 min 31 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#macros) |
+| 17 | [Une version par clé](../airflow/walmart_dbt/models/silver_t/README.md) | [1 min 20 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#tech) |
+| 18 | [Les référentiels dbt](../airflow/walmart_dbt/seeds/README.md) | [1 min 27 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#seeds) |
+| 19 | [Le parcours des modèles](../airflow/walmart_dbt/models/README.md) | [1 min 25 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#modeles) |
+| 20 | [Le panier et son contexte](../airflow/walmart_dbt/models/silver_b/README.md) | [1 min 42 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#metier) |
+| 21 | [Les tests réutilisables](../airflow/walmart_dbt/tests/generic/README.md) | [1 min 26 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#generic) |
+| 22 | [Le contrôle des tickets](../airflow/walmart_dbt/tests/README.md) | [1 min 59 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#tests) |
+| 23 | [Avant la prise d’historique](../airflow/walmart_dbt/models/gold/ephemeral/README.md) | [1 min 17 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#eph) |
+| 24 | [L’historique des versions](../airflow/walmart_dbt/snapshots/README.md) | [1 min 32 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#snap) |
+| 25 | [Sept façons de lire une vente](../airflow/walmart_dbt/models/gold/dim/README.md) | [1 min 26 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#dim) |
+| 26 | [L’étoile des ventes](../airflow/walmart_dbt/models/gold/README.md) | [1 min 26 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#gold) |
+| 27 | [Du ticket au chiffre d’affaires](../airflow/walmart_dbt/models/gold/fact/README.md) | [2 min 14 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#fact) |
 
 </details>
 
@@ -199,26 +199,26 @@ Dépliez un chapitre, puis choisissez un dossier. Le nom ouvre son README. La du
 
 **Comment savoir si la livraison a pris du retard ?**
 
-[Commencer la lecture](../airflow/walmart_dbt/analyses/README.md) · [Lancer ce chapitre](film.html#analyses) · [Explorer les dossiers](visite.html#analyses)
+[Commencer la lecture](../airflow/walmart_dbt/analyses/README.md) · [Lancer ce chapitre](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#analyses) · [Explorer les dossiers](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#analyses)
 
 | N° | Dossier | Film |
 |---:|---|---:|
-| 28 | [Les questions ponctuelles](../airflow/walmart_dbt/analyses/README.md) | [1 min 25 s](film.html#analyses) |
-| 29 | [Le poste de surveillance](../airflow/monitoring/README.md) | [1 min 44 s](film.html#monitor) |
-| 30 | [Les sondes de disponibilité](../airflow/monitoring/blackbox/README.md) | [1 min 18 s](film.html#sonde) |
-| 31 | [Retrouver Order Pulse](../airflow/monitoring/runtime/README.md) | [1 min 24 s](film.html#runtime) |
-| 32 | [Des états aux métriques](../airflow/monitoring/exporters/README.md) | [1 min 17 s](film.html#exporteurs) |
-| 33 | [Le thermomètre du pipeline](../airflow/monitoring/exporters/walmart-exporter/README.md) | [1 min 42 s](film.html#exporteur) |
-| 34 | [Le relevé des métriques](../airflow/monitoring/prometheus/README.md) | [1 min 19 s](film.html#prom) |
-| 35 | [Quand une alerte se déclenche](../airflow/monitoring/prometheus/rules/README.md) | [1 min 43 s](film.html#rules) |
-| 36 | [Qui prévenir, et quand se taire](../airflow/monitoring/alertmanager/README.md) | [1 min 37 s](film.html#session) |
-| 37 | [Les deux circuits d’Alloy](../airflow/monitoring/alloy/README.md) | [1 min 19 s](film.html#alloy) |
-| 38 | [Retrouver la ligne d’erreur](../airflow/monitoring/loki/README.md) | [1 min 21 s](film.html#loki) |
-| 39 | [Grafana au démarrage](../airflow/monitoring/grafana/provisioning/README.md) | [1 min 20 s](film.html#provision) |
-| 40 | [Le chargement des tableaux](../airflow/monitoring/grafana/provisioning/dashboards/README.md) | [1 min 16 s](film.html#provider) |
-| 41 | [Deux sources pour Grafana](../airflow/monitoring/grafana/provisioning/datasources/README.md) | [1 min 17 s](film.html#datasources) |
-| 42 | [Les écrans de supervision](../airflow/monitoring/grafana/README.md) | [1 min 25 s](film.html#grafana) |
-| 43 | [Quatre tableaux pour un diagnostic](../airflow/monitoring/grafana/dashboards/README.md) | [1 min 49 s](film.html#dash) |
+| 28 | [Les questions ponctuelles](../airflow/walmart_dbt/analyses/README.md) | [1 min 25 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#analyses) |
+| 29 | [Le poste de surveillance](../airflow/monitoring/README.md) | [1 min 44 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#monitor) |
+| 30 | [Les sondes de disponibilité](../airflow/monitoring/blackbox/README.md) | [1 min 18 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#sonde) |
+| 31 | [Retrouver Order Pulse](../airflow/monitoring/runtime/README.md) | [1 min 24 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#runtime) |
+| 32 | [Des états aux métriques](../airflow/monitoring/exporters/README.md) | [1 min 17 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#exporteurs) |
+| 33 | [Le thermomètre du pipeline](../airflow/monitoring/exporters/walmart-exporter/README.md) | [1 min 42 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#exporteur) |
+| 34 | [Le relevé des métriques](../airflow/monitoring/prometheus/README.md) | [1 min 19 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#prom) |
+| 35 | [Quand une alerte se déclenche](../airflow/monitoring/prometheus/rules/README.md) | [1 min 43 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#rules) |
+| 36 | [Qui prévenir, et quand se taire](../airflow/monitoring/alertmanager/README.md) | [1 min 37 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#session) |
+| 37 | [Les deux circuits d’Alloy](../airflow/monitoring/alloy/README.md) | [1 min 19 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#alloy) |
+| 38 | [Retrouver la ligne d’erreur](../airflow/monitoring/loki/README.md) | [1 min 21 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#loki) |
+| 39 | [Grafana au démarrage](../airflow/monitoring/grafana/provisioning/README.md) | [1 min 20 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#provision) |
+| 40 | [Le chargement des tableaux](../airflow/monitoring/grafana/provisioning/dashboards/README.md) | [1 min 16 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#provider) |
+| 41 | [Deux sources pour Grafana](../airflow/monitoring/grafana/provisioning/datasources/README.md) | [1 min 17 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#datasources) |
+| 42 | [Les écrans de supervision](../airflow/monitoring/grafana/README.md) | [1 min 25 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#grafana) |
+| 43 | [Quatre tableaux pour un diagnostic](../airflow/monitoring/grafana/dashboards/README.md) | [1 min 49 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#dash) |
 
 </details>
 
@@ -229,20 +229,20 @@ Dépliez un chapitre, puis choisissez un dossier. Le nom ouvre son README. La du
 
 **Pourquoi le chiffre du lundi a-t-il changé ?**
 
-[Commencer la lecture](../powerbi/README.md) · [Lancer ce chapitre](film.html#power) · [Explorer les dossiers](visite.html#power)
+[Commencer la lecture](../powerbi/README.md) · [Lancer ce chapitre](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#power) · [Explorer les dossiers](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#power)
 
 | N° | Dossier | Film |
 |---:|---|---:|
-| 44 | [La vitrine Power BI](../powerbi/README.md) | [1 min 24 s](film.html#power) |
-| 45 | [Les aides locales du projet](../.claude/README.md) | [1 min 18 s](film.html#claude) |
-| 46 | [Les quatre compétences Power BI](../.claude/skills/README.md) | [1 min 15 s](film.html#skills) |
-| 47 | [La mission Power BI](../.claude/skills/walmart-powerbi/README.md) | [1 min 21 s](film.html#mission) |
-| 48 | [Les définitions commerciales](../.claude/skills/walmart-kpi/README.md) | [1 min 24 s](film.html#kpi) |
-| 49 | [Les formules du rapport](../.claude/skills/walmart-kpi/references/README.md) | [1 min 20 s](film.html#calculs) |
-| 50 | [La direction graphique](../.claude/skills/walmart-design/README.md) | [1 min 21 s](film.html#design) |
-| 51 | [La composition des six pages](../.claude/skills/walmart-design/references/README.md) | [1 min 10 s](film.html#pages) |
-| 52 | [Les originaux graphiques](../.claude/skills/walmart-design/assets/README.md) | [1 min 22 s](film.html#originaux) |
-| 53 | [Le rapport Power BI de référence](../powerbi/rapport/README.md) | [1 min 30 s](film.html#rapport) |
+| 44 | [La vitrine Power BI](../powerbi/README.md) | [1 min 24 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#power) |
+| 45 | [Les aides locales du projet](../.claude/README.md) | [1 min 18 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#claude) |
+| 46 | [Les quatre compétences Power BI](../.claude/skills/README.md) | [1 min 15 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#skills) |
+| 47 | [La mission Power BI](../.claude/skills/walmart-powerbi/README.md) | [1 min 21 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#mission) |
+| 48 | [Les définitions commerciales](../.claude/skills/walmart-kpi/README.md) | [1 min 24 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#kpi) |
+| 49 | [Les formules du rapport](../.claude/skills/walmart-kpi/references/README.md) | [1 min 20 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#calculs) |
+| 50 | [La direction graphique](../.claude/skills/walmart-design/README.md) | [1 min 21 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#design) |
+| 51 | [La composition des six pages](../.claude/skills/walmart-design/references/README.md) | [1 min 10 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#pages) |
+| 52 | [Les originaux graphiques](../.claude/skills/walmart-design/assets/README.md) | [1 min 22 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#originaux) |
+| 53 | [Le rapport Power BI de référence](../powerbi/rapport/README.md) | [1 min 30 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#rapport) |
 
 </details>
 
@@ -253,19 +253,19 @@ Dépliez un chapitre, puis choisissez un dossier. Le nom ouvre son README. La du
 
 **Comment vérifier le calcul sans se fier à la carte ?**
 
-[Commencer la lecture](../.claude/skills/walmart-controle/README.md) · [Lancer ce chapitre](film.html#controle) · [Explorer les dossiers](visite.html#controle)
+[Commencer la lecture](../.claude/skills/walmart-controle/README.md) · [Lancer ce chapitre](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#controle) · [Explorer les dossiers](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#controle)
 
 | N° | Dossier | Film |
 |---:|---|---:|
-| 54 | [Les vérifications du rapport](../.claude/skills/walmart-controle/README.md) | [1 min 22 s](film.html#controle) |
-| 55 | [La requête témoin](../.claude/skills/walmart-controle/references/README.md) | [1 min 14 s](film.html#temoin) |
-| 56 | [La deuxième version du rapport](../powerbi/rapport/v2/README.md) | [1 min 11 s](film.html#v2) |
-| 57 | [Le projet de travail Power BI](../powerbi/rapport/v2/projet/README.md) | [1 min 47 s](film.html#pbip) |
-| 58 | [Les ressources visuelles de la V2](../powerbi/rapport/v2/ressources/README.md) | [1 min 24 s](film.html#decors) |
-| 59 | [La fabrication des illustrations](../powerbi/rapport/v2/ressources/sources/README.md) | [1 min 33 s](film.html#atelier) |
-| 60 | [Le rapport web hors ligne](../powerbi/rapport/v2/site/README.md) | [1 min 48 s](film.html#site) |
-| 61 | [Les alertes des magasins](../powerbi/rapport/v2/maquette-alertes/README.md) | [2 min 07 s](film.html#alertes) |
-| 62 | [Comparer les captures de la V2](../powerbi/rapport/v2/captures/README.md) | [1 min 20 s](film.html#rendus) |
+| 54 | [Les vérifications du rapport](../.claude/skills/walmart-controle/README.md) | [1 min 22 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#controle) |
+| 55 | [La requête témoin](../.claude/skills/walmart-controle/references/README.md) | [1 min 14 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#temoin) |
+| 56 | [La deuxième version du rapport](../powerbi/rapport/v2/README.md) | [1 min 11 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#v2) |
+| 57 | [Le projet de travail Power BI](../powerbi/rapport/v2/projet/README.md) | [1 min 47 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#pbip) |
+| 58 | [Les ressources visuelles de la V2](../powerbi/rapport/v2/ressources/README.md) | [1 min 24 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#decors) |
+| 59 | [La fabrication des illustrations](../powerbi/rapport/v2/ressources/sources/README.md) | [1 min 33 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#atelier) |
+| 60 | [Le rapport web hors ligne](../powerbi/rapport/v2/site/README.md) | [1 min 48 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#site) |
+| 61 | [Les alertes des magasins](../powerbi/rapport/v2/maquette-alertes/README.md) | [2 min 07 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#alertes) |
+| 62 | [Comparer les captures de la V2](../powerbi/rapport/v2/captures/README.md) | [1 min 20 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#rendus) |
 
 </details>
 
@@ -276,26 +276,26 @@ Dépliez un chapitre, puis choisissez un dossier. Le nom ouvre son README. La du
 
 **Où trouver la preuve derrière un chiffre ?**
 
-[Commencer la lecture](README.md) · [Lancer ce chapitre](film.html#docs) · [Explorer les dossiers](visite.html#docs)
+[Commencer la lecture](README.md) · [Lancer ce chapitre](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#docs) · [Explorer les dossiers](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#docs)
 
 | N° | Dossier | Film |
 |---:|---|---:|
-| 63 | [Le guide du magasin](README.md) | [1 min 45 s](film.html#docs) |
-| 64 | [Scripts à lancer à la main](../scripts/README.md) | [1 min 50 s](film.html#scripts) |
-| 65 | [Tests locaux](../tests/README.md) | [1 min 52 s](film.html#locaux) |
-| 66 | [Les données de contrôle](../tests/support/README.md) | [1 min 36 s](film.html#fixtures) |
-| 67 | [Les panneaux de la visite](images/accueil/README.md) | [1 min 25 s](film.html#accueil) |
-| 68 | [Les illustrations du projet](images/README.md) | [1 min 29 s](film.html#images) |
-| 69 | [Les schémas des dossiers](images/dossiers/README.md) | [1 min 23 s](film.html#dessins) |
-| 70 | [Du projet à la soutenance](Rapport/README.md) | [1 min 19 s](film.html#pfe) |
-| 71 | [Le mémoire du projet](Rapport/Final/Rapport/README.md) | [1 min 20 s](film.html#memoire) |
-| 72 | [Les pages d’ouverture](Rapport/Final/Rapport/frontmatter/README.md) | [1 min 15 s](film.html#ouverture) |
-| 73 | [Les chapitres du mémoire](Rapport/Final/Rapport/chapters/README.md) | [1 min 36 s](film.html#chapitres) |
-| 74 | [Les figures du mémoire](Rapport/Final/Rapport/figures/README.md) | [1 min 22 s](film.html#figures) |
-| 75 | [Les compléments techniques](Rapport/Final/Rapport/annexes/README.md) | [1 min 19 s](film.html#annexes) |
-| 76 | [La mise en page du mémoire](Rapport/Final/Rapport/styles/README.md) | [1 min 18 s](film.html#styles) |
-| 77 | [Les preuves du mémoire](Rapport/Final/Audit/README.md) | [1 min 21 s](film.html#audit) |
-| 78 | [Le dossier de remise](Rapport/Final/README.md) | [1 min 29 s](film.html#remise) |
+| 63 | [Le guide du magasin](README.md) | [1 min 45 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#docs) |
+| 64 | [Scripts à lancer à la main](../scripts/README.md) | [1 min 50 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#scripts) |
+| 65 | [Tests locaux](../tests/README.md) | [1 min 52 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#locaux) |
+| 66 | [Les données de contrôle](../tests/support/README.md) | [1 min 36 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#fixtures) |
+| 67 | [Les panneaux de la visite](images/accueil/README.md) | [1 min 25 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#accueil) |
+| 68 | [Les illustrations du projet](images/README.md) | [1 min 29 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#images) |
+| 69 | [Les schémas des dossiers](images/dossiers/README.md) | [1 min 23 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#dessins) |
+| 70 | [Du projet à la soutenance](Rapport/README.md) | [1 min 19 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#pfe) |
+| 71 | [Le mémoire du projet](Rapport/Final/Rapport/README.md) | [1 min 20 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#memoire) |
+| 72 | [Les pages d’ouverture](Rapport/Final/Rapport/frontmatter/README.md) | [1 min 15 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#ouverture) |
+| 73 | [Les chapitres du mémoire](Rapport/Final/Rapport/chapters/README.md) | [1 min 36 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#chapitres) |
+| 74 | [Les figures du mémoire](Rapport/Final/Rapport/figures/README.md) | [1 min 22 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#figures) |
+| 75 | [Les compléments techniques](Rapport/Final/Rapport/annexes/README.md) | [1 min 19 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#annexes) |
+| 76 | [La mise en page du mémoire](Rapport/Final/Rapport/styles/README.md) | [1 min 18 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#styles) |
+| 77 | [Les preuves du mémoire](Rapport/Final/Audit/README.md) | [1 min 21 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#audit) |
+| 78 | [Le dossier de remise](Rapport/Final/README.md) | [1 min 29 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#remise) |
 
 </details>
 
@@ -306,14 +306,14 @@ Dépliez un chapitre, puis choisissez un dossier. Le nom ouvre son README. La du
 
 **Comment expliquer les 42 $ au jury ?**
 
-[Commencer la lecture](Rapport/Final/Presentation/theme/README.md) · [Lancer ce chapitre](film.html#beamer) · [Explorer les dossiers](visite.html#beamer)
+[Commencer la lecture](Rapport/Final/Presentation/theme/README.md) · [Lancer ce chapitre](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#beamer) · [Explorer les dossiers](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#beamer)
 
 | N° | Dossier | Film |
 |---:|---|---:|
-| 79 | [La charte de projection](Rapport/Final/Presentation/theme/README.md) | [1 min 16 s](film.html#beamer) |
-| 80 | [Les visuels projetés](Rapport/Final/Presentation/figures/README.md) | [1 min 20 s](film.html#projection) |
-| 81 | [Le récit de la démonstration](Rapport/Final/Presentation/slides/README.md) | [1 min 27 s](film.html#slides) |
-| 82 | [La soutenance](Rapport/Final/Presentation/README.md) | [1 min 51 s](film.html#oral) |
+| 79 | [La charte de projection](Rapport/Final/Presentation/theme/README.md) | [1 min 16 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#beamer) |
+| 80 | [Les visuels projetés](Rapport/Final/Presentation/figures/README.md) | [1 min 20 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#projection) |
+| 81 | [Le récit de la démonstration](Rapport/Final/Presentation/slides/README.md) | [1 min 27 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#slides) |
+| 82 | [La soutenance](Rapport/Final/Presentation/README.md) | [1 min 51 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#oral) |
 
 </details>
 
@@ -541,7 +541,7 @@ node Docs/actualiser-visite.mjs --check
 | Installer et lancer le projet pour la première fois | [RUNBOOK.md §0 à §3](RUNBOOK.md#0-prérequis-première-installation) |
 | Comprendre le flux de bout en bout | [ARCHITECTURE.md](ARCHITECTURE.md), puis [DATA_MODEL.md](DATA_MODEL.md) |
 | Comprendre le rapport réalisé | [Guide des versions](POWER_BI.md), [captures V2](../powerbi/rapport/v2/captures/README.md) et [mesures](../powerbi/rapport/v2/mesures-v2.dax) |
-| Présenter un magasin à la direction | [Démonstration des alertes](ALERTES_MAGASINS.md) et [page Alertes](../powerbi/rapport/v2/maquette-alertes/Alertes.html) |
+| Présenter un magasin à la direction | [Démonstration des alertes](ALERTES_MAGASINS.md) et [page Alertes](https://amine-labscraft.github.io/Walmart_streaming_Flow/powerbi/rapport/v2/maquette-alertes/Alertes.html) |
 | Vérifier le code quand Docker est arrêté | [Scripts à la demande](../scripts/README.md) et [tests locaux](../tests/README.md) |
 | Une tâche Airflow a échoué | [RUNBOOK.md — Dépannage](RUNBOOK.md#dépannage) et [Protections automatiques](RUNBOOK.md#protections-automatiques-du-pipeline) |
 | Ajouter une règle ou un test de données | [BUSINESS_RULES.md](BUSINESS_RULES.md) et [DATA_MODEL.md — Tests](DATA_MODEL.md#tests-de-qualité) |
@@ -558,7 +558,7 @@ node Docs/actualiser-visite.mjs --check
 
 | Image | Source éditable |
 |---|---|
-| [Pipeline animé](images/pipeline_anime.svg) | Animation, avec une [page interactive](pipeline_interactif.html) |
+| [Pipeline animé](images/pipeline_anime.svg) | Animation, avec une [page interactive](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/pipeline_interactif.html) |
 | [Vue d'ensemble (logos)](images/overview.png) | [overview.svg](images/overview.svg) |
 | [Architecture](images/architecture.png) | [architecture.svg](images/architecture.svg) |
 | [DAG Airflow](images/airflow_dag.png) | [airflow_dag.svg](images/airflow_dag.svg) |
@@ -597,7 +597,7 @@ Peut-on contrôler le code une fois la plateforme arrêtée ?
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](ticket-42-parcours.mp4) · [Audio](ticket-42-parcours.mp3) · [Transcription](films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](films/README.md)
 
 </details>
 

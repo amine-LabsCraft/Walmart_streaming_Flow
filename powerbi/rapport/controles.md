@@ -11,7 +11,7 @@ Un montant passe par quatre endroits : les lignes d’achat, les tables Gold, le
 | Version | Référence pour les chiffres | Référence pour l’affichage |
 |---|---|---|
 | Rapport Power BI, V2 à sept pages | 229 mesures : [66 de base](mesures-ajoutees.dax), [100 des pages](v2/mesures-v2.dax) et [63 de la page Alertes](sept-pages/mesures-alertes.dax) | [Captures](v2/captures/README.md) et [projet sans données](v2/projet/README.md) |
-| Version web et PDF | [Totaux exportés](v2/site/donnees.json) du rapport | [Page HTML](Walmart_Streaming_Flow_V2.html) |
+| Version web et PDF | [Totaux exportés](v2/site/donnees.json) du rapport | [Page HTML](https://amine-labscraft.github.io/Walmart_streaming_Flow/powerbi/rapport/Walmart_Streaming_Flow_V2.html) |
 
 Le modèle contient exactement les 229 mesures de ces trois fichiers.
 

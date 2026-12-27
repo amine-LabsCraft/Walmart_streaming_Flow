@@ -8,7 +8,7 @@ Commencez par les services. Remontez ensuite de la fraîcheur du rapport vers le
 
 <!-- visite:dash -->
 
-**[▶ Film · 1 min 49 s](../../../../Docs/film.html#dash)** · [Guide interactif](../../../../Docs/visite.html#dash) · [Dossier suivant →](../../../../powerbi/README.md)
+**[▶ Film · 1 min 49 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#dash)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#dash) · [Dossier suivant →](../../../../powerbi/README.md)
 
 > **[Chapitre 4 · Les 42 $ disparus](../../../../Docs/README.md#chapitre-4)** · Étape 16 sur 16
 >
@@ -87,7 +87,7 @@ Pourquoi le chiffre du lundi a-t-il changé ?
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../../../../Docs/ticket-42-parcours.mp4) · [Audio](../../../../Docs/ticket-42-parcours.mp3) · [Transcription](../../../../Docs/films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../../../../Docs/films/README.md)
 
 </details>
 

@@ -8,7 +8,7 @@ Ce dossier rassemble les éléments graphiques de la nouvelle composition. Les c
 
 <!-- visite:decors -->
 
-**[▶ Film · 1 min 24 s](../../../../Docs/film.html#decors)** · [Guide interactif](../../../../Docs/visite.html#decors) · [Dossier suivant →](sources/README.md)
+**[▶ Film · 1 min 24 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#decors)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#decors) · [Dossier suivant →](sources/README.md)
 
 > **[Chapitre 6 · Le chiffre à l’épreuve](../../../../Docs/README.md#chapitre-6)** · Étape 5 sur 9
 >
@@ -76,7 +76,7 @@ Le bâtiment change sur l’accueil. Faut-il revoir le calcul des ventes ?
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../../../../Docs/ticket-42-parcours.mp4) · [Audio](../../../../Docs/ticket-42-parcours.mp3) · [Transcription](../../../../Docs/films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../../../../Docs/films/README.md)
 
 </details>
 

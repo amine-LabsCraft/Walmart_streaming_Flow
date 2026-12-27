@@ -8,7 +8,7 @@ Ce dossier est prévu pour de petits fichiers de référence que dbt pourrait ch
 
 <!-- visite:seeds -->
 
-**[▶ Film · 1 min 27 s](../../../Docs/film.html#seeds)** · [Guide interactif](../../../Docs/visite.html#seeds) · [Dossier suivant →](../models/README.md)
+**[▶ Film · 1 min 27 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#seeds)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#seeds) · [Dossier suivant →](../models/README.md)
 
 > **[Chapitre 3 · Un ticket, plusieurs lignes](../../../Docs/README.md#chapitre-3)** · Étape 5 sur 14
 >
@@ -59,7 +59,7 @@ Où chercher si la ligne existe mais que son magasin manque ?
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../../../Docs/ticket-42-parcours.mp4) · [Audio](../../../Docs/ticket-42-parcours.mp3) · [Transcription](../../../Docs/films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../../../Docs/films/README.md)
 
 </details>
 

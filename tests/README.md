@@ -8,9 +8,9 @@ Le ticket de Camille affiche toujours 42 $. Pourtant, deux montants ont changé 
 
 <!-- visite:locaux -->
 
-**[▶ Film · 1 min 52 s](../Docs/film.html#locaux)** · [Guide interactif](../Docs/visite.html#locaux) · [Dossier suivant →](support/README.md)
+**[▶ Film · 1 min 52 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#locaux)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#locaux) · [Dossier suivant →](support/README.md)
 
-**Deux erreurs, un total juste** · 16 s · [Voir la scène](../Docs/films/locaux.mp4) · [Écouter](../Docs/films/locaux.mp3) · [Lire la transcription](../Docs/films/README.md#locaux)
+**Deux erreurs, un total juste** · 16 s · [Voir la scène](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=films/locaux.mp4) · [Écouter](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=films/locaux.mp3) · [Lire la transcription](../Docs/films/README.md#locaux)
 
 > **[Chapitre 7 · Les preuves derrière le ticket](../Docs/README.md#chapitre-7)** · Étape 3 sur 16
 >
@@ -100,7 +100,7 @@ Si la règle accepte la copie incorrecte, oublie une ligne ou accuse aussi la tr
 
 </details>
 
-Dans [la scène de 16 secondes](../Docs/films/locaux.mp4), un dollar passe d’une ligne à l’autre. Le test automatisé échange les deux montants. Les deux exemples montrent pourquoi un total juste peut cacher des lignes fausses.
+Dans [la scène de 16 secondes](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=films/locaux.mp4), un dollar passe d’une ligne à l’autre. Le test automatisé échange les deux montants. Les deux exemples montrent pourquoi un total juste peut cacher des lignes fausses.
 
 ### Explorer les autres cas du ticket
 
@@ -232,7 +232,7 @@ Pourquoi conserver un ticket de référence à côté des cas en erreur ?
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../Docs/ticket-42-parcours.mp4) · [Audio](../Docs/ticket-42-parcours.mp3) · [Transcription](../Docs/films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../Docs/films/README.md)
 
 </details>
 

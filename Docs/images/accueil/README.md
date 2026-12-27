@@ -8,7 +8,7 @@ Le magasin illustré de la page d’accueil raconte le trajet d’une vente. Les
 
 <!-- visite:accueil -->
 
-**[▶ Film · 1 min 25 s](../../film.html#accueil)** · [Guide interactif](../../visite.html#accueil) · [Dossier suivant →](../README.md)
+**[▶ Film · 1 min 25 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#accueil)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#accueil) · [Dossier suivant →](../README.md)
 
 > **[Chapitre 7 · Les preuves derrière le ticket](../../README.md#chapitre-7)** · Étape 5 sur 16
 >
@@ -61,7 +61,7 @@ Quel dessin ouvrir pour savoir pourquoi une commande peut avoir plusieurs lignes
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../../ticket-42-parcours.mp4) · [Audio](../../ticket-42-parcours.mp3) · [Transcription](../../films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../../films/README.md)
 
 </details>
 

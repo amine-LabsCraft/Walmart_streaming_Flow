@@ -8,7 +8,7 @@
 
 <!-- visite:pulse -->
 
-**[▶ Film · 1 min 41 s](../../Docs/film.html#pulse)** · [Guide interactif](../../Docs/visite.html#pulse) · [Dossier suivant →](ddl/README.md)
+**[▶ Film · 1 min 41 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#pulse)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#pulse) · [Dossier suivant →](ddl/README.md)
 
 > **[Chapitre 1 · Un panier de 42 $](../../Docs/README.md#chapitre-1)** · Étape 6 sur 7
 >
@@ -138,7 +138,7 @@ Un trou dans les numéros prouve-t-il qu’une vente manque ?
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../../Docs/ticket-42-parcours.mp4) · [Audio](../../Docs/ticket-42-parcours.mp3) · [Transcription](../../Docs/films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../../Docs/films/README.md)
 
 </details>
 

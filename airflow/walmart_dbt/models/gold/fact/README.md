@@ -8,7 +8,7 @@ Un ticket de 42 $ peut occuper trois lignes. Sa valeur nette dépend du statut e
 
 <!-- visite:fact -->
 
-**[▶ Film · 2 min 14 s](../../../../../Docs/film.html#fact)** · [Guide interactif](../../../../../Docs/visite.html#fact) · [Dossier suivant →](../../../analyses/README.md)
+**[▶ Film · 2 min 14 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#fact)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#fact) · [Dossier suivant →](../../../analyses/README.md)
 
 > **[Chapitre 3 · Un ticket, plusieurs lignes](../../../../../Docs/README.md#chapitre-3)** · Étape 14 sur 14
 >
@@ -111,7 +111,7 @@ Comment savoir si la livraison a pris du retard ?
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../../../../../Docs/ticket-42-parcours.mp4) · [Audio](../../../../../Docs/ticket-42-parcours.mp3) · [Transcription](../../../../../Docs/films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../../../../../Docs/films/README.md)
 
 </details>
 

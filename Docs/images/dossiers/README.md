@@ -8,7 +8,7 @@ Les schémas détaillent une opération comme une fusion de lignes ou un test. L
 
 <!-- visite:dessins -->
 
-**[▶ Film · 1 min 23 s](../../film.html#dessins)** · [Guide interactif](../../visite.html#dessins) · [Dossier suivant →](../../Rapport/README.md)
+**[▶ Film · 1 min 23 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#dessins)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#dessins) · [Dossier suivant →](../../Rapport/README.md)
 
 > **[Chapitre 7 · Les preuves derrière le ticket](../../README.md#chapitre-7)** · Étape 7 sur 16
 >
@@ -72,7 +72,7 @@ Où vérifier un chiffre avant de le citer ?
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../../ticket-42-parcours.mp4) · [Audio](../../ticket-42-parcours.mp3) · [Transcription](../../films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../../films/README.md)
 
 </details>
 

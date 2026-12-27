@@ -8,7 +8,7 @@ La table `obt_b` réunit les informations d’une ligne de panier avant de les r
 
 <!-- visite:metier -->
 
-**[▶ Film · 1 min 42 s](../../../../Docs/film.html#metier)** · [Guide interactif](../../../../Docs/visite.html#metier) · [Dossier suivant →](../../tests/generic/README.md)
+**[▶ Film · 1 min 42 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#metier)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#metier) · [Dossier suivant →](../../tests/generic/README.md)
 
 > **[Chapitre 3 · Un ticket, plusieurs lignes](../../../../Docs/README.md#chapitre-3)** · Étape 7 sur 14
 >
@@ -82,7 +82,7 @@ Un montant de 12,95 $ au lieu de 12,94 $ déclenche-t-il le test de cohérence ?
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../../../../Docs/ticket-42-parcours.mp4) · [Audio](../../../../Docs/ticket-42-parcours.mp3) · [Transcription](../../../../Docs/films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../../../../Docs/films/README.md)
 
 </details>
 

@@ -8,7 +8,7 @@ Les deux documents partagent une identité visuelle. Le rapport expose les choix
 
 <!-- visite:remise -->
 
-**[▶ Film · 1 min 29 s](../../film.html#remise)** · [Guide interactif](../../visite.html#remise) · [Dossier suivant →](Presentation/theme/README.md)
+**[▶ Film · 1 min 29 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#remise)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#remise) · [Dossier suivant →](Presentation/theme/README.md)
 
 > **[Chapitre 7 · Les preuves derrière le ticket](../../README.md#chapitre-7)** · Étape 16 sur 16
 >
@@ -124,7 +124,7 @@ Comment expliquer les 42 $ au jury ?
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../../ticket-42-parcours.mp4) · [Audio](../../ticket-42-parcours.mp3) · [Transcription](../../films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../../films/README.md)
 
 </details>
 

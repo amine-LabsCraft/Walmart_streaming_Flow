@@ -8,7 +8,7 @@ Le fichier principal assemble sept blocs de diapositives au format 16:9. Les not
 
 <!-- visite:oral -->
 
-**[▶ Film · 1 min 51 s](../../../film.html#oral)** · [Guide interactif](../../../visite.html#oral) · [Épilogue](#épilogue)
+**[▶ Film · 1 min 51 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#oral)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#oral) · [Épilogue](#épilogue)
 
 > **[Chapitre 8 · La dernière question du jury](../../../README.md#chapitre-8)** · Étape 4 sur 4
 >
@@ -98,7 +98,7 @@ Une commande conservée, trois lignes de vente, 42 $ retournés et 0 $ net. Le j
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../../../ticket-42-parcours.mp4) · [Audio](../../../ticket-42-parcours.mp3) · [Transcription](../../../films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../../../films/README.md)
 
 </details>
 

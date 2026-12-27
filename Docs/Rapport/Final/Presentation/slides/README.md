@@ -8,7 +8,7 @@ L’ouverture pose le problème. Les sections suivantes présentent la solution,
 
 <!-- visite:slides -->
 
-**[▶ Film · 1 min 27 s](../../../../film.html#slides)** · [Guide interactif](../../../../visite.html#slides) · [Dossier suivant →](../README.md)
+**[▶ Film · 1 min 27 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#slides)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#slides) · [Dossier suivant →](../README.md)
 
 > **[Chapitre 8 · La dernière question du jury](../../../../README.md#chapitre-8)** · Étape 3 sur 4
 >
@@ -70,7 +70,7 @@ Dans quel fichier préparer la transition entre deux sections ?
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../../../../ticket-42-parcours.mp4) · [Audio](../../../../ticket-42-parcours.mp3) · [Transcription](../../../../films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../../../../films/README.md)
 
 </details>
 

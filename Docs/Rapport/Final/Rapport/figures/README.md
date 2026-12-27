@@ -8,7 +8,7 @@ Les schémas décrivent la structure du système. Les graphiques préfixés par 
 
 <!-- visite:figures -->
 
-**[▶ Film · 1 min 22 s](../../../../film.html#figures)** · [Guide interactif](../../../../visite.html#figures) · [Dossier suivant →](../annexes/README.md)
+**[▶ Film · 1 min 22 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#figures)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#figures) · [Dossier suivant →](../annexes/README.md)
 
 > **[Chapitre 7 · Les preuves derrière le ticket](../../../../README.md#chapitre-7)** · Étape 12 sur 16
 >
@@ -95,7 +95,7 @@ Quel complément choisir pour une alerte de retard ?
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../../../../ticket-42-parcours.mp4) · [Audio](../../../../ticket-42-parcours.mp3) · [Transcription](../../../../films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../../../../films/README.md)
 
 </details>
 

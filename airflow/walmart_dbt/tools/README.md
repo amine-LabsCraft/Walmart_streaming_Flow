@@ -8,7 +8,7 @@ Si la source a perdu ses anciens numéros de version, l’ingestion bloque. Cet 
 
 <!-- visite:restore -->
 
-**[▶ Film · 1 min 49 s](../../../Docs/film.html#restore)** · [Guide interactif](../../../Docs/visite.html#restore) · [Dossier suivant →](../README.md)
+**[▶ Film · 1 min 49 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#restore)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#restore) · [Dossier suivant →](../README.md)
 
 > **[Chapitre 2 · La livraison de 15 h](../../../Docs/README.md#chapitre-2)** · Étape 6 sur 6
 >
@@ -88,7 +88,7 @@ Pourquoi trois lignes valent-elles 42 $ et non 126 $ ?
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../../../Docs/ticket-42-parcours.mp4) · [Audio](../../../Docs/ticket-42-parcours.mp3) · [Transcription](../../../Docs/films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../../../Docs/films/README.md)
 
 </details>
 

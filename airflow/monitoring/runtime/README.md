@@ -8,7 +8,7 @@ Le générateur annonce le port réellement utilisé dans un fichier de découve
 
 <!-- visite:runtime -->
 
-**[▶ Film · 1 min 24 s](../../../Docs/film.html#runtime)** · [Guide interactif](../../../Docs/visite.html#runtime) · [Dossier suivant →](../exporters/README.md)
+**[▶ Film · 1 min 24 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#runtime)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#runtime) · [Dossier suivant →](../exporters/README.md)
 
 > **[Chapitre 4 · Les 42 $ disparus](../../../Docs/README.md#chapitre-4)** · Étape 4 sur 16
 >
@@ -74,7 +74,7 @@ Pourquoi séparer l’exporteur du générateur de ventes ?
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../../../Docs/ticket-42-parcours.mp4) · [Audio](../../../Docs/ticket-42-parcours.mp3) · [Transcription](../../../Docs/films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../../../Docs/films/README.md)
 
 </details>
 

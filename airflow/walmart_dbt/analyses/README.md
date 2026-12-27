@@ -8,7 +8,7 @@ Le projet réserve cet emplacement aux requêtes dbt d’exploration. Aucun fich
 
 <!-- visite:analyses -->
 
-**[▶ Film · 1 min 25 s](../../../Docs/film.html#analyses)** · [Guide interactif](../../../Docs/visite.html#analyses) · [Dossier suivant →](../../monitoring/README.md)
+**[▶ Film · 1 min 25 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#analyses)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#analyses) · [Dossier suivant →](../../monitoring/README.md)
 
 > **[Chapitre 4 · Les 42 $ disparus](../../../Docs/README.md#chapitre-4)** · Étape 1 sur 16
 >
@@ -70,7 +70,7 @@ Un panneau Gold est vide. Les ventes ont-elles disparu ?
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../../../Docs/ticket-42-parcours.mp4) · [Audio](../../../Docs/ticket-42-parcours.mp3) · [Transcription](../../../Docs/films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../../../Docs/films/README.md)
 
 </details>
 

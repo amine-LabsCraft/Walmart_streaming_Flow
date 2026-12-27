@@ -8,7 +8,7 @@ Les sources de données fournissent les mesures et les journaux. Les fichiers de
 
 <!-- visite:grafana -->
 
-**[▶ Film · 1 min 25 s](../../../Docs/film.html#grafana)** · [Guide interactif](../../../Docs/visite.html#grafana) · [Dossier suivant →](dashboards/README.md)
+**[▶ Film · 1 min 25 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#grafana)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#grafana) · [Dossier suivant →](dashboards/README.md)
 
 > **[Chapitre 4 · Les 42 $ disparus](../../../Docs/README.md#chapitre-4)** · Étape 15 sur 16
 >
@@ -87,7 +87,7 @@ Le générateur produit des ventes mais Gold ne bouge plus. Quel tableau ouvrir 
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../../../Docs/ticket-42-parcours.mp4) · [Audio](../../../Docs/ticket-42-parcours.mp3) · [Transcription](../../../Docs/films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../../../Docs/films/README.md)
 
 </details>
 

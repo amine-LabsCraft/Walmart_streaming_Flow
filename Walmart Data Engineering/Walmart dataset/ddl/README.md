@@ -8,7 +8,7 @@ Une commande retournée garde son identifiant. La base lui attribue un nouveau n
 
 <!-- visite:schema -->
 
-**[▶ Film · 1 min 45 s](../../../Docs/film.html#schema)** · [Guide interactif](../../../Docs/visite.html#schema) · [Dossier suivant →](../../../airflow/README.md)
+**[▶ Film · 1 min 45 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#schema)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#schema) · [Dossier suivant →](../../../airflow/README.md)
 
 > **[Chapitre 1 · Un panier de 42 $](../../../Docs/README.md#chapitre-1)** · Étape 7 sur 7
 >
@@ -97,7 +97,7 @@ Quand la caisse transmet-elle un changement ?
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../../../Docs/ticket-42-parcours.mp4) · [Audio](../../../Docs/ticket-42-parcours.mp3) · [Transcription](../../../Docs/films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../../../Docs/films/README.md)
 
 </details>
 

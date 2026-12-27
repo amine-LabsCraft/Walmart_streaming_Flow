@@ -8,9 +8,9 @@ Les outils de ce dossier fournissent les petites bases, les tickets et les scén
 
 <!-- visite:fixtures -->
 
-**[▶ Film · 1 min 36 s](../../Docs/film.html#fixtures)** · [Guide interactif](../../Docs/visite.html#fixtures) · [Dossier suivant →](../../Docs/images/accueil/README.md)
+**[▶ Film · 1 min 36 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#fixtures)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#fixtures) · [Dossier suivant →](../../Docs/images/accueil/README.md)
 
-**Le ticket témoin** · 17 s · [Voir la scène](../../Docs/films/fixtures.mp4) · [Écouter](../../Docs/films/fixtures.mp3) · [Lire la transcription](../../Docs/films/README.md#fixtures)
+**Le ticket témoin** · 17 s · [Voir la scène](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=films/fixtures.mp4) · [Écouter](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=films/fixtures.mp3) · [Lire la transcription](../../Docs/films/README.md#fixtures)
 
 > **[Chapitre 7 · Les preuves derrière le ticket](../../Docs/README.md#chapitre-7)** · Étape 4 sur 16
 >
@@ -66,7 +66,7 @@ Où se trouve le lien qui rend un panneau cliquable ?
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../../Docs/ticket-42-parcours.mp4) · [Audio](../../Docs/ticket-42-parcours.mp3) · [Transcription](../../Docs/films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../../Docs/films/README.md)
 
 </details>
 

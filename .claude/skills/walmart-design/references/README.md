@@ -8,7 +8,7 @@ Le plan associe un objectif, des emplacements et des interactions à chaque vue,
 
 <!-- visite:pages -->
 
-**[▶ Film · 1 min 10 s](../../../../Docs/film.html#pages)** · [Guide interactif](../../../../Docs/visite.html#pages) · [Dossier suivant →](../assets/README.md)
+**[▶ Film · 1 min 10 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#pages)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#pages) · [Dossier suivant →](../assets/README.md)
 
 > **[Chapitre 5 · Ce que le rapport raconte](../../../../Docs/README.md#chapitre-5)** · Étape 8 sur 10
 >
@@ -57,7 +57,7 @@ Peut-on reprendre les tracés de la référence comme graphique de données ?
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../../../../Docs/ticket-42-parcours.mp4) · [Audio](../../../../Docs/ticket-42-parcours.mp3) · [Transcription](../../../../Docs/films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../../../../Docs/films/README.md)
 
 </details>
 

@@ -8,7 +8,7 @@ Le dossier principal coordonne la création. Les trois autres fournissent le pla
 
 <!-- visite:skills -->
 
-**[▶ Film · 1 min 15 s](../../Docs/film.html#skills)** · [Guide interactif](../../Docs/visite.html#skills) · [Dossier suivant →](walmart-powerbi/README.md)
+**[▶ Film · 1 min 15 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#skills)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#skills) · [Dossier suivant →](walmart-powerbi/README.md)
 
 > **[Chapitre 5 · Ce que le rapport raconte](../../Docs/README.md#chapitre-5)** · Étape 3 sur 10
 >
@@ -71,7 +71,7 @@ Quel document fixe le nombre de pages attendu ?
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../../Docs/ticket-42-parcours.mp4) · [Audio](../../Docs/ticket-42-parcours.mp3) · [Transcription](../../Docs/films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../../Docs/films/README.md)
 
 </details>
 

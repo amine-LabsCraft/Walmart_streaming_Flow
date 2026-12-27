@@ -8,7 +8,7 @@ Le navigateur envoie les actions à Flask. Les réponses de l’API alimentent l
 
 <!-- visite:web -->
 
-**[▶ Film · 1 min 37 s](../../../Docs/film.html#web)** · [Guide interactif](../../../Docs/visite.html#web) · [Dossier suivant →](../README.md)
+**[▶ Film · 1 min 37 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#web)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#web) · [Dossier suivant →](../README.md)
 
 > **[Chapitre 1 · Un panier de 42 $](../../../Docs/README.md#chapitre-1)** · Étape 5 sur 7
 >
@@ -89,7 +89,7 @@ Page : [templates](../templates)
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../../../Docs/ticket-42-parcours.mp4) · [Audio](../../../Docs/ticket-42-parcours.mp3) · [Transcription](../../../Docs/films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../../../Docs/films/README.md)
 
 </details>
 

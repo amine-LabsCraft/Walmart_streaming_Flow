@@ -8,7 +8,7 @@ Sur le poste Windows, le script maintient la machine éveillée pendant une exé
 
 <!-- visite:veille -->
 
-**[▶ Film · 1 min 20 s](../../Docs/film.html#veille)** · [Guide interactif](../../Docs/visite.html#veille) · [Dossier suivant →](../dags/README.md)
+**[▶ Film · 1 min 20 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#veille)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#veille) · [Dossier suivant →](../dags/README.md)
 
 > **[Chapitre 2 · La livraison de 15 h](../../Docs/README.md#chapitre-2)** · Étape 4 sur 6
 >
@@ -74,7 +74,7 @@ Deux exécutions relisent la même commande. Faut-il compter deux ventes ?
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../../Docs/ticket-42-parcours.mp4) · [Audio](../../Docs/ticket-42-parcours.mp3) · [Transcription](../../Docs/films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../../Docs/films/README.md)
 
 </details>
 

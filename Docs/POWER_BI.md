@@ -2,7 +2,7 @@
 
 # Lire et présenter le rapport Power BI
 
-[Rapport web V2](../powerbi/rapport/Walmart_Streaming_Flow_V2.html) · [Galerie V2](../powerbi/rapport/v2/captures/README.md) · [Alertes et RLS](ALERTES_MAGASINS.md) · [Film du projet](film.html#power)
+[Rapport web V2](https://amine-labscraft.github.io/Walmart_streaming_Flow/powerbi/rapport/Walmart_Streaming_Flow_V2.html) · [Galerie V2](../powerbi/rapport/v2/captures/README.md) · [Alertes et RLS](ALERTES_MAGASINS.md) · [Film du projet](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#power)
 
 ## Quel support ouvrir ?
 

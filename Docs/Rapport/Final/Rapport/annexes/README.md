@@ -8,7 +8,7 @@ Les trois annexes rassemblent le vocabulaire des données, les contrôles et les
 
 <!-- visite:annexes -->
 
-**[▶ Film · 1 min 19 s](../../../../film.html#annexes)** · [Guide interactif](../../../../visite.html#annexes) · [Dossier suivant →](../styles/README.md)
+**[▶ Film · 1 min 19 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#annexes)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#annexes) · [Dossier suivant →](../styles/README.md)
 
 > **[Chapitre 7 · Les preuves derrière le ticket](../../../../README.md#chapitre-7)** · Étape 13 sur 16
 >
@@ -66,7 +66,7 @@ Un changement ne concerne que les titres du mémoire. Quel fichier examiner ?
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../../../../ticket-42-parcours.mp4) · [Audio](../../../../ticket-42-parcours.mp3) · [Transcription](../../../../films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../../../../films/README.md)
 
 </details>
 

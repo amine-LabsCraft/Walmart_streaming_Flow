@@ -100,6 +100,9 @@
       related.hidden = false;
     }
     const code = type(it);
+    const playable = code === 'MP4' || code === 'MP3';
+    $('original').textContent = playable ? 'Télécharger le ' + code + ' ↓' : 'Ouvrir le fichier ↗';
+    $('original').toggleAttribute('download', playable);
     if (code === 'MD') {
       const article = el('article');
       // Le générateur ne conserve que les balises et attributs autorisés.
@@ -111,9 +114,16 @@
       image.alt = it.title; image.src = it.path; content.append(image);
     } else {
       const media = el(code==='MP4' ? 'video' : 'audio');
-      media.controls = true; media.autoplay = true; media.playsInline = true;
+      media.controls = true; media.playsInline = true;
+      media.preload = 'metadata';
       if (it.poster) media.poster = it.poster;
       const chapter = code === 'MP4' && /^t=\d+$/.test(anchor);
+      media.addEventListener('error', () => {
+        if (!media.isConnected) return;
+        const message = el('p', 'Lecture indisponible dans ce navigateur. Téléchargez le fichier ci-dessous pour le lire sur votre appareil.');
+        message.setAttribute('role','alert');
+        content.append(message);
+      }, {once:true});
       media.src = it.path + (chapter ? '#' + anchor : '');
       if(it.track && code==='MP4') {
         const track = el('track');
@@ -123,8 +133,18 @@
         subtitleURL = URL.createObjectURL(new Blob([tracks[it.track]], {type:'text/vtt'}));
         track.src=subtitleURL; media.append(track); track.track.mode='hidden';
       }
-      content.append(media);
-      media.play().catch(()=>{ /* Les commandes de lecture restent disponibles. */ });
+      const start = el('button', code === 'MP4' ? '▶ Lancer la vidéo' : '▶ Écouter le récit', 'start-media');
+      start.type = 'button';
+      start.hidden = true;
+      const play = () => {
+        media.play().catch(() => {
+          if (media.isConnected && !media.error && media.paused) start.hidden = false;
+        });
+      };
+      start.onclick = play;
+      media.addEventListener('playing', () => { start.hidden = true; });
+      content.append(start,media);
+      play();
     }
     if(!reader.open) reader.showModal();
     $('close').focus({preventScroll:true});
@@ -153,7 +173,15 @@
   });
   $('close').onclick=()=>reader.close();
   $('back').onclick=()=>{const state=stack.pop(); if(state) openItem(state.it,'',state.top,true);};
-  reader.onclose=()=>{stop();stack.length=0;current=null;};
+  reader.onclose=()=>{
+    stop();stack.length=0;current=null;
+    const url = new URL(location.href);
+    if (url.searchParams.has('media') && location.protocol !== 'file:') {
+      url.searchParams.delete('media');
+      if (/^#t=\d+$/.test(url.hash)) url.hash = '';
+      history.replaceState(null, '', url);
+    }
+  };
   reader.onclick=e=>{if(e.target===reader) reader.close();};
   $('play').onclick=()=>openItem(paths.get('ticket-42-parcours.mp4'));
   $('listen').onclick=()=>openItem(paths.get('ticket-42-parcours.mp3'));
@@ -185,4 +213,10 @@
   }
   window.addEventListener('hashchange',navigate);
   navigate();
+  // Une adresse de lecture ne peut ouvrir qu'un média déjà présent dans le catalogue.
+  const requested = paths.get(new URLSearchParams(location.search).get('media'));
+  if (requested && ['MP4','MP3'].includes(type(requested))) {
+    const start = /^#t=\d+$/.test(location.hash) ? location.hash.slice(1) : '';
+    openItem(requested, start);
+  }
 })();

@@ -8,7 +8,7 @@ La revue compare les chiffres du rapport à des calculs indépendants. Elle vér
 
 <!-- visite:controle -->
 
-**[▶ Film · 1 min 22 s](../../../Docs/film.html#controle)** · [Guide interactif](../../../Docs/visite.html#controle) · [Dossier suivant →](references/README.md)
+**[▶ Film · 1 min 22 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#controle)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#controle) · [Dossier suivant →](references/README.md)
 
 > **[Chapitre 6 · Le chiffre à l’épreuve](../../../Docs/README.md#chapitre-6)** · Étape 1 sur 9
 >
@@ -68,7 +68,7 @@ La carte arrondie suffit-elle à contrôler le CA ?
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../../../Docs/ticket-42-parcours.mp4) · [Audio](../../../Docs/ticket-42-parcours.mp3) · [Transcription](../../../Docs/films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../../../Docs/films/README.md)
 
 </details>
 

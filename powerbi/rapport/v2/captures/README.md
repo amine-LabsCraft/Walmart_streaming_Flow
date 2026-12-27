@@ -10,7 +10,7 @@ Voici les sept pages du rapport, telles que Power BI Desktop les affiche.
 
 <!-- visite:rendus -->
 
-**[▶ Film · 1 min 20 s](../../../../Docs/film.html#rendus)** · [Guide interactif](../../../../Docs/visite.html#rendus) · [Dossier suivant →](../../../../Docs/README.md)
+**[▶ Film · 1 min 20 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#rendus)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#rendus) · [Dossier suivant →](../../../../Docs/README.md)
 
 > **[Chapitre 6 · Le chiffre à l’épreuve](../../../../Docs/README.md#chapitre-6)** · Étape 9 sur 9
 >
@@ -100,7 +100,7 @@ Où trouver la preuve derrière un chiffre ?
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../../../../Docs/ticket-42-parcours.mp4) · [Audio](../../../../Docs/ticket-42-parcours.mp3) · [Transcription](../../../../Docs/films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../../../../Docs/films/README.md)
 
 </details>
 

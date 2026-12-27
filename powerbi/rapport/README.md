@@ -8,11 +8,11 @@ Le rapport comporte un accueil et cinq analyses. Les ventes se lisent à l’éc
 
 La page **Alertes** s’y ajoute. Elle indique les magasins à examiner en premier. Le rapport compte sept pages.
 
-**[Télécharger le rapport interactif · 7 pages avec Alertes](partage/Walmart_Streaming_Flow_V2.zip?raw=true)** · [Page web](Walmart_Streaming_Flow_V2.html) · [PDF aux onglets cliquables](partage/Walmart_Streaming_Flow_V2.pdf)
+**[Télécharger le rapport interactif · 7 pages avec Alertes](partage/Walmart_Streaming_Flow_V2.zip?raw=true)** · [Page web](https://amine-labscraft.github.io/Walmart_streaming_Flow/powerbi/rapport/Walmart_Streaming_Flow_V2.html) · [PDF aux onglets cliquables](partage/Walmart_Streaming_Flow_V2.pdf)
 
 <!-- visite:rapport -->
 
-**[▶ Film · 1 min 30 s](../../Docs/film.html#rapport)** · [Guide interactif](../../Docs/visite.html#rapport) · [Dossier suivant →](../../.claude/skills/walmart-controle/README.md)
+**[▶ Film · 1 min 30 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#rapport)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#rapport) · [Dossier suivant →](../../.claude/skills/walmart-controle/README.md)
 
 > **[Chapitre 5 · Ce que le rapport raconte](../../Docs/README.md#chapitre-5)** · Étape 10 sur 10
 >
@@ -93,7 +93,7 @@ Comment vérifier le calcul sans se fier à la carte ?
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../../Docs/ticket-42-parcours.mp4) · [Audio](../../Docs/ticket-42-parcours.mp3) · [Transcription](../../Docs/films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../../Docs/films/README.md)
 
 </details>
 

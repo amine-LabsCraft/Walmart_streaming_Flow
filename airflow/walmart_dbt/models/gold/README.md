@@ -8,7 +8,7 @@ Le montant d’une ligne se trouve dans la table de faits. Pour le ventiler par 
 
 <!-- visite:gold -->
 
-**[▶ Film · 1 min 26 s](../../../../Docs/film.html#gold)** · [Guide interactif](../../../../Docs/visite.html#gold) · [Dossier suivant →](fact/README.md)
+**[▶ Film · 1 min 26 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#gold)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#gold) · [Dossier suivant →](fact/README.md)
 
 > **[Chapitre 3 · Un ticket, plusieurs lignes](../../../../Docs/README.md#chapitre-3)** · Étape 13 sur 14
 >
@@ -104,7 +104,7 @@ Le ticket de 42 $ est retourné. Que reste-t-il à compter ?
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../../../../Docs/ticket-42-parcours.mp4) · [Audio](../../../../Docs/ticket-42-parcours.mp3) · [Transcription](../../../../Docs/films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../../../../Docs/films/README.md)
 
 </details>
 

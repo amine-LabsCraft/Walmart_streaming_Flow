@@ -8,7 +8,7 @@ Les quatre compétences du projet séparent la conduite du rapport, son dessin, 
 
 <!-- visite:claude -->
 
-**[▶ Film · 1 min 18 s](../Docs/film.html#claude)** · [Guide interactif](../Docs/visite.html#claude) · [Dossier suivant →](skills/README.md)
+**[▶ Film · 1 min 18 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#claude)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#claude) · [Dossier suivant →](skills/README.md)
 
 > **[Chapitre 5 · Ce que le rapport raconte](../Docs/README.md#chapitre-5)** · Étape 2 sur 10
 >
@@ -68,7 +68,7 @@ Où corriger une erreur sur la définition du panier ?
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../Docs/ticket-42-parcours.mp4) · [Audio](../Docs/ticket-42-parcours.mp3) · [Transcription](../Docs/films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../Docs/films/README.md)
 
 </details>
 

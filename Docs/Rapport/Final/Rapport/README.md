@@ -8,7 +8,7 @@ Le fichier principal organise les pages liminaires, dix parties de rédaction, l
 
 <!-- visite:memoire -->
 
-**[▶ Film · 1 min 20 s](../../../film.html#memoire)** · [Guide interactif](../../../visite.html#memoire) · [Dossier suivant →](frontmatter/README.md)
+**[▶ Film · 1 min 20 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#memoire)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#memoire) · [Dossier suivant →](frontmatter/README.md)
 
 > **[Chapitre 7 · Les preuves derrière le ticket](../../../README.md#chapitre-7)** · Étape 9 sur 16
 >
@@ -82,7 +82,7 @@ Une abréviation manque dans le mémoire. Où la définir ?
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../../../ticket-42-parcours.mp4) · [Audio](../../../ticket-42-parcours.mp3) · [Transcription](../../../films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../../../films/README.md)
 
 </details>
 

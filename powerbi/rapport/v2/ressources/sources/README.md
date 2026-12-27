@@ -8,7 +8,7 @@ Les façades, les icônes et les tuiles de la V2 commencent par des formes dessi
 
 <!-- visite:atelier -->
 
-**[▶ Film · 1 min 33 s](../../../../../Docs/film.html#atelier)** · [Guide interactif](../../../../../Docs/visite.html#atelier) · [Dossier suivant →](../../site/README.md)
+**[▶ Film · 1 min 33 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#atelier)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#atelier) · [Dossier suivant →](../../site/README.md)
 
 > **[Chapitre 6 · Le chiffre à l’épreuve](../../../../../Docs/README.md#chapitre-6)** · Étape 6 sur 9
 >
@@ -67,7 +67,7 @@ La page web peut-elle retrouver le ticket individuel de Camille ?
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../../../../../Docs/ticket-42-parcours.mp4) · [Audio](../../../../../Docs/ticket-42-parcours.mp3) · [Transcription](../../../../../Docs/films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../../../../../Docs/films/README.md)
 
 </details>
 

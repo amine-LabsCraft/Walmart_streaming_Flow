@@ -10,17 +10,39 @@ import { sequences } from './sequences.mjs';
 
 const docs = dirname(fileURLToPath(import.meta.url));
 const root = dirname(docs);
+const site = 'https://amine-labscraft.github.io/Walmart_streaming_Flow/';
 const read = file => readFileSync(file, 'utf8').replaceAll('\r', '');
 const index = read(resolve(docs, 'README.md'));
 const html = resolve(docs, 'visite.html');
 const guides = [], changes = new Map();
 const hrefFrom = (base, file) => relative(base,file).split(sep).map(encodeURIComponent).join('/');
 function local(base, target) {
+  if (target.startsWith(site)) {
+    const url = new URL(target);
+    const media = url.searchParams.get('media');
+    base = media ? docs : root;
+    target = media || url.pathname.slice(new URL(site).pathname.length);
+  }
   const file = resolve(base, decodeURIComponent(target));
   if (!file.startsWith(root + sep) || !existsSync(file)) throw new Error(target);
   return file;
 }
+// Un lien relatif vers un gros MP4 ouvre l'aperçu de code de GitHub.
+// Dans les README, utiliser le lecteur. Les données des lecteurs restent relatives.
+function publicLinks(file, content) {
+  return content.replace(/(\]\(|href=")([^)"\n]+?\.(?:mp[34]|html)(?:[?#][^)"\n]*)?)(?=[)"])/g, (match, prefix, link) => {
+    if (/^(?:[a-z]+:|\/)/i.test(link)) return match;
+    const [path] = link.split(/[?#]/);
+    const suffix = link.slice(path.length);
+    const target = hrefFrom(root, local(dirname(file),path));
+    if (/^Docs\/.+\.mp[34]$/.test(target)) return prefix+site+'Docs/?media='+target.slice(5)+suffix;
+    if (/^Docs\/[^/]+\.html$/.test(target) || /^powerbi\/rapport\/(?:Walmart_Streaming_Flow_V2|sept-pages\/Walmart_Streaming_Flow_sept_pages|v2\/maquette-alertes\/Alertes)\.html$/.test(target))
+      return prefix+site+target+suffix;
+    return match;
+  });
+}
 function update(file, content) {
+  if (file.endsWith('.md')) content=publicLinks(file,content);
   if (!existsSync(file) || read(file) !== content) changes.set(file,content);
 }
 
@@ -137,7 +159,7 @@ ${rows.join('\n')}
 }).join('\n\n');
 const contents=[
   `**${guides.length} dossiers** · Le [prologue](${filmLink(root,programme[0])}) dure ${clock(programme[0].seconds)}. Comptez environ ${totalTime(programme).replace(/ \d+ s$/,'')} pour la lecture continue à vitesse normale.`,
-  '', '| Chapitre | Question à résoudre | Film local |','|---|---|---|',
+  '', '| Chapitre | Question à résoudre | Durée |','|---|---|---|',
   ...batches.map((batch,i)=>{
     const first=batch[0];
     return `| [${i+1}. ${first.chapterTitle}](${pathTo(root,first)}) | ${chapterQuestions[i]} | [▶ ${totalTime(batch.map(g=>programme[g.episode]))}](${filmLink(root,first)}) |`;

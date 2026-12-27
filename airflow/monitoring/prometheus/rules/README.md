@@ -8,7 +8,7 @@ Les règles associent une expression à un problème précis. Certaines imposent
 
 <!-- visite:rules -->
 
-**[▶ Film · 1 min 43 s](../../../../Docs/film.html#rules)** · [Guide interactif](../../../../Docs/visite.html#rules) · [Dossier suivant →](../../alertmanager/README.md)
+**[▶ Film · 1 min 43 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#rules)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#rules) · [Dossier suivant →](../../alertmanager/README.md)
 
 > **[Chapitre 4 · Les 42 $ disparus](../../../../Docs/README.md#chapitre-4)** · Étape 8 sur 16
 >
@@ -114,7 +114,7 @@ Un arrêt volontaire doit-il déclencher un e-mail ?
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../../../../Docs/ticket-42-parcours.mp4) · [Audio](../../../../Docs/ticket-42-parcours.mp3) · [Transcription](../../../../Docs/films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../../../../Docs/films/README.md)
 
 </details>
 

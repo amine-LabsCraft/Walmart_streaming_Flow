@@ -10,9 +10,9 @@ Le raccourci ouvre directement la septième page du rapport V2.
 
 <!-- visite:alertes -->
 
-**[▶ Film · 2 min 07 s](../../../../Docs/film.html#alertes)** · [Guide interactif](../../../../Docs/visite.html#alertes) · [Dossier suivant →](../captures/README.md)
+**[▶ Film · 2 min 07 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#alertes)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#alertes) · [Dossier suivant →](../captures/README.md)
 
-**Les retours de Montréal** · 17 s · [Voir la scène](../../../../Docs/films/alertes.mp4) · [Écouter](../../../../Docs/films/alertes.mp3) · [Lire la transcription](../../../../Docs/films/README.md#alertes)
+**Les retours de Montréal** · 17 s · [Voir la scène](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=films/alertes.mp4) · [Écouter](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=films/alertes.mp3) · [Lire la transcription](../../../../Docs/films/README.md#alertes)
 
 > **[Chapitre 6 · Le chiffre à l’épreuve](../../../../Docs/README.md#chapitre-6)** · Étape 8 sur 9
 >
@@ -36,7 +36,7 @@ Le rapport web permet de choisir une province. Dans la copie privée du rapport,
 
 </details>
 
-[Ouvrir `Alertes.html`](Alertes.html) · [Revenir au rapport web](../site/README.md)
+[Ouvrir `Alertes.html`](https://amine-labscraft.github.io/Walmart_streaming_Flow/powerbi/rapport/v2/maquette-alertes/Alertes.html) · [Revenir au rapport web](../site/README.md)
 
 ### Testez votre lecture
 
@@ -47,15 +47,15 @@ Le rapport web permet de choisir une province. Dans la copie privée du rapport,
 
 Son CA progresse de 12,5 %, mais son taux de retour atteint 5,6 %. Cela suffit à dépasser le seuil de 5 %. Chaque magasin compte une seule fois, même si deux motifs sont présents.
 
-[Consulter `Alertes.html`](Alertes.html)
+[Consulter `Alertes.html`](https://amine-labscraft.github.io/Walmart_streaming_Flow/powerbi/rapport/v2/maquette-alertes/Alertes.html)
 
 </details>
 
 ## Neuf alertes, deux questions
 
-[![Priorités et motifs de la page Alertes](../captures/07-alertes.png)](Alertes.html)
+[![Priorités et motifs de la page Alertes](../captures/07-alertes.png)](https://amine-labscraft.github.io/Walmart_streaming_Flow/powerbi/rapport/v2/maquette-alertes/Alertes.html)
 
-1. Ouvrez [la page Alertes du rapport](Alertes.html) depuis une copie du dépôt. Les six autres pages et les fiches magasin sont dans le même fichier.
+1. Ouvrez [la page Alertes du rapport](https://amine-labscraft.github.io/Walmart_streaming_Flow/powerbi/rapport/v2/maquette-alertes/Alertes.html) depuis une copie du dépôt. Les six autres pages et les fiches magasin sont dans le même fichier.
 2. Sélectionnez **Québec**. Deux magasins sur sept apparaissent. Le premier connaît une baisse des ventes et le second dépasse le seuil de retours.
 3. Dans **Seuils d’alerte**, passez la limite des retours de 5 à 6 %. Montréal Marché Central quitte la liste. Réinitialisez ensuite les seuils et la province.
 
@@ -76,7 +76,7 @@ Pourquoi conserver deux images pour la page Magasins ?
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../../../../Docs/ticket-42-parcours.mp4) · [Audio](../../../../Docs/ticket-42-parcours.mp3) · [Transcription](../../../../Docs/films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../../../../Docs/films/README.md)
 
 </details>
 

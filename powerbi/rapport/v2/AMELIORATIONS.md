@@ -6,7 +6,7 @@ Les chiffres cités portent sur la période d'ouverture du rapport, du 13 juille
 
 | À ouvrir | Contenu |
 |---|---|
-| [Version web](../Walmart_Streaming_Flow_V2.html) | Les sept pages dans un seul fichier, à ouvrir dans un navigateur |
+| [Version web](https://amine-labscraft.github.io/Walmart_streaming_Flow/powerbi/rapport/Walmart_Streaming_Flow_V2.html) | Les sept pages dans un seul fichier, à ouvrir dans un navigateur |
 | [PDF](../partage/Walmart_Streaming_Flow_V2.pdf) | Les mêmes vues et les 25 fiches magasin, en 35 feuilles reliées par des liens |
 | [Dossier de remise](../partage/Walmart_Streaming_Flow_V2.zip) | La version web, le PDF et un mode d'emploi |
 | [Captures](captures/README.md) | Les sept pages dans Power BI Desktop |
@@ -187,7 +187,7 @@ Ces durées viennent du moteur, avec un entrepôt déjà démarré. À l'écran,
 
 ## Version web
 
-[`Walmart_Streaming_Flow_V2.html`](../Walmart_Streaming_Flow_V2.html) reprend les sept pages dans un fichier de 1,2 Mo. Il s'ouvre d'un double clic, sans Power BI, sans installation et sans connexion.
+[`Walmart_Streaming_Flow_V2.html`](https://amine-labscraft.github.io/Walmart_streaming_Flow/powerbi/rapport/Walmart_Streaming_Flow_V2.html) reprend les sept pages dans un fichier de 1,2 Mo. Il s'ouvre d'un double clic, sans Power BI, sans installation et sans connexion.
 
 - **Partager.** Envoyer l'[archive](../partage/Walmart_Streaming_Flow_V2.zip), qui contient aussi le PDF et un mode d'emploi. GitHub montre le code d'une page HTML, pas la page.
 - **Explorer.** Trois filtres (province, canal, catégorie), des graphiques cliquables, un tri sur la liste des magasins, les seuils des alertes et un bouton « Tableau » pour lire les valeurs d'un graphique.

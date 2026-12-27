@@ -8,7 +8,7 @@ Le fournisseur de type fichier lit les JSON dans le conteneur et les regroupe so
 
 <!-- visite:provider -->
 
-**[▶ Film · 1 min 16 s](../../../../../Docs/film.html#provider)** · [Guide interactif](../../../../../Docs/visite.html#provider) · [Dossier suivant →](../datasources/README.md)
+**[▶ Film · 1 min 16 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#provider)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#provider) · [Dossier suivant →](../datasources/README.md)
 
 > **[Chapitre 4 · Les 42 $ disparus](../../../../../Docs/README.md#chapitre-4)** · Étape 13 sur 16
 >
@@ -61,7 +61,7 @@ Où trouver le texte d’une erreur si une courbe chute ?
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../../../../../Docs/ticket-42-parcours.mp4) · [Audio](../../../../../Docs/ticket-42-parcours.mp3) · [Transcription](../../../../../Docs/films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../../../../../Docs/films/README.md)
 
 </details>
 

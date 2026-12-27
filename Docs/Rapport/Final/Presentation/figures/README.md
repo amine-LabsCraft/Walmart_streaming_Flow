@@ -8,7 +8,7 @@ Les graphiques distinguent le temps d’une exécution, le coût de ses tâches 
 
 <!-- visite:projection -->
 
-**[▶ Film · 1 min 20 s](../../../../film.html#projection)** · [Guide interactif](../../../../visite.html#projection) · [Dossier suivant →](../slides/README.md)
+**[▶ Film · 1 min 20 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#projection)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#projection) · [Dossier suivant →](../slides/README.md)
 
 > **[Chapitre 8 · La dernière question du jury](../../../../README.md#chapitre-8)** · Étape 2 sur 4
 >
@@ -87,7 +87,7 @@ Où préparer un complément technique pour les questions du jury ?
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../../../../ticket-42-parcours.mp4) · [Audio](../../../../ticket-42-parcours.mp3) · [Transcription](../../../../films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../../../../films/README.md)
 
 </details>
 

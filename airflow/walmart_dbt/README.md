@@ -8,7 +8,7 @@ Suivez une commande à travers les modèles SQL. Silver conserve les clés et le
 
 <!-- visite:dbt -->
 
-**[▶ Film · 1 min 18 s](../../Docs/film.html#dbt)** · [Guide interactif](../../Docs/visite.html#dbt) · [Dossier suivant →](models/sources/README.md)
+**[▶ Film · 1 min 18 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#dbt)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#dbt) · [Dossier suivant →](models/sources/README.md)
 
 > **[Chapitre 3 · Un ticket, plusieurs lignes](../../Docs/README.md#chapitre-3)** · Étape 1 sur 14
 >
@@ -117,7 +117,7 @@ Deux heures sans commande suffisent-elles à arrêter le DAG ?
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>
 
-[Film sous-titré](../../Docs/ticket-42-parcours.mp4) · [Audio](../../Docs/ticket-42-parcours.mp3) · [Transcription](../../Docs/films/README.md)
+[Film sous-titré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp4) · [Audio](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=ticket-42-parcours.mp3) · [Transcription](../../Docs/films/README.md)
 
 </details>
 

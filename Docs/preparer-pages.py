@@ -1,0 +1,73 @@
+"""Assemble le site public hors du dépôt de travail, sans lancer la plateforme."""
+import json
+from pathlib import Path
+import re
+import shutil
+import sys
+from urllib.parse import unquote, urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+DOCS = ROOT / "Docs"
+SITE = Path(sys.argv[1]).resolve()
+SITE.mkdir(parents=True, exist_ok=False)
+catalogue = (DOCS / "lecteurs/catalogue.js").read_text(encoding="utf-8")
+entries = json.loads(catalogue.split("window.mediatheque=", 1)[1].strip().removesuffix(";"))["items"]
+
+
+def copy(source):
+    path = source.resolve()
+    relative = path.relative_to(ROOT)
+    if not path.is_file():
+        raise FileNotFoundError(relative)
+    dest = SITE / relative
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(path, dest)
+
+
+def resolve(url):
+    part = urlsplit(url)
+    if part.scheme or part.netloc:
+        raise ValueError(url)
+    return (DOCS / unquote(part.path)).resolve()
+
+
+# Seuls les médias du catalogue, les pages publiques et leurs ressources sont servis.
+for entry in entries:
+    path = resolve(entry["path"])
+    if path.suffix in {".png", ".svg", ".mp3", ".mp4", ".pdf", ".zip", ".html"}:
+        copy(path)
+for pattern in ("*.vtt", "films/*.vtt", "lecteurs/*.js", "lecteurs/*.css"):
+    for item in DOCS.glob(pattern):
+        copy(item)
+for name in ("index.html", "film.html", "visite.html", "pipeline_interactif.html"):
+    page = DOCS / name
+    copy(page)
+    target = SITE / "Docs" / name
+    source = page.read_text(encoding="utf-8")
+    target.write_text(source.replace("</body>", '<script src="lecteurs/en-ligne.js"></script></body>'),
+                      encoding="utf-8")
+    for payload in re.findall(r'<script type="application/json" id="(?:guides|filmData)">(.*?)</script>', source, re.S):
+        for scene in json.loads(payload):
+            for frame in [scene, *scene.get("cues", [])]:
+                if frame.get("image"):
+                    image = resolve(frame["image"])
+                    if image.suffix not in {".svg", ".png"}:
+                        raise ValueError(image)
+                    copy(image)
+for name in ("v2/maquette-alertes/Alertes.html", "sept-pages/Walmart_Streaming_Flow_sept_pages.html",
+             "partage/Walmart_Streaming_Flow_V2.pdf", "partage/Walmart_Streaming_Flow_V2.zip"):
+    copy(ROOT / "powerbi/rapport" / name)
+for folder in ("captures", "ressources"):
+    for path in (ROOT / "powerbi/rapport/v2" / folder).glob("*.png"):
+        copy(path)
+
+(SITE / "index.html").write_text(
+    '<!doctype html><html lang="fr"><meta charset="utf-8"><title>Walmart Streaming Flow</title>'
+    '<meta http-equiv="refresh" content="0; url=Docs/"><a href="Docs/">Ouvrir la médiathèque</a></html>',
+    encoding="utf-8")
+for entry in entries:
+    if entry["group"] in {"videos", "audios"}:
+        media = SITE / resolve(entry["path"]).relative_to(ROOT)
+        if media.stat().st_size < 1024:
+            raise ValueError(media)
+print(f"{sum(f.is_file() for f in SITE.rglob('*'))} fichiers publics pour GitHub Pages.")
