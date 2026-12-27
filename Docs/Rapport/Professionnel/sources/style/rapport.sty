@@ -1,0 +1,620 @@
+% ============================================================================
+%  rapport.sty : présentation du rapport professionnel (LuaLaTeX)
+%  Les métadonnées et les options se règlent dans parametres.tex.
+%  Ce fichier n'est à modifier que pour changer la charte graphique.
+% ============================================================================
+\NeedsTeXFormat{LaTeX2e}[2022-06-01]
+\ProvidesPackage{style/rapport}[2026/12/17 v1.1 Rapport professionnel]
+
+\RequirePackage{iftex}
+\ifLuaTeX\else
+  \PackageError{rapport}{Ce document se compile avec LuaLaTeX}%
+    {Lancez : latexmk main.tex (le fichier latexmkrc choisit LuaLaTeX).}%
+  \expandafter\stop
+\fi
+
+% ----------------------------------------------------------------------------
+%  1. Paramètres (lus avant le chargement des extensions facultatives)
+% ----------------------------------------------------------------------------
+\ExplSyntaxOn
+% Champs de texte. Un champ vide n'est jamais imprimé.
+\clist_map_inline:nn
+  {
+    titre, titrecourt, soustitre, typedocument, auteur, organisme, destinataire,
+    version, daterapport, periode, confidentialite, mention, logo, motscles,
+    accent, langue, logogauche, logodroite, universite, etablissement, filiere, encadrant, annee
+  }
+  {
+    \tl_new:c { g_rapport_#1_tl }
+    \keys_define:nn { rapport } { #1 .tl_gset:c = { g_rapport_#1_tl } }
+  }
+% Options oui/non.
+\clist_map_inline:nn
+  { sommaire, sommairecourt, listefigures, listetableaux, bibliographie, annexes, chapitres }
+  {
+    \bool_new:c { g_rapport_#1_bool }
+    \keys_define:nn { rapport }
+      {
+        #1 .choice:,
+        #1 / oui .code:n = { \bool_gset_true:c  { g_rapport_#1_bool } },
+        #1 / non .code:n = { \bool_gset_false:c { g_rapport_#1_bool } },
+      }
+  }
+\tl_gset:Nn \g_rapport_accent_tl { 17547B }
+\tl_gset:Nn \g_rapport_langue_tl { francais }
+
+\NewDocumentCommand \rapportset { +m } { \keys_set:nn { rapport } {#1} }
+
+% Lignes supplémentaires de la page de garde : \rapportchamp{Encadrement}{Nom}
+\seq_new:N \g_rapport_champs_seq
+% \rapportvaleur{titre} ; \sirapport{option}{alors}{sinon} ; \siremplichamp{..}
+\NewExpandableDocumentCommand \rapportvaleur { m } { \tl_use:c { g_rapport_#1_tl } }
+\NewDocumentCommand \sirapport { m +m +m }
+  { \bool_if:cTF { g_rapport_#1_bool } {#2} {#3} }
+\NewDocumentCommand \sichamp { m +m +m }
+  { \tl_if_blank:vTF { g_rapport_#1_tl } {#3} {#2} }
+\cs_generate_variant:Nn \tl_if_blank:nTF { v }
+\ExplSyntaxOff
+
+% Marqueur de brouillon : visible dans le PDF, refusé par verifier.py.
+\newcommand{\acompleter}[1]{{\sffamily\color{brouillon}[À COMPLÉTER : #1]}}
+
+\ExplSyntaxOn
+\cs_new_protected:Npn \rap_champ_libre:nn #1#2
+  { \seq_gput_right:Nn \g_rapport_champs_seq { {#1} {#2} } }
+\NewDocumentCommand \rapportchamp { m +m }
+  {
+    \tl_if_blank:nF {#2}
+      {
+        \str_case:nnF {#1}
+          {
+            {Encadré~par}{\rap_encadrement:nn {#1}{#2}}
+            {Encadrement}{\rap_encadrement:nn {#1}{#2}}
+            {Année~universitaire}{\tl_gset:Nn \g_rapport_annee_tl {#2}}
+          }
+          {\rap_champ_libre:nn {#1}{#2}}
+      }
+  }
+\cs_new_protected:Npn \rap_encadrement:nn #1#2
+  {
+    \tl_if_blank:VTF \g_rapport_encadrant_tl
+      {
+        \tl_gset:Nn \g_rapport_encadrant_tl {#2}
+        \cs_gset:Npn \rap@libencadrant {#1}
+      }
+      {\rap_champ_libre:nn {#1}{#2}}
+  }
+\NewDocumentCommand \rapport@champs { }
+  { \seq_map_inline:Nn \g_rapport_champs_seq { \rap@ligne ##1 } }
+\ExplSyntaxOff
+
+\input{parametres.tex}
+
+% ----------------------------------------------------------------------------
+%  2. Langue et libellés
+% ----------------------------------------------------------------------------
+\ExplSyntaxOn
+\bool_new:N \g_rapport_fr_bool
+\str_if_eq:eeTF { \g_rapport_langue_tl } { anglais }
+  { \bool_gset_false:N \g_rapport_fr_bool }
+  { \bool_gset_true:N  \g_rapport_fr_bool }
+\NewExpandableDocumentCommand \rapportlangue { m m }
+  { \bool_if:NTF \g_rapport_fr_bool {#1} {#2} }
+\bool_if:NTF \g_rapport_fr_bool
+  { \PassOptionsToPackage { british, french } { babel } }
+  { \PassOptionsToPackage { british } { babel } }
+\ExplSyntaxOff
+
+\RequirePackage{geometry}
+\geometry{a4paper, left=25mm, right=25mm, top=27mm, bottom=26mm,
+          headheight=15pt, headsep=9mm, footskip=12mm}
+\RequirePackage{fvextra}% avant csquotes, comme le demande sa documentation
+\RequirePackage{babel}
+\RequirePackage[autostyle=true]{csquotes}
+\rapportlangue{\frenchsetup{StandardLists=true, PartNameFull=false,
+  TocPartNameFull=false, SmallCapsFigTabCaptions=false, SuppressWarning=true}}{}
+
+\newcommand*\rap@synthese{\rapportlangue{Synthèse}{Executive summary}}
+\newcommand*\rap@source{\rapportlangue{Source}{Source}}
+\newcommand*\rap@suite{\rapportlangue{Suite du tableau}{Table continued}}
+\newcommand*\rap@apercu{\rapportlangue{Extrait}{Listing}}
+\newcommand*\rap@lapercu{\rapportlangue{Liste des extraits}{List of listings}}
+
+% ----------------------------------------------------------------------------
+%  3. Polices (toutes issues de la distribution TeX)
+% ----------------------------------------------------------------------------
+\RequirePackage{amsmath}
+\RequirePackage{unicode-math}
+% Ligatures TeX réservées au texte : le code garde ses guillemets droits et ses « -- ».
+\defaultfontfeatures[\rmfamily,\sffamily]{Ligatures=TeX}
+\setmainfont{texgyrepagella}[Extension=.otf, UprightFont=*-regular,
+  BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\setmathfont{texgyrepagella-math.otf}
+% Source Sans s'appelle SourceSans3 ou SourceSansPro selon l'année de TeX Live.
+\newcommand{\rap@sourcesans}[1]{\setsansfont{#1}[Extension=.otf,
+  UprightFont=*-Regular, BoldFont=*-Semibold, ItalicFont=*-RegularIt,
+  BoldItalicFont=*-SemiboldIt]}
+\IfFontExistsTF{SourceSans3-Regular.otf}{\rap@sourcesans{SourceSans3}}{%
+\IfFontExistsTF{SourceSansPro-Regular.otf}{\rap@sourcesans{SourceSansPro}}{%
+  \PackageInfo{rapport}{Source Sans absente : TeX Gyre Heros la remplace}%
+  \setsansfont{texgyreheros}[Extension=.otf, UprightFont=*-regular,
+    BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic,
+    Scale=0.92]%
+}}
+\IfFontExistsTF{SourceCodePro-Regular.otf}{%
+  \setmonofont{SourceCodePro}[Extension=.otf, UprightFont=*-Regular,
+    BoldFont=*-Semibold, ItalicFont=*-RegularIt, BoldItalicFont=*-SemiboldIt,
+    Scale=0.86]%
+}{%
+  \PackageInfo{rapport}{Source Code Pro absente : Latin Modern Mono la remplace}%
+  \setmonofont{lmmono10-regular.otf}[BoldFont=lmmonolt10-bold.otf,
+    ItalicFont=lmmono10-italic.otf]%
+}
+\RequirePackage{microtype}
+
+% ----------------------------------------------------------------------------
+%  4. Couleurs
+% ----------------------------------------------------------------------------
+\RequirePackage{xcolor}
+\definecolor{accent}{HTML}{\rapportvaleur{accent}}
+\colorlet{accentclair}{accent!9!white}
+\colorlet{accentmoyen}{accent!45!white}
+\colorlet{marine}{accent!61!black}
+\definecolor{orfin}{HTML}{FFC220}
+\definecolor{encre}{HTML}{1D2D3C}
+\definecolor{gris}{HTML}{585F63}
+\definecolor{grisclair}{HTML}{C9CED1}
+\definecolor{grisfond}{HTML}{F4F5F6}
+\definecolor{brouillon}{HTML}{B3261E}
+\color{encre}
+
+% ----------------------------------------------------------------------------
+%  5. Extensions de contenu
+% ----------------------------------------------------------------------------
+\RequirePackage{graphicx}
+\graphicspath{{figures/}}
+\RequirePackage{array,booktabs,tabularx,longtable,xltabular,multirow}
+\RequirePackage{enumitem}
+\RequirePackage{siunitx}
+\rapportlangue
+  {\sisetup{locale=FR, group-minimum-digits=4}}
+  {\sisetup{locale=UK, group-minimum-digits=4}}
+% Les nombres suivent la police du texte qui les entoure.
+\sisetup{mode=text, reset-text-family=false, reset-text-series=false,
+  reset-text-shape=false}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shapes.geometric}
+\RequirePackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{statistics,fillbetween}
+\RequirePackage{tcolorbox}
+\tcbuselibrary{breakable,skins}
+\RequirePackage{needspace}
+\RequirePackage{scrlayer-scrpage}
+\RequirePackage{xurl}
+\sirapport{bibliographie}{%
+  \RequirePackage[backend=biber, style=numeric-comp, sorting=none,
+                  giveninits=true, maxbibnames=6]{biblatex}%
+  \addbibresource{references.bib}%
+}{}
+\RequirePackage[unicode, hidelinks, bookmarksnumbered, bookmarksopen,
+                pdfusetitle=false]{hyperref}
+\RequirePackage{bookmark}
+\RequirePackage{lastpage}
+\RequirePackage{refcount}
+
+\pdfstringdefDisableCommands{\def\acompleter#1{#1}\def\\{, }}
+\hypersetup{
+  pdftitle    = {\rapportvaleur{titre}},
+  pdfauthor   = {\rapportvaleur{auteur}},
+  pdfsubject  = {\rapportvaleur{soustitre}},
+  pdfkeywords = {\rapportvaleur{motscles}},
+  pdflang     = {\rapportlangue{fr-FR}{en-GB}},
+  pdfdisplaydoctitle = true,
+  colorlinks  = true, linkcolor = accent, citecolor = accent, urlcolor = accent
+}
+
+% ----------------------------------------------------------------------------
+%  6. Composition du texte
+% ----------------------------------------------------------------------------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55\baselineskip plus 0.1\baselineskip minus 0.05\baselineskip}
+\linespread{1.07}\selectfont
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\brokenpenalty=4000
+\setlength{\emergencystretch}{2.5em}
+\setlist{topsep=0.1\baselineskip, itemsep=0.25\baselineskip, parsep=0pt, leftmargin=1.6em}
+\setlist[itemize,1]{label=\textcolor{accent}{\textendash}}
+\setlist[itemize,2]{label=\textcolor{gris}{\textbullet}}
+\setlist[enumerate,1]{label=\textcolor{accent}{\sffamily\bfseries\arabic*.}}
+\setlist[description]{font=\sffamily\bfseries, leftmargin=1.6em}
+% Placement des flottants : évite les pages presque vides.
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.7}
+\renewcommand{\textfraction}{0.12}
+\renewcommand{\floatpagefraction}{0.75}
+\setlength{\textfloatsep}{16pt plus 4pt minus 3pt}
+\setlength{\intextsep}{14pt plus 4pt minus 3pt}
+
+% ----------------------------------------------------------------------------
+%  7. Titres, sommaire, légendes
+% ----------------------------------------------------------------------------
+\KOMAoptions{numbers=noenddot, captions=tableheading, captions=nooneline}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+\setkomafont{disposition}{\sffamily\bfseries\color{marine}}
+\RedeclareSectionCommand[beforeskip=1.35\baselineskip plus .3\baselineskip,
+  afterskip=.60\baselineskip, font=\fontsize{16}{19}\selectfont]{section}
+\RedeclareSectionCommand[beforeskip=1.15\baselineskip plus .2\baselineskip,
+  afterskip=.3\baselineskip, font=\large]{subsection}
+\RedeclareSectionCommand[beforeskip=.8\baselineskip plus .2\baselineskip,
+  afterskip=.15\baselineskip, font=\normalsize]{subsubsection}
+\renewcommand*{\sectionformat}{\textcolor{accent}{\thesection}\enskip
+  \textcolor{orfin}{\rule[-.08em]{1pt}{.77em}}\enskip}
+\renewcommand*{\subsectionformat}{\textcolor{accent}{\thesubsection}\enskip}
+\renewcommand*{\subsubsectionformat}{\textcolor{accent}{\thesubsubsection}\enskip}
+\RedeclareSectionCommand[tocbeforeskip=.55\baselineskip, tocnumwidth=2em,
+  tocentryformat=\sffamily\bfseries, tocpagenumberformat=\sffamily\bfseries]{section}
+\RedeclareSectionCommand[tocindent=2em, tocnumwidth=2.6em,
+  tocentryformat=\normalfont, tocpagenumberformat=\normalfont]{subsection}
+
+% Option « chapitres » : chaque section de premier niveau ouvre une page.
+\sirapport{chapitres}{%
+  \RedeclareSectionCommand[beforeskip=0pt, afterskip=1.3\baselineskip,
+    font=\huge]{section}%
+  \let\rap@sectionsimple\section
+  \renewcommand{\section}{\clearpage\rap@sectionsimple}%
+}{}
+
+\setkomafont{caption}{\sffamily\small\color{encre}}
+\setkomafont{captionlabel}{\sffamily\small\bfseries\color{accent}}
+\setcapindent{0pt}
+\renewcommand*{\captionformat}{\enskip}
+\setlength{\abovecaptionskip}{7pt}
+\setlength{\belowcaptionskip}{5pt}
+
+% Rattachés à la langue : conservés après un passage en anglais (abstract).
+\rapportlangue{%
+  \addto\captionsfrench{%
+    \renewcommand{\contentsname}{Sommaire}%
+    \renewcommand{\listfigurename}{Liste des figures}%
+    \renewcommand{\listtablename}{Liste des tableaux}%
+    \renewcommand{\figurename}{Figure}%
+    \renewcommand{\tablename}{Tableau}%
+  }%
+}{}
+
+% Source d'une figure ou d'un tableau, à placer sous l'élément.
+\newcommand{\source}[1]{{\par\vspace{3pt}\footnotesize\sffamily\color{gris}%
+  \raggedright\rap@source\rapportlangue{ : }{: }#1\par}}
+
+% ----------------------------------------------------------------------------
+%  8. En-têtes et pieds de page
+% ----------------------------------------------------------------------------
+\clearpairofpagestyles
+\setkomafont{pageheadfoot}{\normalfont\sffamily\footnotesize\color{gris}}
+\setkomafont{pagenumber}{\normalfont\sffamily\footnotesize\color{gris}}
+\newcommand*{\rap@entete}{\sichamp{titrecourt}{\rapportvaleur{titrecourt}}{\rapportvaleur{titre}}}
+\ihead{\parbox[b]{.72\textwidth}{\raggedright\bfseries\color{marine}\rap@entete}}
+\ohead{\sichamp{version}{Version~\rapportvaleur{version}}{}}
+\ifoot{\sichamp{mention}{\rapportvaleur{mention}}{}%
+  \sichamp{mention}{\sichamp{confidentialite}{ \textperiodcentered\ }{}}{}%
+  \sichamp{confidentialite}{\rapportvaleur{confidentialite}}{}}
+\ofoot{\textcolor{orfin}{\rule[.27em]{8mm}{.8pt}}\enskip
+  \textcolor{marine}{\bfseries\thepage}\,/\,\pageref*{LastPage}}
+\KOMAoptions{headsepline=.6pt}
+\setkomafont{headsepline}{\color{accentmoyen}}
+\pagestyle{scrheadings}
+
+% ----------------------------------------------------------------------------
+%  9. Page de garde
+% ----------------------------------------------------------------------------
+% Deux filets unis de même épaisseur encadrent la page.
+\newcommand{\rap@fond}{%
+  \color{marine}%
+  \put(0,-2.5mm){\rule{\paperwidth}{2.5mm}}%
+  \put(0,-\paperheight){\rule{\paperwidth}{2.5mm}}}
+
+\newcommand{\rap@sientete}[2]{\sichamp{logogauche}{#1}{\sichamp{logodroite}{#1}{%
+  \sichamp{universite}{#1}{\sichamp{etablissement}{#1}{\sichamp{filiere}{#1}{#2}}}}}}
+\newcommand{\rap@logo}[1]{\sichamp{#1}{%
+  \includegraphics[height=24mm,width=34mm,keepaspectratio]{\rapportvaleur{#1}}}{}}
+\newcommand{\rap@libelle}[1]{{\sffamily\bfseries\color{accent}%
+  \fontsize{11.5}{14}\selectfont\addfontfeatures{LetterSpace=4}#1\par}}
+\newcommand{\rap@enteteetablissement}{%
+  \noindent\begin{minipage}[c]{35mm}\centering\rap@logo{logogauche}\end{minipage}%
+  \begin{minipage}[c]{\dimexpr\linewidth-70mm}\centering
+    \sichamp{universite}{{\fontsize{13.5}{16}\selectfont\color{encre}%
+      \rapportvaleur{universite}\par}}{}%
+    \sichamp{etablissement}{\vspace{2mm}{\rmfamily\bfseries\color{marine}%
+      \fontsize{19}{23}\selectfont\rapportvaleur{etablissement}\par}}{}%
+  \end{minipage}%
+  \begin{minipage}[c]{35mm}\centering\rap@logo{logodroite}\end{minipage}\par
+  \sichamp{filiere}{\vspace{5mm}%
+    {\color{grisclair}\rule{\linewidth}{.55pt}\par}\vspace{3mm}%
+    {\fontsize{12.5}{15}\selectfont\color{marine}%
+     \rapportlangue{Filière}{Programme}\enspace\textcolor{orfin}{\textbar}\enspace
+     \rapportvaleur{filiere}\par}}{}%
+  \sichamp{logo}{\vspace{4mm}\includegraphics[height=14mm,width=46mm,
+     keepaspectratio]{\rapportvaleur{logo}}\par}{}}
+
+\newsavebox{\rap@boitetitre}
+\newsavebox{\rap@enteteGarde}
+\newsavebox{\rap@credits}
+\newsavebox{\rap@centre}
+\newlength{\rap@largeur}
+\newlength{\rap@hauteur}
+\newcommand{\rap@mesuretitre}[2]{%
+  \sbox{\rap@boitetitre}{\begin{minipage}{\rap@largeur}\centering
+    \rmfamily\bfseries\color{marine}\fontsize{#1}{#2}\selectfont
+    \hyphenpenalty=10000 \exhyphenpenalty=10000
+    \rapportvaleur{titre}\par
+  \end{minipage}}}
+% Resserre la mesure sans ajouter de ligne pour éviter les fins de titre isolées.
+\newcommand{\rap@titre}[2]{%
+  \setlength{\rap@largeur}{\linewidth}%
+  \rap@mesuretitre{#1}{#2}%
+  \setlength{\rap@hauteur}{\dimexpr\ht\rap@boitetitre+\dp\rap@boitetitre+1pt}%
+  \ifdim\rap@hauteur>13mm
+    \loop
+      \addtolength{\rap@largeur}{-4mm}%
+      \rap@mesuretitre{#1}{#2}%
+    \ifdim\dimexpr\ht\rap@boitetitre+\dp\rap@boitetitre\relax<\rap@hauteur
+      \ifdim\rap@largeur<.75\linewidth \setlength{\rap@hauteur}{0pt}\fi
+    \repeat
+    \addtolength{\rap@largeur}{4mm}\rap@mesuretitre{#1}{#2}%
+  \fi
+  \usebox{\rap@boitetitre}\par}
+\newcommand{\rap@ligne}[2]{%
+  \vspace{1.7mm}{\fontsize{11.5}{14}\selectfont
+    \textcolor{accent}{\bfseries #1}\enspace\textcolor{orfin}{\textbar}\enspace#2\par}}
+\newcommand{\rap@lignechamp}[2]{\sichamp{#2}{\rap@ligne{#1}{\rapportvaleur{#2}}}{}}
+\newcommand{\rap@libauteur}{\rapportlangue{\rap@sientete{Réalisé par}{Auteur}}{Author}}
+\providecommand{\rap@libencadrant}{\rapportlangue{Encadré par}{Supervised by}}
+\newcommand{\rap@personne}[2]{%
+  \rap@libelle{#1}\vspace{2.1mm}%
+  {\rmfamily\fontsize{14}{18}\selectfont\color{marine}\rapportvaleur{#2}\par}}
+\newcommand{\rap@personnes}{%
+  \sichamp{auteur}{%
+    \sichamp{encadrant}{%
+      \begin{minipage}[t]{.47\linewidth}\centering
+        \rap@personne{\rap@libauteur}{auteur}\end{minipage}\hfill
+      \begin{minipage}[t]{.47\linewidth}\centering
+        \rap@personne{\rap@libencadrant}{encadrant}\end{minipage}\par
+    }{\rap@personne{\rap@libauteur}{auteur}}%
+  }{\sichamp{encadrant}{\rap@personne{\rap@libencadrant}{encadrant}}{}}}
+\newcommand{\rap@hautgarde}{%
+  \rap@sientete{\rap@enteteetablissement}{%
+    \sichamp{logo}{\rap@logo{logo}\par\vspace{4mm}}{}%
+    \sichamp{organisme}{{\rmfamily\bfseries\color{marine}\huge\rapportvaleur{organisme}\par}}{}}%
+  \sichamp{mention}{\vspace{4mm}\rap@libelle{\rapportvaleur{mention}}}{}}
+\newcommand{\rap@basgarde}{%
+  \rap@personnes
+  \sichamp{auteur}{\vspace{3mm}}{}%
+  \rap@lignechamp{\rapportlangue{Destinataire}{Prepared for}}{destinataire}%
+  \rap@sientete{\rap@lignechamp{\rapportlangue{Organisme d'accueil}{Host organisation}}{organisme}}{}%
+  \rapport@champs
+  \rap@lignechamp{\rapportlangue{Période du projet}{Project period}}{periode}%
+  \rap@lignechamp{\rapportlangue{Date du rapport}{Report date}}{daterapport}%
+  \rap@lignechamp{Version}{version}%
+  \rap@lignechamp{\rapportlangue{Diffusion}{Distribution}}{confidentialite}}
+% Logo de la filière, au-dessus du type de document. Seules les marges blanches
+% du fichier carré sont retirées : 34 mm de tracé visible, 5 mm avant le titre.
+\newcommand{\rap@logofiliere}{\IfFileExists{figures/\logofiliere}{%
+  \includegraphics[trim=150bp 335bp 149bp 340bp, clip, width=35mm]{\logofiliere}%
+  \par\vspace{4.4mm}}{}}
+\newcommand{\rap@milieugarde}[3]{%
+  \sbox{\rap@centre}{\begin{minipage}{\linewidth}\centering
+    \rap@logofiliere
+    \sichamp{typedocument}{{\fontsize{14}{17}\selectfont\bfseries\color{accent}%
+      \addfontfeatures{LetterSpace=7}\MakeUppercase{\rapportvaleur{typedocument}}\par}%
+      \vspace{#3}}{}%
+    \rap@titre{#1}{#2}%
+    \sichamp{soustitre}{\vspace{#3}{\color{gris}\fontsize{15}{19}\selectfont
+      \rapportvaleur{soustitre}\par}}{}%
+  \end{minipage}}}
+\newcommand{\rap@bloc}[2]{%
+  \sbox{#1}{\begin{minipage}{\linewidth}\centering #2\par\end{minipage}}}
+\newcommand{\rap@taille}[1]{\ht#1+\dp#1}
+\newcommand{\pagedegarde}{%
+  \begin{titlepage}%
+  \AddToHookNext{shipout/background}{{\rap@fond}}%
+  \sffamily\setlength{\parskip}{0pt}\centering
+  \rap@bloc{\rap@enteteGarde}{\rap@hautgarde}%
+  \rap@bloc{\rap@credits}{\rap@basgarde}%
+  \rap@milieugarde{30}{36}{11mm}%
+  \dimen@=\dimexpr\textheight-\rap@taille{\rap@enteteGarde}-\rap@taille{\rap@credits}-42mm\relax
+  \sichamp{annee}{\advance\dimen@ by -15mm}{}%
+  \edef\rap@limite{\the\dimen@}%
+  \ifdim\dimexpr\rap@taille{\rap@centre}\relax>\rap@limite \rap@milieugarde{25}{30}{5mm}\fi
+  \ifdim\dimexpr\rap@taille{\rap@centre}\relax>\rap@limite \rap@milieugarde{21}{25}{3mm}\fi
+  \vbox to \textheight{%
+    \offinterlineskip
+    \kern-2mm
+    \hbox{\usebox{\rap@enteteGarde}}%
+    \vskip 4mm plus 1fil
+    \hbox{\usebox{\rap@centre}}%
+    \ifdim\dimexpr\rap@taille{\rap@credits}\relax>0pt
+      \vskip 4mm plus .68fil
+      \hbox to \linewidth{\hfil\color{orfin}\rule{42mm}{.85pt}\hfil}%
+      \vskip 4mm plus .68fil
+      \hbox{\usebox{\rap@credits}}%
+    \fi
+    \vskip 4mm plus 1fil
+    \sichamp{annee}{%
+      \hbox{\begin{minipage}{\linewidth}\centering
+        \rap@libelle{\rapportlangue{Année universitaire}{Academic year}}%
+        \vspace{1.6mm}{\rmfamily\bfseries\color{marine}\fontsize{16}{19}\selectfont
+        \rapportvaleur{annee}\par}%
+      \end{minipage}}%
+    }{}%
+    \kern0pt
+  }%
+  \end{titlepage}%
+  \setcounter{page}{2}%
+}
+
+% ----------------------------------------------------------------------------
+%  10. Éléments liminaires et finaux
+% ----------------------------------------------------------------------------
+% Synthèse décisionnelle : une page au plus, contrôlée à la compilation.
+\NewDocumentEnvironment{synthese}{}{%
+  \clearpage
+  \sirapport{sommairecourt}{\pdfbookmark[1]{\rap@synthese}{synthese}}{%
+    \phantomsection\addcontentsline{toc}{section}{\rap@synthese}}%
+  \section*{\rap@synthese}\label{rapport:synthese:debut}%
+}{%
+  \label{rapport:synthese:fin}%
+  \ifnum\getpagerefnumber{rapport:synthese:debut}=%
+        \getpagerefnumber{rapport:synthese:fin}\else
+    \PackageWarning{rapport}{La synthese depasse une page}%
+  \fi
+  \sirapport{sommairecourt}{}{\clearpage}%
+}
+
+\newcommand{\sommaireetlistes}{%
+  \begingroup\hypersetup{linkcolor=encre}%
+  % Sommaire et listes se suivent sur la même page, même avec « chapitres ».
+  \sirapport{chapitres}{\let\section\rap@sectionsimple}{}%
+  \sirapport{sommairecourt}{\setcounter{tocdepth}{1}}{}%
+  \sirapport{sommaire}{\tableofcontents}{}%
+  \sirapport{listefigures}{\bigskip\listoffigures}{}%
+  \sirapport{listetableaux}{\bigskip\listoftables}{}%
+  \endgroup
+  \sirapport{sommairecourt}{\setcounter{tocdepth}{2}}{}}
+
+\newcommand{\bibliographiefinale}{%
+  \sirapport{bibliographie}{%
+    \printbibliography[heading=bibintoc,
+      title={\rapportlangue{Références}{References}}]}{}}
+
+% \annexes{sections/90-annexes} : sans effet si l'option vaut « non ».
+\newcommand{\annexes}[1]{%
+  \sirapport{annexes}{%
+    \clearpage\appendix
+    \renewcommand*{\sectionformat}{\textcolor{accent}{%
+      \rapportlangue{Annexe}{Appendix}~\thesection}\enskip}%
+    \input{#1}}{}}
+
+% ----------------------------------------------------------------------------
+%  11. Composants de rédaction
+% ----------------------------------------------------------------------------
+% Renvois : « la \figref{fig:flux} montre », « voir le \tabref{tab:x} ».
+\newcommand*{\figref}[1]{\hyperref[#1]{figure~\ref*{#1}}}
+\newcommand*{\tabref}[1]{\hyperref[#1]{\rapportlangue{tableau}{table}~\ref*{#1}}}
+\newcommand*{\secref}[1]{\hyperref[#1]{section~\ref*{#1}}}
+\newcommand*{\annref}[1]{\hyperref[#1]{\rapportlangue{annexe}{appendix}~\ref*{#1}}}
+\newcommand*{\extref}[1]{\hyperref[#1]{\rapportlangue{extrait}{listing}~\ref*{#1}}}
+
+% Chemin, identifiant ou nom de fichier : coupure automatique, _ et # admis.
+\DeclareUrlCommand\chemin{\urlstyle{tt}}
+
+% Encadré : à réserver à une information que le lecteur ne doit pas manquer.
+\newtcolorbox{encadre}[1]{enhanced, breakable, sharp corners, boxrule=0pt,
+  frame hidden, colback=accent!6!white, coltext=encre, borderline west={1.8pt}{0pt}{orfin},
+  left=10pt, right=10pt, top=8pt, bottom=8pt,
+  before skip=.8\baselineskip, after skip=.8\baselineskip,
+  before upper={\setlength{\parskip}{.4\baselineskip}%
+    {\sffamily\bfseries\color{accent}#1}\par}}
+
+% Chiffres clés : \begin{chiffrescles} \chiffre{35,8 %}{libellé} ... \end{...}
+\newenvironment{chiffrescles}{%
+  \par\addvspace{.4\baselineskip}\noindent
+  \def\rap@separateur{}\ignorespaces
+}{\par\addvspace{.6\baselineskip}}
+\newcommand{\chiffre}[2]{\rap@separateur
+  \def\rap@separateur{\hspace{.04\linewidth}}%
+  \begin{minipage}[t]{.306\linewidth}\raggedright\sffamily
+    {\color{accent}\rule{\linewidth}{.9pt}}\par\vspace{5pt}%
+    {\fontsize{21}{24}\selectfont\bfseries\color{accent}#1\par}\vspace{3pt}%
+    {\small\color{gris}#2\par}%
+  \end{minipage}\ignorespaces}
+
+% Statut d'un objectif : lisible aussi en niveaux de gris.
+\newcommand{\rap@pastille}[1]{\tikz[baseline=-.6ex]{%
+  \draw[accent, line width=.7pt] (0,0) circle (.75ex);#1}\hspace{.45em}}
+\newcommand{\atteint}{\mbox{\rap@pastille{\fill[accent] (0,0) circle (.75ex);}%
+  \rapportlangue{Atteint}{Met}}}
+\newcommand{\partiel}{\mbox{\rap@pastille{\fill[accent] (0,.75ex)
+  arc[start angle=90, end angle=270, radius=.75ex] -- cycle;}%
+  \rapportlangue{Partiel}{Partly met}}}
+\newcommand{\nonverifie}{\mbox{\rap@pastille{}\rapportlangue{Non vérifié}{Not verified}}}
+\newcommand{\nonatteint}{\mbox{\rap@pastille{\draw[accent, line width=.7pt]
+  (-.5ex,-.5ex) -- (.5ex,.5ex) (-.5ex,.5ex) -- (.5ex,-.5ex);}%
+  \rapportlangue{Non atteint}{Not met}}}
+
+% Tableaux : colonnes L (élastique), P{largeur} (fixe), N{largeur} (nombres).
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{N}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcommand{\tete}[1]{{\leavevmode\bfseries\color{accent}#1}}
+\newcommand{\suitetableau}{\rap@suite}
+\renewcommand{\arraystretch}{1.25}
+\setlength{\heavyrulewidth}{.9pt}
+\setlength{\lightrulewidth}{.45pt}
+\setlength{\LTcapwidth}{\textwidth}
+\AddToHook{env/tabular/begin}{\small\sffamily}
+\AddToHook{env/tabularx/begin}{\small\sffamily}
+\AddToHook{env/longtable/begin}{\small\sffamily}
+\AddToHook{env/xltabular/begin}{\small\sffamily}
+
+% Code : \begin{code} ... \end{code} ou \codefichier{figures/extrait.txt}
+\fvset{breaklines=true, breakanywhere=true, fontsize=\footnotesize,
+  frame=lines, framesep=6pt, rulecolor=\color{grisclair},
+  breaksymbolleft=\textcolor{gris}{\tiny$\hookrightarrow$}}
+\DefineVerbatimEnvironment{code}{Verbatim}{}
+\AddToHook{env/code/before}{\par\vspace{-.5\baselineskip}}
+\AddToHook{env/code/after}{\par\vspace{-.6\baselineskip}}
+\newcommand{\codefichier}[2][]{\VerbatimInput[#1]{#2}}
+\DeclareNewTOC[type=extrait, types=extraits, float, floattype=4,
+  floatpos=htbp, name=\rap@apercu, listname=\rap@lapercu]{lox}
+
+% ----------------------------------------------------------------------------
+%  12. Styles de schémas (TikZ) et de graphiques (pgfplots)
+% ----------------------------------------------------------------------------
+\tikzset{
+  schema/.style   = {font=\sffamily\small, node distance=9mm and 13mm,
+                     >={Stealth[length=2.2mm]}},
+  bloc/.style     = {draw=accent, line width=.7pt, fill=accentclair,
+                     rounded corners=1.5pt, align=center, inner sep=6pt,
+                     minimum height=11mm, text=encre},
+  externe/.style  = {bloc, draw=gris, fill=white},
+  stockage/.style = {bloc, cylinder, shape border rotate=90, aspect=.18,
+                     fill=white},
+  decision/.style = {bloc, diamond, aspect=2, inner sep=2pt, fill=white},
+  zone/.style     = {draw=grisclair, dashed, rounded corners=3pt, inner sep=8pt},
+  flux/.style     = {->, draw=gris, line width=.7pt},
+  retour/.style   = {flux, dashed},
+  etiquette/.style= {font=\sffamily\footnotesize, text=gris, align=center,
+                     fill=white, inner sep=2pt}
+}
+\pgfplotsset{
+  rapport/.style = {
+    width=.92\linewidth, height=62mm,
+    font=\sffamily\small,
+    axis line style={draw=gris, line width=.5pt},
+    axis x line*=bottom, axis y line*=left,
+    tick style={draw=gris, line width=.5pt}, tick align=outside,
+    tick label style={font=\sffamily\footnotesize, color=encre},
+    xticklabel style={text height=1.6ex, text depth=.4ex},
+    label style={font=\sffamily\footnotesize, color=gris},
+    ymajorgrids, grid style={draw=grisclair, line width=.3pt},
+    legend style={draw=none, fill=none, font=\sffamily\footnotesize,
+      at={(0,1.03)}, anchor=south west, legend columns=-1,
+      /tikz/every even column/.append style={column sep=2mm}},
+    legend cell align=left,
+    /pgf/number format/assume math mode=true,
+    /pgf/number format/1000 sep={\,},
+    nodes near coords style={font=\sffamily\scriptsize, color=encre},
+    % Pastille de légende : petit carré de la couleur de la série.
+    /pgfplots/ybar legend/.style={/pgfplots/legend image code/.code={%
+      \path[####1] (0mm,-1mm) rectangle (2.6mm,1.6mm);}},
+  },
+  serieA/.style = {draw=accent, fill=accent, line width=1.1pt},
+  serieB/.style = {draw=gris, fill=grisclair, line width=.6pt},
+  serieC/.style = {draw=accent, fill=accentmoyen, line width=.6pt},
+}
+\rapportlangue{\pgfkeys{/pgf/number format/use comma}}{}
+
+\endinput

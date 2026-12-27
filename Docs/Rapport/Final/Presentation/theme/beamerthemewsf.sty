@@ -1,0 +1,54 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{theme/beamerthemewsf}[2026/12/16 Theme Beamer Walmart Streaming Flow]
+\RequirePackage{theme/wsf-common}
+\RequirePackage{booktabs,colortbl,array,tabularx,graphicx}
+% --- Polices
+\setsansfont{SourceSansPro}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Semibold,ItalicFont=*-RegularIt,BoldItalicFont=*-SemiboldIt]
+\setmonofont{SourceCodePro}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Semibold,Scale=.88]
+\newfontfamily\wsfbold{SourceSansPro}[Extension=.otf,UprightFont=*-Bold]
+% --- Couleurs
+\setbeamercolor{normal text}{fg=wsfink,bg=white}
+\setbeamercolor{structure}{fg=wsfblue}
+\setbeamercolor{frametitle}{fg=wsfnavy,bg=white}
+\setbeamercolor{itemize item}{fg=wsfblue}
+\setbeamercolor{alerted text}{fg=wsfblue}
+\setbeamerfont{frametitle}{size=\fontsize{16.5}{19}\selectfont,series=\bfseries}
+\setbeamersize{text margin left=.95cm,text margin right=.95cm}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\raisebox{.18ex}{\rule{.85ex}{.85ex}}}
+\setbeamercovered{invisible}
+% --- Titre de diapositive : rubrique, titre, filet jaune
+\newcommand{\rubrique}{}
+\newcommand{\setrubrique}[1]{\renewcommand{\rubrique}{#1}}
+\setbeamertemplate{frametitle}{%
+  \vspace{.42cm}%
+  {\fontsize{8.5}{10}\selectfont\color{wsfblue}\bfseries\MakeUppercase{\rubrique}\par}\vspace{.06cm}%
+  {\usebeamerfont{frametitle}\color{wsfnavy}\raggedright\insertframetitle\par}\nointerlineskip\vspace{.17cm}%
+  {\color{wsfyellow}\hrule width 1.6cm height 2.2pt}\vspace{-.12cm}}
+% --- Pied : progression et numero
+\newcounter{wsfderniere}\setcounter{wsfderniere}{22}
+\setbeamertemplate{footline}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \pgfmathsetmacro{\wsfprog}{min(1,\insertframenumber/\value{wsfderniere})}
+    \fill[wsfline!60] (current page.south west) rectangle ([yshift=2pt]current page.south east);
+    \fill[wsfblue] (current page.south west) rectangle ([yshift=2pt]$(current page.south west)!\wsfprog!(current page.south east)$);
+    \node[anchor=south west,font=\sffamily\fontsize{7.5}{9}\selectfont,text=wsfgrey,inner sep=0pt] at ([xshift=.95cm,yshift=.2cm]current page.south west) {Walmart Streaming Flow};
+    \node[anchor=south east,font=\sffamily\fontsize{8}{9}\selectfont\bfseries,text=wsfgrey,inner sep=0pt] at ([xshift=-.95cm,yshift=.2cm]current page.south east) {\insertframenumber};
+  \end{tikzpicture}\rule{0pt}{.58cm}}
+% --- Elements de contenu
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\tech}[1]{\texttt{#1}}
+\newcommand{\acompleter}[1]{\leavevmode{\itshape\color{wsfyellow}[À compléter : #1]}}
+% Message a retenir, en bas de diapositive
+\newcommand{\retenir}[1]{%
+  \begin{tikzpicture}\node[fill=wsfpale,rounded corners=3pt,text width=13.45cm,align=left,inner xsep=.3cm,inner ysep=.17cm,
+    font=\sffamily\small,text=wsfnavy]{#1};\end{tikzpicture}}
+% Carte : \carte{icone}{titre}{texte}{largeur}{hauteur}
+\newcommand{\carte}[5]{%
+  \begin{tikzpicture}[baseline=(n.north)]\node[draw=wsfline,line width=.7pt,fill=white,rounded corners=4pt,text width=#4,minimum height=#5,align=left,inner sep=.26cm] (n)
+  {{\color{wsfblue}\large #1}\hspace{.18cm}{\bfseries\color{wsfnavy}#2}\\[.12cm]{\small\color{wsfink}#3}};\end{tikzpicture}}
+% Chiffre cle : \chiffre{valeur}{legende}
+\newcommand{\chiffre}[2]{{\fontsize{21}{24}\selectfont\wsfbold\color{wsfblue}#1}\\[.02cm]{\footnotesize\color{wsfgrey}#2}}
+% Etape numerotee : \pas{numero}{texte}
+\newcommand{\pas}[2]{\begin{tikzpicture}[baseline=-.1cm]\node[circle,fill=wsfblue,text=white,font=\sffamily\scriptsize\bfseries,inner sep=2.2pt]{#1};\end{tikzpicture}\hspace{.15cm}\parbox[t]{5cm}{\raggedright #2}\\[.22cm]}
+\endinput

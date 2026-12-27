@@ -1,0 +1,40 @@
+\chapter{Dictionnaire de la couche Gold}\label{an:dico}
+Les colonnes ci-dessous proviennent des modèles SQL du dossier \tech{walmart\_dbt/models/gold}. Chaque dimension de référentiel contient en plus l'identifiant de la version d'origine et sa date de début de validité.
+
+{\tabfont\footnotesize
+\begin{longtable}{L{3.7cm}L{11.2cm}}
+\caption{Colonnes de la table de faits \texttt{fact\_orders}}\label{tab:dico-fait}\\
+\toprule \throw\thd{Colonne} & \thd{Description}\\ \midrule \endfirsthead
+\toprule \throw\thd{Colonne} & \thd{Description}\\ \midrule \endhead
+\tech{order\_item\_id} & Identifiant de la ligne de commande ; grain de la table\\
+\tech{order\_id} & Numéro de commande, dimension dégénérée\\
+\tech{date\_key} & Date locale au format AAAAMMJJ, vers \tech{dim\_date}\\
+\tech{time\_key} & Heure locale de 0 à 23, vers \tech{dim\_time}\\
+\tech{customer\_id}, \tech{product\_id} & Clés du client et du produit\\
+\tech{store\_id}, \tech{employee\_id} & Clés du magasin et de l'employé\\
+\tech{order\_profile\_key} & Clé du profil de commande\\
+\tech{order\_timestamp} & Date et heure locales de la commande\\
+\tech{quantity} & Quantité vendue\\
+\tech{unit\_price} & Prix unitaire au moment de la vente ; non additif\\
+\tech{sales\_amount} & Montant brut de la ligne\\
+\tech{net\_sales\_amount} & Montant retenu dans le revenu, nul si la commande n'est pas payée\\
+\tech{returned\_amount} & Montant de la ligne si la commande est retournée, nul sinon\\
+\tech{processed\_at} & Date du traitement, pour mesurer la fraîcheur\\
+\bottomrule
+\end{longtable}
+
+\begin{longtable}{L{3.7cm}L{11.2cm}}
+\caption{Principaux attributs des dimensions}\label{tab:dico-dim}\\
+\toprule \throw\thd{Dimension} & \thd{Attributs}\\ \midrule \endfirsthead
+\toprule \throw\thd{Dimension} & \thd{Attributs}\\ \midrule \endhead
+\tech{dim\_date} & Année, trimestre, mois, semaine, jour, libellés français, fin de semaine, jour férié, période commerciale\\
+\tech{dim\_time} & Libellé de l'heure, tranche de la journée, magasin ouvert ou non\\
+\tech{dim\_order\_profile} & Canal, mode de paiement, statut, libellés français, indicateur de vente nette\\
+\tech{dim\_customer} & Prénom, nom, courriel, téléphone, ville, province, pays, date d'inscription, activité\\
+\tech{dim\_product} & Nom, catégorie et libellé, marque, marque de distributeur, prix courant, tranche de prix, date de référencement\\
+\tech{dim\_store} & Nom, ville, province, pays, fuseau horaire, horaires, date d'ouverture\\
+\tech{dim\_employee} & Nom, courriel, poste, groupe de rôles, salaire, magasin d'affectation, date d'embauche\\
+\bottomrule
+\end{longtable}}
+
+Les dimensions des clients et des employés contiennent des attributs personnels. Les valeurs sont fictives dans ce projet ; avec des données réelles, le courriel, le téléphone et le salaire devraient être masqués ou réservés à des profils autorisés.

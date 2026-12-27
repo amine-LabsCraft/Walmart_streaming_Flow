@@ -1,0 +1,48 @@
+\chapter{Catalogue des tests et des alertes}\label{an:tests}
+\section{Tests dbt}
+{\tabfont\footnotesize\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{L{4.5cm}R{1.4cm}L{8.6cm}}
+\caption{Nature des 153 tests}\label{tab:an-tests}\\
+\toprule \throw\thd{Test} & \thd{Nombre} & \thd{Ce qu'il vérifie}\\ \midrule \endfirsthead
+\toprule \throw\thd{Test} & \thd{Nombre} & \thd{Ce qu'il vérifie}\\ \midrule \endhead
+\tech{not\_null} & 84 & Présence des clés et des valeurs obligatoires\\
+\tech{greater\_than} & 18 & Identifiants, quantités, prix et montants supérieurs à un seuil\\
+\tech{unique} & 17 & Unicité des clés\\
+\tech{relationships} & 12 & Existence de la clé référencée ; quatre sont des avertissements\\
+\tech{accepted\_values} & 9 & Domaines fermés : statuts, paiements, indicateurs\\
+\tech{valid\_timestamp\_order} & 6 & Modification postérieure ou égale à la création\\
+\tech{line\_amount\_consistency} & 1 & Montant de ligne égal à quantité $\times$ prix, à 0,01 près\\
+Tests singuliers & 6 & Total de commande, lignes et montants de Gold comparés à Silver, employé du magasin ; horaires et rôle en avertissement\\
+\bottomrule
+\end{longtable}}
+
+\section{Règles d'alerte Prometheus}
+Les noms sont abrégés : le préfixe \tech{Walmart} est omis, ainsi que le préfixe \tech{Airflow} de \tech{MetadataDatabaseUnavailable}. Une durée indique combien de temps la condition doit durer avant l'alerte. Les deux dernières règles suivent l'état des notifications et n'envoient jamais d'e-mail.
+{\tabfont\footnotesize
+\begin{longtable}{L{5.2cm}L{7.1cm}L{2.1cm}}
+\caption{Les dix-huit règles d'alerte au 26 décembre 2026}\label{tab:an-alertes}\\
+\toprule \throw\thd{Règle} & \thd{Condition} & \thd{Gravité}\\ \midrule \endfirsthead
+\toprule \throw\thd{Règle} & \thd{Condition} & \thd{Gravité}\\ \midrule \endhead
+\multicolumn{3}{l}{\bfseries\color{wsfblue}Générateur}\\
+\tech{GeneratorUnavailable} & Sans réponse pendant 2~min, seulement s'il a été déclaré attendu & Avertissement\\
+\tech{GeneratorFailed} & Génération arrêtée sur une erreur, pendant 3~min & Avertissement\\
+\tech{GeneratorStalled} & En marche, sans commande depuis deux intervalles plus 30~s, pendant 3~min & Avertissement\\
+\tech{GeneratorErrors} & Inscription de client en échec dans les 10 dernières minutes & Avertissement\\
+\multicolumn{3}{l}{\bfseries\color{wsfblue}Pipeline}\\
+\tech{SourceUnavailable} & Source PostgreSQL injoignable pendant 2~min & Critique\\
+\tech{OrdersWithoutItems} & Commande sans ligne dans la source pendant 5~min & Critique\\
+\tech{PipelineFailed} & Tâche en échec après toutes ses tentatives, ou exécution de plus de 55~min & Critique\\
+\tech{GoldRejected} & Tests de Gold en échec : la version est refusée & Critique\\
+\tech{GoldPublicationFailed} & Copie vers Gold en échec, si la publication en deux temps est activée & Critique\\
+\tech{HourlyPipelineLate} & Aucun succès depuis 90~min alors qu'Airflow fonctionnait, pendant 10~min & Avertissement\\
+\tech{SourceToGoldLag} & Changement vieux de plus de 90~min encore absent de Gold, pendant 10~min & Avertissement\\
+\tech{GoldOrderItemNull} & Identifiant de ligne nul dans la table de faits pendant 5~min & Critique\\
+\multicolumn{3}{l}{\bfseries\color{wsfblue}Plateforme}\\
+\tech{MetadataDatabaseUnavailable} & Métadonnées d'Airflow inaccessibles pendant 2~min & Critique\\
+\tech{EndpointUnavailable} & Interface ou ordonnanceur d'Airflow sans réponse correcte pendant 3~min & Critique\\
+\tech{ExporterUnavailable} & Exporteur du projet inaccessible pendant 2~min & Critique\\
+\tech{MonitoringIncomplete} & Grafana, Loki, Alertmanager ou une sonde sans réponse pendant 5~min & Avertissement\\
+\tech{NotificationsPaused} & Pause demandée avant une maintenance : les envois sont retenus & Suivi\\
+\tech{EmailDeliveryFailed} & Serveur de messagerie en échec dans les 15 dernières minutes & Suivi\\
+\bottomrule
+\end{longtable}}

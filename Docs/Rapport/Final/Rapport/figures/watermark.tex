@@ -1,0 +1,19 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \fill[wsfcream,rounded corners=2pt] (4.9,1.55) rectangle (9.6,2.75);
+  \fill[wsfpale,rounded corners=2pt] (9.6,1.55) rectangle (14.2,2.75);
+  \draw[wsf arrow,draw=wsfgrey] (0,1.55)--(15.4,1.55);
+  \node[wsf note,anchor=north east] at (15.5,1.45) {\texttt{change\_version}};
+  \foreach \x in {.5,1.2,...,4.5} \fill[wsfsilver] (\x,1.95) circle (3pt);
+  \foreach \x in {5.2,5.9,6.6,8.0,8.7,9.4} \fill[wsfgold] (\x,1.95) circle (3pt);
+  \fill[wsfko] (7.3,1.95) circle (3.6pt);
+  \foreach \x in {10.1,10.8,...,13.9} \fill[wsfblue] (\x,1.95) circle (3pt);
+  \draw[wsfnavy,line width=1.2pt] (9.6,1.3)--(9.6,3.25);
+  \node[font=\sffamily\small\bfseries,text=wsfnavy,anchor=south west] at (9.5,3.2) {repère : \texttt{MAX} en Bronze};
+  \draw[decorate,decoration={brace,amplitude=5pt},wsfgold,line width=.9pt] (4.95,2.85)--(9.5,2.85);
+  \node[font=\sffamily\footnotesize,text=wsfgold,anchor=south] at (6.6,3.02) {1 000 versions relues};
+  \node[font=\sffamily\footnotesize,text=wsfblue] at (11.9,2.45) {nouveautés};
+  \node[font=\sffamily\footnotesize,text=wsfsilver!80!black] at (2.5,2.45) {déjà copiées, ignorées};
+  \node[wsf ko,font=\sffamily\scriptsize] (l) at (7.3,.35) {ligne validée en retard : récupérée par le recouvrement};
+  \draw[wsf arrow,draw=wsfko] (l)--(7.3,1.75);
+  \node[wsf box,font=\sffamily\scriptsize] at (13.15,.35) {\texttt{MERGE} sur la clé :\\ relire ne duplique rien};
+\end{tikzpicture}

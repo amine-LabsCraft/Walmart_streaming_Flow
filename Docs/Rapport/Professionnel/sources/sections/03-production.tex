@@ -1,0 +1,181 @@
+\section{Production et ingestion}
+\subsection{Order Pulse tient le rôle des caisses}
+Une plateforme de données ne vaut que par les événements qu'elle reçoit. Order Pulse les produit depuis une page web locale. L'opérateur démarre la génération, règle l'intervalle de 2~secondes à 1~heure, puis l'arrête quand il le souhaite. La \figref{fig:op-commandes} montre une session en cours.
+
+\begin{figure}[htbp]\centering
+\capture{order-pulse-commandes.png}
+\caption{Génération des commandes avec compte à rebours et journal d'activité}\label{fig:op-commandes}
+\source{exécution locale du 27 décembre 2026, base PostgreSQL jetable, clients et ventes simulés.}
+\end{figure}
+
+Le compte à rebours annonce la prochaine vente. Le journal, à droite, ne montre que des commandes déjà validées par PostgreSQL. L'écran ne promet donc jamais une vente qui n'existe pas encore dans la base.
+
+L'inscription d'un client suit le même principe. Un clic crée une identité et une adresse cohérentes, puis affiche le numéro attribué. Dans la \figref{fig:op-inscription}, le client n°~\num{2004} vient d'être enregistré.
+
+\begin{figure}[htbp]\centering
+\capture{order-pulse-inscription.png}
+\caption{Inscription d'un client et confirmation de son enregistrement}\label{fig:op-inscription}
+\source{exécution locale du 27 décembre 2026, base PostgreSQL jetable, identité simulée et coordonnées masquées.}
+\end{figure}
+
+Le \tabref{tab:actions} relie chaque geste à son effet dans la base. Ce lien permet de vérifier l'interface sans lire son code.
+
+\begin{table}[htbp]\centering
+\caption{Du geste de l'opérateur à l'événement enregistré}\label{tab:actions}
+\begin{tabularx}{\linewidth}{@{}P{38mm}L P{45mm}@{}}
+\toprule \tete{Geste} & \tete{Événement dans PostgreSQL} & \tete{Tables concernées}\\\midrule
+Démarrer & Une commande complète à chaque intervalle & \texttt{orders}, \texttt{order\_items}\\
+Laisser tourner & Commandes en ligne honorées ou annulées, retours éventuels & \texttt{orders}\\
+Inscrire un client & Une ligne active et une confirmation & \texttt{customers}\\
+Arrêter & Fin de la commande en cours, puis aucune écriture & Aucune\\
+\bottomrule
+\end{tabularx}
+\source{code du générateur et essais de l'interface de décembre 2026.}
+\end{table}
+
+\subsection{Des ventes plausibles, pas des lignes au hasard}\label{sec:regles}
+Un tirage uniforme produirait des ventes à trois heures du matin dans un magasin fermé. Le générateur applique donc des règles réunies dans un seul module. La \figref{fig:affluence} présente la première d'entre elles.
+
+\begin{figure}[htbp]\centering
+\input{figures/affluence}
+\caption{Poids de chaque heure dans le tirage des commandes}\label{fig:affluence}
+\source{valeurs du module de règles métier du générateur.}
+\end{figure}
+
+Les magasins ouvrent de 7~h à 23~h, avec un pic à 18~h. Les ventes en ligne continuent la nuit et culminent à 20~h. L'heure est celle du magasin : une même commande n'a pas la même heure locale à Halifax et à Vancouver. Le \tabref{tab:regles} résume les autres règles.
+
+\begin{table}[htbp]\centering
+\caption{Principales règles de production des ventes}\label{tab:regles}
+\begin{tabularx}{\linewidth}{@{}P{34mm}L@{}}
+\toprule \tete{Domaine} & \tete{Règle appliquée}\\\midrule
+Canal & 10~\% de commandes en ligne le jour et 100~\% quand les magasins sont fermés\\
+Calendrier & Samedi pondéré à \num{1.35} et mardi à \num{0.80}, décembre à \num{1.35} et janvier à \num{0.82}\\
+Magasin & Poids de \num{0.6} à Moncton à \num{1.6} à Toronto Stockyards\\
+Client & 80~\% de clients de la ville du magasin, poids de fidélité de \num{0.25} à 10\\
+Panier & Un à sept produits distincts, 56~\% des lignes en épicerie\\
+Paiement en magasin & Débit 42~\%, crédit 38~\%, comptant 15~\%, carte-cadeau 5~\%\\
+Suite d'une commande & 5~\% d'annulations en ligne, 3~\% de chances de retour par cycle, sous 30~jours\\
+\bottomrule
+\end{tabularx}
+\source{module de règles métier du générateur, décembre 2026.}
+\end{table}
+
+Ces règles expliquent plusieurs résultats du rapport, comme le poids de l'épicerie ou les écarts entre magasins. Elles rendent l'exercice réaliste, mais elles ne remplacent pas une observation du terrain.
+
+\subsection{Une commande entière ou rien}\label{sec:transaction}
+Le ticket de Camille n'a de sens que si ses trois lignes sont enregistrées avec lui. La \figref{fig:transaction} détaille les sept opérations réunies dans une seule transaction.
+
+\begin{figure}[htbp]\centering
+\input{figures/transaction}
+\caption{Création d'une commande et de ses lignes}\label{fig:transaction}
+\source{schéma reconstitué à partir de la fonction de création de commande du générateur.}
+\end{figure}
+
+Si une ligne échoue, l'ensemble est annulé. Aucun lecteur ne peut voir la commande sans ses articles. Le prix est copié dans la ligne au moment de la vente. Une modification ultérieure du catalogue ne change donc pas les ventes passées.
+
+Un verrou consultatif protège l'attribution des identifiants lorsque deux générateurs travaillent en même temps. PostgreSQL le libère à la fin de la transaction \cite{pg-verrous}. La numérotation des changements tolère les trous, car une valeur prise par une transaction annulée n'est pas réutilisée \cite{pg-sequence}.
+
+\subsection{Six tables et des liens à surveiller}
+La \figref{fig:source} présente la base des ventes. Les deux tables bleues changent à chaque commande. Les quatre autres décrivent le réseau.
+
+\begin{figure}[htbp]\centering
+\input{figures/modele-source}
+\caption{Modèle de la base des ventes}\label{fig:source}
+\source{schéma reconstitué à partir du script de création des tables. Les liens en pointillés ne sont pas déclarés dans PostgreSQL.}
+\end{figure}
+
+Les six tables ont une clé primaire. Une seule clé étrangère est déclarée, entre la commande et son employé. Elle porte l'option \texttt{NOT VALID} : la base la vérifie pour les nouvelles écritures, sans avoir contrôlé les lignes anciennes. Les autres liens reposent sur le générateur, puis sur les contrôles placés après la copie.
+
+Deux notions de temps cohabitent. L'heure de vente est celle du magasin, utile à l'analyste. Les dates de création et de mise à jour sont en UTC et servent au suivi technique. Les confondre déplacerait de plusieurs heures le pic de Vancouver.
+
+\subsection{Une commande change d'état}
+Une vente en magasin est terminée dès son enregistrement. Une commande en ligne attend d'abord sa préparation. La \figref{fig:cycle} montre les quatre états possibles.
+
+\begin{figure}[htbp]\centering
+\input{figures/cycle}
+\caption{États successifs d'une commande}\label{fig:cycle}
+\source{règles de suivi des commandes du générateur.}
+\end{figure}
+
+La \figref{fig:cdc} observe ce changement sur une commande simulée du banc d'essai. La commande \num{10099} passe de \texttt{Pending} à \texttt{Completed} en trois minutes. Son montant de \num{118.35}~\$ ne bouge pas, mais son numéro de changement passe de \num{80575} à \num{80686}.
+
+\begin{figure}[htbp]\centering
+\capture[width=.88\linewidth]{postgresql-commande-avant-apres.png}
+\caption{La même commande avant et après sa préparation}\label{fig:cdc}
+\source{lectures SQL sur la base jetable du 27 décembre 2026, commande simulée.}
+\end{figure}
+
+Les trois lignes gardent leurs numéros de changement. Seule la commande devra être relue. C'est ce numéro, attribué par la base elle-même, qui permet de copier les nouveautés sans tout recopier.
+
+\subsection{Lire les changements avec une marge de sécurité}
+Avant chaque copie, le programme relève dans Bronze le dernier repère connu. Il demande ensuite à la source les lignes qui le dépassent. Cette méthode simple a un défaut : une transaction reçoit son numéro avant d'être validée. Elle peut donc devenir visible après une transaction plus récente.
+
+La \figref{fig:recouvrement} montre la parade. Le programme relit les \num{1000} dernières versions, ou les dix dernières minutes pour les tables suivies par date.
+
+\begin{figure}[htbp]\centering
+\input{figures/recouvrement}
+\caption{Une marge de relecture rattrape les lignes validées en retard}\label{fig:recouvrement}
+\source{schéma reconstitué à partir du programme de copie.}
+\end{figure}
+
+Les six tables sont lues au même instant, dans une transaction de niveau \texttt{REPEATABLE READ}. Ce niveau ne montre que les données validées avant son début \cite{pg-isolation}. Une ligne ne peut donc pas arriver sans sa commande, même si les caisses continuent d'écrire. Le \tabref{tab:reperes} donne le repère de chaque table.
+
+\begin{table}[htbp]\centering
+\caption{Repère de lecture et marge par table}\label{tab:reperes}
+\begin{tabularx}{\linewidth}{@{}L P{42mm}P{40mm}@{}}
+\toprule \tete{Tables} & \tete{Repère} & \tete{Marge}\\\midrule
+\texttt{orders}, \texttt{order\_items} & Numéro de changement & \num{1000} versions\\
+\texttt{customers}, \texttt{stores}, \texttt{products}, \texttt{employees} & Date de mise à jour & 10 minutes\\
+\bottomrule
+\end{tabularx}
+\source{programme de copie, constantes de recouvrement.}
+\end{table}
+
+\subsection{Rejouer une copie sans créer de doublon}\label{sec:merge}
+Relire des lignes déjà connues impose une écriture prudente. L'instruction \texttt{MERGE} compare chaque ligne reçue à la clé de la table cible \cite{dbx-merge}. L'\extref{ext:merge} en montre la forme.
+
+\begin{extrait}[htbp]
+\caption{Fusion d'un lot de commandes dans Bronze, forme abrégée}\label{ext:merge}
+\begin{code}
+MERGE INTO walmart.bronze_local.orders AS target
+USING (SELECT ... FROM VALUES (...), (...)) AS source
+ON target.order_id = source.order_id
+WHEN MATCHED AND NOT (target.order_status <=> source.order_status AND ...)
+  THEN UPDATE SET *
+WHEN NOT MATCHED THEN INSERT *
+\end{code}
+\source{instruction générée par le programme de copie, colonnes abrégées.}
+\end{extrait}
+
+Une ligne nouvelle est ajoutée. Une ligne modifiée est mise à jour. Une ligne relue à l'identique n'est pas réécrite. Les envois se limitent à \num{1000}~lignes, ce qui borne la mémoire utilisée.
+
+Nous avons exécuté cinq passages du programme réel sur la base jetable. La \figref{fig:ingestion} reproduit son journal et le \tabref{tab:passages} en donne la lecture.
+
+\begin{figure}[htbp]\centering
+\capture[width=.64\linewidth]{ingestion-cinq-passages.png}
+\caption{Journal de cinq passages de la copie}\label{fig:ingestion}
+\source{exécution locale du 27 décembre 2026. Programme de copie du projet, base PostgreSQL jetable, cible DuckDB à la place de Databricks.}
+\end{figure}
+
+\begin{table}[htbp]\centering
+\caption{Lignes lues, ajoutées et modifiées à chaque passage}\label{tab:passages}
+\begin{tabularx}{\linewidth}{@{}L N{19mm}N{19mm}N{21mm}P{52mm}@{}}
+\toprule \tete{Passage} & \tete{Lues} & \tete{Ajoutées} & \tete{Modifiées} & \tete{Ce que cela montre}\\\midrule
+1. Source complète & \num{43372} & \num{43372} & 0 & Chargement initial\\
+2. Aucun changement & \num{1672} & 0 & 0 & La marge relit, rien n'est réécrit\\
+3. Ticket créé & \num{1680} & 8 & 0 & 1 client, 3 produits, 1 commande et 3 lignes\\
+4. Ticket honoré & \num{1159} & 0 & 1 & Seule la commande change\\
+5. Ticket retourné & \num{1159} & 0 & 1 & Même commande, nouvel état\\
+\bottomrule
+\end{tabularx}
+\source{sommes calculées sur le journal de la \figref{fig:ingestion}.}
+\end{table}
+
+Le deuxième passage est la preuve attendue : \num{1672}~lignes relues et aucune écriture. Les magasins, les produits et les employés partagent la même date de mise à jour. Ils sont donc relus à chaque fois, sans effet sur la cible.
+
+\subsection{Refuser une source réinitialisée}
+Si la base des ventes est recréée, sa numérotation repart de zéro. Les nouvelles commandes sembleraient plus anciennes que celles de Bronze et seraient ignorées. Le programme compare donc les deux numéros avant la première écriture. Il s'arrête avec un message explicite et indique la procédure de restauration. Aucune nouvelle tentative n'est lancée, car elle ne corrigerait rien.
+
+\begin{encadre}{Deux limites connues de la copie}
+Une ligne effacée physiquement de la source reste dans Bronze, car son absence d'un lot ne prouve rien. Le générateur n'efface jamais de ligne : il change un état. Par ailleurs, une transaction restée ouverte pendant plus de \num{1000}~versions échapperait à la marge.
+\end{encadre}

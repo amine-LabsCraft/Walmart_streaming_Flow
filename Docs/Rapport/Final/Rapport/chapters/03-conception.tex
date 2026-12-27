@@ -1,0 +1,106 @@
+\chapter{Analyse des besoins et conception}\label{ch:conception}
+\chapintro{Ce chapitre traduit les objectifs en besoins, puis présente l'architecture, le modèle de la source, l'organisation en couches et les principes de fiabilité. Il explique ce que la plateforme doit faire et pourquoi elle est ainsi découpée ; la réalisation est détaillée dans les chapitres suivants.}
+
+\section{Acteurs et cas d'utilisation}
+Quatre rôles interagissent avec la plateforme (\cref{fig:usecases}). L'opérateur pilote la génération. L'ingénieur de données exploite le pipeline et contrôle la qualité. L'analyste construit le modèle sémantique et explore les ventes. Le décideur consulte les indicateurs. Une même personne peut tenir plusieurs de ces rôles, comme c'est le cas dans ce projet.
+
+\begin{figure}[htbp]\centering
+\resizebox{\textwidth}{!}{\input{figures/cas-utilisation}}
+\caption{Acteurs et principaux cas d'utilisation}\label{fig:usecases}
+\end{figure}
+
+\section{Spécification des besoins}
+\subsection{Besoins fonctionnels}
+\begin{itemize}
+  \item \textbf{Créer une commande complète.} Elle référence un client actif, un magasin, un employé actif de ce magasin et un à sept produits distincts. Son total est la somme de ses lignes.
+  \item \textbf{Faire vivre les commandes.} Une commande en ligne est d'abord en attente, puis honorée ou annulée. Une vente peut être retournée dans les trente jours.
+  \item \textbf{Inscrire un client.} L'inscription se fait en un clic, avec une identité et une adresse cohérentes.
+  \item \textbf{Propager les changements.} Le pipeline reprend les créations et les modifications, dans l'ordre Bronze, Silver, Gold.
+  \item \textbf{Analyser.} Les ventes doivent se lire par date, heure, client, produit, magasin, employé et profil de commande.
+\end{itemize}
+
+\subsection{Besoins non fonctionnels}
+Les besoins non fonctionnels portent sur le comportement de la chaîne en présence d'erreurs ou de relances. Le \cref{tab:nfr} associe chacun d'eux au mécanisme qui y répond.
+\begin{table}[htbp]
+\centering\caption{Exigences non fonctionnelles et mécanismes correspondants}\label{tab:nfr}
+{\tabfont
+\begin{tabularx}{\textwidth}{L{2.4cm}L{5.6cm}Y}
+\toprule \throw\thd{Qualité} & \thd{Exigence} & \thd{Mécanisme retenu}\\ \midrule
+Atomicité & Une commande et ses lignes sont écrites ensemble ou pas du tout & Transaction unique avec annulation en cas d'erreur\\
+Complétude & Aucun changement validé n'est oublié & Curseur attribué par la base et fenêtre de recouvrement\\
+Idempotence & Relancer une tâche ne crée pas de doublon & \tech{MERGE} sur la clé primaire\\
+Exactitude & Une donnée invalide ne progresse pas & Tests entre les couches, dont 147 bloquants au total\\
+Résilience & Une coupure passagère ne demande pas d'intervention & Délais bornés, deux reprises automatiques\\
+Traçabilité & Les états passés restent consultables & Snapshots SCD2 et journaux par tâche\\
+Sécurité & Aucun secret réel dans le dépôt & Variables d'environnement, base source limitée à l'adresse locale\\
+Observabilité & L'état de la chaîne est visible & Métriques, journaux et 18 règles d'alerte\\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\section{Architecture globale}
+La \cref{fig:architecture} se lit en trois temps. Sur le poste local, Order Pulse écrit dans PostgreSQL, puis le worker Airflow lit les changements. Dans Databricks, les données traversent les couches Bronze, Silver et Gold. En aval, Power BI consomme Gold ; la flèche en pointillés rappelle que ce maillon n'est pas automatique, car le rapport importe une copie renouvelée à la demande.
+
+\begin{figure}[htbp]\centering
+\input{figures/architecture}
+\caption{Architecture globale de Walmart Streaming Flow}\label{fig:architecture}
+\end{figure}
+
+Une contrainte explique le sens du transfert : la base source n'écoute que sur l'adresse locale du poste et Databricks ne peut pas l'atteindre. Le worker Airflow, qui a accès aux deux côtés, effectue donc une \emph{poussée} : il lit PostgreSQL par le réseau Docker et écrit dans Databricks par une connexion sortante. La base n'est jamais exposée à l'extérieur.
+
+Les responsabilités sont nettement séparées. Le générateur ne connaît que PostgreSQL. Airflow ordonne les étapes mais ne contient aucune règle de transformation. dbt transforme et teste sans savoir d'où viennent les données Bronze. Cette séparation permet de remplacer un maillon sans réécrire tous les autres. Le changement de base source en a donné une démonstration : il a surtout touché l'ingestion, et les transformations n'ont eu qu'à pointer vers un nouveau schéma Bronze.
+
+\section{Deux horloges plutôt qu'une}\label{sec:horloges}
+Le générateur et le pipeline n'ont aucun lien d'exécution. Un clic dans Order Pulse ne déclenche pas Airflow, et l'arrêt du générateur n'arrête pas le DAG, qui constate simplement l'absence de nouveautés. Ce découplage apporte trois bénéfices : le coût de calcul dépend de la fréquence horaire et non du nombre d'événements ; une panne analytique n'empêche pas de vendre ; enfin, les commandes s'accumulent dans la source et sont reprises à l'exécution suivante.
+
+Il a un prix : la latence. Dans le cas le plus défavorable, une commande validée juste après la lecture de la source attend presque une heure, puis la durée de l'exécution. Avec une durée médiane proche de onze minutes, le délai maximal est d'environ soixante-dix minutes en fonctionnement normal. Ce délai convient à une analyse des ventes, pas à un pilotage en direct des caisses.
+
+\section{Modèle de la source}
+La source contient six tables dans le schéma \tech{raw} (\cref{fig:mcd}). Une commande appartient à un client et à un magasin ; elle est traitée par un employé ; elle se compose de lignes, chacune liée à un produit. L'employé est rattaché à un magasin.
+
+\begin{figure}[htbp]\centering
+\resizebox{\textwidth}{!}{\input{figures/mcd}}
+\caption{Modèle de la base source. Les liens en pointillés sont logiques et non déclarés dans PostgreSQL}\label{fig:mcd}
+\end{figure}
+
+\begin{vigilance}[Une précision sur l'intégrité référentielle]
+Les six tables possèdent une clé primaire, mais une seule clé étrangère est déclarée : celle qui relie une commande à son employé. Elle porte l'option \tech{NOT VALID} ; PostgreSQL la vérifie donc pour les nouvelles écritures, sans avoir contrôlé les lignes antérieures. Les autres relations sont respectées par le générateur, qui ne sélectionne que des entités existantes et actives, puis vérifiées par les tests \tech{relationships} de dbt.
+\end{vigilance}
+
+Deux notions de temps cohabitent. La colonne \tech{order\_timestamp} porte l'heure \emph{locale du magasin} : c'est elle qui intéresse l'analyste. Les colonnes \tech{created\_timestamp} et \tech{updated\_timestamp} sont en UTC et servent au suivi technique. Les confondre décalerait l'heure de pointe de Vancouver de plusieurs heures et la ferait disparaître dans la moyenne du réseau.
+
+\section{Organisation en couches}
+L'entrepôt suit l'architecture médaillon, avec deux aménagements : une couche Silver dédoublée et un schéma réservé à l'historique (\cref{tab:couches}).
+\begin{table}[htbp]
+\centering\caption{Rôle des couches dans le catalogue \texttt{walmart}}\label{tab:couches}
+{\tabfont
+\begin{tabularx}{\textwidth}{L{2.8cm}L{2.5cm}L{3.5cm}Y}
+\toprule \throw\thd{Couche} & \thd{Schéma} & \thd{Construction} & \thd{Rôle}\\ \midrule
+Bronze & \tech{bronze\_local} & \tech{MERGE} par Airflow & Copie des six tables sources\\
+Silver technique & \tech{silver\_t} & Incrémentale, \tech{MERGE} & Tables contrôlées, horodatées au traitement\\
+Silver métier & \tech{silver\_b} & Table reconstruite & Jointure des six tables au grain de la ligne\\
+Historique & \tech{snapshots} & Snapshots dbt (SCD2) & Versions des référentiels et des statuts\\
+Gold & \tech{gold} & Tables reconstruites & Étoile : une table de faits, sept dimensions\\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+La couche Silver est dédoublée à dessein. La partie technique reste proche de la source et supporte l'essentiel des contrôles : 103 tests génériques la couvrent. La partie métier rapproche les six tables dans \tech{obt\_b}. Une erreur est ainsi localisée avant la jointure, quand elle est encore simple à expliquer.
+
+\section{Conception du modèle décisionnel}
+Le modèle suit la démarche de Kimball : choisir le processus, déclarer le grain, identifier les dimensions, puis les mesures \cite{kimball2013}. Le processus est la vente. Le grain est la \textbf{ligne de commande}, niveau le plus fin disponible. Un grain plus agrégé, la commande, aurait interdit toute analyse par produit.
+
+Trois décisions complètent ce cadre. D'abord, le numéro de commande reste dans la table de faits sans dimension associée : c'est une \emph{dimension dégénérée}, indispensable pour compter les commandes distinctes. Ensuite, le canal, le mode de paiement et le statut, peu nombreux et corrélés, sont réunis dans une \emph{junk dimension} de vingt combinaisons, \tech{dim\_order\_profile}. Enfin, l'historique n'est pas exposé dans l'étoile : les dimensions contiennent la version courante et les versions passées restent dans un schéma séparé. Ce dernier choix simplifie Power BI ; sa contrepartie est discutée à la \cref{sec:scd2}.
+
+\section{Principes de fiabilité}
+Quatre principes guident la réalisation :
+\begin{enumerate}
+  \item \textbf{Relire un peu trop plutôt que rater une ligne.} Le recouvrement coûte quelques centaines de lignes ; un oubli fausse silencieusement les chiffres.
+  \item \textbf{Écrire de façon rejouable.} Toute mise à jour incrémentale s'appuie sur une clé : l'exécuter deux fois donne le même résultat.
+  \item \textbf{Échouer tôt et clairement.} Une source réinitialisée est détectée avant la première écriture, avec un message qui indique la procédure à suivre.
+  \item \textbf{Borner chaque attente.} Les appels réseau, les tâches et l'exécution complète ont une durée maximale.
+\end{enumerate}
+
+\FloatBarrier
+\section*{Conclusion}
+La conception distingue les rythmes, les responsabilités et les niveaux de qualité. Elle assume une latence d'environ une heure en échange d'une architecture simple à expliquer et à rejouer. Le chapitre suivant aborde la réalisation en commençant par son origine : la base source et les événements qui l'animent.

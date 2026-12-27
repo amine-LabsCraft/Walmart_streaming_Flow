@@ -1,0 +1,29 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % Zone locale
+  \node[wsf solid,minimum width=3.0cm,minimum height=1.25cm] (gen) at (1.75,6.6) {\icPython\ \textbf{Order Pulse}\\[-1pt]\scriptsize Python, Flask};
+  \node[wsf box,minimum width=3.0cm,minimum height=1.25cm] (pg) at (1.75,4.2) {\icDatabase\ \textbf{PostgreSQL 16}\\[-1pt]\scriptsize schéma \texttt{raw}, 6 tables};
+  \node[wsf box,minimum width=3.0cm,minimum height=1.25cm] (af) at (1.75,1.5) {\icClock\ \textbf{Airflow 3.2.2}\\[-1pt]\scriptsize DAG \texttt{orchestrate}};
+  \draw[wsf arrow] (gen)--node[right,wsf note,align=left]{transaction\\toutes les 10 s}(pg);
+  \draw[wsf arrow] (pg)--node[right,wsf note,align=left]{lecture seule,\\toutes les heures}(af);
+  % Databricks
+  \node[wsf box,draw=wsfbronze,fill=wsfbronze!8,minimum width=2.9cm,minimum height=1.25cm] (bz) at (7.6,1.5) {\textbf{Bronze}\\[-1pt]\scriptsize \texttt{bronze\_local}};
+  \node[wsf box,draw=wsfsilver,fill=wsfsilver!10,minimum width=2.9cm,minimum height=1.25cm] (st) at (7.6,3.35) {\textbf{Silver technique}\\[-1pt]\scriptsize \texttt{silver\_t}, incrémental};
+  \node[wsf box,draw=wsfsilver,fill=wsfsilver!10,minimum width=2.9cm,minimum height=1.25cm] (sb) at (7.6,5.2) {\textbf{Silver métier}\\[-1pt]\scriptsize \texttt{silver\_b.obt\_b}};
+  \node[wsf box,draw=wsfgold,fill=wsfyellow!18,minimum width=2.9cm,minimum height=1.25cm] (gd) at (11.1,5.2) {\textbf{Gold}\\[-1pt]\scriptsize étoile : 7 dim., 1 fait};
+  \node[wsf box,minimum width=2.9cm,minimum height=1.25cm] (sn) at (11.1,3.35) {\icHistory\ \textbf{Snapshots}\\[-1pt]\scriptsize historique SCD2};
+  \draw[wsf arrow] (af)--node[above,wsf note]{\texttt{MERGE}}(bz);
+  \draw[wsf arrow] (bz)--(st); \draw[wsf arrow] (st)--(sb); \draw[wsf arrow] (sb)--(gd);
+  \draw[wsf arrow] (st)--(sn); \draw[wsf arrow] (sn)--(gd);
+  % Power BI
+  \node[wsf accent,minimum width=2.0cm,minimum height=1.25cm] (bi) at (14.4,5.2) {\icChart\ \textbf{Power BI}\\[-1pt]\scriptsize import manuel};
+  \draw[wsf dash] (gd)--(bi);
+  % Observabilite
+  \node[wsf pale,minimum width=14.6cm,minimum height=.85cm] (obs) at (8.05,-.75) {\icEye\ \textbf{Observabilité} : Prometheus, Grafana, Loki, Alloy, exporteurs (Docker, profil \texttt{observability})};
+  \begin{scope}[on background layer]
+    \node[wsf zone,fit={(.1,7.65)(3.95,.65)},inner sep=3pt] (zl) {};
+    \node[wsf zone,fit={(5.75,6.55)(12.95,.65)},inner sep=3pt] (zd) {};
+  \end{scope}
+  \node[wsf zone title,anchor=south west] at (zl.north west) {POSTE LOCAL (DOCKER, WINDOWS)};
+  \node[wsf zone title,anchor=south west] at (zd.north west) {DATABRICKS : CATALOGUE \texttt{walmart}, TABLES DELTA};
+  \node[wsf note] at (11.1,1.5) {dbt construit et teste\\Silver, snapshots et Gold};
+\end{tikzpicture}

@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[wsf pale,minimum width=2.9cm,minimum height=.95cm] (pe) at (1.6,2.6) {\texttt{Pending}\\[-1pt]\scriptsize en préparation};
+  \node[wsf ok,minimum width=2.9cm,minimum height=.95cm] (co) at (8.0,2.6) {\texttt{Completed}\\[-1pt]\scriptsize vente nette};
+  \node[wsf ko,minimum width=2.9cm,minimum height=.95cm] (ca) at (8.0,.55) {\texttt{Cancelled}\\[-1pt]\scriptsize vente nette nulle};
+  \node[wsf cream,minimum width=2.9cm,minimum height=.95cm] (re) at (14.3,2.6) {\texttt{Returned}\\[-1pt]\scriptsize montant retourné};
+  \node[wsf solid,minimum width=2.9cm,minimum height=.7cm] (mag) at (8.0,4.45) {Vente en magasin};
+  \node[wsf solid,minimum width=2.9cm,minimum height=.7cm] (web) at (1.6,4.45) {Commande en ligne};
+  \draw[wsf arrow] (mag)--(co); \draw[wsf arrow] (web)--(pe);
+  \draw[wsf arrow] (pe)--node[above,wsf note]{après 3 min}node[below,wsf note]{95~\% des cas}(co);
+  \draw[wsf arrow] (pe.south)|-node[pos=.75,above,wsf note]{après 3 min}node[pos=.75,below,wsf note]{5~\% des cas}(ca.west);
+  \draw[wsf arrow] (co)--node[above,wsf note]{3~\% de chances}node[below,wsf note]{par cycle, sous 30 jours}(re);
+\end{tikzpicture}

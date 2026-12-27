@@ -1,0 +1,13 @@
+\begin{tikzpicture}
+\begin{axis}[wsf axis,xbar,width=12.2cm,height=7.6cm,bar width=9pt,xmin=0,xmax=250,
+  xlabel={Durée médiane (secondes), 14 exécutions},xmajorgrids,y dir=reverse,
+  symbolic y coords={ingest\_cdc,clean\_target,source\_freshness,silver\_technical,silver\_technical\_tests,silver\_business,silver\_business\_tests,gold\_dimensions,gold\_facts,gold\_facts\_tests},
+  ytick={ingest\_cdc,clean\_target,source\_freshness,silver\_technical,silver\_technical\_tests,silver\_business,silver\_business\_tests,gold\_dimensions,gold\_facts,gold\_facts\_tests},yticklabel style={font=\ttfamily\footnotesize},enlarge y limits=.06,
+  nodes near coords,every node near coord/.append style={font=\sffamily\footnotesize,text=wsfink},
+  nodes near coords={\pgfmathprintnumber[use comma,fixed,precision=0]{\pgfplotspointmeta}},
+  legend style={at={(.98,.06)},anchor=south east},legend cell align=left,legend image code/.code={\fill[#1] (0cm,-.08cm) rectangle (.3cm,.12cm);}]
+\addplot[fill=wsfblue,draw=none,bar shift=0pt] coordinates {(40,ingest\_cdc)(1,clean\_target)(83,silver\_technical)(23,silver\_business)(107,gold\_dimensions)(22,gold\_facts)};
+\addplot[fill=wsfyellow,draw=none,bar shift=0pt] coordinates {(22,source\_freshness)(223,silver\_technical\_tests)(28,silver\_business\_tests)(88,gold\_facts\_tests)};
+\legend{Traitement,Contrôle de qualité}
+\end{axis}
+\end{tikzpicture}

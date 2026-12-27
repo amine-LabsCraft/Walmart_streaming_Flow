@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=1cm,y=1cm,
+  n/.style={wsf box,minimum width=2.75cm,minimum height=1.25cm,font=\sffamily\footnotesize,inner sep=3pt}]
+  \node[n] (c) at (1.4,2.2) {Compte connecté\\[-1pt]\scriptsize identité du lecteur};
+  \node[wsf blue,minimum width=2.75cm,minimum height=1.25cm,font=\sffamily\footnotesize] (r) at (4.85,2.2) {\textbf{Rôle}\\[-1pt]\scriptsize titulaire attendu};
+  \node[wsf cream,minimum width=2.75cm,minimum height=1.25cm,font=\sffamily\footnotesize] (s) at (8.3,2.2) {\texttt{dim\_store}\\[-1pt]\scriptsize lignes filtrées};
+  \node[wsf cream,minimum width=2.75cm,minimum height=1.25cm,font=\sffamily\footnotesize] (f) at (11.75,2.2) {\texttt{fact\_orders}\\[-1pt]\scriptsize filtre propagé};
+  \node[n,minimum width=2.1cm] (m) at (14.9,2.2) {Sept pages\\[-1pt]\scriptsize même périmètre};
+  \draw[wsf arrow] (c)--(r); \draw[wsf arrow] (r)--(s); \draw[wsf arrow] (s)--(f); \draw[wsf arrow] (f)--(m);
+  \node[wsf ko,minimum width=6.2cm,minimum height=.8cm,font=\sffamily\footnotesize] (x) at (3.12,.35) {Autre identité : aucune ligne};
+  \draw[wsf arrow,draw=wsfko] (r.south)--(r.south|-x.north);
+  \node[wsf box,dashed,draw=wsfgrey,minimum width=6.2cm,minimum height=.8cm,font=\sffamily\footnotesize] (y) at (10.02,.35) {Clients et employés : hors du filtre};
+\end{tikzpicture}

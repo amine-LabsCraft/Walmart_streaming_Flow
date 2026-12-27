@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=.86cm,y=.62cm]
+  \foreach \m in {0,1,...,13} {\draw[grisclair,line width=.3pt] (\m,.55)--(\m,-9.6);
+    \pgfmathtruncatemacro{\v}{12+\m}\node[font=\sffamily\scriptsize,text=wsfgrey,anchor=south] at (\m,.6) {14:\v};}
+  \foreach \n/\a/\b/\c/\t [count=\i from 0] in {
+    ingest\_cdc/0/.90/wsfblue/54 s, clean\_target/.92/.95/wsfblue/1 s, source\_freshness/.93/1.45/wsfyellow/31 s,
+    silver\_technical/1.45/3.10/wsfblue/1 min 39 s, silver\_technical\_tests/3.12/8.07/wsfyellow/4 min 57 s,
+    silver\_business/8.08/8.47/wsfblue/23 s, silver\_business\_tests/8.48/9.28/wsfyellow/48 s,
+    gold\_dimensions/9.30/11.20/wsfblue/1 min 54 s, gold\_facts/11.22/11.62/wsfblue/24 s, gold\_facts\_tests/11.62/12.90/wsfyellow/1 min 17 s}{
+    \node[anchor=east,font=\ttfamily\scriptsize,text=wsfink] at (-.15,-\i) {\n};
+    \fill[\c] (\a,{-\i-.27}) rectangle (\b,{-\i+.27});
+    \ifnum\i<7 \node[anchor=west,font=\sffamily\scriptsize,text=wsfink,fill=white,inner sep=1pt] at ({\b+.08},-\i) {\t};
+    \else \node[anchor=east,font=\sffamily\scriptsize,text=wsfink,fill=white,inner sep=1pt] at ({\a-.08},-\i) {\t};\fi}
+  \fill[wsfblue] (0,-10.45) rectangle (.45,-10.05); \node[anchor=west,font=\sffamily\scriptsize] at (.5,-10.25) {copie ou transformation};
+  \fill[wsfyellow] (4.6,-10.45) rectangle (5.05,-10.05); \node[anchor=west,font=\sffamily\scriptsize] at (5.1,-10.25) {contrôle};
+\end{tikzpicture}

@@ -1,0 +1,130 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{styles/wsf-report}[2026/12/16 Mise en page du rapport PFE]
+% --- Page ------------------------------------------------------------------
+\RequirePackage[a4paper,left=2.8cm,right=2.4cm,top=2.6cm,bottom=2.5cm,headheight=15pt,footskip=1.15cm]{geometry}
+\RequirePackage{setspace}
+\setstretch{1.13}
+\setlength{\parskip}{.42em plus .12em minus .08em}
+\setlength{\parindent}{0pt}
+\RequirePackage{colortbl}
+\RequirePackage{styles/wsf-common}
+% --- Polices (fournies par la distribution TeX) ----------------------------
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=.985]
+\setsansfont{SourceSansPro}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Semibold,ItalicFont=*-RegularIt,BoldItalicFont=*-SemiboldIt]
+\setmonofont{SourceCodePro}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Semibold,Scale=.84]
+\RequirePackage[french]{babel}
+\frenchsetup{StandardLists=true,SmallCapsFigTabCaptions=false}
+\addto\captionsfrench{\renewcommand{\listfigurename}{Liste des figures}\renewcommand{\tablename}{Tableau}}
+\RequirePackage{microtype}
+\RequirePackage{amsmath}
+% --- Tableaux, listes, figures ---------------------------------------------
+\RequirePackage{array,booktabs,tabularx,longtable,multirow}
+\RequirePackage{graphicx}
+\graphicspath{{figures/}}
+\RequirePackage{float}
+\RequirePackage{enumitem}
+\setlist{itemsep=.22em,topsep=.3em,parsep=0pt,leftmargin=1.5em}
+\setlist[itemize,1]{label={\color{wsfblue}\rule[.22ex]{.42em}{.42em}}}
+\setlist[itemize,2]{label={\color{wsfgrey}--}}
+\setlist[enumerate,1]{label={\sffamily\bfseries\color{wsfblue}\arabic*.}}
+\RequirePackage[font={sf,small},labelfont={bf,color=wsfnavy},labelsep=endash,margin=6pt,skip=7pt]{caption}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.24}
+\setlength{\aboverulesep}{0pt}\setlength{\belowrulesep}{0pt}
+\RequirePackage{needspace}
+\RequirePackage{placeins}
+\newcommand{\thd}[1]{\textcolor{white}{\sffamily\bfseries #1}}
+\newcommand{\throw}{\rowcolor{wsfnavy}}
+\newcommand{\tabfont}{\sffamily\small}
+% --- Titres ----------------------------------------------------------------
+\RequirePackage{titlesec}
+\titleformat{\chapter}[display]
+  {\sffamily\color{wsfnavy}}
+  {\color{wsfblue}\bfseries\large\MakeUppercase{\chaptertitlename}\ \thechapter\hspace{.6em}{\color{wsfyellow}\rule[.35ex]{2.6cm}{2.4pt}}}
+  {.5em}{\Huge\bfseries\raggedright}
+\titleformat{name=\chapter,numberless}[block]
+  {\sffamily\color{wsfnavy}}{}{0pt}{\Huge\bfseries\raggedright}
+  [\vspace{.25em}{\color{wsfyellow}\titlerule[2.4pt]}]
+\titlespacing*{\chapter}{0pt}{-6pt}{20pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{wsfnavy}\raggedright}{\textcolor{wsfblue}{\thesection}}{.7em}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{wsfnavy}\raggedright}{\textcolor{wsfblue}{\thesubsection}}{.6em}{}
+\titleformat{\subsubsection}[runin]{\sffamily\bfseries\color{wsfblue}}{}{0pt}{}[.]
+\titlespacing*{\section}{0pt}{1.5em plus .4em}{.5em}
+\titlespacing*{\subsection}{0pt}{1.15em plus .3em}{.35em}
+\titlespacing*{\subsubsection}{0pt}{.7em plus .2em}{.6em}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+% --- En-tetes et pieds -----------------------------------------------------
+\RequirePackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{\chaptertitlename\ \thechapter\ -- #1}{}}
+\fancyhead[L]{\sffamily\footnotesize\color{wsfgrey}\nouppercase{\leftmark}}
+\fancyhead[R]{\sffamily\footnotesize\bfseries\color{wsfblue}Walmart Streaming Flow}
+\fancyfoot[R]{\sffamily\footnotesize\color{wsfnavy}\thepage}
+\fancyfoot[L]{\sffamily\footnotesize\color{wsfgrey}Rapport de projet de fin d'études}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{{\color{wsfline}\hrule width\headwidth height\headrulewidth}}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[R]{\sffamily\footnotesize\color{wsfnavy}\thepage}%
+  \fancyfoot[L]{\sffamily\footnotesize\color{wsfgrey}Rapport de projet de fin d'études}}
+% --- Code ------------------------------------------------------------------
+\RequirePackage{listings}
+\lstset{
+  basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,
+  backgroundcolor=\color{wsfmist},frame=leftline,framerule=2.4pt,rulecolor=\color{wsfblue},
+  framesep=8pt,xleftmargin=12pt,xrightmargin=4pt,aboveskip=.8em,belowskip=.6em,
+  keywordstyle=\color{wsfblue}\bfseries,commentstyle=\color{wsfgrey}\itshape,stringstyle=\color{wsfok},
+  showstringspaces=false,breaklines=true,breakatwhitespace=true,tabsize=2,captionpos=b,
+}
+\lstdefinestyle{sql}{language=SQL,morekeywords={MERGE,USING,MATCHED,THEN,REPLACE,FUNCTION,RETURNS,LANGUAGE,TRIGGER,EACH,ROW,BEFORE,EXECUTE,BEGIN,RETURN,IF,COALESCE,INTERVAL,TEMP,SKIP,LOCKED},morecomment=[l]{--}}
+\lstdefinestyle{py}{language=Python,morekeywords={as,with,None,True,False}}
+\lstdefinestyle{dax}{morekeywords={SUM,DISTINCTCOUNT,CALCULATE,DIVIDE},morecomment=[l]{//}}
+\lstdefinestyle{sh}{language=bash}
+\renewcommand{\lstlistingname}{Extrait}
+% --- Encadres --------------------------------------------------------------
+\RequirePackage[most]{tcolorbox}
+\newtcolorbox{wsfcallout}[3]{enhanced,breakable,colback=#1!5!white,colframe=#1,boxrule=0pt,leftrule=3pt,
+  arc=0pt,outer arc=0pt,left=9pt,right=9pt,top=6pt,bottom=6pt,before skip=.9em,after skip=.9em,
+  fonttitle=\sffamily\bfseries\small,coltitle=#1!85!black,attach title to upper={\par\smallskip},
+  title={#3\hspace{.5em}#2},fontupper=\small}
+\newenvironment{retenir}[1][À retenir]{\begin{wsfcallout}{wsfblue}{#1}{\icBulb}}{\end{wsfcallout}}
+\newenvironment{vigilance}[1][Point de vigilance]{\begin{wsfcallout}{wsfgold}{#1}{\icWarn}}{\end{wsfcallout}}
+\newenvironment{exemple}[1][Exemple concret]{\begin{wsfcallout}{wsfok}{#1}{\icCheck}}{\end{wsfcallout}}
+% --- Fiche de composant : besoin / role / avantage / limite -----------------
+\newcommand{\fiche}[5]{%
+  \begin{tcolorbox}[enhanced,colback=white,colframe=wsfline,boxrule=.7pt,arc=2pt,left=8pt,right=8pt,top=4pt,bottom=5pt,
+    colbacktitle=wsfpale,coltitle=wsfnavy,fonttitle=\sffamily\bfseries\small,title={Fiche : #1},before skip=.8em,after skip=.9em]
+  \sffamily\small\renewcommand{\arraystretch}{1.15}%
+  \begin{tabularx}{\linewidth}{@{}>{\bfseries\color{wsfblue}}l@{\hspace{1em}}Y@{}}
+    Besoin & #2\\ Raison du choix & #3\\ Avantages & #4\\ Limites & #5
+  \end{tabularx}\end{tcolorbox}}
+% --- Commandes de redaction ------------------------------------------------
+\newcommand{\tech}[1]{\texttt{#1}}
+\newcommand{\acompleter}[1]{\leavevmode{\sffamily\itshape\color{wsfgold}[À compléter : #1]}}
+\newcommand{\chapintro}[1]{{\itshape\color{wsfink} #1\par}\vspace{.3em}}
+% Capture d'écran sur toute la largeur du texte : fichier, légende, étiquette
+\newcommand{\capture}[3]{\begin{figure}[htbp]\centering{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{.6pt}%
+  \fcolorbox{wsfline}{white}{\includegraphics[width=\dimexpr\textwidth-1.2pt\relax]{#1}}}%
+  \caption{#2}\label{#3}\end{figure}}
+% --- References ------------------------------------------------------------
+\RequirePackage{csquotes}
+\RequirePackage[backend=bibtex,style=numeric-comp,sorting=nyt,maxbibnames=6,minbibnames=3,url=true,doi=true,isbn=true]{biblatex}
+\renewcommand*{\bibfont}{\small}
+\RequirePackage{xurl}
+\RequirePackage[unicode,colorlinks=true,linkcolor=wsfnavy,citecolor=wsfblue,urlcolor=wsfblue,bookmarksnumbered=true]{hyperref}
+\RequirePackage{bookmark}
+\RequirePackage[french,nameinlink]{cleveref}
+\crefname{figure}{figure}{figures}\Crefname{figure}{Figure}{Figures}
+\crefname{table}{tableau}{tableaux}\Crefname{table}{Tableau}{Tableaux}
+\crefname{chapter}{chapitre}{chapitres}\Crefname{chapter}{Chapitre}{Chapitres}
+\crefname{section}{section}{sections}\Crefname{section}{Section}{Sections}
+\crefname{subsection}{section}{sections}
+\crefname{appendix}{annexe}{annexes}\Crefname{appendix}{Annexe}{Annexes}
+\AtBeginDocument{\crefname{lstlisting}{extrait}{extraits}\Crefname{lstlisting}{Extrait}{Extraits}%
+  \crefname{listing}{extrait}{extraits}\Crefname{listing}{Extrait}{Extraits}}
+\clubpenalty=9000 \widowpenalty=9000
+\setlength{\emergencystretch}{2.5em}
+\endinput

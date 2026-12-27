@@ -1,0 +1,38 @@
+\section{Limites et perspectives}
+\subsection{Des conclusions valables pour un réseau simulé}
+Les ventes proviennent de règles écrites par l'équipe. Le rapport retrouve donc des comportements connus d'avance, comme la pointe de 18~h. Il montre que la chaîne transmet fidèlement ces règles. Il ne permet aucune conclusion sur un vrai distributeur.
+
+Le volume est modeste lui aussi. À environ \num{30000}~lignes, les coûts fixes dominent la durée d'un lot. Rien n'autorise à prolonger les \num{10.9}~minutes mesurées vers un volume cent fois supérieur.
+
+\subsection{Des choix assumés et leurs conséquences}
+Le \tabref{tab:limites-choix} relie chaque limite au choix qui l'explique. Certaines sont sans effet dans le cadre actuel et deviendraient bloquantes dans un usage plus large.
+
+\begin{table}[htbp]\centering
+\caption{Limites, conséquences et évolutions possibles}\label{tab:limites-choix}
+\begin{tabularx}{\linewidth}{@{}P{41mm}L L@{}}
+\toprule \tete{Choix} & \tete{Conséquence} & \tete{Évolution possible}\\\midrule
+Un seul poste & La mise en veille arrête les caisses, les lots et la supervision & Héberger Airflow et la base sur un serveur\\
+Lecture par numéro de changement & Une suppression physique n'est pas vue & Lire le journal de PostgreSQL\\
+Dimensions à la version courante & Une vente ancienne porte la ville actuelle du client & Joindre la version valide à la date d'achat\\
+Mode direct pour Gold & Les tables sont lisibles pendant les contrôles & Activer la publication contrôlée\\
+Modèle importé & Le rapport a sa propre fraîcheur & Planifier l'actualisation dans le Service\\
+Contrôles lancés un par un & Plus de la moitié de la durée d'un lot & Mesurer plusieurs contrôles en parallèle\\
+Application sans authentification & Usage réservé au poste local & Ajouter une connexion avant tout partage\\
+\bottomrule
+\end{tabularx}
+\source{analyse du code et des mesures présentées dans les chapitres 3 à 7.}
+\end{table}
+
+\subsection{Deux dimensions restent hors du filtre des rôles}
+Le filtre des rôles porte sur les magasins et sur leurs ventes. Les dimensions des clients et des employés n'y sont pas soumises. Un lecteur limité à un magasin pourrait donc lister des identifiants extérieurs à son périmètre.
+
+Le risque a été réduit : les noms, les courriels, les téléphones et les salaires ne sont plus chargés dans le modèle. Avant une diffusion avec des données réelles, il faudrait aussi filtrer ces deux dimensions et vérifier les exports avec chaque compte.
+
+\subsection{Priorités proposées}
+\textbf{Avant la soutenance.} Garder une copie locale du rapport et la sélection de référence. Montrer la baisse du réseau, puis opposer Québec Lebourgneuf et Montréal Marché Central. Terminer par l'accès refusé à une identité inconnue.
+
+\textbf{Avant un partage.} Vérifier chaque compte en lecture seule dans un espace dédié. Répéter la publication contrôlée dans Databricks. Envoyer un courriel de test au destinataire autorisé. Toute donnée visible hors du périmètre suspend la diffusion.
+
+\textbf{Avant une exploitation régulière.} Déplacer les services sur un serveur, surveiller cette plateforme depuis l'extérieur et mesurer une nouvelle série de lots. Étudier ensuite les suppressions physiques et les volumes plus élevés.
+
+Un modèle prédictif ou une détection automatique d'anomalies n'aurait de sens qu'après ces étapes, avec un historique réel.

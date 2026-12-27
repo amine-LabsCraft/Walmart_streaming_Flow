@@ -1,0 +1,136 @@
+\chapter{Réalisation : base source et génération des ventes}\label{ch:source}
+\chapintro{La réalisation commence là où naissent les données. Ce chapitre décrit la base PostgreSQL locale, le curseur de changement, les règles métier, la transaction qui crée une commande, le cycle de vie des ventes et l'interface Order Pulse.}
+
+\section{La base source locale}
+La base \tech{walmart-source-db} est un service PostgreSQL 16 défini dans le fichier Docker Compose. Elle est publiée sur l'adresse locale, port 5433, afin de ne pas entrer en conflit avec une installation PostgreSQL existante ni être visible du réseau. Son volume conserve les données entre deux démarrages.
+
+Lorsque ce volume est vide, un script d'initialisation prépare l'ensemble : création du schéma \tech{raw} et des six tables, chargement des fichiers CSV, application de la migration qui ajoute le curseur de changement, puis création de trois index. Le \cref{tab:volumes} indique les volumes de départ.
+
+\begin{table}[htbp]
+\centering\caption{Volumes de la base source}\label{tab:volumes}
+{\tabfont
+\begin{tabular}{lrrl}
+\toprule \throw\thd{Table} & \thd{Fichiers CSV} & \thd{Au 16 octobre 2026} & \thd{Curseur de lecture}\\ \midrule
+\tech{stores} & 25 & 25 & \tech{updated\_timestamp}\\
+\tech{employees} & 250 & 250 & \tech{updated\_timestamp}\\
+\tech{products} & 500 & 500 & \tech{updated\_timestamp}\\
+\tech{customers} & 2\,000 & 2\,004 & \tech{updated\_timestamp}\\
+\tech{orders} & 10\,000 & 10\,144 & \tech{change\_version}\\
+\tech{order\_items} & 30\,021 & 30\,465 & \tech{change\_version}\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Le curseur \texorpdfstring{\texttt{change\_version}}{change\_version}}\label{sec:changeversion}
+\subsubsection{Besoin} Pour ne copier que les changements, il faut pouvoir les ordonner. Une date de modification paraît suffire, mais deux lignes peuvent porter la même valeur et l'horloge peut reculer. Les tables les plus actives, \tech{orders} et \tech{order\_items}, utilisent donc un numéro de version.
+
+\subsubsection{Fonctionnement} Une séquence unique, partagée par les deux tables, fournit des entiers croissants. Un déclencheur \tech{BEFORE INSERT OR UPDATE} affecte un nouveau numéro à chaque ligne créée ou modifiée (extrait~\ref{lst:trigger}). La responsabilité appartient à la base et non à l'application : même une correction manuelle en SQL reçoit un nouveau numéro et sera donc propagée.
+
+\needspace{11\baselineskip}
+\begin{lstlisting}[style=sql,caption={Déclencheur d'attribution du curseur (\texttt{001\_streaming\_source\_upgrade.sql})},label={lst:trigger}]
+CREATE OR REPLACE FUNCTION raw.assign_walmart_change_version()
+RETURNS TRIGGER LANGUAGE plpgsql AS $$
+BEGIN
+    NEW.change_version := nextval('raw.walmart_change_version_seq');
+    RETURN NEW;
+END;
+$$;
+
+CREATE TRIGGER orders_assign_change_version
+BEFORE INSERT OR UPDATE ON raw.orders
+FOR EACH ROW EXECUTE FUNCTION raw.assign_walmart_change_version();
+\end{lstlisting}
+
+\subsubsection{Limite} Une séquence PostgreSQL ne revient pas en arrière lorsqu'une transaction est annulée \cite{postgres-sequences} ; des trous apparaissent donc, sans conséquence. Plus important, le numéro est attribué \emph{avant} la validation. Une transaction lente peut ainsi devenir visible après une transaction plus récente. La \cref{sec:overlap} montre comment l'ingestion traite ce cas. Enfin, une suppression ne produit aucune version : elle n'est pas détectée.
+
+\section{Les règles métier}
+Toutes les règles sont réunies dans le module \tech{business\_rules.py}. Il ne contient aucun accès à la base, ce qui le rend lisible, déterministe lorsqu'on le souhaite, et utilisable par deux programmes : le générateur continu et le script qui a réaligné l'historique.
+
+\subsection{Magasins, horaires et affluence}
+Chaque supercentre possède une ville, une province, un fuseau horaire et un poids de fréquentation, de 0,6 pour Moncton à 1,6 pour Toronto Stockyards. Les magasins ouvrent de 7~h à 23~h, heure locale. La probabilité qu'une vente soit attribuée à un magasin résulte du produit de trois facteurs : son poids, l'affluence de l'heure locale et un coefficient du jour (\cref{fig:affluence}).
+
+\begin{figure}[htbp]\centering
+\input{figures/g-affluence}
+\caption{Poids horaires codés dans \texttt{business\_rules.py}. Les courbes sont relatives à leur propre canal}\label{fig:affluence}
+\end{figure}
+
+Le coefficient du jour combine la saison et le jour de la semaine : 1,35 le samedi contre 0,80 le mardi, 1,35 en décembre contre 0,82 en janvier. Certaines périodes sont amplifiées : $\times 2{,}2$ du vendredi au lundi du \emph{Black Friday}, $\times 1{,}5$ du 15 au 24 décembre, $\times 1{,}6$ le 26 décembre.
+
+\begin{retenir}[Ce que ces coefficients modifient vraiment]
+Le générateur crée une commande par intervalle, quelle que soit la saison. En fonctionnement continu, les coefficients répartissent les ventes \emph{entre les magasins}, selon leur heure locale. La saisonnalité du volume, elle, est visible dans l'historique d'un an, distribué par le script de réalignement à l'aide des mêmes coefficients.
+\end{retenir}
+
+Quand au moins un magasin est ouvert, 10~\% des commandes sont passées en ligne. La nuit, lorsque tous les magasins sont fermés, toutes les commandes le sont.
+
+\subsection{Clients et fidélité}
+Le client est d'abord recherché dans la ville du magasin (80~\% des tirages), puis dans la province (15~\%), enfin dans tout le réseau (5~\%). Une fonction de hachage attribue à chacun un poids de fidélité stable, compris entre 0,25 et 10. La distribution est volontairement inégale : sur les clients du projet, les 20~\% de poids les plus élevés représentent environ 61~\% du poids total. Un client inscrit depuis moins de 48 heures voit son poids multiplié par cinq, de sorte que son premier achat arrive rapidement.
+
+\subsection{Catalogue et panier}
+Le catalogue contient exactement 500 produits répartis en six catégories. Les poids du \cref{tab:catalogue} traduisent une idée simple : on achète souvent du lait et rarement un téléviseur.
+
+\begin{table}[htbp]
+\centering\caption{Structure du catalogue et composition des paniers}\label{tab:catalogue}
+{\tabfont
+\begin{tabular}{lrrrr}
+\toprule \throw\thd{Catégorie} & \thd{Produits} & \thd{Prix moyen (\$)} & \thd{Part des lignes} & \thd{Quantité}\\ \midrule
+Épicerie & 260 & 6,51 & 56~\% & 1 à 6\\
+Maison et entretien & 100 & 14,32 & 22~\% & 1 à 3\\
+Jouets & 26 & 22,05 & 8~\% & 1 à 2\\
+Vêtements & 37 & 20,14 & 7~\% & 1 à 2\\
+Sports et plein air & 32 & 44,43 & 4~\% & 1 à 2\\
+Électronique & 45 & 253,23 & 3~\% & 1\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Un panier compte de une à sept lignes, avec une moyenne théorique de 3,1 en magasin et de 3,8 en ligne. Un même produit n'y apparaît qu'une fois. En magasin, les paiements se répartissent entre carte de débit (42~\%), carte de crédit (38~\%), espèces (15~\%) et carte-cadeau (5~\%).
+
+\subsection{Employés}
+Une vente en magasin est enregistrée par un caissier de ce magasin ; une commande en ligne est traitée par un préparateur. Si aucun employé actif n'a le rôle attendu, un autre employé actif du même magasin est choisi. Le magasin de l'employé et celui de la commande sont toujours identiques ; un test dbt bloquant le vérifie.
+
+\section{La création transactionnelle d'une commande}
+La fonction \tech{create\_order()} enchaîne sept étapes dans une seule transaction (\cref{fig:transaction}). Si une erreur survient, y compris au moment d'insérer la dernière ligne, l'annulation efface tout : une commande n'est jamais enregistrée avec une partie seulement de ses lignes.
+
+\begin{figure}[htbp]\centering
+\input{figures/transaction}
+\caption{Création d'une commande : étapes, règles appliquées et curseur de changement}\label{fig:transaction}
+\end{figure}
+
+\subsubsection{Attribution des identifiants} Les tables d'origine n'utilisent pas de séquence pour leurs clés. L'identifiant suivant est donc calculé par \tech{MAX + 1}, opération dangereuse si deux programmes l'exécutent en même temps : ils obtiendraient la même valeur. Un verrou consultatif de transaction, \tech{pg\_advisory\_xact\_lock}, rend cette section exclusive \cite{postgres-locks}. Il est libéré automatiquement à la fin de la transaction, qu'elle réussisse ou non. Ce verrou ne bloque que les programmes qui le demandent ; les lectures du pipeline ne sont pas gênées.
+
+\subsubsection{Prix figé} Le prix unitaire est copié dans la ligne au moment de la vente. Une modification ultérieure du catalogue ne change donc pas les montants passés. Les calculs utilisent le type \tech{Decimal} et un arrondi au centième.
+
+\begin{exemple}
+Une commande comprend deux articles à 6,47~\$ et un article à 19,97~\$. Les montants de ligne valent 12,94~\$ et 19,97~\$, et le total enregistré est 32,91~\$. Ces deux niveaux de calcul seront recontrôlés plus loin : \tech{quantity × unit\_price} pour chaque ligne, puis somme des lignes contre total de la commande.
+\end{exemple}
+
+\section{Le cycle de vie des ventes}
+Une source qui ne fait qu'ajouter des lignes ne teste que la moitié d'un pipeline incrémental. Après chaque commande, \tech{advance\_lifecycle()} fait donc évoluer les ventes existantes dans une transaction distincte (\cref{fig:cycle}).
+
+\begin{figure}[htbp]\centering
+\resizebox{\textwidth}{!}{\input{figures/cycle}}
+\caption{Cycle de vie d'une commande dans le générateur}\label{fig:cycle}
+\end{figure}
+
+Cette étape n'exécute que des \tech{UPDATE} ; le nombre de commandes ne change jamais. Les commandes en attente depuis plus de trois minutes sont verrouillées avec \tech{FOR UPDATE SKIP LOCKED}, qui évite d'attendre une ligne déjà traitée ailleurs. Avec une probabilité de 3~\% par cycle, une commande payée dans les trente derniers jours est retournée. Enfin, avec une probabilité de 0,4~\%, le prix d'un produit change : promotion dans 60~\% des cas, hausse de 2 à 6~\% sinon. Ce dernier événement alimente l'historique des produits.
+
+\section{Order Pulse, l'interface de pilotage}
+Order Pulse est une application Flask locale (\cref{fig:orderpulse}). Elle choisit le premier port libre entre 5050 et 5099 et n'écoute que sur l'adresse locale. L'opérateur règle l'intervalle, de 2 secondes à une heure, démarre ou arrête la génération et inscrit un client. L'activité récente et le dernier panier s'affichent sans rechargement de la page.
+
+\begin{figure}[htbp]\centering
+\fcolorbox{wsfline}{white}{\includegraphics[width=.96\textwidth]{order-pulse.png}}
+\caption{Interface Order Pulse, génération active sur une base d'essai (application réelle, 27 décembre 2026, clients simulés)}\label{fig:orderpulse}
+\end{figure}
+
+Derrière l'interface, la classe \tech{GeneratorController} exécute la boucle dans un fil d'exécution séparé. Elle expose cinq états : inactif, démarrage, en cours, arrêt demandé, erreur. L'arrêt attend la fin de la transaction en cours. En cas d'exception, la boucle s'interrompt, l'état passe à \og erreur\fg{} et un compteur Prometheus est incrémenté ; l'opérateur décide alors de relancer. Le programme en ligne de commande, lui, ignore l'intervalle fautif et se reconnecte si nécessaire.
+
+Les routes sont peu nombreuses : lecture de l'état, démarrage, arrêt, inscription d'un client et exposition des métriques. Pendant la génération sous Windows, l'application demande aussi au système de ne pas se mettre en veille, précaution dont l'origine est expliquée à la \cref{sec:difficultes}.
+
+\section{Le réalignement de l'historique}
+Les données initiales avaient été produites par une bibliothèque de données fictives : magasins imaginaires, ventes à toute heure, clients sans lien avec leur magasin. Recharger la source aurait été simple, mais aurait détruit la continuité avec l'entrepôt. Le script \tech{realign\_business\_data.py} corrige donc l'existant par des \tech{UPDATE}.
+
+Trois garde-fous l'encadrent. Il est déterministe grâce à une graine fixe ; il se contente d'une simulation tant que l'option d'écriture n'est pas donnée ; il refuse une seconde exécution sauf demande explicite. Le 16 octobre 2026, il a réaligné 10\,142 commandes, 30\,452 lignes et 2\,004 clients sur une période d'un an. Les déclencheurs ont attribué de nouvelles versions, et une seule exécution du pipeline a propagé l'ensemble jusqu'à Gold, sans vider aucune table. C'est le test de mise à jour le plus important mené sur la plateforme.
+
+\FloatBarrier
+\section*{Conclusion}
+La source n'est pas un simple décor : elle produit des ventes complètes, plausibles et évolutives, et marque elle-même chaque changement. Le chapitre suivant suit ces changements hors du poste local, jusqu'à la couche Bronze.

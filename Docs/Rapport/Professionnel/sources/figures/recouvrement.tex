@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[wsfgrey,line width=.9pt,-{Stealth[length=6pt]}] (0,0)--(15.8,0);
+  \node[wsf note,anchor=south west] at (0,.3) {numéros \texttt{change\_version} croissants};
+  \fill[wsfpale] (7.0,-.32) rectangle (12.0,.32); \draw[wsfblue,line width=.7pt] (7.0,-.32) rectangle (12.0,.32);
+  \fill[wsfyellow!45] (12.0,-.32) rectangle (14.4,.32); \draw[wsfgold,line width=.7pt] (12.0,-.32) rectangle (14.4,.32);
+  \foreach \x in {.5,1.0,...,6.8} \fill[wsfline] (\x,0) circle (2.2pt);
+  \foreach \x in {7.4,7.9,8.4,8.9,9.9,10.4,10.9,11.5} \fill[wsfblue] (\x,0) circle (2.4pt);
+  \foreach \x in {12.5,13.0,13.5,14.0} \fill[wsfgold] (\x,0) circle (2.4pt);
+  \fill[wsfko] (9.4,0) circle (3pt);
+  \draw[wsfnavy,line width=1.2pt] (12.0,-.75)--(12.0,1.05);
+  \node[wsf note,text=wsfnavy,anchor=south] at (12.0,1.08) {\textbf{repère} : dernière version copiée};
+  \node[wsf note,anchor=north] at (3.6,-.45) {déjà copiées, non relues};
+  \node[wsf note,anchor=north,text=wsfblue] at (9.5,-.45) {\num{1000} versions relues par précaution};
+  \node[wsf note,anchor=north,text=wsfgold] at (13.6,-.45) {nouveautés};
+  \draw[wsf arrow,draw=wsfko] (9.4,1.0)--(9.4,.18);
+  \node[wsf note,text=wsfko,anchor=south] at (7.4,1.02) {ligne validée en retard : récupérée};
+\end{tikzpicture}

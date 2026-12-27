@@ -1,0 +1,134 @@
+\section{Démarche et architecture}
+\subsection{Une construction par étapes vérifiées}
+Le projet a progressé par versions complètes, chacune capable de conduire une vente jusqu'à l'analyse. Le \tabref{tab:etapes} résume ce que chaque étape a apporté.
+
+\begin{table}[htbp]\centering
+\caption{Étapes du projet en 2026}\label{tab:etapes}
+\begin{tabularx}{\linewidth}{@{}P{36mm}L L@{}}
+\toprule \tete{Période} & \tete{Travaux} & \tete{Problème résolu}\\\midrule
+25 juillet au 4 août & Première chaîne complète, inscription des clients, supervision & Valider le trajet d'une vente\\
+16 au 18 octobre & Base locale, règles de vente, étoile, nouvelle interface Order Pulse & Dépendance à un service distant et ventes tirées au hasard\\
+Première moitié de décembre & Nouveaux lots, mémoire et mesures de durée & Connaître le comportement réel de la chaîne\\
+Seconde moitié de décembre & Rapport à sept pages, rôles, publication contrôlée, tests locaux et alertes & Rendre les résultats lisibles et vérifiables\\
+\bottomrule
+\end{tabularx}
+\source{historique Git du projet et journaux d'exécution d'Airflow.}
+\end{table}
+
+La première version avait une faiblesse instructive. Les ventes y étaient réparties de façon presque uniforme sur vingt-quatre heures. Un tableau de bord exact n'aurait montré que du bruit. La qualité de l'analyse commence donc à la source, avant la première transformation.
+
+\subsection{Un outil retenu pour chaque besoin}
+Le \tabref{tab:choix} donne la raison de chaque choix et ce qu'il coûte. Aucun outil n'a été ajouté sans besoin identifié.
+
+\begin{table}[htbp]\centering
+\caption{Outils retenus, raisons et contreparties}\label{tab:choix}
+\begin{tabularx}{\linewidth}{@{}P{34mm}P{31mm}L L@{}}
+\toprule \tete{Besoin} & \tete{Outil} & \tete{Raison} & \tete{Contrepartie}\\\midrule
+Enregistrer des ventes complètes & PostgreSQL~16 & Transactions, déclencheurs et séquences & Une seule instance locale\\
+Simuler les caisses & Python et Flask & Règles de vente lisibles dans un module dédié & Application locale, sans authentification\\
+Enchaîner et reprendre & Airflow 3.2.2 & Dépendances, reprises et journaux par tâche & Plusieurs services pour un seul DAG\\
+Stocker et fusionner & Databricks et tables Delta & Instruction \texttt{MERGE} et calcul à la demande & Service distant et payant\\
+Transformer et contrôler & dbt 1.11.12 & Lignage et contrôles décrits avec le code & Une requête courte par contrôle\\
+Reproduire l'environnement & Docker Compose & Services et volumes décrits dans des fichiers & La veille du poste arrête tout\\
+Observer & Prometheus, Loki et Grafana & Mesures, journaux et tableaux réunis & Ressources consommées sur le poste\\
+Décider & Power BI & Modèle en étoile, mesures et rôles & Une copie importée à actualiser\\
+\bottomrule
+\end{tabularx}
+\source{fichiers de configuration du projet et versions relevées en décembre 2026.}
+\end{table}
+
+Cinq solutions ont été étudiées puis écartées. Le \tabref{tab:alternatives} explique pourquoi elles ne répondaient pas mieux au besoin.
+
+\begin{table}[htbp]\centering
+\caption{Solutions écartées}\label{tab:alternatives}
+\begin{tabularx}{\linewidth}{@{}P{43mm}P{44mm}L@{}}
+\toprule \tete{Solution} & \tete{Intérêt} & \tete{Motif du rejet}\\\midrule
+Kafka et lecture du journal & Faible délai, suppressions visibles & Infrastructure permanente, sans besoin inférieur à l'heure\\
+Rechargement complet & Aucun repère à gérer & Recopie tout l'historique à chaque lot\\
+Ingestion gérée par Databricks & Moins de code à maintenir & Ne peut pas joindre une base ouverte au seul poste local\\
+Scripts planifiés & Aucun service à exploiter & Reprises et dépendances à réécrire\\
+Table unique pour l'analyse & Une seule table à interroger & Attributs répétés et calendrier incomplet\\
+\bottomrule
+\end{tabularx}
+\source{étude préalable du projet.}
+\end{table}
+
+Le mot \emph{streaming} du nom du projet désigne la production continue des ventes. Le traitement, lui, avance par petits lots. Un bus d'événements deviendrait utile si plusieurs applications devaient réagir en quelques secondes, par exemple pour réapprovisionner un rayon.
+
+\subsection{Le chemin complet d'une vente}
+La \figref{fig:architecture} répond à deux questions : où se trouvent les données et quand sont-elles disponibles ?
+
+\begin{figure}[htbp]\centering
+\input{figures/architecture}
+\caption{De la caisse simulée au rapport, avec le rythme de chaque étape}\label{fig:architecture}
+\source{schéma reconstitué à partir du code du DAG, des fichiers Docker et du projet dbt, décembre 2026.}
+\end{figure}
+
+La base des ventes n'écoute que sur l'adresse locale du poste. Databricks ne peut pas l'atteindre. Le programme exécuté par Airflow, qui voit les deux côtés, lit donc PostgreSQL et envoie les lignes vers Bronze. La base n'est jamais exposée à l'extérieur.
+
+Chaque partie garde une seule responsabilité. Order Pulse ne connaît que PostgreSQL. Airflow ordonne les étapes sans contenir de règle de calcul. L'outil dbt transforme et contrôle sans savoir d'où viennent les lignes. Le \tabref{tab:disponibilite} en tire la conséquence pour le lecteur.
+
+\begin{table}[htbp]\centering
+\caption{Disponibilité d'une vente selon l'étape franchie}\label{tab:disponibilite}
+\begin{tabularx}{\linewidth}{@{}P{42mm}P{40mm}L@{}}
+\toprule \tete{Moment} & \tete{Emplacement} & \tete{Qui peut la voir}\\\midrule
+Validation en caisse & PostgreSQL & L'opérateur, dans Order Pulse\\
+Copie du lot & Bronze, puis Silver & L'équipe technique\\
+Contrôles réussis & Gold & Toute requête sur l'étoile\\
+Actualisation du modèle & Copie dans Power BI & Les lecteurs du rapport, selon leur rôle\\
+\bottomrule
+\end{tabularx}
+\source{ordre des tâches du DAG et mode Import du rapport.}
+\end{table}
+
+\subsection{Deux rythmes indépendants}
+Un clic dans Order Pulse ne déclenche pas Airflow. L'arrêt des caisses n'arrête pas non plus le traitement, qui constate simplement l'absence de nouveauté. La \figref{fig:horloges} montre ces deux rythmes.
+
+\begin{figure}[htbp]\centering
+\input{figures/horloges}
+\caption{Les ventes arrivent en continu, le traitement avance par lots}\label{fig:horloges}
+\source{schéma reconstitué à partir de l'intervalle par défaut du générateur et de la planification du DAG.}
+\end{figure}
+
+Ce découplage a trois avantages. Le coût de calcul dépend du nombre de lots et non du nombre de ventes. Une panne de l'analyse n'empêche pas de vendre. Les commandes en attente sont reprises par le lot suivant.
+
+Il a aussi un prix : le délai. Une commande validée juste après la lecture peut attendre près de 60~minutes le lot suivant. Il faut y ajouter la durée médiane d'un lot, soit \num{10.9}~minutes. L'ordre de grandeur est donc de 71~minutes, avant l'actualisation du rapport. Cette estimation suppose une session active et aucune reprise.
+
+\subsection{Deux terminaux et des arrêts normaux}\label{sec:terminaux}
+La plateforme fonctionne par sessions, au moment où l'équipe en a besoin. Deux terminaux suffisent. Le \tabref{tab:terminaux} précise ce que chacun démarre et ce que signifie sa fermeture.
+
+\begin{table}[htbp]\centering
+\caption{Les deux terminaux d'une session}\label{tab:terminaux}
+\begin{tabularx}{\linewidth}{@{}P{22mm}P{50mm}L@{}}
+\toprule \tete{Terminal} & \tete{Services démarrés} & \tete{Effet d'une fermeture}\\\midrule
+1, Docker & Base des ventes, six services Airflow et, avec le profil de supervision, neuf services d'observation & Aucun lot n'est lancé. Les volumes conservent les données.\\
+2, Order Pulse & Application locale de caisse, port 5050 par défaut & Aucune nouvelle vente. Le traitement peut continuer.\\
+\bottomrule
+\end{tabularx}
+\source{guide d'exploitation du projet et fichiers Docker Compose.}
+\end{table}
+
+La \figref{fig:terminal2} montre le second terminal. L'adresse affichée n'est accessible que depuis le poste.
+
+\begin{figure}[htbp]\centering
+\capture[width=.92\linewidth]{terminal2-demarrage-order-pulse.png}
+\caption{Démarrage d'Order Pulse dans le second terminal}\label{fig:terminal2}
+\source{exécution locale du 27 décembre 2026, base PostgreSQL jetable alimentée par les données du dépôt.}
+\end{figure}
+
+L'avertissement en rouge vient du serveur de développement de Flask. Il est attendu pour une application utilisée par une seule personne, sur un seul poste. Un usage partagé demanderait un serveur prévu pour cela.
+
+\begin{encadre}{Un service éteint n'est pas une panne}
+Une session peut se limiter à la préparation d'un cours ou à la lecture du rapport. Les caisses et Docker sont alors volontairement fermés. La section~\ref{sec:arret} explique comment la supervision tient compte de cette intention.
+\end{encadre}
+
+\subsection{Un ticket pour suivre toute la chaîne}
+Le ticket de Camille contient trois articles différents, dont un en double. La \figref{fig:ticket} en déduit les trois comptes qui reviennent dans les chapitres suivants.
+
+\begin{figure}[htbp]\centering
+\input{figures/ticket}
+\caption{Trois lignes donnent quatre unités et une seule commande}\label{fig:ticket}
+\source{exemple fictif, identifiants obtenus lors du passage sur la base jetable du 27 décembre 2026.}
+\end{figure}
+
+Une commande occupe une ligne dans la table \texttt{orders} et trois lignes dans \texttt{order\_items}. Compter les lignes donnerait trois ventes. Additionner les quantités donne quatre unités. Le nombre de commandes se calcule donc toujours sur les identifiants distincts.

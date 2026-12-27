@@ -1,0 +1,22 @@
+\begin{tikzpicture}[x=1cm,y=1cm,
+  c/.style={wsf box,minimum width=2.75cm,minimum height=.95cm,font=\sffamily\footnotesize,inner sep=3pt}]
+  \node[c] (api) at (1.6,3.6) {apiserver\\[-1pt]\scriptsize port 8080};
+  \node[c] (sch) at (4.65,3.6) {scheduler};
+  \node[c] (dp) at (7.7,3.6) {dag-processor};
+  \node[c] (red) at (1.6,1.9) {redis\\[-1pt]\scriptsize file Celery};
+  \node[c] (meta) at (4.65,1.9) {postgres\\[-1pt]\scriptsize métadonnées};
+  \node[c,fill=wsfpale] (wk) at (7.7,1.9) {\textbf{worker}\\[-1pt]\scriptsize ingestion et dbt};
+  \node[c,fill=wsfcream,draw=wsfgold] (src) at (12.6,3.6) {\textbf{walmart-source-db}\\[-1pt]\scriptsize \texttt{127.0.0.1:5433}};
+  \node[wsf solid,minimum width=2.75cm,minimum height=.95cm] (op) at (12.6,5.75) {\icPython\ Order Pulse\\[-1pt]\scriptsize hors conteneur};
+  \node[wsf blue,minimum width=2.75cm,minimum height=.95cm] (dbx) at (12.6,-.2) {\textbf{Databricks}\\[-1pt]\scriptsize SQL Warehouse};
+  \node[c,minimum width=8.85cm] (mon) at (4.65,-.2) {\icEye\ profil \texttt{observability} : 9 services facultatifs};
+  \draw[wsf arrow] (op)--(src);
+  \draw[wsf arrow] (wk.east)--node[above,sloped,wsf note]{lecture}(src.south west);
+  \draw[wsf arrow] (wk.south east)--node[above,sloped,wsf note]{HTTPS}(dbx.north west);
+  \draw[wsf arrow] (red)to[out=-25,in=205](wk);
+  \draw[wsf arrow] (sch)--(red);
+  \begin{scope}[on background layer]
+    \node[wsf zone,fit=(api)(dp)(red)(wk),inner sep=9pt] (z) {};
+  \end{scope}
+  \node[wsf zone title,anchor=south west] at (z.north west) {\icDocker\ IMAGE \texttt{walmart-airflow:3.2.2}, REDIS 7.2, POSTGRESQL 16};
+\end{tikzpicture}

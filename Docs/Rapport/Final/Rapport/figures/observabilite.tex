@@ -1,0 +1,18 @@
+\begin{tikzpicture}[x=1cm,y=1cm,
+  n/.style={wsf box,minimum width=3.3cm,minimum height=.85cm,font=\sffamily\footnotesize}]
+  \node[n] (g) at (1.7,4.8) {\icPython\ Order Pulse\\[-1pt]\scriptsize\texttt{/metrics}};
+  \node[n] (e) at (1.7,3.55) {walmart-exporter\\[-1pt]\scriptsize source, Airflow, Gold};
+  \node[n] (x) at (1.7,2.3) {Blackbox, cAdvisor,\\[-1pt] postgres-exporter};
+  \node[n] (a) at (1.7,1.05) {\icClock\ Airflow (OTLP)};
+  \node[n] (d) at (1.7,-.2) {\icDocker\ journaux Docker};
+  \node[n,fill=wsfpale,minimum width=2.9cm] (al) at (6.9,.45) {\textbf{Alloy}\\[-1pt]\scriptsize collecte et routage};
+  \node[wsf blue,minimum width=3.1cm,minimum height=1cm] (p) at (10.5,3.55) {\textbf{Prometheus}\\[-1pt]\scriptsize métriques, 15 jours};
+  \node[wsf solid,minimum width=3.1cm,minimum height=1cm] (l) at (10.5,-.2) {\textbf{Loki}\\[-1pt]\scriptsize journaux, 7 jours};
+  \node[wsf cream,minimum width=3.1cm,minimum height=.8cm] (r) at (10.5,5.1) {\icBell\ 18 règles d'alerte};
+  \node[wsf solid,minimum width=2.4cm,minimum height=1cm] (am) at (14.4,5.1) {\textbf{Alertmanager}\\[-1pt]\scriptsize e-mails,\\[-1pt]\scriptsize envoi désactivé};
+  \node[wsf accent,minimum width=2.4cm,minimum height=1.2cm] (gr) at (14.4,1.65) {\textbf{Grafana}\\[-1pt]\scriptsize 4 tableaux,\\[-1pt]\scriptsize 28 panneaux};
+  \draw[wsf arrow] (g.east)--(p.west); \draw[wsf arrow] (e)--node[above,pos=.3,wsf note]{collecte toutes les 15 s}(p); \draw[wsf arrow] (x.east)--(p.west);
+  \draw[wsf arrow] (a.east)--(al.west); \draw[wsf arrow] (d.east)--(al.west);
+  \draw[wsf arrow] (al)--(p.south west); \draw[wsf arrow] (al)--(l.west);
+  \draw[wsf arrow] (p)--(gr); \draw[wsf arrow] (l)--(gr); \draw[wsf arrow] (p)--(r); \draw[wsf arrow] (r)--(am);
+\end{tikzpicture}

@@ -1,0 +1,8 @@
+\begin{tikzpicture}
+\begin{axis}[wsf axis,ybar,width=15cm,height=5.8cm,bar width=17pt,ymin=0,ymax=82,ylabel={Revenu net (milliers de \$)},ymajorgrids,
+  xtick={1,...,13},xticklabels={oct.*,nov.,déc.,janv.,févr.,mars,avr.,mai,juin,juil.,août,sept.,oct.*},enlarge x limits=.05,
+  nodes near coords={\pgfmathprintnumber[use comma,fixed,fixed zerofill,precision=1]{\pgfplotspointmeta}},every node near coord/.append style={font=\sffamily\scriptsize,text=wsfink}]
+\addplot[fill=wsfsilver!60,draw=none,bar shift=0pt] coordinates {(1,25.488)(13,23.955)};
+\addplot[fill=wsfblue,draw=none,bar shift=0pt] coordinates {(2,59.833)(3,70.522)(4,40.409)(5,33.038)(6,40.256)(7,41.595)(8,47.218)(9,42.031)(10,47.492)(11,42.757)(12,44.730)};
+\end{axis}
+\end{tikzpicture}

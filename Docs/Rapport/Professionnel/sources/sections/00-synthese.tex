@@ -1,0 +1,21 @@
+\begin{synthese}
+\textbf{Une vente enregistrée en caisse se retrouve, ligne par ligne, dans le rapport de la direction.} Walmart Streaming Flow simule un réseau de 25~supercentres canadiens. La plateforme enregistre les commandes dans PostgreSQL, les contrôle dans Databricks, puis les présente dans Power BI. Les données sont simulées et les montants sont en dollars canadiens.
+
+\begin{chiffrescles}
+\chiffre{\num{10.9}~min}{Durée médiane d'un lot}
+\chiffre{846}{Tests locaux réussis}
+\chiffre{9 sur 25}{Magasins à examiner}
+\end{chiffrescles}
+
+\subsection*{Le besoin}
+Un responsable doit savoir si une baisse vient des ventes, d'un retour ou d'une donnée en retard. Cela suppose des commandes entières, des changements copiés sans oubli et un rapport qui indique son âge.
+
+\subsection*{La solution réalisée}
+L'application Order Pulse produit les ventes. Airflow enchaîne dix tâches à chaque lot. L'outil dbt construit les couches de données et les soumet à 153~contrôles. Power BI lit le résultat dans sept pages, dont une page Alertes. Un ticket fictif de 42~\$, suivi de sa création à son retour, garde le même montant dans chaque couche.
+
+\subsection*{Ce que montrent les ventes}
+Du 13~juillet au 11~octobre 2026, le réseau réalise \num{132118.82}~\$ de ventes nettes. Il recule de \num{2242.43}~\$ face aux 91~jours précédents. Les 24~commandes payées en moins expliquent environ 61~\% de cette baisse. Québec Lebourgneuf suit une autre logique : son panier moyen y explique 74~\% du recul.
+
+\subsection*{La décision proposée}
+\textbf{Retenir la version à sept pages pour la soutenance.} Avant une diffusion à des lecteurs réels, trois points demandent une recette en ligne : les rôles avec leurs comptes, la réception d'un courriel d'alerte et la publication contrôlée dans Databricks.
+\end{synthese}

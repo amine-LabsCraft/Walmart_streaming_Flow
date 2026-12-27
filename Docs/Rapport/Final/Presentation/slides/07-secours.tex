@@ -1,0 +1,52 @@
+% Diapositives de secours, hors deroule ---------------------------------------------------------
+\setrubrique{Secours : durée des tâches}
+\begin{frame}{Plus de la moitié du temps est consacrée aux tests}
+\centering\resizebox{!}{5.9cm}{\input{figures/g-durees-taches}}
+\end{frame}
+
+\setrubrique{Secours : stabilité}
+\begin{frame}{Un échec, puis quatre interruptions absorbées}
+\centering\resizebox{!}{5.5cm}{\input{figures/g-durees-runs}}\\[.2cm]
+{\footnotesize\color{wsfgrey}En octobre, la veille du poste ; le 22 décembre, Databricks puis Airflow indisponibles. Heures UTC.}
+\end{frame}
+
+\setrubrique{Secours : réalisme des données}
+\begin{frame}{Les pointes de midi et de 18 h se lisent dans Gold}
+\centering\resizebox{.97\textwidth}{!}{\input{figures/g-heures}}\\[.2cm]
+{\footnotesize\color{wsfgrey}Commandes en magasin, état du 16 octobre 2026. Données synthétiques ; valeur de 22 h obtenue par différence avec le total.}
+\end{frame}
+
+\setrubrique{Secours : historisation}
+\begin{frame}{Pourquoi Gold n'utilise que la version courante}
+\vspace{.1cm}
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}\small\textbf{\color{wsfnavy}Le constat}\\[.1cm]
+15\,978 lignes de vente sur 30\,465 sont antérieures à la première version connue de leur client.\\[.15cm] Une jointure sur les dates de validité les aurait laissées sans client.
+\column{.48\textwidth}\small\textbf{\color{wsfnavy}La conséquence}\\[.1cm]
+Un client qui déménage emporte ses anciennes ventes dans sa nouvelle ville.\\[.15cm] Les montants ne changent pas : le prix est figé dans la ligne de vente.
+\end{columns}
+\vspace{.45cm}
+\small\renewcommand{\arraystretch}{1.4}\arrayrulecolor{wsfline}
+\begin{tabularx}{\textwidth}{lYlll}
+\rowcolor{wsfnavy}\textcolor{white}{Produit} & \textcolor{white}{Nom} & \textcolor{white}{Prix} & \textcolor{white}{Valide du} & \textcolor{white}{au}\\
+1 & Lait 2 \% 4 L & 6,47 \$ & 16/10/2026 & 20/11/2026\\\hline
+1 & Lait 2 \% 4 L & 5,49 \$ & 20/11/2026 & 31/12/9999\\
+\end{tabularx}\\[.1cm]
+{\footnotesize\color{wsfgrey}Illustration d'un snapshot, valeurs fictives. Le schéma \tech{snapshots} reste interrogeable.}
+\end{frame}
+
+\setrubrique{Secours : essais locaux}
+\begin{frame}{Ce que les essais du 26 décembre 2026 ont changé}
+\vspace{.1cm}\small\renewcommand{\arraystretch}{1.42}\arrayrulecolor{wsfline}
+\begin{tabularx}{\textwidth}{Yrrl}
+\rowcolor{wsfnavy}\textcolor{white}{\bfseries Situation reproduite} & \textcolor{white}{\bfseries Avant} & \textcolor{white}{\bfseries Après} & \textcolor{white}{\bfseries Environnement}\\
+Défauts placés dans Gold et signalés & 5 sur 16 & 16 sur 16 & DuckDB, Spark SQL\\\hline
+Lignes copiées sans leur commande & 3 & 0 & PostgreSQL local\\\hline
+Lignes réécrites sans changement & 1\,200 & 0 & PostgreSQL local\\\hline
+Mémoire, 100\,000 lignes par table & 137,8 Mo & 2,3 Mo & PostgreSQL local\\\hline
+Situations d'alerte conformes & 22 sur 49 & 49 sur 49 & Prometheus local\\\hline
+Phrases inexactes dans le rapport & 24 sur 285 & 0 sur 285 & Moteur Microsoft\\
+\end{tabularx}
+\vfill
+\retenir{Données inventées, sans Docker ni Databricks. Ces corrections n'ont pas encore été exécutées sur l'entrepôt réel.}
+\end{frame}

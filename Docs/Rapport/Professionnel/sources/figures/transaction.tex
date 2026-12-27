@@ -1,0 +1,26 @@
+\begin{tikzpicture}[x=1cm,y=1cm,
+  st/.style={wsf box,minimum height=.74cm,align=flush left,text width=7.0cm,font=\sffamily\footnotesize}]
+  \foreach \i/\t [count=\k from 0] in {
+    1/{Canal et magasin : affluence, heure, calendrier},
+    2/{Client actif : ville du magasin et fidélité},
+    3/{Employé du magasin : caisse ou préparation},
+    4/{Panier : un à sept produits distincts, quantités},
+    5/{Verrou consultatif, puis identifiants suivants},
+    6/{\texttt{INSERT} de la commande, total calculé},
+    7/{\texttt{INSERT} des lignes, prix figé à la vente}}{
+    \node[st] (s\i) at (3.85,{-1.0*\k}) {\t};
+    \node[wsf num] at (-.3,{-1.0*\k}) {\i};
+    \ifnum\i>1 \pgfmathtruncatemacro{\p}{\i-1}\draw[wsf arrow] (s\p)--(s\i);\fi}
+  \node[wsf ok,minimum width=3.1cm,minimum height=.95cm] (ok) at (2.0,-7.35) {\texttt{COMMIT}\\[-1pt]\scriptsize commande entière visible};
+  \node[wsf ko,minimum width=3.1cm,minimum height=.95cm] (ko) at (5.5,-7.35) {\texttt{ROLLBACK}\\[-1pt]\scriptsize rien n'est conservé};
+  \draw[wsf arrow,draw=wsfok] (s7.south-|ok)--(ok);
+  \draw[wsf arrow,draw=wsfko] (s7.south-|ko)--node[right=2pt,wsf note,fill=white,inner sep=1pt,pos=.5]{erreur}(ko);
+  \node[wsf pale,text width=5.0cm,align=flush left] (rl) at (11.75,-1.5) {\footnotesize\textbf{Règles métier, un seul module}\\[1pt]\scriptsize Horaires, saisonnalité, catalogue, fidélité et paiements sont écrits dans \texttt{business\_rules.py}.};
+  \node[wsf cream,text width=5.0cm,align=flush left] (tr) at (11.75,-5.5) {\footnotesize\textbf{Déclencheur de la base}\\[1pt]\scriptsize Avant chaque ajout ou modification, PostgreSQL attribue le numéro suivant à \texttt{change\_version}.};
+  \draw[wsf dash] (rl.west)--(s2.east); \draw[wsf dash] (rl.west)--(s3.east); \draw[wsf dash] (rl.west)--(s1.east); \draw[wsf dash] (rl.west)--(s4.east);
+  \draw[wsf dash] (s6.east)--(tr.west); \draw[wsf dash] (s7.east)--(tr.west);
+  \begin{scope}[on background layer]
+    \node[wsf zone,fit=(s1)(s7),inner xsep=19pt,inner ysep=6pt,xshift=-7pt] (z) {};
+  \end{scope}
+  \node[wsf zone title,anchor=south west] at (z.north west) {Une seule transaction : \texttt{create\_order()}};
+\end{tikzpicture}

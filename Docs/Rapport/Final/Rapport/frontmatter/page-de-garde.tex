@@ -1,0 +1,36 @@
+\begin{titlepage}
+\newgeometry{left=2.6cm,right=2.4cm,top=2.2cm,bottom=1.8cm}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[wsfnavy] (current page.north west) rectangle ([yshift=-13.4cm]current page.north east);
+  \fill[wsfyellow] ([yshift=-13.4cm]current page.north west) rectangle ([yshift=-13.58cm]current page.north east);
+  % Motif : flux d'evenements regroupes en lots
+  \begin{scope}[shift={([xshift=2.6cm,yshift=-12.25cm]current page.north west)}]
+    \draw[wsfsky,line width=.6pt] (0,0)--(16,0);
+    \foreach \x in {0,.32,...,16} \fill[wsfsky] (\x,0) circle (1.5pt);
+    \foreach \x in {3.2,8.0,12.8} \fill[wsfyellow,rounded corners=1.5pt] (\x,-.17) rectangle ({\x+.75},.17);
+  \end{scope}
+\end{tikzpicture}
+\sffamily\raggedright
+{\renewcommand{\acompleter}[1]{\leavevmode{\itshape\color{wsfyellow}[À compléter : #1]}}\color{white}\large\PFEetablissement\\[.2em]\normalsize\PFEfiliere\par}
+\vspace{2.1cm}
+{\color{wsfyellow}\large\bfseries RAPPORT DE PROJET DE FIN D'ÉTUDES\par}
+\vspace{.6cm}
+{\color{white}\fontsize{34}{39}\selectfont\bfseries Walmart Streaming Flow\par}
+\vspace{.55cm}
+{\color{white}\fontsize{15}{21}\selectfont Conception et mise en œuvre d'une plateforme de données incrémentale, de la commande au modèle décisionnel\par}
+\vspace{4.7cm}
+{\color{wsfink}\normalsize\renewcommand{\arraystretch}{1.42}
+\begin{tabularx}{\textwidth}{@{}>{\leavevmode\bfseries\color{wsfnavy}}p{4.7cm}X@{}}
+Réalisé par & \parbox[t]{\linewidth}{\PFEauteur\strut}\\
+Encadrant académique & \PFEencadrantacad\\
+Encadrant professionnel & \PFEencadrantpro\\
+Organisme d'accueil & \PFEorganisme\\
+Jury & \PFEjury\\
+Soutenance & \PFEdatesoutenance\\
+Année universitaire & \PFEannee\\
+\end{tabularx}\par}
+\vfill
+{\small\color{wsfgrey} PostgreSQL \textbullet\ Apache Airflow \textbullet\ Databricks et Delta Lake \textbullet\ dbt \textbullet\ Power BI \textbullet\ Prometheus et Grafana\\[.3em]
+\itshape Projet pédagogique et de portfolio, sans affiliation à Walmart Inc. Les données sont synthétiques.\par}
+\end{titlepage}
+\restoregeometry

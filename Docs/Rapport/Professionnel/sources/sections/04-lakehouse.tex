@@ -1,0 +1,185 @@
+\section{Transformation et qualité}
+\subsection{Une responsabilité par couche}
+Les données traversent quatre états avant d'être lues. Chaque état ajoute une garantie et s'appuie sur le précédent. Cette organisation suit l'architecture en médaillon décrite par Databricks, qui la recommande sans l'imposer \cite{dbx-medaillon}. Le \tabref{tab:couches} fixe le rôle de chacun.
+
+\begin{table}[htbp]\centering
+\caption{Rôle, contenu et garantie de chaque couche}\label{tab:couches}
+\begin{tabularx}{\linewidth}{@{}P{30mm}L L P{35mm}@{}}
+\toprule \tete{Couche} & \tete{Contenu} & \tete{Garantie ajoutée} & \tete{Lecteur prévu}\\\midrule
+Bronze & Copie des six tables, sans calcul & Une ligne par clé, sans doublon & Équipe technique\\
+Silver technique & Mêmes lignes, avec l'heure de traitement & Clés, valeurs et dates contrôlées & Équipe technique\\
+Silver métier & Une seule table, une ligne par article vendu & Client, produit et magasin réunis & Contrôles et analyses ponctuelles\\
+Gold & Une table de faits et sept dimensions & Montants, statuts et liens vérifiés & Power BI\\
+\bottomrule
+\end{tabularx}
+\source{projet dbt et programme de copie, décembre 2026.}
+\end{table}
+
+Bronze permet de reconstruire les couches suivantes sans interroger de nouveau les caisses. Silver sépare le contrôle technique du rapprochement métier. Gold prépare une lecture simple pour l'analyste.
+
+\subsection{Le ticket de Camille, couche par couche}\label{sec:ticket-couches}
+Nous avons fait passer le ticket dans le code réel du projet, de sa création à son retour. Le \tabref{tab:ticket-couches} compare les trois passages.
+
+\begin{table}[htbp]\centering
+\caption{Le même ticket à trois moments de sa vie}\label{tab:ticket-couches}
+\begin{tabularx}{\linewidth}{@{}L P{32mm}P{34mm}P{34mm}@{}}
+\toprule \tete{Observation} & \tete{12 octobre, commande passée} & \tete{12 octobre, commande honorée} & \tete{13 octobre, commande retournée}\\\midrule
+Bronze, statut & \texttt{Pending} & \texttt{Completed} & \texttt{Returned}\\
+Bronze, numéro de changement & \num{80745} & \num{80749} & \num{80750}\\
+Silver technique, lignes & 1 commande, 3 lignes & 1 commande, 3 lignes & 1 commande, 3 lignes\\
+Silver métier, lignes & 3 & 3 & 3\\
+Instantané, versions & 1 & 2 & 3\\
+Gold, montant inscrit & \num{42.00}~\$ & \num{42.00}~\$ & \num{42.00}~\$\\
+Gold, ventes nettes & \num{0.00}~\$ & \num{42.00}~\$ & \num{0.00}~\$\\
+Gold, montant retourné & \num{0.00}~\$ & \num{0.00}~\$ & \num{42.00}~\$\\
+\bottomrule
+\end{tabularx}
+\source{exécution locale du 27 décembre 2026 : code du projet, PostgreSQL jetable et moteur DuckDB à la place de Databricks.}
+\end{table}
+
+Les trois lignes de Gold gardent la date du 12~octobre et leur montant d'origine : \num{12.94}, \num{19.90} et \num{9.16}~\$. Seules leurs contributions aux ventes nettes et aux retours changent. Les dix tâches ont réussi à chaque passage, sans contrôle en échec.
+
+\subsection{Vingt modèles dont dbt déduit l'ordre}
+Un modèle dbt est une requête SQL enregistrée dans un fichier. Chaque modèle nomme ceux dont il dépend. L'outil en déduit l'ordre de construction et le lignage. La \figref{fig:lignage}, en annexe, reproduit celui du projet.
+
+Le graphe se lit de gauche à droite. Deux branches partent de Silver technique. La première réunit les tables pour construire les faits. La seconde conserve l'historique, puis en extrait la version courante des clients, des produits, des magasins et des employés.
+
+Les vingt modèles se répartissent en trois familles. Six tables sont complétées à chaque lot, neuf sont reconstruites et cinq sont des requêtes intermédiaires qui ne créent aucune table.
+
+\subsection{Silver technique ne reprend que les nouveautés}
+Un modèle incrémental ajoute ou met à jour les lignes récentes au lieu de tout recalculer \cite{dbt-incremental}. L'\extref{ext:incremental} montre le filtre commun aux tables de ventes.
+
+\begin{extrait}[htbp]
+\caption{Filtre des lignes récentes dans Silver technique}\label{ext:incremental}
+\begin{code}
+WHERE source_data.change_version > (
+    SELECT COALESCE(MAX(target_data.change_version), 0)
+        - {{ var('cdc_overlap_versions') }}
+    FROM {{ this }} AS target_data
+)
+\end{code}
+\source{macro \texttt{incremental\_cdc\_filter} du projet dbt.}
+\end{extrait}
+
+Le même recouvrement de \num{1000}~versions protège donc deux étapes : la copie depuis PostgreSQL et la lecture de Bronze. La fusion sur la clé rend cette relecture sans conséquence.
+
+Cette couche ajoute une seule colonne, l'heure de traitement. Une transformation limitée facilite le diagnostic. Si un montant est faux dans Silver technique, l'erreur vient de la source ou de la copie.
+
+\subsection{Silver métier réunit le contexte d'une ligne}
+La table \texttt{obt\_b} rapproche les six tables en une ligne par article vendu. Chaque ligne porte 58~colonnes : le produit, la commande, le client, le magasin et l'employé. Cette forme large convient aux rapprochements et aux contrôles.
+
+Elle contient aussi un piège utile à connaître. Le total de la commande est répété sur chacune de ses lignes. Additionner cette colonne pour le ticket de Camille donnerait 126~\$ au lieu de 42~\$. Gold corrige ce risque par construction.
+
+\subsection{Garder les états passés sans brouiller le présent}\label{sec:scd}
+Un instantané dbt compare la version connue et la version reçue, puis conserve les deux avec leur période de validité \cite{dbt-snapshots}. Cette méthode correspond à l'historique de type~2. Le \tabref{tab:versions} montre les trois versions du ticket.
+
+\begin{table}[htbp]\centering
+\caption{Versions conservées pour la commande de Camille}\label{tab:versions}
+\begin{tabularx}{.92\linewidth}{@{}L P{46mm}P{46mm}@{}}
+\toprule \tete{Statut} & \tete{Valide depuis} & \tete{Valide jusqu'à}\\\midrule
+\texttt{Pending} & 12/10/2026 18:05 & 12/10/2026 18:08\\
+\texttt{Completed} & 12/10/2026 18:08 & 13/10/2026 14:20\\
+\texttt{Returned} & 13/10/2026 14:20 & 31/12/9999, version courante\\
+\bottomrule
+\end{tabularx}
+\source{table \texttt{orders\_snapshot} du passage local du 27 décembre 2026, heures UTC.}
+\end{table}
+
+Cinq tables sont suivies de cette façon : les commandes, les clients, les employés, les produits et les magasins. Une version antérieure de Gold exposait directement cet historique. Chaque client y apparaissait deux fois, soit \num{4008}~lignes pour \num{2004}~clients. Une relation simple devenait impossible dans Power BI.
+
+Les dimensions actuelles lisent donc la seule version courante. L'historique reste disponible pour un audit. Une limite en découle : une vente ancienne affiche la ville actuelle du client, et non celle du jour de l'achat.
+
+\subsection{Le grain fixe ce que l'on compte}\label{sec:grain}
+Le grain dit exactement ce que représente une ligne de la table de faits \cite{kimball-grain}. Dans \texttt{fact\_orders}, une ligne correspond à un article d'une commande. La \figref{fig:etoile} montre l'étoile construite autour de ce choix.
+
+\begin{figure}[htbp]\centering
+\input{figures/etoile}
+\caption{Une table de faits au grain de la ligne et sept dimensions}\label{fig:etoile}
+\source{schéma reconstitué à partir des modèles dbt et des relations du rapport Power BI.}
+\end{figure}
+
+Les dimensions répondent aux questions « quand, où, quoi, qui et comment ». La table de faits contient les mesures. Microsoft recommande cette séparation pour les modèles Power BI \cite{ms-etoile}. Chaque dimension est reliée à la table de faits par une clé unique, dans un seul sens. Un filtre sur un magasin atteint ainsi ses ventes, et jamais l'inverse.
+
+Le ticket de Camille montre l'intérêt d'un grain explicite. Le \tabref{tab:double} compare le bon calcul et l'erreur la plus tentante.
+
+\begin{table}[htbp]\centering
+\caption{Compter correctement le ticket de 42 \$}\label{tab:double}
+\begin{tabularx}{\linewidth}{@{}P{36mm}L N{20mm}L N{20mm}@{}}
+\toprule \tete{Question} & \tete{Calcul juste} & \tete{Résultat} & \tete{Erreur courante} & \tete{Résultat}\\\midrule
+Combien de commandes ? & Identifiants distincts & 1 & Compter les lignes & 3\\
+Combien d'unités ? & Somme des quantités & 4 & Compter les lignes & 3\\
+Quel montant ? & Somme des lignes & \num{42.00}~\$ & Sommer le total répété & \num{126.00}~\$\\
+\bottomrule
+\end{tabularx}
+\source{calcul sur les trois lignes du ticket dans Gold et dans Silver métier.}
+\end{table}
+
+\subsection{Le statut décide de la contribution d'une ligne}
+Le montant inscrit au ticket ne suffit pas pour mesurer une vente. Le \tabref{tab:statuts} résume la règle appliquée à chaque ligne de Gold.
+
+\begin{table}[htbp]\centering
+\caption{Contribution d'une ligne selon l'état de sa commande}\label{tab:statuts}
+\begin{tabularx}{\linewidth}{@{}P{42mm}N{31mm}N{31mm}L@{}}
+\toprule \tete{Statut} & \tete{Ventes nettes} & \tete{Montant retourné} & \tete{Lecture}\\\midrule
+\texttt{Pending}, en préparation & 0 & 0 & Commande visible, vente à venir\\
+\texttt{Completed}, honorée & Montant & 0 & Vente acquise\\
+\texttt{Cancelled}, annulée & 0 & 0 & Aucune vente\\
+\texttt{Returned}, retournée & 0 & Montant & Vente reprise au client\\
+\bottomrule
+\end{tabularx}
+\source{modèles \texttt{fact\_orders} et \texttt{dim\_order\_profile} du projet dbt.}
+\end{table}
+
+Ces colonnes sont calculées avant l'arrivée des données dans Power BI. La règle vit donc à un seul endroit. Un retour ne crée pas de montant négatif : il annule la contribution à la date d'achat.
+
+\subsection{Des contrôles placés entre les couches}\label{sec:controles}
+Une table peut être construite sans erreur et rester fausse. Le projet déclare 153~contrôles. La \figref{fig:controles} les répartit par type.
+
+\begin{figure}[htbp]\centering
+\input{figures/controles}
+\caption{Les 153 contrôles, selon ce qu'ils vérifient}\label{fig:controles}
+\source{inventaire du projet dbt, décembre 2026.}
+\end{figure}
+
+Parmi eux, 147~arrêtent le lot et 6~donnent un simple avertissement. Leur position compte autant que leur nombre. Une option de sélection de dbt attribue chaque contrôle à une seule étape \cite{dbt-selection}. Le \tabref{tab:barrieres} montre les trois barrières successives.
+
+\begin{table}[htbp]\centering
+\caption{Trois barrières avant la lecture de Gold}\label{tab:barrieres}
+\begin{tabularx}{\linewidth}{@{}P{36mm}N{20mm}L P{38mm}@{}}
+\toprule \tete{Barrière} & \tete{Contrôles} & \tete{Question posée} & \tete{Si la réponse est non}\\\midrule
+Silver technique & 106 & Les lignes copiées sont-elles valides ? & Silver métier n'est pas construite\\
+Silver métier & 6 & Le rapprochement a-t-il gardé chaque ligne ? & Gold n'est pas construite\\
+Gold & 41 & Les montants et les liens sont-ils exacts ? & Le lot échoue et l'équipe est prévenue\\
+\bottomrule
+\end{tabularx}
+\source{sélections de contrôles du DAG, vérifiées avec le manifeste dbt.}
+\end{table}
+
+Trois contrôles de Gold méritent une mention. Le premier compare les lignes de Gold à celles de Silver. Le deuxième compare leurs montants. Le troisième vérifie que la somme des lignes retrouve le total de chaque ticket. Une ligne perdue ou comptée deux fois est donc détectée.
+
+La \figref{fig:resultats-gold} donne un résultat réel, obtenu dans Databricks le 24~décembre.
+
+\begin{figure}[htbp]\centering
+\capture{dbt-resultats-gold-temoin.png}
+\caption{Contrôles de Gold réussis lors du lot du 24 décembre}\label{fig:resultats-gold}
+\source{fichier de résultats dbt enregistré par le projet le 24 décembre 2026 à 14:24:51 UTC.}
+\end{figure}
+
+Ce jour-là, 39~contrôles protégeaient Gold. Deux autres ont été ajoutés ensuite, pour comparer les montants et les lignes à ceux de Silver. Ils ont été exécutés sur le poste, pas encore dans Databricks.
+
+\subsection{Trois façons de rendre Gold disponible}\label{sec:publication}
+Un contrôle placé après l'écriture signale une erreur sans l'effacer. Le projet propose donc trois modes, comparés par la \figref{fig:publication}.
+
+\begin{figure}[htbp]\centering
+\input{figures/publication}
+\caption{Place des contrôles dans chaque mode de publication}\label{fig:publication}
+\source{schéma reconstitué à partir du module de publication du DAG.}
+\end{figure}
+
+Le mode direct est le réglage actuel. Les tables sont écrites dans Gold, puis contrôlées. Un lecteur doit attendre le succès du lot. Les deux autres modes construisent une version candidate et ne la copient qu'après les 41~contrôles.
+
+La copie des huit tables ne forme pas une seule transaction. Une écriture Delta est atomique pour une table \cite{dbx-acid}. Le programme copie donc les dimensions d'abord et les faits en dernier. Il garde la version précédente et sait la remettre en place.
+
+\begin{encadre}{Ce qui reste à prouver}
+Les trois modes sont couverts par 44~tests locaux. Le mode de publication n'a jamais été activé sur le projet réel. Il doit d'abord être répété dans Databricks, avant toute ouverture à des lecteurs.
+\end{encadre}

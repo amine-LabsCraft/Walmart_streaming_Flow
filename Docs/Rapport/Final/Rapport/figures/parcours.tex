@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=1cm,y=1cm,
+  ev/.style={wsf box,text width=3.05cm,minimum height=2.35cm,font=\sffamily\scriptsize,align=left},
+  hr/.style={font=\sffamily\small\bfseries,text=wsfblue}]
+  \draw[wsf arrow,line width=1.2pt] (-.2,0)--(15.8,0);
+  \foreach \x/\h in {1.55/20 h 09,5.45/20 h 10,9.35/20 h 25,13.6/20 h 34}{
+    \fill[wsfyellow,draw=wsfnavy,line width=1pt] (\x,0) circle (4pt);
+    \node[hr,anchor=south] at (\x,.2) {\h\,UTC};}
+  \node[ev,fill=wsfpale,anchor=north] (a) at (1.55,-.3) {\textbf{Création}\\ commande 10143, en ligne, 8 lignes, 56,36 \$\\ statut \texttt{Pending}};
+  \node[ev,anchor=north] (b) at (5.45,-.3) {\textbf{Premier passage du DAG}\\ Bronze, Silver, snapshot et fait\\ Gold : statut \texttt{Pending}, revenu net nul};
+  \node[ev,anchor=north] (c) at (9.35,-.3) {\textbf{Second passage}\\ la commande préparée est devenue \texttt{Completed} dans la source ; \texttt{MERGE} met à jour la même clé};
+  \node[ev,draw=wsfok,fill=wsfok!7,anchor=north] (d) at (13.6,-.3) {\textbf{Contrôle en Gold}\\ 8 lignes, statut \texttt{Completed}\\ deux versions historisées};
+\end{tikzpicture}

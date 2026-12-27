@@ -1,0 +1,208 @@
+\chapter{Restitution décisionnelle et observabilité}\label{ch:restitution}
+\chapintro{Une plateforme de données a deux publics : ceux qui lisent les chiffres et ceux qui garantissent leur arrivée. Ce chapitre présente le rapport Power BI construit sur Gold, puis la supervision technique de la chaîne.}
+
+\section{Le rapport Power BI}
+\subsection{De la spécification au rapport}
+Le rapport a été construit en dernier, une fois l'étoile stabilisée. Le \cref{tab:versions} date chaque étape et indique ce qui l'atteste.
+
+\begin{table}[htbp]
+\centering\caption{Étapes du rapport Power BI}\label{tab:versions}
+{\tabfont
+\begin{tabularx}{\textwidth}{L{2.1cm}L{5.1cm}Y}
+\toprule \throw\thd{Date} & \thd{État} & \thd{Ce qui l'atteste}\\ \midrule
+16/12/2026 & Relations, mesures et pages spécifiées ; aucun fichier Power BI & Premier audit du projet\\
+25/12/2026 & Version 1 : six pages, 66 mesures & Totaux comparés à des requêtes témoins ; filtres et navigation essayés dans Power BI Desktop\\
+26/12/2026 & Version 2 : six pages redessinées, 162 mesures & Mesures contrôlées sur un magasin inventé ; version web comparée au modèle\\
+26/12/2026 & Page Alertes et trois rôles : 225 mesures & Mêmes montants que la version 2 sur 285 sélections ; accès de chaque rôle simulé dans Desktop\\
+27/12/2026 & Version 2 finale : sept pages, 229 mesures & 11\,554 valeurs identiques après l'allègement du modèle ; fichier enregistré, rouvert et contrôlé\\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+Les pages et les chiffres de ce chapitre viennent de la version finale à sept pages. Elle remplace les étapes précédentes.
+
+\subsection{Connexion et relations}
+Le modèle charge uniquement les huit tables du schéma \tech{gold}, en mode \emph{import} : Power BI en garde une copie et ne relit Databricks que lors d'une actualisation \cite{powerbi-import}. Un clic dans une page ne réveille donc pas le SQL Warehouse. En contrepartie, la copie vieillit.
+
+Les sept relations vont de la dimension, côté un, vers la table de faits, côté plusieurs, avec une propagation des filtres dans un seul sens. Aucune relation n'est créée entre dimensions. L'employé possède bien un magasin d'affectation, mais celui-ci reste un simple attribut : le relier à \tech{dim\_store} créerait deux chemins de filtrage vers les ventes.
+
+La création automatique de tables de dates est désactivée et 21 colonnes inutiles ne sont plus chargées, dont les noms, les courriels et les salaires. La durée médiane d'actualisation passe de 8,55 à 5,36~secondes sur six essais, sans changer un seul montant. Déclarer \tech{dim\_date} comme table de dates reste à faire.
+
+\subsection{De quand datent les chiffres ?}
+Trois dates se ressemblent et ne disent pas la même chose (\cref{tab:fraicheur}). Aucune commande n'a été générée après le 18 octobre 2026, ce qui explique l'écart entre la première et les deux autres.
+
+\begin{table}[htbp]
+\centering\caption{Trois dates à ne pas confondre, au 27 décembre 2026}\label{tab:fraicheur}
+{\tabfont
+\begin{tabularx}{\textwidth}{L{4.6cm}YL{4.6cm}}
+\toprule \throw\thd{Date} & \thd{Ce qu'elle indique} & \thd{Valeur}\\ \midrule
+Dernière commande & Jusqu'où vont les ventes & 18/10/2026 à 7~h~27, heure du magasin\\
+Dernière exécution du pipeline & Quand Gold a été reconstruit & 24/12/2026 à 14~h~24 UTC\\
+Dernier import & Quand Power BI a copié Gold & 26/12/2026 à 23~h~26 UTC\\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+Le pipeline s'exécute toutes les heures, mais seulement quand la plateforme est démarrée. Le rapport, lui, s'actualise à la main, après une exécution réussie : les tables de Gold sont remplacées l'une après l'autre, et un import lancé au milieu mélangerait deux versions. Une commande retournée depuis reste donc affichée comme payée jusqu'au prochain import. La page d'accueil affiche ces trois dates et la marche à suivre. Aucun bouton de page ne peut recharger un modèle importé dans Power BI Desktop : l'opération se lance depuis le ruban.
+
+\subsection{Mesures}
+Les mesures reposent sur une règle de comptage unique : une commande compte une fois, quel que soit son statut ; seuls ses montants en dépendent. Le \cref{tab:mesures} donne les définitions réellement utilisées.
+
+\begin{table}[htbp]
+\centering\caption{Principales mesures DAX du rapport}\label{tab:mesures}
+{\tabfont
+\begin{tabularx}{\textwidth}{L{4.6cm}Y}
+\toprule \throw\thd{Mesure} & \thd{Définition}\\ \midrule
+CA net & Somme de \tech{net\_sales\_amount}, hors retours, annulations et commandes en attente\\
+Commandes passées & Nombre distinct de \tech{order\_id}\\
+Commandes payées & Commandes passées dont le statut compte dans le revenu et dont le montant net est positif\\
+Panier moyen & CA net divisé par le nombre de commandes payées\\
+Montant retourné & Somme de \tech{returned\_amount}\\
+Taux de retour en valeur & Montant retourné divisé par la somme du CA net et du montant retourné\\
+Effet du nombre de commandes & Commandes gagnées ou perdues, au panier moyen de la période précédente\\
+Effet du panier moyen & Évolution du panier moyen, appliquée aux commandes de la période choisie\\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+Le dénominateur du panier moyen illustre l'importance des définitions. Le grain de la table est la ligne ; une moyenne calculée directement sur \tech{net\_sales\_amount} donnerait le montant moyen d'une ligne, et non celui d'un panier. Compter les commandes distinctes est donc indispensable. Les deux derniers effets s'additionnent exactement : leur somme est la variation du CA net.
+
+\needspace{11\baselineskip}
+\begin{lstlisting}[style=dax,caption={Trois mesures du rapport},label={lst:dax}]
+CA net = SUM ( fact_orders[net_sales_amount] )
+
+Commandes payées =
+CALCULATE (
+    [Commandes passées],
+    KEEPFILTERS ( dim_order_profile[is_net_sale] = TRUE () ),
+    KEEPFILTERS ( fact_orders[net_sales_amount] > 0 )
+)
+
+Panier moyen = DIVIDE ( [CA net], [Commandes payées] )
+\end{lstlisting}
+
+\subsection{Un parcours en sept pages}
+Chaque page répond à une question, et l'ordre de lecture va du constat à la décision (\cref{tab:pages}). Les captures portent sur la période du 13 juillet au 11 octobre 2026, comparée aux 91 jours précédents. Les ventes étant simulées, elles illustrent une méthode de lecture et ne décrivent aucun marché réel.
+
+\begin{table}[htbp]
+\centering\caption{Question et réponse de chaque page, du 13 juillet au 11 octobre 2026}\label{tab:pages}
+{\tabfont
+\begin{tabularx}{\textwidth}{L{2.9cm}L{5.7cm}Y}
+\toprule \throw\thd{Page} & \thd{Question} & \thd{Réponse}\\ \midrule
+Accueil & Quelle analyse ouvrir ? & Une carte par question\\
+Ventes & Comment évolue le CA net ? & 132\,119~\$, en recul de 1,7~\%\\
+Écarts & Quel rôle jouent les commandes et le panier ? & Commandes : $-$1\,362~\$ ; panier : $-$880~\$\\
+Magasins & Quels magasins se distinguent ? & 14 progressent, 11 reculent\\
+Produits & Quels articles génèrent le plus de CA ? & Dix produits font 20,2~\% du CA net\\
+Clients et horaires & Quand et à quelle fréquence achète-t-on ? & 61,3~\% des acheteurs reviennent ; pointe le samedi à 19~h\\
+Alertes & Quel magasin examiner en premier ? & 9 magasins sur 25, dont 4 critiques\\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\subsubsection{Accueil} La première page (\cref{fig:pbi-accueil}) rappelle le périmètre, vingt-cinq supercentres et des données simulées, puis propose les analyses sous forme de questions. Le même menu reste ensuite affiché en haut de chaque page.
+\capture{pbi-accueil}{Accueil du rapport à sept pages}{fig:pbi-accueil}
+
+\subsubsection{Ventes} Le CA net atteint 132\,119~\$, soit 2\,242~\$ de moins que sur la période précédente (\cref{fig:pbi-ventes}). Les ventes en magasin se maintiennent ; celles en ligne perdent 18,8~\%. Le graphique compare chaque semaine à celle de la période précédente. La dernière perd 4\,264~\$ à elle seule, alors que les douze autres gagnent ensemble un peu plus de 2\,000~\$ : le recul vient donc d'une seule semaine.
+\capture{pbi-ventes}{Page Ventes, du 13 juillet au 11 octobre 2026}{fig:pbi-ventes}
+
+\subsubsection{Écarts} Cette page explique la variation (\cref{fig:pbi-ecarts}). Vingt-quatre commandes de moins représentent 61~\% de la baisse ; un panier plus petit de 0,38~\$ explique le reste. L'arbre situe ensuite le recul : le canal en ligne perd 2\,598~\$, surtout parce que son panier passe de 60,74 à 50,18~\$. Le tableau croise enfin provinces et catégories. L'électronique recule de 2\,298~\$ dans le réseau, mais progresse de 1\,443~\$ au Québec.
+\capture{pbi-ecarts}{Page Écarts : décomposition de la variation du CA net}{fig:pbi-ecarts}
+
+\subsubsection{Magasins} Quatorze magasins progressent et onze reculent (\cref{fig:pbi-magasins}). Les gains cumulés atteignent 16\,118~\$ et les pertes 18\,361~\$ : une faible variation du réseau cache de grands écarts entre magasins. Une seconde vue, la fiche magasin, détaille les semaines, les catégories, les heures et les produits d'un seul point de vente.
+\capture{pbi-magasins}{Page Magasins, vue du réseau}{fig:pbi-magasins}
+
+\subsubsection{Produits} Dix références sur 460 réalisent 20,2~\% du CA net, avec trois téléviseurs en tête (\cref{fig:pbi-produits}). Le classement mensuel montre que l'épicerie est la première catégorie depuis juin 2026, devant l'électronique. Les marques maison représentent 19,1~\% des ventes.
+\capture{pbi-produits}{Page Produits : références, marques et rang des catégories}{fig:pbi-produits}
+
+\subsubsection{Clients et horaires} Le réseau compte 924 acheteurs sur la période, et 61,3~\% d'entre eux ont commandé au moins deux fois (\cref{fig:pbi-clients}). La grille croise le jour et l'heure locale. Les deux pointes tombent le samedi, à 19~h avec 48 commandes et à midi avec 47. Un responsable y lit directement les heures où renforcer les caisses.
+\capture{pbi-clients}{Page Clients et horaires : fidélité et heures d'affluence}{fig:pbi-clients}
+
+\subsubsection{Alertes} La dernière page classe les magasins à examiner (\cref{fig:pbi-alertes}). Une baisse de plus de 30~\% est critique. Une baisse de 20 à 30~\%, ou un taux de retour supérieur à 5~\%, place le magasin sous surveillance. Ces seuils se règlent à l'écran, et un réglage contradictoire est refusé.
+
+Québec Lebourgneuf vient en premier : 4\,748~\$ de moins, dont 3\,519~\$ dus au panier et 1\,229~\$ au nombre de commandes. La page sépare ce que les données montrent de ce qu'il reste à vérifier, sans inventer de cause. Elle n'envoie aucun message ; les e-mails présentés plus loin concernent les pannes de la plateforme.
+\capture{pbi-alertes}{Page Alertes : neuf magasins à examiner sur vingt-cinq}{fig:pbi-alertes}
+
+\begin{exemple}[Un ticket de 42~\$ absent de ces pages]
+La documentation du dépôt suit un ticket inventé de 42~\$ pour expliquer le trajet d'une commande et tester les calculs. Il ne figure ni dans ce rapport Power BI ni dans les montants mesurés.
+\end{exemple}
+
+\subsection{Un accès limité au périmètre de chacun}
+La sécurité au niveau des lignes (RLS) limite les données selon le compte connecté \cite{powerbi-rls}. Trois rôles filtrent \tech{dim\_store}, et les relations transmettent ce filtre aux ventes, donc à toutes les pages. Utilisé par un autre compte que celui de son titulaire, un rôle ne montre rien (\cref{tab:roles}).
+
+\begin{table}[htbp]
+\centering\caption{Ce que voit chaque lecteur, sur la même période}\label{tab:roles}
+{\tabfont
+\begin{tabularx}{\textwidth}{YR{1.7cm}R{2cm}R{2cm}R{2cm}}
+\toprule \throw\thd{Lecteur} & \thd{Magasins} & \thd{Commandes payées} & \thd{CA net} & \thd{Magasins en alerte}\\ \midrule
+Direction du réseau & 25 & 2\,343 & 132\,119~\$ & 9\\
+Responsable du Québec & 7 & 683 & 40\,586~\$ & 2\\
+Responsable de Québec Lebourgneuf & 1 & 78 & 3\,327~\$ & 1\\
+Compte inconnu, ou rôle d'un autre & 0 & -- & -- & --\\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+Ces résultats ont été lus dans Power BI Desktop en simulant chaque compte, puis confirmés par des requêtes sur dix-huit associations de compte et de rôle. Aucune adresse de titulaire ne figure dans ce document ni dans le dépôt.
+
+\begin{vigilance}[Ce que cette vérification ne prouve pas]
+Le rapport n'est pas publié et aucune personne n'est affectée à un rôle dans le service Power BI ; une simulation ne remplace pas une connexion réelle. Dans un espace de travail, la RLS ne limite que les lecteurs : un administrateur, un membre ou un contributeur voit tout. Enfin, les listes de clients et d'employés ne sont pas filtrées, car le filtre va des magasins vers les ventes sans remonter vers les autres dimensions.
+\end{vigilance}
+
+\subsection{La version web et les points à terminer}
+Une version web du rapport tient dans un seul fichier et s'ouvre sans Power BI. Elle reprend les mêmes pages et les mêmes montants, figés à la date de l'export. Comme elle contient les agrégats des vingt-cinq magasins et n'applique aucun rôle, elle sert de support de lecture et non d'accès sécurisé.
+
+Restent à faire : la publication dans le service Power BI, l'affectation réelle des rôles, l'actualisation planifiée après le DAG, une vue pour téléphone et un essai avec un lecteur d'écran.
+
+\needspace{9\baselineskip}
+\section{L'observabilité}
+\subsection{Les questions posées}
+Superviser ne consiste pas à afficher le plus de courbes possible. Chaque indicateur doit répondre à une question d'exploitation \cite{beyer2016}. Les nôtres sont les suivantes : le générateur produit-il ? La source répond-elle ? Le DAG a-t-il réussi récemment ? L'entrepôt est-il en retard sur la source ? Les données présentent-elles une anomalie simple à détecter ?
+
+\subsection{Architecture}
+La pile d'observabilité forme un profil Docker facultatif (\cref{fig:observabilite}). Prometheus interroge ses cibles toutes les quinze secondes et conserve quinze jours de métriques \cite{prometheus-overview}. Alloy reçoit les métriques qu'Airflow exporte au format OpenTelemetry \cite{otlp} et transmet les journaux des conteneurs à Loki \cite{loki-docs}. Grafana réunit le tout.
+
+\begin{figure}[htbp]\centering
+\resizebox{\textwidth}{!}{\input{figures/observabilite}}
+\caption{Collecte et exploitation des métriques et des journaux}\label{fig:observabilite}
+\end{figure}
+
+\subsubsection{Découverte du générateur} Order Pulse s'exécute hors de Docker et son port peut varier. Au démarrage, il écrit son adresse dans un fichier surveillé par Prometheus, ce qui évite toute configuration manuelle.
+
+\subsubsection{Exporteur du projet} Un petit service Python, \tech{walmart-exporter}, interroge en lecture seule la source et les métadonnées d'Airflow. La surveillance de Gold est désactivée par défaut et, une fois activée, son résultat est conservé quinze minutes : sans ce cache, la supervision empêcherait le SQL Warehouse de s'arrêter et générerait elle-même un coût.
+
+\subsection{Tableaux de bord et alertes}
+\begin{table}[htbp]
+\centering\caption{Tableaux de bord Grafana provisionnés}\label{tab:dashboards}
+{\tabfont
+\begin{tabularx}{\textwidth}{L{4.6cm}R{1.8cm}Y}
+\toprule \throw\thd{Tableau} & \thd{Panneaux} & \thd{Contenu}\\ \midrule
+Platform Overview & 6 & Disponibilité d'Airflow et des bases, mémoire, journaux\\
+Airflow Pipeline & 5 & Dernier succès, échecs sur 24~h, durée des tâches\\
+Generator \& Source & 9 & Commandes, inscriptions, erreurs, volume de la source\\
+Data Freshness \& Quality & 8 & Âge des données, retard source--Gold, anomalies\\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+Prometheus évalue dix-huit règles d'alerte : quatre pour le générateur, huit pour le pipeline et six pour la plateforme (\cref{an:tests}). Trois exemples montrent l'attention portée aux faux positifs. L'alerte \og génération bloquée\fg{} attend deux intervalles manqués et ne concerne qu'un générateur en marche. L'alerte de retard horaire exige que l'ordonnanceur ait répondu pendant l'essentiel des 90 dernières minutes : une nuit d'arrêt n'est pas une panne. Enfin, l'alerte de retard entre la source et Gold ne retient qu'un changement vieux de plus de 90 minutes et toujours absent de l'entrepôt : une source inactive ne la déclenche pas.
+
+\subsection{Prévenir par e-mail}
+Une alerte affichée sur un écran que personne ne regarde ne sert à rien. Alertmanager \cite{alertmanager} prend donc le relais de Prometheus. Il regroupe les alertes d'un même composant, retient les conséquences d'une panne déjà signalée et prépare deux messages : à l'ouverture de l'incident, puis au retour à la normale (\cref{fig:mails}). La configuration attend exactement un destinataire et refuse toute autre liste.
+
+\begin{figure}[htbp]\centering
+\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{.6pt}%
+\begin{minipage}[t]{.41\textwidth}\vspace{0pt}\fcolorbox{wsfline}{white}{\includegraphics[width=\dimexpr\linewidth-1.2pt\relax]{mail-incident}}\end{minipage}\hspace{.04\textwidth}%
+\begin{minipage}[t]{.41\textwidth}\vspace{0pt}\fcolorbox{wsfline}{white}{\includegraphics[width=\dimexpr\linewidth-1.2pt\relax]{mail-resolution}}\end{minipage}
+\caption{E-mails d'incident et de résolution produits lors des essais locaux. L'incident est simulé}\label{fig:mails}
+\end{figure}
+
+Le message indique la gravité, l'heure, la mesure observée, l'effet sur les données, l'action conseillée et la piste de diagnostic. Celui de résolution ajoute la durée. Les arrêts volontaires ne produisent aucun envoi : une plateforme éteinte, un générateur fermé ou une génération suspendue sont des situations normales.
+
+\begin{vigilance}[Un circuit testé, un envoi désactivé]
+Le circuit a été essayé sur le poste avec Prometheus, Alertmanager, une boîte aux lettres locale et une adresse fictive : un message à l'ouverture, un autre à la résolution. Aucun message n'a encore traversé un vrai serveur de messagerie. L'envoi reste désactivé tant qu'un compte SMTP n'est pas configuré et que le destinataire n'a pas confirmé la réception. Si le poste est éteint, personne n'est prévenu.
+\end{vigilance}
+
+\FloatBarrier
+\section*{Conclusion}
+Les ventes se lisent désormais en sept pages, chaque responsable a son périmètre et l'état de la chaîne s'observe sans ouvrir chaque outil. Il reste à confronter l'ensemble aux faits : les données arrivent-elles, en combien de temps, et que révèlent les incidents ?

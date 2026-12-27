@@ -1,0 +1,10 @@
+\begin{tikzpicture}
+\begin{axis}[wsf axis,xbar,width=12.2cm,height=5.8cm,bar width=8pt,xmin=0,xmax=72,xmajorgrids,y dir=reverse,xlabel={Part du total (\%)},
+  symbolic y coords={Épicerie,Électronique,Maison,Jouets,Sports,Vêtements},ytick=data,enlarge y limits=.12,
+  nodes near coords={\pgfmathprintnumber[use comma,fixed,fixed zerofill,precision=1]{\pgfplotspointmeta}},every node near coord/.append style={font=\sffamily\scriptsize,text=wsfink},
+  legend style={at={(.98,.05)},anchor=south east},legend cell align=left,legend image code/.code={\fill[#1] (0cm,-.08cm) rectangle (.3cm,.12cm);}]
+\addplot[fill=wsfblue,draw=none] coordinates {(30.5,Épicerie)(28.8,Électronique)(18.7,Maison)(8.7,Jouets)(7.2,Sports)(6.2,Vêtements)};
+\addplot[fill=wsfyellow,draw=none] coordinates {(64.4,Épicerie)(2.2,Électronique)(18.7,Maison)(6.3,Jouets)(2.9,Sports)(5.6,Vêtements)};
+\legend{Revenu net,Quantités vendues}
+\end{axis}
+\end{tikzpicture}

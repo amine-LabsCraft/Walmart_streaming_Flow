@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=1cm,y=1cm,
+  n/.style={wsf box,minimum width=3.7cm,minimum height=.9cm,font=\sffamily\footnotesize,inner sep=3pt},
+  t/.style={font=\sffamily\bfseries\footnotesize,text=wsfgrey}]
+  \node[t] at (1.9,5.75) {Ce qui est observé};
+  \node[n] (g) at (1.9,5.0) {Order Pulse\\[-1pt]\scriptsize commandes et erreurs};
+  \node[n] (e) at (1.9,3.8) {Exporteur du projet\\[-1pt]\scriptsize source, lots, fraîcheur de Gold};
+  \node[n] (x) at (1.9,2.6) {Sondes de services\\[-1pt]\scriptsize Airflow, bases, conteneurs};
+  \node[n] (a) at (1.9,1.1) {Mesures d'Airflow\\[-1pt]\scriptsize durées des tâches};
+  \node[n] (d) at (1.9,-.1) {Journaux Docker\\[-1pt]\scriptsize Airflow et dbt};
+  \node[t] at (7.2,5.75) {Collecte et stockage};
+  \node[wsf blue,minimum width=3.2cm,minimum height=1.1cm] (p) at (7.6,3.8) {\textbf{Prometheus}\\[-1pt]\scriptsize mesures, 15 jours};
+  \node[n,fill=wsfpale,minimum width=2.2cm] (al) at (5.65,.5) {\textbf{Alloy}\\[-1pt]\scriptsize collecteur};
+  \node[wsf solid,minimum width=2.4cm,minimum height=1.1cm] (l) at (8.6,.5) {\textbf{Loki}\\[-1pt]\scriptsize journaux, 7 jours};
+  \node[t] at (13.3,5.75) {Ce que voit l'équipe};
+  \node[wsf cream,minimum width=3.9cm,minimum height=1.1cm] (r) at (13.6,4.9) {\textbf{18 règles d'alerte}\\[-1pt]\scriptsize puis Alertmanager};
+  \node[wsf accent,minimum width=3.9cm,minimum height=1.35cm] (gr) at (13.6,2.0) {\textbf{Grafana}\\[-1pt]\scriptsize 4 tableaux de bord,\\[-1pt]\scriptsize 28 panneaux};
+  \draw[wsf arrow] (g.east)--(p.north west); \draw[wsf arrow] (e.east)--node[above,wsf note]{toutes les 15 s}(p.west); \draw[wsf arrow] (x.east)--(p.south west);
+  \draw[wsf arrow] (a.east)--(al.north west); \draw[wsf arrow] (d.east)--(al.south west);
+  \draw[wsf arrow] (al.north)--(p.south); \draw[wsf arrow] (al)--(l);
+  \draw[wsf arrow] (p.east)--(r.west); \draw[wsf arrow] (p.east)--(gr.north west); \draw[wsf arrow] (l.east)--(gr.south west);
+\end{tikzpicture}

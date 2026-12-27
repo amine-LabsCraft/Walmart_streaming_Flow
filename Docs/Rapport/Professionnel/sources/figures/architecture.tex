@@ -1,0 +1,31 @@
+\begin{tikzpicture}[x=.985cm,y=1cm,
+  r/.style={font=\sffamily\scriptsize\bfseries,text=wsfblue,align=center}]
+  \node[wsf solid,minimum width=3.0cm,minimum height=1.25cm] (gen) at (1.75,7.1) {\textbf{Order Pulse}\\[-1pt]\scriptsize caisse simulée, Flask};
+  \node[wsf cream,minimum width=3.0cm,minimum height=1.25cm] (pg) at (1.75,4.6) {\textbf{PostgreSQL 16}\\[-1pt]\scriptsize schéma \texttt{raw}, 6 tables};
+  \node[wsf box,minimum width=3.0cm,minimum height=1.25cm] (af) at (1.75,1.75) {\textbf{Airflow 3.2.2}\\[-1pt]\scriptsize DAG \texttt{orchestrate}};
+  \draw[wsf arrow] (gen)--node[right,wsf note,align=left]{une transaction\\par commande}(pg);
+  \draw[wsf arrow] (pg)--node[right,wsf note,align=left]{lecture seule\\des changements}(af);
+  \node[wsf box,draw=wsfbronze,fill=wsfbronze!8,minimum width=2.9cm,minimum height=1.25cm] (bz) at (7.35,1.75) {\textbf{Bronze}\\[-1pt]\scriptsize copie des 6 tables};
+  \node[wsf box,draw=wsfsilver,fill=wsfsilver!10,minimum width=2.9cm,minimum height=1.25cm] (st) at (7.35,3.7) {\textbf{Silver technique}\\[-1pt]\scriptsize lignes contrôlées};
+  \node[wsf box,draw=wsfsilver,fill=wsfsilver!10,minimum width=2.9cm,minimum height=1.25cm] (sb) at (7.35,5.65) {\textbf{Silver métier}\\[-1pt]\scriptsize une table large};
+  \node[wsf box,draw=wsfgold,fill=wsfyellow!22,minimum width=2.9cm,minimum height=1.25cm] (gd) at (10.95,5.65) {\textbf{Gold}\\[-1pt]\scriptsize 1 fait, 7 dimensions};
+  \node[wsf box,minimum width=2.9cm,minimum height=1.25cm] (sn) at (10.95,3.7) {\textbf{Instantanés}\\[-1pt]\scriptsize versions datées};
+  \draw[wsf arrow] (af)--node[above,wsf note]{\texttt{MERGE}}(bz);
+  \draw[wsf arrow] (bz)--(st); \draw[wsf arrow] (st)--(sb); \draw[wsf arrow] (sb)--(gd);
+  \draw[wsf arrow] (st)--(sn); \draw[wsf arrow] (sn)--(gd);
+  \node[wsf note] at (10.95,1.75) {dbt transforme et contrôle\\Silver, instantanés et Gold};
+  \node[wsf accent,minimum width=2.15cm,minimum height=1.45cm] (bi) at (14.7,5.65) {\textbf{Power BI}\\[-1pt]\scriptsize sept pages,\\[-1pt]\scriptsize copie importée};
+  \draw[wsf dash] (gd)--(bi);
+  \node[wsf note,anchor=north,text width=2.4cm] at (14.7,4.8) {actualisation demandée\\par le lecteur};
+  \node[wsf pale,minimum width=15.6cm,minimum height=.8cm] (obs) at (8.05,-.55) {\textbf{Supervision} : Prometheus, Alertmanager, Grafana, Loki et Alloy, activés par un profil Docker facultatif};
+  \begin{scope}[on background layer]
+    \node[wsf zone,fit={(.1,8.05)(3.95,.8)},inner sep=3pt] (zl) {};
+    \node[wsf zone,fit={(5.6,6.85)(12.7,.8)},inner sep=3pt] (zd) {};
+  \end{scope}
+  \node[wsf zone title,anchor=south west] at (zl.north west) {Poste local};
+  \node[wsf zone title,anchor=south west] at (zd.north west) {Databricks, catalogue \texttt{walmart}, tables Delta};
+  \node[r] at (1.75,-1.45) {toutes les 2 s à 1 h\\selon le réglage};
+  \node[r] at (9.15,-1.45) {toutes les heures\\pendant une session active};
+  \node[r] at (14.6,-1.45) {sur demande,\\après un lot réussi};
+  \draw[wsfline,line width=.6pt] (.1,-1.02)--(3.4,-1.02) (5.6,-1.02)--(12.7,-1.02) (13.5,-1.02)--(15.75,-1.02);
+\end{tikzpicture}

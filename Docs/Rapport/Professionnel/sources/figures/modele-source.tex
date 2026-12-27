@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \wsfentity{cu}{(1.95,5.6)}{customers}{\textbf{customer\_id} (clé)\\ first\_name, last\_name\\ email, phone\\ city, province, country\\ is\_active}{3.35cm}{wsfnavy}
+  \wsfentity{st}{(1.95,1.5)}{stores}{\textbf{store\_id} (clé)\\ store\_name\\ city, province, country\\ is\_active}{3.35cm}{wsfnavy}
+  \wsfentity{or}{(8.0,5.45)}{orders}{\textbf{order\_id} (clé)\\ customer\_id, store\_id\\ employee\_id\\ order\_timestamp\\ payment\_method\\ order\_status\\ total\_amount\\ \textbf{change\_version}}{3.6cm}{wsfblue}
+  \wsfentity{em}{(8.0,1.1)}{employees}{\textbf{employee\_id} (clé)\\ store\_id, job\_title, salary\\ first\_name, last\_name\\ is\_active}{3.6cm}{wsfnavy}
+  \wsfentity{oi}{(14.05,5.45)}{order\_items}{\textbf{order\_item\_id} (clé)\\ order\_id, product\_id\\ quantity, unit\_price\\ line\_amount\\ \textbf{change\_version}}{3.35cm}{wsfblue}
+  \wsfentity{pr}{(14.05,1.5)}{products}{\textbf{product\_id} (clé)\\ product\_name\\ category, brand, price\\ is\_active}{3.35cm}{wsfnavy}
+  \tikzset{card/.style={font=\sffamily\scriptsize\bfseries,text=wsfgrey}}
+  \draw[wsf dash,-] (cu.east)--node[card,above,pos=.12]{1}node[card,above,pos=.88]{n}(cu.east-|or.west);
+  \draw[wsf dash,-] (st.north east)--node[card,above,pos=.15]{1}node[card,above,pos=.9]{n}(or.south west);
+  \draw[wsf dash,-] (st.east)--node[card,above,pos=.12]{1}node[card,above,pos=.88]{n}(st.east-|em.west);
+  \draw[wsfblue,line width=1.3pt] (em.north)--node[card,right,pos=.15]{1}node[card,right,pos=.85]{n}node[font=\sffamily\scriptsize,text=wsfblue,left,pos=.5,align=right]{clé étrangère\\déclarée}(or.south);
+  \draw[wsf dash,-] (or.east)--node[card,above,pos=.15]{1}node[card,above,pos=.85]{n}(or.east-|oi.west);
+  \draw[wsf dash,-] (pr.north)--node[card,right,pos=.15]{1}node[card,right,pos=.85]{n}(oi.south);
+\end{tikzpicture}

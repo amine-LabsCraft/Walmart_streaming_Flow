@@ -1,0 +1,70 @@
+% 19 - Resultats ---------------------------------------------------------------------------
+\setrubrique{Résultats vérifiables}
+\begin{frame}{Lancé chaque heure, le pipeline dure onze minutes}
+\vspace{.05cm}
+\begin{columns}[T,onlytextwidth]
+\column{.24\textwidth}\chiffre{10,9 min}{médiane de\\ 14 exécutions}
+\column{.24\textwidth}\chiffre{0}{clé orpheline\\ sur les 7 dimensions}
+\column{.24\textwidth}\chiffre{4 sur 4}{interruptions\\ absorbées}
+\column{.24\textwidth}\chiffre{999}{lignes de vente lues\\ sur plus de 40\,000}
+\end{columns}
+\vspace{.4cm}
+\textbf{\small\color{wsfnavy}Commande 10143, le 16 octobre 2026}\\[.15cm]
+\begin{tikzpicture}[x=1cm,y=1cm,e/.style={wsf box,text width=2.95cm,minimum height=1.45cm,font=\sffamily\footnotesize,align=left,anchor=north,inner sep=4pt}]
+  \draw[wsf arrow,line width=1.2pt] (-1.6,0)--(12.55,0);
+  \foreach \x/\h in {0/20 h 09,3.65/20 h 10,7.3/20 h 25,10.95/20 h 34}{\fill[wsfyellow,draw=wsfnavy,line width=.9pt] (\x,0) circle (3.6pt); \node[font=\sffamily\footnotesize\bfseries,text=wsfblue,anchor=south] at (\x,.14) {\h};}
+  \node[e,fill=wsfpale] at (0,-.25) {\textbf{Créée} en ligne, 8~lignes, 56,36~\$,\\ statut Pending};
+  \node[e] at (3.65,-.25) {\textbf{Premier DAG}\\ présente en Gold, revenu net nul};
+  \node[e] at (7.3,-.25) {\textbf{Second DAG}\\ passée à Completed, même clé mise à jour};
+  \node[e,draw=wsfok,fill=wsfok!7] at (10.95,-.25) {\textbf{Contrôle}\\ 8 lignes, 2 versions historisées};
+\end{tikzpicture}
+\vfill
+{\scriptsize\color{wsfgrey}Heures UTC. Sources : journaux Airflow jusqu'au 24 décembre 2026 ; requêtes Databricks du 16 octobre.}
+\end{frame}
+
+% 20 - Limites et perspectives ---------------------------------------------------------------
+\setrubrique{Limites et perspectives}
+\begin{frame}{Ce qui manque, et dans quel ordre l'ajouter}
+\vspace{.2cm}\small\renewcommand{\arraystretch}{1.45}\arrayrulecolor{wsfline}
+\begin{tabularx}{\textwidth}{X>{\leavevmode\color{wsfnavy}}Y>{\leavevmode\bfseries\color{wsfblue}}p{2.4cm}}
+\rowcolor{wsfnavy}\textcolor{white}{\bfseries Limite actuelle} & \textcolor{white}{\bfseries Évolution proposée} & \textcolor{white}{Horizon}\\
+Gold est testé après sa publication & Répéter, puis activer les deux temps & Court terme\\\hline
+E-mails d'incident essayés en local & Configurer et vérifier l'envoi réel & Court terme\\\hline
+Rapport Power BI non publié & Publier, affecter les rôles, actualiser & Court terme\\\hline
+Règles du générateur peu testées & Ajouter des tests dédiés & Moyen terme\\\hline
+Suppressions non capturées & Lire le journal de PostgreSQL & Moyen terme\\\hline
+Un seul poste, sensible à la veille & Héberger l'orchestration & Long terme\\
+\end{tabularx}
+\vfill
+\retenir{Les données synthétiques valident la chaîne, pas un comportement de marché.}
+\end{frame}
+
+% 21 - Conclusion -----------------------------------------------------------------------------
+\setrubrique{Conclusion}
+\begin{frame}{La fiabilité vient de l'enchaînement des garanties}
+\vspace{.35cm}\centering
+\begin{tikzpicture}[x=1cm,y=1cm,c/.style={wsf box,text width=2.5cm,minimum height=2.35cm,font=\sffamily\footnotesize,inner sep=5pt}]
+  \node[c] (a) at (0,0) {{\Large\color{wsfblue}\icDatabase}\\[.15cm]\textbf{La source}\\ écrit tout ou rien};
+  \node[c] (b) at (3.6,0) {{\Large\color{wsfblue}\icSync}\\[.15cm]\textbf{L'ingestion}\\ relit et fusionne sans doublon};
+  \node[c] (d) at (7.2,0) {{\Large\color{wsfblue}\icCheck}\\[.15cm]\textbf{dbt}\\ contrôle avant de construire};
+  \node[c,fill=wsfcream,draw=wsfgold] (e) at (10.8,0) {{\Large\color{wsfgold}\icStar}\\[.15cm]\textbf{L'étoile}\\ donne un sens stable aux chiffres};
+  \foreach \x/\y in {a/b,b/d,d/e} \draw[wsf arrow,line width=1.3pt] (\x)--(\y);
+\end{tikzpicture}
+\vspace{.55cm}
+
+\raggedright La leçon du projet : \textbf{nommer les choses avec précision}. Une génération continue n'est pas une analyse en temps réel, et un test qui détecte n'est pas un test qui protège.
+\end{frame}
+
+% 22 - Questions --------------------------------------------------------------------------------
+{\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[wsfnavy] (current page.south west) rectangle (current page.north east);
+  \node[anchor=center,text=white,font=\sffamily\fontsize{30}{36}\selectfont\bfseries] at ([yshift=.7cm]current page.center) {Merci de votre attention};
+  \node[anchor=center,text=wsfyellow,font=\sffamily\Large] at ([yshift=-.45cm]current page.center) {Vos questions sont les bienvenues};
+  \begin{scope}[shift={(current page.south west)},x=1cm,y=1cm]
+    \draw[wsfsky,line width=.7pt] (1.2,1.5)--(14.8,1.5); \foreach \x in {1.2,1.5,...,14.8} \fill[wsfsky] (\x,1.5) circle (1.2pt);
+    \foreach \x in {4.2,8.4,12.6} \fill[wsfyellow,rounded corners=1pt] (\x-.28,1.34) rectangle (\x+.28,1.66);
+  \end{scope}
+\end{tikzpicture}
+\end{frame}}

@@ -1,0 +1,256 @@
+\renewcommand{\floatpagefraction}{0.8}
+\section{Analyse décisionnelle}
+\subsection{Power BI lit une copie de Gold}\label{sec:modele}
+Le rapport utilise le mode Import. Les tables de Gold sont copiées dans un modèle, puis lues sans nouvelle requête vers Databricks. La lecture est rapide, mais la copie correspond à un instant donné et doit être actualisée \cite{ms-actualisation}.
+
+Le modèle contient \num{30481}~lignes de vente. Il compte douze tables : les huit de Gold et quatre petites tables de réglage pour l'affichage et les seuils. Sept relations relient les dimensions à la table de faits. L'\annref{ann:modele} montre la vue du modèle dans Power BI Desktop.
+
+Les calculs sont écrits une fois, sous forme de mesures. Le \tabref{tab:mesures} définit celles qui portent toute l'analyse.
+
+\begin{table}[htbp]\centering
+\caption{Définition des mesures principales}\label{tab:mesures}
+\begin{tabularx}{\linewidth}{@{}P{36mm}L P{52mm}@{}}
+\toprule \tete{Mesure} & \tete{Calcul} & \tete{Effet sur le ticket de Camille}\\\midrule
+CA net & Somme des ventes nettes des lignes & 42~\$ après la préparation, 0~\$ après le retour\\
+Commandes payées & Commandes distinctes honorées, au montant positif & 1, puis 0\\
+Panier moyen & CA net divisé par les commandes payées & 42~\$, puis sans valeur\\
+Taux de retour en valeur & Montant retourné divisé par CA net plus montant retourné & 0~\%, puis 100~\%\\
+Effet volume & Commandes en plus ou en moins, au panier précédent & Isole le rôle du nombre d'achats\\
+Effet panier & Commandes actuelles, au changement de panier & Isole le rôle du montant par achat\\
+\bottomrule
+\end{tabularx}
+\source{mesures DAX du rapport, décembre 2026.}
+\end{table}
+
+\subsection{Sept pages, une question par page}
+La navigation place les mêmes boutons en haut de chaque page. Un lecteur part du réseau, puis descend vers un magasin. Le \tabref{tab:pages} associe chaque page à la question qu'elle traite. Les sept pages sont reproduites en grand format dans l'\annref{ann:galerie}.
+
+\begin{table}[htbp]\centering
+\caption{Les sept pages du rapport}\label{tab:pages}
+\begin{tabularx}{\linewidth}{@{}P{33mm}P{56mm}L N{11mm}@{}}
+\toprule \tete{Page} & \tete{Question} & \tete{Décision préparée} & \tete{Figure}\\\midrule
+Accueil & De quand datent les données ? & Actualiser ou commencer l'analyse & \ref{fig:g-accueil}\\
+Ventes & Le réseau progresse-t-il ? & Situer la semaine et la province & \ref{fig:g-ventes}\\
+Écarts & Commandes ou panier ? & Choisir l'hypothèse à examiner & \ref{fig:g-ecarts}\\
+Magasins & Quels magasins se distinguent ? & Comparer, puis ouvrir une fiche & \ref{fig:g-magasins}\\
+Produits & Quels articles portent les ventes ? & Orienter l'assortiment & \ref{fig:g-produits}\\
+Clients et horaires & Quand et à quelle fréquence achète-t-on ? & Ajuster la présence en magasin & \ref{fig:g-clients}\\
+Alertes & Quel magasin examiner en premier ? & Ordonner les vérifications & \ref{fig:g-alertes}\\
+\bottomrule
+\end{tabularx}
+\source{version finale du rapport, décembre 2026.}
+\end{table}
+
+Toutes les analyses qui suivent portent sur la même sélection. La période va du 13~juillet au 11~octobre 2026, soit 91~jours. Elle est comparée aux 91~jours précédents, du 13~avril au 12~juillet.
+
+\subsection{La dernière semaine inverse le résultat du réseau}
+Le réseau réalise \num{132118.82}~\$ de CA net, contre \num{134361.25}~\$ auparavant. Le recul atteint \num{2242.43}~\$, soit \num{1.67}~\%. La \figref{fig:semaines} montre que cette baisse n'est pas régulière.
+
+\begin{figure}[htbp]\centering
+\capture{pbi-extrait-ventes-semaines.png}
+\caption{La semaine du 5 octobre concentre le retard}\label{fig:semaines}
+\source{agrandissement de la page Ventes, Power BI Desktop, sélection initiale, données simulées.}
+\end{figure}
+
+Les douze premières semaines présentent ensemble une avance de \num{2021.40}~\$. La dernière accuse à elle seule un retard de \num{4263.83}~\$. L'écran affiche \num{2022}~\$ pour les premières, car il soustrait deux montants déjà arrondis. L'enquête commence donc par cette semaine. Avant d'avancer une raison commerciale, le responsable vérifie que les sept jours et les deux canaux ont bien été chargés.
+
+La même page détaille les provinces. Six reculent et trois progressent. Le Manitoba perd \num{2175}~\$ et l'Alberta en gagne \num{2142}. Le total du réseau masque ces mouvements opposés.
+
+\subsection{Le nombre de commandes explique la plus grande part du recul}
+Un chiffre d'affaires baisse parce que les achats sont moins nombreux, parce qu'ils sont plus petits, ou les deux. Le \tabref{tab:ca} donne les deux composantes.
+
+\begin{table}[htbp]\centering
+\caption{Ventes des 25 magasins sur deux périodes de 91 jours}\label{tab:ca}
+\begin{tabularx}{\linewidth}{@{}L N{33mm}N{35mm}N{29mm}@{}}
+\toprule \tete{Mesure} & \tete{13 avril au 12 juillet} & \tete{13 juillet au 11 octobre} & \tete{Variation}\\ \midrule
+CA net & \num{134361.25}~\$ & \num{132118.82}~\$ & $-$\num{2242.43}~\$\\
+Commandes payées & \num{2367} & \num{2343} & $-24$\\
+Panier moyen & \num{56.76}~\$ & \num{56.39}~\$ & $-$\num{0.38}~\$\\ \bottomrule
+\end{tabularx}
+\source{modèle Power BI actualisé le 26 décembre 2026. Calculs faits avant l'arrondi.}
+\end{table}
+
+L'effet volume valorise les 24~commandes manquantes au panier précédent. L'effet panier applique le changement de panier aux commandes actuelles. La \figref{fig:effets} compare les deux résultats.
+
+\begin{figure}[htbp]\centering
+\input{figures/effets}
+\caption{Les deux effets qui composent la baisse, en dollars canadiens}\label{fig:effets}
+\source{calcul sur les valeurs du \tabref{tab:ca}, détaillé dans l'\annref{ann:calculs}.}
+\end{figure}
+
+L'effet volume représente \num{1362.34}~\$, soit environ 61~\% du recul. L'effet panier explique les \num{880.09}~\$ restants. Leur somme retrouve exactement \num{2242.43}~\$.
+
+La \figref{fig:arbre} propose une autre lecture de la même baisse, par canal puis par catégorie.
+
+\begin{figure}[htbp]\centering
+\capture[width=.72\linewidth]{pbi-extrait-ecarts-origine.png}
+\caption{Le recul vient du canal en ligne et de l'électronique}\label{fig:arbre}
+\source{agrandissement de la page Écarts, Power BI Desktop, sélection initiale, données simulées.}
+\end{figure}
+
+Les ventes en ligne perdent \num{2598}~\$, dont \num{2051}~\$ en électronique. Les ventes en magasin gagnent 356~\$. Ces lectures expliquent la même variation. Les additionner doublerait le recul apparent.
+
+\subsection{Neuf magasins demandent une vérification}\label{sec:alertes}
+La page Alertes applique la même règle aux 25~magasins. Le \tabref{tab:seuils} la résume.
+
+\begin{table}[htbp]\centering
+\caption{Règle de classement des magasins}\label{tab:seuils}
+\begin{tabularx}{\linewidth}{@{}P{24mm}L N{17mm}P{50mm}@{}}
+\toprule \tete{Statut} & \tete{Condition} & \tete{Magasins} & \tete{Suite proposée}\\\midrule
+Critique & Baisse du CA net supérieure à 30~\% & 4 & Ouvrir la fiche en premier\\
+À surveiller & Baisse de 20 à 30~\%, ou retours supérieurs à 5~\% & 5 & Vérifier la cause dans la semaine\\
+Sans alerte & Aucune des deux conditions & 16 & Suivi habituel\\
+\bottomrule
+\end{tabularx}
+\source{mesures de la page Alertes. La condition critique l'emporte sur les autres.}
+\end{table}
+
+La \figref{fig:alertes} présente la liste obtenue. Elle est ordonnée par gravité, puis par montant perdu.
+
+\begin{figure}[htbp]\centering
+\capture{pbi-extrait-alertes-liste.png}
+\caption{Quatre magasins critiques et cinq à surveiller}\label{fig:alertes}
+\source{agrandissement de la page Alertes, Power BI Desktop, seuils de départ, données simulées.}
+\end{figure}
+
+Six des neuf magasins cumulent \num{15916.93}~\$ de baisses. Ce montant dépasse largement le recul du réseau. La différence est normale : le recul de \num{2242.43}~\$ tient aussi compte des magasins qui progressent. Les trois autres magasins signalés sont en hausse, mais leurs retours dépassent 5~\%.
+
+Québec Lebourgneuf et Ottawa Merivale perdent ensemble \num{9221.71}~\$. Ils représentent \num{57.9}~\% des baisses signalées. Deux dossiers couvrent donc plus de la moitié du problème.
+
+\subsection{À Québec Lebourgneuf, le panier et l'électronique orientent l'enquête}
+Le magasin passe de \num{8075.34} à \num{3327.24}~\$, soit une baisse de \num{58.8}~\%. Sa province progresse pourtant de \num{1074.31}~\$. La cause est donc locale. La \figref{fig:lebourgneuf} rassemble les deux indices utiles.
+
+\begin{figure}[htbp]\centering
+\begin{minipage}[c]{.43\linewidth}\capture[width=\linewidth]{pbi-extrait-alertes-detail.png}\end{minipage}\hfill
+\begin{minipage}[c]{.55\linewidth}\capture[width=\linewidth]{pbi-extrait-fiche-categories.png}\end{minipage}
+\caption{Détail de l'alerte et poids des catégories à Québec Lebourgneuf}\label{fig:lebourgneuf}
+\source{agrandissements de la page Alertes et de la fiche magasin, Power BI Desktop, données simulées.}
+\end{figure}
+
+Le nombre de commandes baisse de 92 à 78. Le panier moyen chute de \num{51.4}~\% et atteint \num{42.66}~\$. L'effet panier représente \num{3519.24}~\$, soit 74~\% de la perte. À droite, l'électronique ne pèse que \num{0.5}~\% des ventes du magasin. C'est \num{26.6}~points de moins que dans le réseau.
+
+L'hypothèse à examiner est donc précise : le magasin ne vend presque plus d'électronique. Le responsable vérifie d'abord les stocks et l'exposition du rayon électronique. Il regarde ensuite si quelques gros achats avaient gonflé la période précédente, ce que suggèrent les deux pointes de la courbe. Les données de vente montrent où regarder. Elles ne prouvent pas la raison.
+
+\subsection{À Montréal, le signal vient des retours}
+Le Marché Central illustre le cas opposé. Le \tabref{tab:deux-cas} met les deux magasins côte à côte.
+
+\begin{table}[htbp]\centering
+\caption{Deux alertes, deux enquêtes différentes}\label{tab:deux-cas}
+\begin{tabularx}{\linewidth}{@{}L P{48mm}P{52mm}@{}}
+\toprule \tete{Observation} & \tete{Québec Lebourgneuf} & \tete{Montréal Marché Central}\\\midrule
+Statut & Critique & À surveiller\\
+CA net & \num{8075.34} puis \num{3327.24}~\$ & \num{5951.01} puis \num{6696.50}~\$\\
+Évolution & $-$\num{58.8}~\% & +\num{12.5}~\%\\
+Taux de retour en valeur & \num{0.0}~\% & \num{5.6}~\%\\
+Motif de l'alerte & Baisse des ventes & Retours de \num{396.35}~\$\\
+Premier contrôle & Rayon électronique et panier & Articles retournés et motifs\\
+\bottomrule
+\end{tabularx}
+\source{modèle Power BI actualisé le 26 décembre 2026, mêmes périodes que le \tabref{tab:ca}.}
+\end{table}
+
+Un tableau de bord limité aux baisses aurait ignoré Montréal, dont les ventes augmentent. Le taux de retour du magasin se calcule sur \num{7092.85}~\$, somme des ventes nettes et des retours. Pour l'ensemble du réseau, il atteint \num{2.40}~\%.
+
+\subsection{Des magasins comparables sur deux axes}
+Un classement par chiffre d'affaires cache la façon dont ce montant est obtenu. La \figref{fig:nuage} place chaque magasin selon ses commandes et son panier.
+
+\begin{figure}[htbp]\centering
+\capture{pbi-extrait-magasins-panier.png}
+\caption{Des ventes proches obtenues de deux façons différentes}\label{fig:nuage}
+\source{agrandissement de la page Magasins, Power BI Desktop, sélection initiale, données simulées.}
+\end{figure}
+
+Toronto Stockyards réalise \num{7838}~\$ avec 133~commandes à \num{58.93}~\$. Trois-Rivières atteint \num{7526}~\$ avec seulement 93~commandes, mais un panier de \num{80.92}~\$. Le premier dépend de sa fréquentation, le second de ses gros achats. Une même baisse n'y appellerait pas la même réponse.
+
+\subsection{Peu d'articles portent une part importante des ventes}
+La page Produits classe \num{460}~références vendues. La \figref{fig:produits} montre les dix premières.
+
+\begin{figure}[htbp]\centering
+\capture{pbi-extrait-produits-dix-premiers.png}
+\caption{Les dix premiers produits par chiffre d'affaires}\label{fig:produits}
+\source{agrandissement de la page Produits, Power BI Desktop, sélection initiale, données simulées.}
+\end{figure}
+
+Ces dix articles réalisent \num{20.2}~\% du CA net, soit \num{26695}~\$. Les deux premiers sont des téléviseurs : \num{12}~ventes suffisent pour atteindre \num{7179}~\$. Le papier hygiénique, vendu 95~fois, ne rapporte que \num{1517}~\$. Un bouton permet donc de classer par montant ou par quantité.
+
+Cette concentration explique la sensibilité du panier moyen. Quelques téléviseurs en moins peuvent changer le résultat d'un magasin. C'est l'hypothèse à vérifier à Québec Lebourgneuf.
+
+\subsection{Une clientèle régulière et des heures de pointe marquées}
+La page Clients et horaires (\figref{fig:g-clients}) compte 924~acheteurs. Parmi eux, \num{61.3}~\% ont passé au moins deux commandes. Les clients qui en ont passé six ou plus ne sont que 7~\%, mais ils réalisent 20~\% du CA net.
+
+Les commandes se concentrent entre 17~h et 20~h, avec 28~\% du total. Le samedi à 19~h est le créneau le plus chargé. Ce profil reprend les règles du générateur présentées à la section~\ref{sec:regles}. Il confirme que l'heure locale traverse la chaîne sans être décalée. Il ne décrit pas un comportement réel.
+
+\subsection{Chaque lecteur voit son périmètre}\label{sec:roles}
+La sécurité au niveau des lignes filtre les données selon l'identité du lecteur \cite{ms-rls}. Le rapport définit trois rôles : la direction, le responsable du Québec et le responsable de Québec Lebourgneuf. La \figref{fig:roles} montre comment le filtre agit.
+
+\begin{figure}[htbp]\centering
+\input{figures/roles}
+\caption{De l'identité du lecteur aux lignes visibles}\label{fig:roles}
+\source{schéma reconstitué à partir des rôles du modèle et de ses relations.}
+\end{figure}
+
+Un rôle n'agit que si le compte correspond au titulaire prévu. Cette double condition évite qu'une personne ajoutée par erreur à un rôle voie des données. La \figref{fig:comparaison-roles} compare quatre lectures de la même page.
+
+\begin{figure}[htbp]\centering
+\capture[width=.88\linewidth]{pbi-roles-comparaison.png}
+\caption{La même page vue par trois rôles et par une identité inconnue}\label{fig:comparaison-roles}
+\source{bandeaux et indicateurs extraits de quatre captures de la page Alertes, fonction « Afficher en tant que » de Power BI Desktop, 27 décembre 2026. Identités fictives.}
+\end{figure}
+
+Le \tabref{tab:roles} complète ces écrans avec les totaux de chaque rôle.
+
+\begin{table}[htbp]\centering
+\caption{Totaux visibles selon le rôle}\label{tab:roles}
+\begin{tabularx}{\linewidth}{@{}L N{24mm}N{27mm}N{34mm}N{22mm}@{}}
+\toprule \tete{Lecteur simulé} & \tete{Magasins} & \tete{Commandes} & \tete{CA net} & \tete{Alertes}\\\midrule
+Direction du réseau & 25 & \num{2343} & \num{132118.82}~\$ & 9\\
+Responsable du Québec & 7 & 683 & \num{40586.15}~\$ & 2\\
+Québec Lebourgneuf & 1 & 78 & \num{3327.24}~\$ & 1\\
+Identité inconnue & 0 & Aucune & Aucun & Aucune\\\bottomrule
+\end{tabularx}
+\source{interrogation du modèle sous chaque rôle, 26 décembre 2026.}
+\end{table}
+
+Les 18~associations possibles entre rôles et comptes d'essai ont été interrogées. Trois seulement donnent accès aux ventes, celles qui étaient prévues.
+
+Le rôle de direction donne une lecture complète des 25~magasins. Il ne donne aucun droit d'administration : ni publication, ni gestion des membres, ni modification du modèle. Dans Power BI Service, la sécurité des lignes ne s'applique d'ailleurs qu'aux membres ayant un accès en lecture \cite{ms-rls}. Un responsable de magasin doit donc recevoir le rôle de lecteur de l'espace de travail, et jamais celui d'administrateur \cite{ms-espaces}.
+
+\subsection{Actualiser le rapport après la réussite du lot}\label{sec:actualisation}
+Un lot terminé dans Gold ne modifie pas le rapport. Il faut ensuite actualiser le modèle. La page d'accueil ouvre un panneau qui indique l'âge des données et la marche à suivre (\figref{fig:panneau}).
+
+\begin{figure}[htbp]\centering
+\capture[width=.56\linewidth]{pbi-extrait-actualisation.png}
+\caption{Panneau d'actualisation de la page d'accueil}\label{fig:panneau}
+\source{agrandissement de la page Accueil, Power BI Desktop, 27 décembre 2026.}
+\end{figure}
+
+Trois dates y sont séparées : la dernière actualisation du modèle, le dernier lot de Gold et la dernière commande. Un modèle actualisé hier peut contenir des ventes d'octobre. Le panneau évite cette confusion.
+
+Dans Power BI Desktop, aucun bouton de page ne peut recharger un modèle importé. Le panneau le dit clairement et renvoie à la commande Actualiser du ruban. Dans Power BI Service, l'actualisation peut être planifiée, mais le rapport n'y est pas publié.
+
+Nous avons donc cherché à raccourcir cette opération. Le modèle ne charge plus 21~colonnes inutiles, dont les noms, les courriels et les salaires. Le calendrier automatique de Power BI est désactivé. La \figref{fig:actualisation} mesure l'effet de ces deux changements.
+
+\begin{figure}[htbp]\centering
+\input{figures/actualisation}
+\caption{Durée d'actualisation avant et après l'allègement du modèle}\label{fig:actualisation}
+\source{mesures du 26 décembre 2026, moteur local de Power BI, entrepôt déjà actif, versions alternées.}
+\end{figure}
+
+La durée médiane passe de \num{8.55} à \num{5.36}~secondes, soit 37~\% de moins. La mémoire du modèle descend de \num{54.3} à \num{38.5}~Mo. Le réseau reste le facteur dominant : un des six essais a demandé \num{28.41}~secondes. Les \num{11554}~valeurs de contrôle sont identiques avant et après.
+
+À l'écran, le premier clic après l'ouverture a pris de \num{18.3} à \num{32.0}~secondes, et les suivants environ 11. Un premier clic sur quatre a échoué avec une erreur de référence cyclique. Le second a réussi. La cause n'est pas établie et le panneau conseille de recommencer.
+
+\subsection{Une version web pour consulter sans modifier}\label{sec:jury}
+Le jury n'a pas besoin de Power BI Desktop. Une version web tient dans un seul fichier, s'ouvre dans un navigateur et ne contient aucun outil de modification. La \figref{fig:web-accueil} montre son accueil.
+
+\begin{figure}[htbp]\centering
+\capture{web-accueil.png}
+\caption{Accueil de la version web, avec les six analyses à portée de clic}\label{fig:web-accueil}
+\source{vue de la restitution web du jeu de données simulé, navigateur local, 27 décembre 2026.}
+\end{figure}
+
+Un clic mène à Produits, un autre à Alertes, sans repasser par l'accueil. L'\annref{ann:web} présente ces deux pages. La province, le canal, la catégorie et les seuils restent réglables. La période est fixe, car le fichier contient des totaux déjà calculés.
+
+\begin{encadre}{Un fichier exporté ne protège pas les données}
+Le fichier web contient les totaux des 25~magasins. Toute personne qui le reçoit peut les lire. Il sert à montrer le rapport, et jamais à prouver la sécurité des lignes. Il n'actualise pas non plus ses données.
+\end{encadre}

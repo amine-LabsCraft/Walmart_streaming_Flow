@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=1.13cm,y=1cm]
+  \draw[wsfline,line width=.8pt] (0,3)--(13.2,3);
+  \foreach \x in {.15,.37,...,13.1} \fill[wsfblue] (\x,3) circle (1.7pt);
+  \node[anchor=south west,font=\sffamily\bfseries\small,text=wsfblue] at (0,3.2) {Horloge opérationnelle : une commande toutes les 10 secondes};
+  \draw[wsfline,line width=.8pt] (0,.7)--(13.2,.7);
+  \node[anchor=north west,font=\sffamily\bfseries\small,text=wsfnavy] at (0,-.25) {Horloge analytique : un traitement par heure};
+  \foreach \x/\h in {1.2/14 h,6.4/15 h,11.6/16 h}{
+    \fill[wsfnavy,rounded corners=1.5pt] (\x,.5) rectangle ({\x+.95},.9);
+    \draw[wsfgrey,line width=.6pt] (\x,.3)--(\x,.5) (\x,2.8)--(\x,3.15);
+    \node[wsf note] at (\x,.08) {\h};}
+  \node[wsf note] at (2.95,.48) {$\approx$ 11 min};
+  \draw[decorate,decoration={brace,amplitude=5pt,mirror},wsfgold,line width=.9pt] (1.35,2.8)--(6.3,2.8);
+  \node[font=\sffamily\scriptsize,text=wsfgold,align=center] at (3.5,2.25) {événements regroupés dans le lot de 15 h};
+  \draw[wsf arrow,draw=wsfgold] (5.75,2.2) to[out=0,in=110] (6.75,.98);
+\end{tikzpicture}

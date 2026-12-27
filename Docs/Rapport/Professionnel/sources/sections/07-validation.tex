@@ -1,0 +1,145 @@
+\section{Validation des résultats}
+\subsection{Six niveaux de preuve à ne pas confondre}
+Une règle écrite n'est pas une règle exécutée. Un essai sur le poste ne prouve pas le comportement d'un service distant. Le \tabref{tab:preuves} classe les preuves utilisées dans ce rapport, de la plus faible à la plus forte.
+
+\begin{table}[htbp]\centering
+\caption{Ce que chaque type de preuve permet d'affirmer}\label{tab:preuves}
+\begin{tabularx}{\linewidth}{@{}P{42mm}L P{50mm}@{}}
+\toprule \tete{Niveau} & \tete{Ce qu'il établit} & \tete{Exemple}\\\midrule
+Règle déclarée & Le contrôle existe dans le code & 153~contrôles dbt, 18~règles d'alerte\\
+Test local & Le code réagit comme prévu à des données inventées & 846~tests du 27~décembre\\
+Passage local du code réel & La chaîne fonctionne sans service distant & Ticket de 42~\$ dans chaque couche\\
+Simulation dans Desktop & Le filtre agit pour une identité déclarée & Trois rôles et un refus\\
+Exécution réelle datée & Le service distant a produit ce résultat & Lot du 24~décembre\\
+Essai avec un compte réel & L'accès est correct pour cette personne & Aucun à ce jour\\
+\bottomrule
+\end{tabularx}
+\source{classement retenu par l'équipe pour ce rapport.}
+\end{table}
+
+\subsection{Une vérification complète en une commande}
+Le projet se contrôle avec un seul script, qui ne démarre et ne modifie aucun service. La \figref{fig:tests} montre son dernier résultat.
+
+\begin{figure}[htbp]\centering
+\capture[width=.86\linewidth]{verification-locale-846-tests.png}
+\caption{Quatorze contrôles locaux réussis, quatre domaines non sollicités}\label{fig:tests}
+\source{exécution locale du 27 décembre 2026, données inventées, aucun service démarré.}
+\end{figure}
+
+Le script distingue trois états : réussi, échoué et non exécuté. Les quatre domaines du bas n'ont pas été contactés, et le bilan l'indique. Le \tabref{tab:tests} regroupe les 846~tests par domaine.
+
+\begin{table}[htbp]\centering
+\caption{Répartition des 846 tests locaux}\label{tab:tests}
+\begin{tabularx}{\linewidth}{@{}P{52mm}N{18mm}L@{}}
+\toprule \tete{Domaine} & \tete{Tests} & \tete{Vérification}\\\midrule
+Fichiers du projet & 492 & Configurations lisibles, liens et illustrations présents\\
+Copie depuis PostgreSQL & 30 & Envoi par lots, reprise après une panne\\
+Rapprochement Silver et Gold & 27 & Ticket de 42~\$, statuts et montants\\
+Sélections dbt & 2 & Chaque contrôle lancé une seule fois\\
+Publication de Gold & 44 & Version refusée, copie interrompue, retour arrière\\
+Graphe du DAG & 19 & Ordre des tâches et arrêt sur échec\\
+Supervision et alertes & 91 & Mesures, 49~situations de panne ou d'arrêt\\
+Courriels & 44 & Contenu, destinataire unique, envoi désactivé\\
+Mesures Power BI & 39 & Mêmes montants que Gold\\
+Page Alertes & 20 & Seuils, limites et rôles\\
+Version web & 20 & Totaux, phrases et dates\\
+Script de vérification & 18 & États annoncés selon les services présents\\
+\bottomrule
+\end{tabularx}
+\source{bilan de la \figref{fig:tests}.}
+\end{table}
+
+Les contrôles de fichiers représentent 492~cas. Les 354~autres portent sur les données, les calculs et les alertes. Ils utilisent un vrai PostgreSQL, un vrai Prometheus et le moteur de calcul de Power BI, tous lancés sur le poste avec des données inventées.
+
+\subsection{Éprouver les contrôles eux-mêmes}
+Un test qui réussit toujours ne protège de rien. Nous avons donc réintroduit 84~défauts dans des copies du code, un par un. Les tests les ont tous détectés. Huit modifications sans conséquence ont servi de témoins et ont été acceptées.
+
+Un exemple montre l'utilité de cette démarche. Dans le ticket de Camille, on remplace \num{12.94} par \num{13.94}~\$ et \num{19.90} par \num{18.90}~\$. Le total reste à 42~\$, mais les ventes de deux produits deviennent fausses. Le contrôle du total ne voit rien. Seule la comparaison ligne à ligne avec Silver détecte l'erreur. Elle a été ajoutée pour cette raison.
+
+\subsection{Retrouver les mêmes montants par des chemins indépendants}
+Un chiffre affiché passe par la vente, par le SQL de Gold, puis par une mesure Power BI. Sur un réseau témoin inventé, nous avons calculé chaque indicateur aux trois endroits. Les résultats sont égaux avant tout arrondi.
+
+Sur le modèle réel, \num{11554}~valeurs ont été relevées avant l'allègement, après l'allègement, puis dans le rapport enregistré et rouvert. Elles sont identiques. Le \tabref{tab:volumes} donne les totaux de référence.
+
+\begin{table}[htbp]\centering
+\caption{Totaux de référence du modèle Power BI}\label{tab:volumes}
+\begin{tabularx}{\linewidth}{@{}L N{30mm}L N{24mm}@{}}
+\toprule \tete{Table ou mesure} & \tete{Valeur} & \tete{Dimension} & \tete{Lignes}\\\midrule
+Lignes de vente & \num{30481} & Clients & \num{2005}\\
+Commandes passées & \num{10149} & Produits & 500\\
+Commandes payées & \num{9812} & Employés & 250\\
+Unités, tous statuts & \num{45787} & Magasins & 25\\
+CA net de tout l'historique & \num{559632.89}~\$ & Jours du calendrier & \num{1461}\\
+Montant retourné & \num{12726.60}~\$ & Heures & 24\\
+\bottomrule
+\end{tabularx}
+\source{modèle actualisé le 26 décembre 2026 à 23:26 UTC.}
+\end{table}
+
+\subsection{Des améliorations mesurées}
+Le \tabref{tab:avant-apres} compare le projet au début et à la fin de la révision de décembre. Chaque ligne provient du même essai, joué sur les deux versions.
+
+\begin{table}[htbp]\centering
+\caption{Mesures avant et après la révision de décembre}\label{tab:avant-apres}
+\begin{tabularx}{\linewidth}{@{}L N{27mm}N{27mm}P{40mm}@{}}
+\toprule \tete{Mesure} & \tete{Avant} & \tete{Après} & \tete{Effet}\\\midrule
+Défauts de Gold détectés, sur 16 introduits & 5 & 16 & Aucun écart silencieux\\
+Lignes sans commande après une copie simultanée & 3 & 0 & Lecture au même instant\\
+Lignes réécrites sans changement & \num{1200} & 0 & Moins d'écritures payantes\\
+Mémoire pour copier \num{100000}~lignes & \num{137.8}~Mo & \num{2.3}~Mo & Envoi par lots\\
+Situations d'alerte bien traitées, sur 49 & 22 & 49 & Arrêts voulus ignorés\\
+Phrases inexactes du rapport, sur 285~sélections & 24 & 0 & Texte accordé aux filtres\\
+Durée médiane d'actualisation & \num{8.55}~s & \num{5.36}~s & Modèle allégé\\
+\bottomrule
+\end{tabularx}
+\source{essais locaux des 26 et 27 décembre 2026. Les durées de Databricks n'entrent pas dans cette comparaison.}
+\end{table}
+
+\subsection{Une plateforme arrêtée est signalée comme telle}
+La \figref{fig:arretee} montre la vérification demandée alors que Docker est volontairement fermé. Le script annonce un échec clair pour ce service et classe le reste comme non exécuté.
+
+\begin{figure}[htbp]\centering
+\capture[width=.84\linewidth]{verification-plateforme-arretee.png}
+\caption{Docker fermé : l'absence est annoncée, jamais masquée}\label{fig:arretee}
+\source{exécution locale du 27 décembre 2026, mode Plateforme, Docker Desktop volontairement arrêté.}
+\end{figure}
+
+\subsection{État des objectifs}
+Le \tabref{tab:bilan} reprend les objectifs du chapitre~1. Un objectif est atteint lorsqu'une exécution ou une mesure le confirme.
+
+\begin{table}[htbp]\centering
+\caption{État des objectifs au 27 décembre 2026}\label{tab:bilan}
+\begin{tabularx}{\linewidth}{@{}P{46mm}P{26mm}L@{}}
+\toprule \tete{Objectif} & \tete{État} & \tete{Constat et réserve}\\\midrule
+Produire des ventes plausibles & \atteint & Pointes et horaires d'ouverture retrouvés dans le rapport\\
+Écrire une commande entière & \atteint & Aucune commande sans ligne sur le banc d'essai\\
+Copier seulement les changements & \atteint & \num{1672}~lignes relues, aucune réécrite\\
+Rejouer sans doublon & \atteint & Quatre reprises réelles réussies\\
+Contrôler avant d'analyser & \partiel & Trois barrières actives. En mode direct, Gold est lisible avant la dernière.\\
+Tenir dans l'heure & \atteint & Médiane de \num{10.9}~minutes, \num{36.6} au plus avec reprise\\
+Distinguer arrêt et panne & \atteint & Séquence complète observée sur le banc d'essai\\
+Prévenir la bonne personne & \partiel & Messages produits. Aucun envoi réel n'a été essayé.\\
+Orienter la décision & \atteint & Neuf magasins classés, deux enquêtes distinctes\\
+Limiter chaque lecteur & \partiel & Trois rôles vérifiés dans Desktop. Aucun compte réel essayé en ligne.\\
+\bottomrule
+\end{tabularx}
+\source{résultats des chapitres 3 à 7.}
+\end{table}
+
+\subsection{Ce qui n'a pas été vérifié}\label{sec:non-verifie}
+Le \tabref{tab:reste} énumère les essais encore nécessaires. Aucun de ces points n'est présenté ailleurs comme acquis.
+
+\begin{table}[!htbp]\centering
+\caption{Vérifications restant à faire}\label{tab:reste}
+\begin{tabularx}{\linewidth}{@{}P{50mm}L L@{}}
+\toprule \tete{Sujet} & \tete{État actuel} & \tete{Essai à prévoir}\\\midrule
+Série actuelle des 153~contrôles & 152 exécutés dans Databricks le 24~décembre, avant l'ajout des derniers & Un lot complet\\
+Publication contrôlée de Gold & Tests locaux seulement & Une répétition, puis un retour arrière\\
+Réception d'un courriel & Boîte locale seulement & Un message au destinataire autorisé\\
+Rôles dans Power BI Service & Simulation dans Desktop & Un essai par compte, en lecture\\
+Tableaux Grafana et journaux Loki & Fichiers relus, services non démarrés pour ce rapport & Une session avec supervision\\
+Volume plus élevé & Environ \num{30000}~lignes dans Databricks & Une mesure à \num{300000}~lignes\\
+\bottomrule
+\end{tabularx}
+\source{comparaison des preuves disponibles et des fonctions du projet.}
+\end{table}

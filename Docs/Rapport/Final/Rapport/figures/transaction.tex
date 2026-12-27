@@ -1,0 +1,28 @@
+\begin{tikzpicture}[x=1cm,y=1cm,
+  st/.style={wsf box,minimum width=6.7cm,minimum height=.82cm,align=left,text width=6.3cm},
+  nb/.style={circle,fill=wsfblue,text=white,font=\sffamily\scriptsize\bfseries,inner sep=0pt,minimum size=13pt}]
+  \foreach \i/\t [count=\k from 0] in {
+    1/{Canal et magasin : affluence, heure locale, calendrier},
+    2/{Client actif : magasin habituel, fidélité},
+    3/{Employé actif du magasin : caisse ou préparation},
+    4/{Panier : 1 à 7 produits distincts, quantités},
+    5/{Verrou consultatif, puis identifiants \texttt{MAX + 1}},
+    6/{\texttt{INSERT} de la commande (total calculé)},
+    7/{\texttt{INSERT} des lignes, prix figé à la vente}}{
+    \node[st] (s\i) at (3.6,{-1.12*\k}) {\footnotesize\t};
+    \node[nb] at (-.25,{-1.12*\k}) {\i};
+    \ifnum\i>1 \pgfmathtruncatemacro{\p}{\i-1}\draw[wsf arrow] (s\p)--(s\i);\fi}
+  \node[wsf ok,minimum width=3cm,minimum height=.9cm] (ok) at (2.1,-8.3) {\icCheck\ \texttt{COMMIT}};
+  \node[wsf ko,minimum width=3cm,minimum height=.9cm] (ko) at (5.6,-8.3) {\icWarn\ \texttt{ROLLBACK}};
+  \draw[wsf arrow,draw=wsfok] (s7.south-|ok)--(ok);
+  \draw[wsf arrow,draw=wsfko] (s7.south-|ko)--node[right,wsf note]{erreur}(ko);
+  % Colonne droite
+  \node[wsf cream,text width=4.9cm,align=left] (tr) at (11.4,-6.1) {\footnotesize\textbf{Déclencheur PostgreSQL}\\[1pt]\scriptsize \texttt{BEFORE INSERT OR UPDATE}, pour chaque ligne :\\ \texttt{change\_version := nextval(...)}};
+  \draw[wsf dash] (s6.east)--(tr.west|-s6.east); \draw[wsf dash] (s7.east)--(tr.west|-s7.east);
+  \node[wsf pale,text width=4.9cm,align=left] (rl) at (11.4,-1.68) {\footnotesize\textbf{\texttt{business\_rules.py}}\\[1pt]\scriptsize Source unique des règles : réseau de 25 supercentres, horaires, saisonnalité, catalogue, fidélité, paiements};
+  \foreach \i in {1,2,3,4} \draw[wsf dash] (rl.west)--(s\i.east);
+  \begin{scope}[on background layer]
+    \node[wsf zone,fit=(s1)(s7),inner xsep=19pt,inner ysep=6pt,xshift=-7pt] (z) {};
+  \end{scope}
+  \node[wsf zone title,anchor=south west] at (z.north west) {UNE SEULE TRANSACTION : \texttt{create\_order()}};
+\end{tikzpicture}

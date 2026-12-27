@@ -1,0 +1,38 @@
+% Rapport PFE - Walmart Streaming Flow
+% Compilation : voir ../README.md (Tectonic, ou XeLaTeX + BibTeX)
+\documentclass[11pt,a4paper,oneside]{report}
+\usepackage{styles/wsf-report}
+\addbibresource{references.bib}
+\input{metadata}
+\hypersetup{pdftitle={Walmart Streaming Flow - Rapport de projet de fin d'études},
+  pdfauthor={Amine AIT ALI, Ikram EL-MOUHTARIF, Hafsa CHAFII},
+  pdfsubject={Plateforme de Data Engineering : de la commande au modèle décisionnel},
+  pdfkeywords={Data Engineering, PostgreSQL, Databricks, Delta Lake, dbt, Apache Airflow, Power BI, schéma en étoile}}
+\begin{document}
+\input{frontmatter/page-de-garde}
+\pagenumbering{roman}\setcounter{page}{2}
+\input{frontmatter/remerciements}
+\input{frontmatter/resume}
+{\setstretch{1.0}\setlength{\parskip}{0pt}
+\tableofcontents
+\clearpage\phantomsection\addcontentsline{toc}{chapter}{\listfigurename}\listoffigures
+\clearpage\phantomsection\addcontentsline{toc}{chapter}{\listtablename}\listoftables}
+\input{frontmatter/acronymes}
+\clearpage\pagenumbering{arabic}
+\input{chapters/00-introduction}
+\input{chapters/01-contexte}
+\input{chapters/02-existant-technologies}
+\input{chapters/03-conception}
+\input{chapters/04-source-generation}
+\input{chapters/05-ingestion-orchestration}
+\input{chapters/06-transformation-modelisation}
+\input{chapters/07-restitution-observabilite}
+\input{chapters/08-validation-resultats}
+\input{chapters/09-conclusion}
+\clearpage\phantomsection
+\printbibliography[heading=bibintoc,title={Bibliographie}]
+\appendix
+\input{annexes/a-dictionnaire}
+\input{annexes/b-tests-alertes}
+\input{annexes/c-exploitation}
+\end{document}

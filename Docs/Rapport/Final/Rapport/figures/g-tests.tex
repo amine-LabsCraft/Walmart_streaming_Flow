@@ -1,0 +1,9 @@
+\begin{tikzpicture}
+\begin{axis}[wsf axis,xbar,width=11.8cm,height=6.2cm,bar width=10pt,xmin=0,xmax=95,xmajorgrids,y dir=reverse,
+  xlabel={Nombre de tests dbt (total : 153)},enlarge y limits=.08,
+  symbolic y coords={not null,greater than,unique,relationships,accepted values,ordre des dates,tests singuliers,montant de ligne},
+  yticklabels={\texttt{not\_null},\texttt{greater\_than},\texttt{unique},\texttt{relationships},\texttt{accepted\_values},\texttt{valid\_timestamp\_order},tests singuliers,\texttt{line\_amount\_consistency}},
+  ytick=data,nodes near coords,every node near coord/.append style={font=\sffamily\footnotesize,text=wsfink}]
+\addplot[fill=wsfblue,draw=none] coordinates {(84,not null)(18,greater than)(17,unique)(12,relationships)(9,accepted values)(6,ordre des dates)(6,tests singuliers)(1,montant de ligne)};
+\end{axis}
+\end{tikzpicture}

@@ -1,0 +1,22 @@
+\begin{tikzpicture}[x=1cm,y=1cm,
+  ac/.style={font=\sffamily\small\bfseries,text=wsfnavy,align=center},
+  u/.style={ellipse,draw=wsfblue,fill=white,line width=.7pt,font=\sffamily\footnotesize,align=center,minimum width=4.2cm,minimum height=.95cm,inner sep=1pt}]
+  \node[ac] (op) at (0,4.2) {{\Large\icUser}\\Opérateur};
+  \node[ac] (de) at (0,1) {{\Large\icUser}\\Ingénieur\\de données};
+  \node[ac] (bi) at (14.2,4.2) {{\Large\icUser}\\Analyste};
+  \node[ac] (dc) at (14.2,1) {{\Large\icUser}\\Décideur};
+  \node[u] (u1) at (4.4,5.1) {Démarrer, régler, arrêter\\la génération};
+  \node[u] (u2) at (4.4,3.75) {Inscrire un client};
+  \node[u] (u3) at (4.4,2.0) {Déclencher et suivre\\le pipeline};
+  \node[u] (u4) at (4.4,.65) {Contrôler la qualité};
+  \node[u] (u5) at (4.4,-.7) {Superviser la plateforme};
+  \node[u] (u6) at (9.8,4.6) {Construire le modèle\\et les mesures};
+  \node[u] (u7) at (9.8,2.9) {Explorer les ventes};
+  \node[u] (u8) at (9.8,1.2) {Consulter les indicateurs};
+  \foreach \a/\b in {op/u1,op/u2,de/u3,de/u4,de/u5} \draw[wsfnavy,line width=.7pt] (\a)--(\b.west);
+  \foreach \a/\b in {bi/u6,bi/u7,dc/u8} \draw[wsfnavy,line width=.7pt] (\a)--(\b.east);
+  \begin{scope}[on background layer]
+    \node[wsf zone,fit=(u1)(u5)(u6)(u8),inner sep=8pt] (z) {};
+  \end{scope}
+  \node[wsf zone title,anchor=south] at (z.north) {WALMART STREAMING FLOW};
+\end{tikzpicture}

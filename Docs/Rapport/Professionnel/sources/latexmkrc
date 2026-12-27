@@ -1,0 +1,5 @@
+# Configuration lue automatiquement par latexmk.
+$pdf_mode = 4;    # LuaLaTeX
+$lualatex = 'lualatex -no-shell-escape -interaction=nonstopmode -halt-on-error -file-line-error %O %S';
+$bibtex_use = 2;
+$max_repeat = 6;

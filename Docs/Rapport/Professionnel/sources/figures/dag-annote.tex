@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=1mm,y=1mm]
+  % Image : 754 x 2842 px, hauteur 172 mm, soit 0,06052 mm par pixel.
+  \node[anchor=north west,inner sep=0pt] (img) at (0,0) {\capture[height=172mm]{airflow-graphe-dag.png}};
+  \foreach \i/\t/\e in {
+    0/{Copie les changements de PostgreSQL vers Bronze.}/{Rien n'est transformé. Les ventes restent dans la base.},
+    1/{Supprime les fichiers temporaires de dbt.}/{Nouvelle tentative, sans effet sur les données.},
+    2/{Mesure l'âge de la dernière vente copiée.}/{Simple avertissement si la caisse est fermée.},
+    3/{Met à jour les six tables Silver techniques.}/{Les tables précédentes restent en place.},
+    4/{Exécute 106 contrôles sur ces tables.}/{Un écart bloquant arrête le lot ici.},
+    5/{Réunit les six tables en une table large.}/{Gold garde sa dernière version.},
+    6/{Vérifie qu'aucune ligne n'a été perdue.}/{Gold n'est pas construite.},
+    7/{Conserve les versions, puis construit les dimensions.}/{Les faits ne sont pas recalculés.},
+    8/{Construit la table de faits.}/{Le lot échoue et l'équipe est prévenue.},
+    9/{Exécute 41 contrôles sur l'étoile.}/{Le lecteur doit attendre un lot réussi.}}{
+    \pgfmathsetmacro{\y}{-20.1-16.02*\i}
+    \draw[wsfline,line width=.6pt] (45.6,\y)--(52,\y);
+    \fill[wsfblue] (52,\y) circle[radius=.9];
+    \node[anchor=west,align=left,text width=99mm,font=\sffamily\small,inner sep=1.5mm] at (53.5,\y)
+      {\textbf{\textcolor{wsfnavy}{\t}}\\[-1pt]{\footnotesize\textcolor{wsfgrey}{En cas d'échec : \e}}};}
+\end{tikzpicture}

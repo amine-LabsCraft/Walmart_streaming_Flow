@@ -1,0 +1,19 @@
+\begin{tikzpicture}[x=1cm,y=1cm,
+  t/.style={wsf box,minimum width=2.75cm,minimum height=.98cm,font=\ttfamily\scriptsize,inner sep=2pt},
+  q/.style={t,draw=wsfok,fill=wsfok!8}]
+  \node[t,fill=wsfpale] (a) at (0,0) {ingest\_cdc};
+  \node[t] (b) at (3.2,0) {clean\_target};
+  \node[q] (c) at (6.4,0) {source\_freshness};
+  \node[t] (d) at (9.6,0) {silver\_technical};
+  \node[q] (e) at (12.8,0) {silver\_technical\\\_tests};
+  \node[t] (f) at (12.8,-2) {silver\_business};
+  \node[q] (g) at (9.6,-2) {silver\_business\\\_tests};
+  \node[t,draw=wsfgold,fill=wsfyellow!18] (h) at (6.4,-2) {gold\_dimensions};
+  \node[t,draw=wsfgold,fill=wsfyellow!18] (i) at (3.2,-2) {gold\_facts};
+  \node[q] (j) at (0,-2) {gold\_facts\_tests};
+  \foreach \u/\v in {a/b,b/c,c/d,d/e,e/f,f/g,g/h,h/i,i/j} \draw[wsf arrow] (\u)--(\v);
+  \node[wsf note] at (12.8,.75) {106 tests}; \node[wsf note] at (9.6,-2.75) {6 tests};
+  \node[wsf note] at (0,-2.75) {41 tests}; \node[wsf note] at (6.4,-2.75) {5 snapshots, 7 dimensions};
+  \node[wsf note] at (6.4,.75) {avertissement après 2 h}; \node[wsf note] at (3.2,-2.75) {1 table de faits};
+  \node[wsf note] at (0,.75) {PostgreSQL vers Bronze};
+\end{tikzpicture}

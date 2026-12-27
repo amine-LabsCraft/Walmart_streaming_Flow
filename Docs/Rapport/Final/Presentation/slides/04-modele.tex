@@ -1,0 +1,79 @@
+% 11 - Medaillon ----------------------------------------------------------------------
+\setrubrique{Architecture médaillon}
+\begin{frame}{La donnée gagne en sens à chaque couche}
+\centering\vspace{.2cm}
+\begin{tikzpicture}[x=1cm,y=1cm,m/.style={rectangle,rounded corners=4pt,line width=.9pt,text width=2.85cm,inner sep=.2cm,align=left,font=\sffamily\footnotesize,text=wsfink}]
+  \node[m,draw=wsfbronze,fill=wsfbronze!7] (b) at (0,0) {\parbox[t][3cm][t]{2.85cm}{\raggedright {\normalsize\bfseries\color{wsfbronze}Bronze}\\[.12cm]\textbf{Copier}\\[.08cm] Six tables sources, sans transformation métier\\[.12cm]\tech{MERGE} par Airflow}};
+  \node[m,draw=wsfsilver,fill=wsfsilver!9] (s) at (3.65,0) {\parbox[t][3cm][t]{2.85cm}{\raggedright {\normalsize\bfseries\color{wsfgrey}Silver technique}\\[.12cm]\textbf{Contrôler}\\[.08cm] Tables horodatées et testées une à une\\[.12cm] dbt incrémental}};
+  \node[m,draw=wsfsilver,fill=wsfsilver!16] (o) at (7.3,0) {\parbox[t][3cm][t]{2.85cm}{\raggedright {\normalsize\bfseries\color{wsfgrey}Silver métier}\\[.12cm]\textbf{Rapprocher}\\[.08cm] Une table large au grain de la ligne de commande\\[.12cm] Reconstruite}};
+  \node[m,draw=wsfgold,fill=wsfcream] (g) at (10.95,0) {\parbox[t][3cm][t]{2.85cm}{\raggedright {\normalsize\bfseries\color{wsfgold}Gold}\\[.12cm]\textbf{Expliquer}\\[.08cm] Une étoile : un fait et sept dimensions\\[.12cm] Reconstruite}};
+  \foreach \x/\y in {b/s,s/o,o/g} \draw[wsf arrow,line width=1.3pt] (\x)--(\y);
+\end{tikzpicture}
+\vfill
+\retenir{Un schéma séparé, \tech{snapshots}, conserve les \textbf{versions passées} des référentiels et des statuts (SCD de type 2).}
+\end{frame}
+
+% 12 - dbt -----------------------------------------------------------------------------
+\setrubrique{Transformation avec dbt}
+\begin{frame}{Vingt modèles SQL reliés par leurs dépendances}
+\begin{columns}[c,onlytextwidth]
+\column{.66\textwidth}
+\begin{tikzpicture}[x=1cm,y=1cm,n/.style={wsf box,font=\sffamily\footnotesize,inner sep=3pt,minimum height=.95cm,text width=1.85cm}]
+  \node[n,draw=wsfbronze,fill=wsfbronze!8] (b) at (0,0) {6 sources Bronze};
+  \node[n,draw=wsfsilver,fill=wsfsilver!10] (s) at (2.5,0) {6 modèles \tech{silver\_t}};
+  \node[n] (sn) at (2.5,1.7) {5 snapshots}; \node[n,draw=wsfsilver,fill=wsfsilver!10] (o) at (4.65,-1.7) {\tech{obt\_b}};
+  \node[n,draw=wsfgold,fill=wsfcream] (d) at (6.95,1.7) {7 dimensions}; \node[n,draw=wsfgold,fill=wsfyellow] (f) at (6.95,-1.7) {\tech{fact\_orders}};
+  \draw[wsf arrow] (b)--(s); \draw[wsf arrow] (s)--node[right,wsf note,align=left]{historiser}(sn); \draw[wsf arrow] (sn)--node[above,wsf note]{version courante}(d);
+  \draw[wsf arrow] (s.south)|-node[pos=.25,left,wsf note]{joindre}(o); \draw[wsf arrow] (o)--(f); \draw[wsfnavy,dashed,line width=.8pt] (d)--node[right,wsf note,align=left]{clés\\ testées}(f);
+\end{tikzpicture}
+\column{.32\textwidth}\small
+\textbf{\color{wsfnavy}Incrémental}\\ Silver technique ne relit que les changements.\\[.28cm]
+\textbf{\color{wsfnavy}Reconstruit}\\ Silver métier et Gold sont recalculés : environ 30\,000 lignes.\\[.28cm]
+\textbf{\color{wsfnavy}Jointures externes}\\ Une anomalie visible vaut mieux qu'une ligne manquante.
+\end{columns}
+\vfill
+{\footnotesize\color{wsfgrey}Schéma simplifié : date, heure et profil ne viennent pas d'un snapshot ; cinq modèles éphémères omis.}
+\end{frame}
+
+% 13 - Etoile --------------------------------------------------------------------------
+\setrubrique{Modélisation dimensionnelle}
+\begin{frame}{Une ligne de fait pour chaque produit vendu}
+\begin{columns}[c,onlytextwidth]
+\column{.64\textwidth}
+\begin{tikzpicture}[x=1cm,y=1cm,d/.style={wsf solid,font=\sffamily\footnotesize,minimum width=2.25cm,minimum height=.72cm,inner sep=3pt}]
+  \node[wsf box,fill=wsfpale,line width=1.2pt,text width=2.7cm,font=\sffamily\footnotesize,inner sep=5pt] (f) at (0,0) {{\bfseries\color{wsfblue}\normalsize fact\_orders}\\[2pt] quantité\\ montant brut\\ \textbf{montant net}\\ montant retourné};
+  \node[d] (a) at (-3.35,1.75) {Date}; \node[d] (b) at (-3.35,0) {Client}; \node[d] (c) at (-3.35,-1.75) {Magasin};
+  \node[d] (e) at (3.35,1.75) {Heure}; \node[d] (g) at (3.35,0) {Produit}; \node[d] (h) at (3.35,-1.75) {Employé}; \node[d,fill=wsfblue,draw=wsfblue] (i) at (0,-2.35) {Profil de commande};
+  \foreach \x in {a,b,c,e,g,h,i} \draw[wsfnavy,line width=1pt] (\x)--(f);
+\end{tikzpicture}
+\column{.34\textwidth}\small
+\textbf{\color{wsfnavy}Grain explicite}\\ 30\,465 lignes pour 10\,144 commandes (16 octobre 2026).\\[.25cm]
+\textbf{\color{wsfnavy}Profil de commande}\\ Canal, paiement et statut réunis en 20 combinaisons.\\[.25cm]
+\textbf{\color{wsfnavy}Revenu}\\ Somme du montant net : seules les commandes payées comptent.
+\end{columns}
+\vfill
+\retenir{Les dimensions portent la \textbf{version courante} ; l'historique est dans les snapshots.}
+\end{frame}
+
+% 14 - Qualite -------------------------------------------------------------------------
+\setrubrique{Qualité et validation}
+\begin{frame}{153 tests répartis sur trois barrières}
+\centering\vspace{.1cm}
+\begin{tikzpicture}[x=1cm,y=1cm,g/.style={wsf box,draw=wsfok,fill=wsfok!7,text width=2.8cm,minimum height=2.05cm,font=\sffamily\footnotesize,inner sep=5pt},l/.style={font=\sffamily\small\bfseries,text=wsfnavy}]
+  \node[l] (b) at (-.1,0) {Bronze};
+  \node[g] (x) at (2.55,0) {{\Large\wsfbold\color{wsfok}106}\\[2pt] clés, domaines, montants, dates\\[2pt]\textbf{bloque}};
+  \node[g] (y) at (6.5,0) {{\Large\wsfbold\color{wsfok}6}\\[2pt] grain et clés de la table large\\[2pt]\textbf{bloque}};
+  \node[l,text=wsfgold] (go) at (9,0) {Gold};
+  \node[g,draw=wsfgold,fill=wsfcream] (z) at (11.5,0) {{\Large\wsfbold\color{wsfgold}41}\\[2pt] dimensions, relations, totaux\\[2pt]\textbf{signale}};
+  \node[wsf note,anchor=north] at (6.5,-1.25) {Tests déclarés. Le 24 décembre 2026, la version précédente a réussi ses 152 contrôles.};
+  \draw[wsf arrow] (b)--(x); \draw[wsf arrow] (x)--(y); \draw[wsf arrow] (y)--(go); \draw[wsf arrow] (go)--(z);
+\end{tikzpicture}
+\vspace{.35cm}
+
+\begin{columns}[T,onlytextwidth]
+\column{.47\textwidth}\small\textbf{\color{wsfnavy}Des règles métier testées}\\ Total de commande égal à la somme des lignes ; aucune commande absente de Gold.
+\column{.47\textwidth}\small\textbf{\color{wsfnavy}Des gravités choisies}\\ 147 tests en erreur, 6 en avertissement, par exemple une vente hors horaires.
+\end{columns}
+\vfill
+\retenir{Réserve : les tests Gold passent \textbf{après} la publication. La version en deux temps, qui les place avant, est essayée en local mais pas encore activée.}
+\end{frame}

@@ -1,0 +1,7 @@
+\begin{tikzpicture}
+\begin{axis}[wsf axis,ybar,width=15cm,height=5.6cm,bar width=15pt,ymin=0,ymax=1050,ylabel={Commandes en magasin},ymajorgrids,
+  xlabel={Heure locale du magasin},xtick=data,enlarge x limits=.04,nodes near coords,
+  every node near coord/.append style={font=\sffamily\scriptsize,text=wsfink},scaled y ticks=false,/pgf/number format/1000 sep={\,}]
+\addplot[fill=wsfblue,draw=none] coordinates {(7,219)(8,339)(9,404)(10,503)(11,627)(12,826)(13,668)(14,601)(15,515)(16,653)(17,911)(18,917)(19,741)(20,574)(21,387)(22,220)};
+\end{axis}
+\end{tikzpicture}

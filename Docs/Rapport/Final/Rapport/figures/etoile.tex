@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \wsfentity{f}{(7.9,0)}{fact\_orders}{\textbf{order\_item\_id} (grain)\\ order\_id (dégénérée)\\ date\_key, time\_key\\ customer\_id, product\_id\\ store\_id, employee\_id\\ order\_profile\_key\\[1pt]\hline\rule{0pt}{2.3ex}quantity, unit\_price\\ sales\_amount\\ net\_sales\_amount\\ returned\_amount}{3.7cm}{wsfblue}
+  \wsfentity{d}{(1.9,3.2)}{dim\_date}{\textbf{date\_key}\\ date, mois, trimestre\\ jour, fériés\\ retail\_event}{3.3cm}{wsfnavy}
+  \wsfentity{c}{(1.9,0)}{dim\_customer}{\textbf{customer\_id}\\ nom complet, e-mail\\ ville, province\\ customer\_since}{3.3cm}{wsfnavy}
+  \wsfentity{s}{(1.9,-3.2)}{dim\_store}{\textbf{store\_id}\\ nom, ville, province\\ fuseau horaire\\ opening\_hours}{3.3cm}{wsfnavy}
+  \wsfentity{t}{(13.9,3.2)}{dim\_time}{\textbf{time\_key}\\ hour\_label\\ day\_part\\ is\_store\_open}{3.3cm}{wsfnavy}
+  \wsfentity{p}{(13.9,0)}{dim\_product}{\textbf{product\_id}\\ nom, marque, catégorie\\ current\_price\\ price\_band}{3.3cm}{wsfnavy}
+  \wsfentity{e}{(13.9,-3.2)}{dim\_employee}{\textbf{employee\_id}\\ nom, poste\\ role\_group\\ hired\_on}{3.3cm}{wsfnavy}
+  \wsfentity{o}{(7.9,-4.35)}{dim\_order\_profile}{\textbf{order\_profile\_key}\\ canal, paiement, statut\\ is\_net\_sale}{3.7cm}{wsfnavy}
+  \foreach \a/\b/\q in {d/{f.north west}/right,c/{f.west}/right,s/{f.south west}/right}
+    \draw[wsfnavy,line width=.9pt] (\a.east)--node[pos=.1,above,font=\sffamily\scriptsize\bfseries]{1}node[pos=.9,above,font=\sffamily\scriptsize\bfseries]{n}(\b);
+  \foreach \a/\b in {t/{f.north east},p/{f.east},e/{f.south east}}
+    \draw[wsfnavy,line width=.9pt] (\a.west)--node[pos=.1,above,font=\sffamily\scriptsize\bfseries]{1}node[pos=.9,above,font=\sffamily\scriptsize\bfseries]{n}(\b);
+  \draw[wsfnavy,line width=.9pt] (o.north)--node[pos=.2,right,font=\sffamily\scriptsize\bfseries]{1}node[pos=.8,right,font=\sffamily\scriptsize\bfseries]{n}(f.south);
+\end{tikzpicture}

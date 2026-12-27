@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \wsfentity{cu}{(1.9,5.6)}{customers}{\textbf{customer\_id} (PK)\\ first\_name, last\_name\\ email, phone\\ city, province, country\\ is\_active}{3.5cm}{wsfnavy}
+  \wsfentity{st}{(1.9,1.4)}{stores}{\textbf{store\_id} (PK)\\ store\_name\\ city, province, country\\ is\_active}{3.5cm}{wsfnavy}
+  \wsfentity{or}{(7.9,5.2)}{orders}{\textbf{order\_id} (PK)\\ customer\_id, store\_id\\ employee\_id\\ order\_timestamp\\ payment\_method, order\_status\\ total\_amount\\ \textbf{change\_version}}{4cm}{wsfblue}
+  \wsfentity{em}{(7.9,1.2)}{employees}{\textbf{employee\_id} (PK)\\ store\_id, job\_title, salary\\ first\_name, last\_name, email\\ is\_active}{4cm}{wsfnavy}
+  \wsfentity{oi}{(13.7,5.2)}{order\_items}{\textbf{order\_item\_id} (PK)\\ order\_id, product\_id\\ quantity, unit\_price\\ line\_amount\\ \textbf{change\_version}}{3.5cm}{wsfblue}
+  \wsfentity{pr}{(13.7,1.4)}{products}{\textbf{product\_id} (PK)\\ product\_name\\ category, brand, price\\ is\_active}{3.5cm}{wsfnavy}
+  \tikzset{card/.style={font=\sffamily\scriptsize\bfseries,text=wsfgrey}}
+  \draw[wsf dash,-] (cu.east)--node[card,above,pos=.12]{1}node[card,above,pos=.88]{n}(cu.east-|or.west);
+  \draw[wsf dash,-] (st.north east)--node[card,above,pos=.15]{1}node[card,above,pos=.9]{n}(or.south west);
+  \draw[wsf dash,-] (st.east)--node[card,above,pos=.12]{1}node[card,above,pos=.88]{n}(st.east-|em.west);
+  \draw[wsfko,line width=1.1pt] (em.north)--node[card,right,pos=.2]{1}node[card,right,pos=.8]{n}node[font=\sffamily\scriptsize,text=wsfko,left,pos=.5]{FK (NOT VALID)}(or.south);
+  \draw[wsf dash,-] (or.east)--node[card,above,pos=.15]{1}node[card,above,pos=.85]{n}(or.east-|oi.west);
+  \draw[wsf dash,-] (pr.north)--node[card,right,pos=.15]{1}node[card,right,pos=.85]{n}(oi.south);
+\end{tikzpicture}

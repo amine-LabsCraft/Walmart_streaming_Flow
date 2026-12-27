@@ -1,0 +1,183 @@
+\addtocontents{toc}{\protect\needspace{4\baselineskip}}% garde le titre avec ses sections dans la table
+\chapter{Validation, résultats et discussion}\label{ch:validation}
+\chapintro{Ce chapitre confronte la plateforme aux objectifs fixés. Il suit une commande réelle, présente les mesures issues des journaux, examine les données obtenues, puis revient sur les incidents rencontrés et les limites de la solution.}
+
+\section{Méthode de validation}
+Quatre sources de preuve ont été utilisées. La première est le code, qui définit le comportement attendu. La deuxième est constituée des journaux Airflow conservés localement, dont nous avons extrait les durées, les volumes lus et les résultats des tests. La troisième regroupe des requêtes exécutées sur la source et sur Databricks le 16 octobre 2026, pendant la mise au point. Les exécutions des 10, 22 et 24 décembre 2026 confirment que le pipeline fonctionnait toujours plus de deux mois plus tard. La quatrième source réunit des vérifications locales, faites le 26 décembre 2026 sur des données inventées (\cref{sec:locales}).
+
+Cette validation a un périmètre précis. Elle porte sur le fonctionnement de bout en bout, sur l'intégrité des données et sur la durée du traitement. Elle ne comprend pas de test de montée en charge sur Databricks, et les règles du générateur ne disposent pas encore de leurs propres tests.
+
+\section{Le parcours complet d'une commande}\label{sec:parcours}
+La commande 10143 permet de suivre toute la chaîne (\cref{fig:parcours}). Elle a été créée le 16 octobre 2026 à 20~h~09 UTC, soit 16~h~09 à London, en Ontario.
+
+\begin{figure}[htbp]\centering
+\resizebox{\textwidth}{!}{\input{figures/parcours}}
+\caption{Parcours réel de la commande 10143, le 16 octobre 2026}\label{fig:parcours}
+\end{figure}
+
+\begin{enumerate}
+  \item \textbf{Génération.} Le tirage désigne le canal en ligne et le supercentre de London. Le client 1027 habite la même ville. L'employé 142, préparateur de commandes en ligne de ce magasin, est affecté. Le panier compte huit lignes : quatre d'épicerie, une de vêtements, une de sports et deux de jouets.
+  \item \textbf{Transaction.} La commande et ses huit lignes sont validées ensemble pour un total de 56,36~\$, avec le statut \tech{Pending}. Chaque ligne reçoit une version.
+  \item \textbf{Ingestion.} Une minute plus tard, une exécution du DAG lit la source. La table Bronze contient ensuite 10\,143 commandes et 30\,460 lignes, comme la source.
+  \item \textbf{Transformation.} La commande traverse Silver et apparaît dans Gold. Elle est l'unique commande en attente parmi 10\,143 : elle compte dans le nombre de commandes, mais pas dans le revenu.
+  \item \textbf{Changement de statut.} À 20~h~25, Order Pulse crée la commande 10144. Le même cycle constate que la commande 10143 attend depuis plus de trois minutes et la passe à \tech{Completed}. L'exécution suivante ne lit que \textbf{2 commandes et 5 lignes} : la commande modifiée, la nouvelle commande et les lignes de cette dernière.
+  \item \textbf{Analyse.} Gold affiche toujours huit lignes pour la commande 10143, avec le statut \tech{Completed}. Son montant entre dans le revenu. Le snapshot conserve les deux versions successives.
+\end{enumerate}
+
+Ce parcours vérifie les propriétés recherchées : l'insertion est atomique, la mise à jour est propagée, aucune ligne n'est dupliquée, et l'ancien état reste consultable.
+
+\begin{retenir}[Deux précisions sur cet exemple]
+Le panier de huit lignes dépasse la limite actuelle de sept, car cet exemple a été produit pendant la mise au point des règles. Il précède également l'ajout du recouvrement, ce qui explique que le second passage ait lu exactement cinq lignes ; il en relirait aujourd'hui près d'un millier. L'historique était alors stocké dans Gold ; le même mécanisme se trouve désormais dans le schéma \tech{snapshots}.
+\end{retenir}
+
+\section{Intégrité du modèle Gold}
+Après la mise en place de l'étoile, des requêtes de contrôle indépendantes de dbt ont été exécutées (\cref{tab:controles}). Elles confirment l'unicité des clés et l'absence de ligne orpheline.
+
+\begin{table}[htbp]
+\centering\caption{Contrôles effectués sur Gold le 16 octobre 2026}\label{tab:controles}
+{\tabfont
+\begin{tabular}{lrrr}
+\toprule \throw\thd{Table} & \thd{Lignes} & \thd{Clés distinctes} & \thd{Orphelines dans le fait}\\ \midrule
+\tech{dim\_customer} & 2\,004 & 2\,004 & 0\\
+\tech{dim\_product} & 500 & 500 & 0\\
+\tech{dim\_store} & 25 & 25 & 0\\
+\tech{dim\_employee} & 250 & 250 & 0\\
+\tech{dim\_date} & 1\,461 & -- & 0\\
+\tech{dim\_time} & 24 & 24 & 0\\
+\tech{dim\_order\_profile} & 20 & 20 & 0\\ \midrule
+\tech{fact\_orders} & 30\,465 & \multicolumn{2}{l}{\hspace{1.2em}10\,144 commandes distinctes}\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Durée du traitement}
+La \cref{fig:taches} présente la durée médiane de chaque tâche, calculée sur les quatorze exécutions du modèle actuel terminées sans reprise, du 16 octobre au 24 décembre 2026. L'exécution complète a une durée médiane de \textbf{10,9 minutes}, avec un minimum de 10,0 et un maximum de 14,5.
+
+\begin{figure}[htbp]\centering
+\input{figures/g-durees-taches}
+\caption{Durée médiane des tâches sur quatorze exécutions sans reprise}\label{fig:taches}
+\end{figure}
+
+Un résultat attire l'attention : les tests occupent plus de la moitié du temps. La tâche \tech{silver\_technical\_tests} représente à elle seule un tiers de l'exécution. Ce coût ne vient pas du volume de données mais du nombre de requêtes, exécutées une par une puisque dbt est configuré avec un seul fil. Augmenter ce nombre de fils est la première optimisation à mesurer.
+
+L'ingestion, elle, varie peu avec l'activité : 40 secondes en médiane. Lors du chargement initial de 10\,023 commandes et 30\,094 lignes, l'exécution complète avait duré 12,7 minutes. La différence modeste entre un chargement complet et un chargement incrémental rappelle qu'à ce volume, les coûts fixes dominent. Le gain de l'approche incrémentale se mesure surtout en volume lu : 999 lignes au lieu de plus de 40\,000.
+
+\section{Stabilité des exécutions}
+La \cref{fig:runs} montre toutes les exécutions automatiques ou manuelles du modèle actuel, incidents compris.
+
+\begin{figure}[htbp]\centering
+\resizebox{\textwidth}{!}{\input{figures/g-durees-runs}}
+\caption{Durée des dix-neuf exécutions du modèle actuel, du 16 octobre au 24 décembre 2026. Heures en UTC}\label{fig:runs}
+\end{figure}
+
+L'exécution de 23~h, le 16 octobre, a échoué après la mise en veille du poste. Après l'ajout des reprises automatiques, quatre autres exécutions ont été interrompues et se sont terminées correctement sans intervention. Les deux premières, le 17 octobre, l'ont été pendant une tâche de tests.
+
+Les deux suivantes datent du 22 décembre et concernent l'ingestion. Databricks a d'abord refusé temporairement une ressource. Une heure et demie plus tard, le serveur d'Airflow est devenu injoignable alors que la copie venait de se terminer : les mêmes 1\,775 lignes ont été copiées une seconde fois. Ces quatre exécutions ont duré de 14 à 37 minutes, sous la limite de 55 minutes. Aucun doublon n'a été constaté ensuite, ce que confirme la réussite des tests d'unicité.
+
+\section{Les données obtenues}
+Les données étant synthétiques, les graphiques suivants ne décrivent aucun marché réel. Ils montrent que les règles métier traversent tout le pipeline et restent lisibles dans Gold. Au 16 octobre 2026, la base contient 10\,144 commandes pour un revenu net d'environ 559\,400~\$ et un panier moyen de 57,04~\$.
+
+\begin{figure}[htbp]\centering
+\resizebox{\textwidth}{!}{\input{figures/g-heures}}
+\caption{Commandes en magasin par heure locale. La valeur de 22~h est obtenue par différence avec le total}\label{fig:heures}
+\end{figure}
+
+Les deux pointes de la \cref{fig:heures}, à midi et à 18~h, reproduisent les poids de la \cref{fig:affluence}. Toutes les ventes en magasin tombent dans les heures d'ouverture, ce qui n'était pas le cas des données d'origine.
+
+\begin{figure}[htbp]\centering
+\resizebox{\textwidth}{!}{\input{figures/g-mois}}
+\caption{Revenu net mensuel, d'octobre 2025 à octobre 2026. Les deux mois d'octobre, en gris, sont partiels}\label{fig:mois}
+\end{figure}
+
+La \cref{fig:mois} fait ressortir novembre et décembre, conformément aux coefficients saisonniers. Les mois d'octobre sont grisés parce qu'ils sont incomplets : les comparer directement aux autres serait une erreur d'interprétation.
+
+\begin{figure}[htbp]\centering
+\input{figures/g-categories}
+\caption{Part de chaque catégorie dans le revenu net et dans les quantités vendues}\label{fig:categories}
+\end{figure}
+
+La \cref{fig:categories} illustre l'intérêt du grain à la ligne. L'épicerie représente près des deux tiers des articles mais moins du tiers du revenu ; l'électronique présente la situation inverse. Un modèle au grain de la commande n'aurait pas permis cette lecture.
+
+\section{Vérifications locales du 26 décembre 2026}\label{sec:locales}
+Certaines pannes ne peuvent pas être provoquées sur l'environnement réel sans risquer d'abîmer les données. Elles ont donc été reproduites sur le poste avec des données inventées, sans Databricks, sans Docker et sans envoi extérieur. Le \cref{tab:locales} compare le comportement observé avant et après correction.
+
+\begin{table}[htbp]
+\centering\caption{Situations reproduites localement, avant et après correction}\label{tab:locales}
+{\tabfont
+\begin{tabularx}{\textwidth}{YR{2.5cm}R{2.5cm}L{4.3cm}}
+\toprule \throw\thd{Situation} & \thd{Avant} & \thd{Après} & \thd{Environnement isolé}\\ \midrule
+Défauts placés dans Gold et signalés par les tests & 5 sur 16 & 16 sur 16 & DuckDB, puis Spark SQL\\
+Contrôles dbt par exécution & 152 pour 151 & 153 pour 153 & Sélection de dbt, sans données\\
+Lignes copiées sans leur commande & 3 & 0 & PostgreSQL 16 local\\
+Lignes relues puis réécrites sans changement & 1\,200 & 0 & PostgreSQL 16 local\\
+Mémoire pour copier 100\,000 lignes par table & 137,8~Mo & 2,3~Mo & PostgreSQL 16 local\\
+Situations d'alerte traitées comme prévu & 22 sur 49 & 49 sur 49 & Prometheus local\\
+Sélections du rapport avec une phrase inexacte & 24 sur 285 & 0 sur 285 & Moteur d'analyse de Microsoft\\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+Ces essais sont devenus des tests automatiques. Un script PowerShell les relance à la demande, sans démarrer la plateforme, puis affiche un bilan. Encore faut-il qu'un test sache échouer. Quatre-vingt-quatre défauts ont donc été introduits un par un dans des copies du projet : un lot copié sans ordre, un seuil d'alerte décalé, une mesure mal filtrée. Deux avaient échappé aux premiers essais, ce qui a conduit à renforcer les tests concernés ; tous sont désormais détectés.
+
+\begin{vigilance}[La portée de ces essais]
+Un essai local démontre une logique. Il ne valide ni le comportement de Databricks, ni celui du service Power BI, ni la réception d'un e-mail. Les corrections du 26 décembre n'ont pas encore été exécutées sur l'entrepôt réel.
+\end{vigilance}
+
+\section{Bilan par rapport aux objectifs}
+Le \cref{tab:bilan} reprend les objectifs du \cref{ch:contexte}. Deux d'entre eux ne sont que partiellement atteints, et la réserve est indiquée pour chacun.
+\begin{table}[htbp]
+\centering\caption{Atteinte des objectifs}\label{tab:bilan}
+{\tabfont
+\begin{tabularx}{\textwidth}{L{.9cm}L{5.2cm}L{1.9cm}Y}
+\toprule \throw\thd{Réf.} & \thd{Objectif} & \thd{Statut} & \thd{Preuve ou réserve}\\ \midrule
+F1 & Commandes vraisemblables & Atteint & \Cref{fig:heures,fig:mois,fig:categories}\\
+F2 & Pilotage sans SQL & Atteint & Order Pulse, \cref{fig:orderpulse}\\
+F3 & Propagation des changements & Atteint & Commande 10143, \cref{sec:parcours}\\
+F4 & Modèle prêt pour Power BI & Atteint & Étoile validée ; rapport de sept pages, non publié en ligne\\
+F5 & Historique des référentiels & Atteint & Cinq snapshots\\
+T1 & Écriture atomique & Atteint & Transaction unique\\
+T2 & Copie des seuls changements & Atteint & 999 lignes de vente lues sur plus de 40\,000, recouvrement compris\\
+T3 & Relance sans doublon & Atteint & Quatre reprises réussies, tests d'unicité\\
+T4 & Blocage des données invalides & Partiel & Effectif en Silver ; publication de Gold en deux temps prête, à répéter sur Databricks\\
+T5 & Respect de la fenêtre horaire & Atteint & Médiane de 10,9~min\\
+T6 & Supervision & Partiel & Tableaux, règles et e-mails essayés localement ; envoi réel à activer\\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\section{Difficultés rencontrées}\label{sec:difficultes}
+\subsection{La veille du poste interrompait le pipeline}
+Le 16 octobre, la tâche des tests Silver est restée bloquée, puis a été arrêtée avec le code $-15$. Les journaux du système ont montré que Windows était entré en veille moderne, un mode qui peut suspendre l'activité et le réseau \cite{modern-standby}. La requête s'était terminée dans Databricks, mais la réponse n'est jamais parvenue au conteneur.
+
+Trois mesures ont été prises : des délais réseau plus courts, deux reprises automatiques par tâche et une demande de maintien en éveil pendant la génération. Les deux incidents suivants se sont résolus seuls. La leçon dépasse ce cas : une tâche distante peut avoir réussi alors que son client la croit échouée, et seule l'idempotence permet de la relancer sans risque.
+
+\subsection{Le curseur pouvait laisser passer une ligne}
+Le risque de validation tardive n'a pas été observé, mais déduit du fonctionnement des transactions lors d'une relecture du code. Le recouvrement a été ajouté à titre préventif, dans l'ingestion et dans dbt. C'est le type d'erreur le plus dangereux, car aucun test sur la destination ne signale une ligne qui n'est jamais arrivée.
+
+\subsection{Un projet modifié pendant son exécution}
+Le dossier dbt est monté directement dans les conteneurs. Le 16 octobre, des modèles ont été modifiés pendant une exécution : quatre tests ont alors échoué en cherchant des colonnes absentes de l'ancienne table. Le pipeline n'était pas en cause. Depuis, la consigne est de ne jamais modifier le projet pendant une exécution ; une image contenant une version figée du code serait plus sûre.
+
+\subsection{Des dimensions à plusieurs lignes par clé}
+Dans la version précédente, Gold exposait les tables historisées. Après le réalignement, chaque client possédait deux versions : 4\,008 lignes pour 2\,004 clients. Une relation Power BI sur l'identifiant devenait impossible en un à plusieurs. La séparation entre dimensions courantes et historique a réglé le problème à sa source, sans demander de filtre à l'utilisateur.
+
+\subsection{Un contrôle réussi ne voyait pas une commande absente}
+Le contrôle des totaux comparait chaque commande de Gold à la source. En retirant une commande entière d'une copie locale, nous avons constaté que tous les tests restaient au vert : la jointure ne retenait que les commandes présentes des deux côtés. Sur seize défauts placés dans cette copie, onze passaient inaperçus.
+
+Deux tests comparent désormais Gold à Silver dans les deux sens, et les seize défauts sont signalés. Un contrôle doit vérifier ce qui est là, mais aussi chercher ce qui manque.
+
+\section{Limites}
+\begin{itemize}
+  \item \textbf{Données synthétiques.} Elles ne peuvent rien révéler d'imprévu sur un comportement d'achat.
+  \item \textbf{Suppressions non capturées.} Une ligne effacée de la source reste dans l'entrepôt.
+  \item \textbf{Latence.} Une commande peut attendre environ soixante-dix minutes avant d'être visible.
+  \item \textbf{Poste unique.} Un arrêt de la machine arrête la plateforme.
+  \item \textbf{Volume modeste.} La table large est reconstruite en entier à chaque exécution, ce qui serait à revoir avec davantage de ventes.
+  \item \textbf{Attributs courants.} Les ventes passées sont décrites par la version actuelle des référentiels.
+  \item \textbf{Générateur.} Ses règles de tirage ne sont vérifiées qu'indirectement, par les tests dbt.
+  \item \textbf{Rapport Power BI.} Il s'ouvre sur un poste ; sa publication en ligne et l'affectation réelle des rôles restent à faire.
+  \item \textbf{E-mails d'alerte.} L'envoi par un vrai serveur de messagerie n'a pas été essayé.
+\end{itemize}
+
+\FloatBarrier
+\section*{Conclusion}
+Une commande et ses changements atteignent Gold sans doublon, en une dizaine de minutes, et les quatre interruptions survenues après l'ajout des reprises ont été absorbées. Les deux objectifs partiellement atteints orientent la suite du projet.

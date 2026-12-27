@@ -1,0 +1,81 @@
+% 8 - Generation --------------------------------------------------------------------
+\setrubrique{Génération des ventes}
+\begin{frame}{Une commande est complète, ou elle n'existe pas}
+\begin{columns}[T,onlytextwidth]
+\column{.55\textwidth}
+\centering\vspace{.05cm}
+\begin{tikzpicture}[x=1cm,y=1cm,e/.style={wsf box,font=\sffamily\footnotesize,text width=5.4cm,minimum height=.6cm,inner sep=3pt,align=left}]
+  \draw[wsf zone] (-.75,-3.75) rectangle (6.05,.85);
+  \node[wsf zone title,anchor=west] at (-.65,.58) {UNE SEULE TRANSACTION};
+  \foreach \i/\t in {0/{Canal, magasin, heure locale},1/{Client et employé actifs},2/{Panier de 1 à 7 produits},3/{Verrou, puis numéro de commande},4/{\tech{INSERT} de la commande et des lignes}}{
+    \node[e] (n\i) at (3,-.1-.82*\i) {\t}; \node[circle,fill=wsfblue,text=white,font=\sffamily\scriptsize\bfseries,inner sep=2pt] at (-.25,-.1-.82*\i) {\the\numexpr\i+1\relax};}
+  \foreach \i/\j in {0/1,1/2,2/3,3/4} \draw[wsf arrow] (n\i)--(n\j);
+  \node[wsf ok,font=\sffamily\footnotesize,inner sep=4pt] (c) at (1.2,-4.4) {\textcolor{wsfok}{\icCheck}\ \tech{COMMIT}};
+  \node[wsf ko,font=\sffamily\footnotesize,inner sep=4pt] (r) at (4.2,-4.4) {\textcolor{wsfko}{\icWarn}\ \tech{ROLLBACK}};
+  \draw[wsf arrow] (1.2,-3.75)--(c); \draw[wsf arrow,draw=wsfko] (4.2,-3.75)--(r);
+\end{tikzpicture}
+\column{.42\textwidth}
+\small\vspace{.1cm}
+\textbf{\color{wsfnavy}Des règles, pas du hasard pur}\\[.1cm]
+Affluence selon l'heure locale, fidélité au magasin de sa ville, prix figé à la vente.\\[.35cm]
+\textbf{\color{wsfnavy}Des commandes qui vivent}\\[.15cm]
+\begin{tikzpicture}[x=1cm,y=1cm,s/.style={wsf box,font=\sffamily\scriptsize,inner sep=3.5pt,minimum width=1.4cm}]
+  \node[s,fill=wsfpale] (p) at (0,0) {Pending}; \node[s,wsf ok,font=\sffamily\scriptsize,inner sep=3.5pt] (c) at (2.25,0) {Completed}; \node[s,wsf cream,font=\sffamily\scriptsize,inner sep=3.5pt] (r) at (4.35,0) {Returned};
+  \node[s,wsf ko,font=\sffamily\scriptsize,inner sep=3.5pt] (x) at (2.3,-1) {Cancelled};
+  \draw[wsf arrow] (p)--node[above,wsf note]{95 \%}(c); \draw[wsf arrow] (c)--(r); \draw[wsf arrow] (p.south)|-node[pos=.75,below,wsf note]{5 \%}(x);
+\end{tikzpicture}\\[.2cm]
+{\footnotesize\color{wsfgrey}Flux en ligne ; en magasin, la vente est payée immédiatement. Le pipeline doit donc traiter des \tech{UPDATE}, pas seulement des ajouts.}
+\end{columns}
+\end{frame}
+
+% 9 - Ingestion ---------------------------------------------------------------------
+\setrubrique{Ingestion incrémentale}
+\begin{frame}{Relire un peu trop, plutôt que rater une ligne}
+\centering
+\resizebox{.93\textwidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm]
+  \fill[wsfcream,rounded corners=2pt] (4.9,1.55) rectangle (9.6,2.8);
+  \fill[wsfpale,rounded corners=2pt] (9.6,1.55) rectangle (14.2,2.8);
+  \draw[wsf arrow,draw=wsfgrey] (0,1.55)--(15.4,1.55);
+  \node[font=\ttfamily\footnotesize,text=wsfgrey,anchor=north east] at (15.5,1.45) {change\_version};
+  \foreach \x in {.5,1.2,...,4.5} \fill[wsfsilver] (\x,1.95) circle (3pt);
+  \foreach \x in {5.2,5.9,6.6,8.0,8.7,9.4} \fill[wsfgold] (\x,1.95) circle (3pt);
+  \foreach \x in {10.1,10.8,...,13.9} \fill[wsfblue] (\x,1.95) circle (3pt);
+  \draw[wsfnavy,line width=1.2pt] (9.6,1.3)--(9.6,3.25);
+  \node[font=\sffamily\normalsize\bfseries,text=wsfnavy,anchor=south west] at (9.5,3.2) {repère : \texttt{MAX} en Bronze};
+  \draw[decorate,decoration={brace,amplitude=5pt},wsfgold,line width=.9pt] (4.95,2.9)--(9.5,2.9);
+  \node[font=\sffamily\small,text=wsfgold,anchor=south] at (6.5,3.07) {1\,000 versions relues};
+  \node[font=\sffamily\small,text=wsfblue] at (11.9,2.45) {nouveautés};
+  \node[font=\sffamily\small,text=wsfgrey] at (2.5,2.45) {déjà copiées};
+  \fill[wsfko] (7.3,1.95) circle (3.8pt);
+  \node[wsf ko,font=\sffamily\small] (l) at (7.3,.35) {validée en retard, mais récupérée};
+  \draw[wsf arrow,draw=wsfko] (l)--(7.3,1.75);
+\end{tikzpicture}}
+\vspace{.1cm}
+
+\begin{columns}[T,onlytextwidth]
+\column{.31\textwidth}\small\textbf{\color{wsfblue}1. Repérer}\\ Un déclencheur numérote chaque création ou modification.
+\column{.31\textwidth}\small\textbf{\color{wsfblue}2. Relire}\\ La fenêtre couvre les validations tardives.
+\column{.31\textwidth}\small\textbf{\color{wsfblue}3. Fusionner}\\ \tech{MERGE} sur la clé : relire ne crée aucun doublon.
+\end{columns}
+\vfill
+\retenir{Limite connue : une suppression physique dans la source n'est pas détectée.}
+\end{frame}
+
+% 10 - Airflow -----------------------------------------------------------------------
+\setrubrique{Orchestration}
+\begin{frame}{Dix tâches en série, toutes les heures}
+\centering\vspace{.1cm}
+\begin{tikzpicture}[x=1cm,y=1cm,t/.style={wsf box,font=\ttfamily\scriptsize,text width=2.2cm,minimum height=.9cm,inner sep=2.5pt},q/.style={t,draw=wsfok,fill=wsfok!8},g/.style={t,draw=wsfgold,fill=wsfcream}]
+  \node[t] (a) at (0,0) {ingest\_cdc}; \node[t] (b) at (2.85,0) {clean\_target}; \node[q] (c) at (5.7,0) {source\_\\freshness}; \node[t] (d) at (8.55,0) {silver\_\\technical}; \node[q] (e) at (11.4,0) {silver\_techni-\\cal\_tests};
+  \node[t] (f) at (11.4,-1.75) {silver\_\\business}; \node[q] (h) at (8.55,-1.75) {silver\_busi-\\ness\_tests}; \node[g] (i) at (5.7,-1.75) {gold\_\\dimensions}; \node[g] (j) at (2.85,-1.75) {gold\_facts}; \node[q] (k) at (0,-1.75) {gold\_facts\_\\tests};
+  \foreach \x/\y in {a/b,b/c,c/d,d/e,e/f,f/h,h/i,i/j,j/k} \draw[wsf arrow] (\x)--(\y);
+  \node[wsf note,text=wsfok] at (11.4,.68) {106 tests}; \node[wsf note,text=wsfok] at (8.55,-2.43) {6 tests}; \node[wsf note,text=wsfok] at (0,-2.43) {41 tests};
+\end{tikzpicture}
+\vspace{.35cm}
+
+\begin{columns}[T,onlytextwidth]
+\column{.31\textwidth}\small\textbf{\color{wsfnavy}\icClock\ Attentes bornées}\\ 120 s par appel, 20 min par tâche, 55 min au total
+\column{.31\textwidth}\small\textbf{\color{wsfnavy}\icSync\ Reprises automatiques}\\ Deux par tâche, avec un délai croissant
+\column{.31\textwidth}\small\textbf{\color{wsfnavy}\icShield\ Une exécution à la fois}\\ Pas d'écritures concurrentes, pas de rattrapage inutile
+\end{columns}
+\end{frame}

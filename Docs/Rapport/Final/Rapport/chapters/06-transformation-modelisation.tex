@@ -1,0 +1,118 @@
+\chapter{Réalisation : transformation et modélisation avec dbt}\label{ch:dbt}
+\chapintro{Ce chapitre suit les données de Bronze jusqu'à Gold. Il présente l'organisation du projet dbt, les modèles incrémentaux, la table métier, l'historisation, le schéma en étoile et les tests qui encadrent chaque étape.}
+
+\section{Organisation du projet dbt}
+Le projet contient vingt modèles, cinq snapshots, six sources et 153 tests. Les modèles se répartissent en six tables incrémentales, neuf tables reconstruites et cinq modèles éphémères, c'est-à-dire des requêtes intermédiaires insérées dans leurs consommateurs sans créer de table. La \cref{fig:lignage} montre leur enchaînement, déduit par dbt des références entre modèles.
+
+\begin{figure}[htbp]\centering
+\resizebox{\textwidth}{!}{\input{figures/lignage}}
+\caption{Lignage dbt simplifié. Les modèles éphémères, placés entre Silver et les snapshots, ne sont pas représentés}\label{fig:lignage}
+\end{figure}
+
+Deux branches partent de la couche Silver technique. La première rapproche toutes les tables pour construire les faits. La seconde historise les référentiels, puis en extrait la version courante pour les dimensions. Elles se rejoignent dans l'étoile. Les dimensions ne dépendent donc pas des ventes : un client inscrit qui n'a encore rien acheté est bien présent dans \tech{dim\_customer}.
+
+\section{Silver technique : des copies contrôlées}
+Chaque table Bronze possède son équivalent dans \tech{silver\_t}, enrichi de la date de traitement. Les modèles sont incrémentaux : à la première exécution, dbt charge tout ; ensuite, il ne relit que les changements et les fusionne sur la clé \cite{dbt-incremental}. L'extrait~\ref{lst:ordersT} montre qu'un modèle reste très court, car le filtre est confié à une macro partagée.
+
+\needspace{11\baselineskip}
+\begin{lstlisting}[style=sql,caption={Modèle \texttt{orders\_t} et appel de la macro incrémentale},label={lst:ordersT}]
+{{ config(materialized='incremental', unique_key='order_id',
+          incremental_strategy='merge') }}
+
+SELECT source_data.*, current_timestamp() AS processed_at
+FROM {{ source('walmart_databricks', 'orders') }} AS source_data
+{% if is_incremental() %}
+{{ incremental_cdc_filter('change_version') }}
+{% endif %}
+\end{lstlisting}
+
+La macro \tech{incremental\_cdc\_filter} applique la même règle que l'ingestion : elle cherche le curseur maximal déjà chargé et lui retranche 1\,000 versions ou dix minutes. Ces valeurs sont des variables du projet, ce qui évite de les répéter dans six fichiers. Elles doivent rester alignées avec celles du code Python, contrainte signalée par un commentaire des deux côtés.
+
+\section{Silver métier : la table large}
+Le modèle \tech{obt\_b} réunit les commandes, les clients, les lignes, les produits, les employés et les magasins au grain de la ligne de commande. La requête est produite par un gabarit Jinja qui parcourt une liste de tables, de colonnes et de conditions de jointure.
+
+Les jointures sont externes à gauche, à partir de la commande. Ce choix est prudent : une jointure interne ferait disparaître sans bruit une vente dont le client serait absent. Avec une jointure externe, la ligne reste et sa clé nulle est rejetée par un test. \textbf{Une anomalie visible vaut mieux qu'une ligne manquante.}
+
+Cette table est entièrement reconstruite à chaque exécution. Ses colonnes proviennent de six tables qui peuvent toutes changer ; une fusion incrémentale devrait détecter chacun de ces changements. Avec environ 30\,000 lignes, la reconstruction prend une vingtaine de secondes et reste la solution la plus sûre. Ce raisonnement serait à reprendre avec des volumes cent fois supérieurs.
+
+\section{L'historisation SCD2}\label{sec:scd2}
+\subsection{Mécanisme}
+Une dimension à évolution lente de type 2 conserve une ligne par version, avec ses dates de validité \cite{kimball2013}. Les snapshots de dbt automatisent ce travail \cite{dbt-snapshots}. Cinq sont définis : clients, employés, produits, magasins et commandes. Ils utilisent la stratégie \tech{timestamp} : lorsque la date de modification d'une clé augmente, la version courante est fermée et une nouvelle est ouverte. Une version courante porte la date de fin 9999-12-31, plus simple à filtrer qu'une valeur nulle.
+
+\begin{table}[htbp]
+\centering\caption{Illustration SCD2 : changement de prix d'un produit (valeurs fictives)}\label{tab:scd2}
+{\tabfont
+\begin{tabular}{llrll}
+\toprule \throw\thd{product\_id} & \thd{product\_name} & \thd{price} & \thd{dbt\_valid\_from} & \thd{dbt\_valid\_to}\\ \midrule
+1 & Lait 2~\% 4 L & 6,47 & 2026-10-16 & 2026-11-20\\
+1 & Lait 2~\% 4 L & 5,49 & 2026-11-20 & 9999-12-31\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Le snapshot des commandes joue un rôle particulier : c'est une piste d'audit des statuts, et non une dimension. Il permet de répondre à la question \og combien de temps une commande est-elle restée en attente ?\fg{}, dans la limite d'une photographie par heure. Deux changements survenus entre deux exécutions n'en laissent qu'un.
+
+\subsection{Le choix des versions courantes dans Gold}
+Dans un modèle SCD2 complet, la table de faits pointe vers la version de la dimension valide au moment de la vente. Ici, les quatre dimensions de référentiel ne contiennent que la version courante, et la relation utilise la clé métier.
+
+Ce choix n'est pas une négligence. Les dates de validité proviennent de dates techniques : les premières versions n'existent que depuis le chargement, alors que les ventes couvrent un an. Une requête menée pendant le développement a montré que 15\,978 lignes de ventes, soit un peu plus de la moitié, étaient antérieures à toute version connue de leur client. Une jointure temporelle les aurait laissées sans correspondance.
+
+La conséquence doit être connue des utilisateurs. Si un client déménage, ses anciennes ventes sont présentées avec sa nouvelle ville. En revanche, les montants ne sont pas affectés, puisque le prix est figé dans la ligne de vente. L'historique reste disponible dans le schéma \tech{snapshots} pour des analyses dédiées.
+
+\section{Le schéma en étoile}
+La \cref{fig:etoile} présente le modèle final : une table de faits, sept dimensions et sept relations de type un à plusieurs.
+
+\begin{figure}[htbp]\centering
+\resizebox{\textwidth}{!}{\input{figures/etoile}}
+\caption{Schéma en étoile de la couche Gold}\label{fig:etoile}
+\end{figure}
+
+\subsection{La table de faits}
+Une ligne de \tech{fact\_orders} représente un produit vendu dans une commande. Elle contient les clés des dimensions, le numéro de commande et cinq valeurs numériques. Trois montants cohabitent et répondent à des questions différentes :
+\begin{itemize}
+  \item \tech{sales\_amount}, montant brut de la ligne, quel que soit le statut ; il sert au rapprochement avec le total de la commande ;
+  \item \tech{net\_sales\_amount}, égal au précédent si la commande est payée et active, nul sinon ; c'est le \textbf{revenu} ;
+  \item \tech{returned\_amount}, renseigné uniquement pour les commandes retournées.
+\end{itemize}
+Placer cette règle dans dbt plutôt que dans l'outil de restitution garantit que tous les rapports partagent la même définition du revenu. Le prix unitaire, lui, n'est pas additif : sa somme n'a aucun sens métier.
+
+\subsection{Les dimensions}
+\subsubsection{Date et heure} \tech{dim\_date} couvre chaque jour depuis le 1\textsuperscript{er} janvier 2024 jusqu'à la fin de l'année suivante, avec des libellés français, quatre jours fériés et les périodes commerciales. \tech{dim\_time} contient les vingt-quatre heures et leur tranche de journée. Séparer les deux évite une table unique de plusieurs dizaines de milliers de lignes et permet de croiser librement jour et heure.
+
+\subsubsection{Profil de commande} \tech{dim\_order\_profile} croise cinq modes de paiement et quatre statuts, soit vingt lignes. L'attribut \tech{is\_net\_sale} y indique si le statut compte dans le revenu. La clé est calculée : le rang du paiement multiplié par dix, plus le rang du statut.
+
+\subsubsection{Référentiels} Les dimensions des clients, produits, magasins et employés ajoutent des attributs utiles à l'analyse : nom complet, libellé français de la catégorie, tranche de prix, marque de distributeur, fuseau horaire, groupe de rôles. Chacune conserve l'identifiant de la version d'origine, ce qui permet de retrouver la ligne correspondante dans l'historique.
+
+\section{La qualité des données}
+\subsection{Une barrière par couche}
+Les tests sont exécutés à trois moments, et non à la fin seulement. Le \cref{tab:portes} décrit ce que chaque barrière protège, et la \cref{fig:tests} la répartition des 153 tests par type.
+
+\begin{table}[htbp]
+\centering\caption{Barrières de qualité du pipeline}\label{tab:portes}
+{\tabfont
+\begin{tabularx}{\textwidth}{L{3.1cm}R{1.5cm}YL{4cm}}
+\toprule \throw\thd{Barrière} & \thd{Tests} & \thd{Contrôles principaux} & \thd{En cas d'échec bloquant}\\ \midrule
+Silver technique & 106 & Clés uniques et renseignées, relations, domaines, montants, chronologie, employé du bon magasin & Rien n'est construit en aval\\
+Silver métier & 6 & Clés nécessaires au modèle, unicité du grain & Gold conserve l'état précédent\\
+Gold & 41 & Clés des dimensions, sept relations, lignes et montants comparés à Silver & Exécution en erreur, tables déjà publiées\\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\input{figures/g-tests}
+\caption{Répartition des 153 tests dbt par type}\label{fig:tests}
+\end{figure}
+
+Chaque test s'exécute une seule fois, au bon endroit : les trois barrières totalisent 153 contrôles. Ce n'était pas le cas avant le 26 décembre 2026. Par défaut, dbt lance un test rattaché à plusieurs modèles dès que l'un d'eux est sélectionné \cite{dbt-selection}. Le contrôle du total des commandes, qui relie Silver et Gold, s'exécutait donc deux fois, la première contre la table de faits de l'heure précédente. L'option \tech{-{}-indirect-selection buildable} le réserve désormais à la barrière Gold. La nouvelle répartition a été vérifiée avec dbt, sans toucher aux données. La dernière exécution réelle, le 24 décembre 2026, suivait encore l'ancienne : 107, 6 et 39 contrôles, tous réussis.
+
+\subsection{Tests génériques et tests métier}
+Les tests standards de dbt vérifient l'unicité, la présence, les valeurs autorisées et les relations. Trois tests génériques ont été écrits pour le projet : une valeur strictement supérieure à un seuil, la cohérence du montant d'une ligne au centime près et l'ordre des dates de création et de modification.
+
+Six tests singuliers expriment des règles métier complètes. Quatre sont bloquants. Les deux premiers vérifient que le total d'une commande est égal à la somme de ses lignes et que l'employé appartient au magasin de la vente. Les deux autres, ajoutés le 26 décembre 2026, comparent Gold à Silver dans les deux sens : chaque ligne vendue doit s'y trouver une seule fois, avec les mêmes clés, la même date et les mêmes montants. Ils comblent un angle mort décrit en \cref{sec:difficultes}.
+
+Deux tests restent des avertissements : les ventes en magasin hors des heures d'ouverture et l'adéquation du rôle de l'employé au canal. Ils signalent une situation à examiner, sans qu'elle fausse les montants. Au total, 147 tests bloquent et 6 avertissent.
+
+\FloatBarrier
+\section*{Conclusion}
+dbt transforme des tables de caisse en un modèle dont le grain est explicite, l'historique conservé et les règles vérifiées à chaque exécution. La valeur de ce travail dépend maintenant de deux choses : la capacité à le consulter et la certitude qu'il est à jour. Le chapitre suivant traite de ces deux aspects.

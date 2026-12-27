@@ -1,0 +1,126 @@
+\chapter{Réalisation : ingestion et orchestration}\label{ch:ingestion}
+\chapintro{Les ventes existent dans PostgreSQL ; il faut maintenant les transporter sans perte ni doublon, à heure fixe et malgré les incidents. Ce chapitre décrit l'environnement Docker, l'ingestion incrémentale, la détection d'une source réinitialisée et le DAG Airflow.}
+
+\section{L'environnement d'exécution}
+La plateforme démarre avec Docker Compose (\cref{fig:deploiement}). L'image Airflow est construite à partir de la version 3.2.2 et contient aussi dbt et le connecteur Databricks. L'ordonnanceur ne calcule rien : il dépose les tâches dans une file Redis, et le worker Celery les exécute. Une base PostgreSQL distincte conserve les métadonnées d'Airflow ; elle ne doit pas être confondue avec la base source.
+
+\begin{figure}[htbp]\centering
+\input{figures/deploiement}
+\caption{Déploiement Docker de la plateforme et connexions du worker}\label{fig:deploiement}
+\end{figure}
+
+Les versions des dépendances Python de l'image sont figées : \tech{dbt-core} 1.11.12, \tech{dbt-databricks} 1.12.2, \tech{databricks-sql-connector} 4.3.0. Une reconstruction de l'image donne donc les mêmes versions de ces composants. Les identifiants Databricks sont lus dans des variables d'environnement issues d'un fichier exclu du dépôt ; seuls des fichiers d'exemple, sans valeur réelle, sont versionnés.
+
+\section{L'ingestion incrémentale}
+\subsection{Principe}
+La tâche \tech{ingest\_cdc} appelle la fonction \tech{sync\_source\_to\_bronze()}. Pour chacune des six tables, elle suit la même séquence :
+\begin{enumerate}
+  \item lire dans Bronze la valeur maximale du curseur, appelée \emph{repère} (\emph{watermark}) ;
+  \item sélectionner dans PostgreSQL les lignes situées au-delà de ce repère, diminué d'un recouvrement ;
+  \item convertir ces lignes en lots de 1\,000 au maximum ;
+  \item fusionner chaque lot dans la table Delta à partir de la clé primaire.
+\end{enumerate}
+
+Le repère n'est stocké nulle part : il est relu dans la destination à chaque exécution. Ce détail a une conséquence importante. Si une tâche échoue après avoir écrit une partie des lots, la suivante repart de ce qui est réellement présent dans Bronze. Il n'existe pas d'état externe susceptible de se désynchroniser.
+
+\subsection{La fusion}
+Chaque lot passe par un \tech{MERGE} (extrait~\ref{lst:merge}), même au premier chargement. Une ligne nouvelle est ajoutée ; une ligne connue n'est réécrite que si une valeur a changé. Exécuter deux fois le même lot produit le même résultat : c'est cette propriété, l'idempotence, qui autorise toutes les reprises décrites plus loin \cite{databricks-merge}.
+
+\needspace{11\baselineskip}
+\begin{lstlisting}[style=sql,caption={Forme de la fusion générée pour la table des commandes (simplifiée)},label={lst:merge}]
+MERGE INTO walmart.bronze_local.orders AS target
+USING (SELECT CAST(order_id AS BIGINT) AS order_id, ...
+       FROM VALUES (...), (...) AS source(order_id, ...)) AS source
+ON target.order_id = source.order_id
+WHEN MATCHED AND NOT (target.order_status <=> source.order_status AND ...) THEN UPDATE SET *
+WHEN NOT MATCHED THEN INSERT *
+\end{lstlisting}
+
+Les valeurs sont intégrées à la requête par une fonction dédiée, \tech{sql\_literal()}, qui échappe les chaînes et refuse tout type inattendu. La session PostgreSQL est ouverte en lecture seule avec une limite de deux minutes par requête : l'ingestion ne peut pas modifier la source, même par erreur.
+
+\subsection{Le recouvrement}\label{sec:overlap}
+La capture par requête a un défaut connu. Le numéro \tech{change\_version} est attribué avant la validation de la transaction. Supposons que la transaction A reçoive les versions 100 à 104 et la transaction B les versions 105 à 108. Si B est validée la première et que le pipeline lit à cet instant, le repère passe à 108. Lorsque A devient visible, ses lignes sont sous le repère : une lecture stricte ne les verrait \emph{jamais}. L'erreur serait silencieuse.
+
+\begin{figure}[htbp]\centering
+\input{figures/watermark}
+\caption{Fenêtre de recouvrement : les versions récentes sont relues à chaque exécution}\label{fig:watermark}
+\end{figure}
+
+La solution consiste à relire volontairement les 1\,000 dernières versions, ou les dix dernières minutes pour les tables suivies par date (\cref{fig:watermark}). Les lignes déjà copiées sont relues sans être réécrites ; une ligne tardive est récupérée. Les mêmes valeurs sont reprises dans les modèles incrémentaux de dbt, car le problème se pose aussi entre Bronze et Silver.
+
+\begin{exemple}[Le recouvrement dans les journaux]
+Le 10 décembre 2026 à 14~h, le générateur était arrêté depuis plusieurs semaines. L'ingestion a pourtant lu 8 commandes et 991 lignes, soit 999 versions : exactement ce que prévoit la condition \tech{change\_version > MAX - 1000} lorsque les numéros se suivent. Aucune ligne n'a été ajoutée.
+\end{exemple}
+
+Les tables suivies par date montrent la contrepartie. Le réalignement a donné la même date de modification à tous les magasins, produits et employés. Ces 775 lignes restent donc au niveau du repère et sont relues à chaque exécution. Le coût est faible, mais le phénomène méritait d'être compris : il ne s'agit pas de changements réels.
+
+Cette protection a ses limites. Elle couvre un retard inférieur à 1\,000 versions, ce qui est largement suffisant pour des transactions de quelques millisecondes, mais resterait à revoir avec un débit très supérieur. Elle ne détecte pas non plus les suppressions physiques ; le projet utilise pour cela un indicateur logique, \tech{is\_active}.
+
+\subsection{La protection contre une source réinitialisée}
+Si le volume Docker de la source est supprimé, la base est recréée à partir des CSV et ses numéros repartent de plus bas. Sans protection, deux erreurs graves surviendraient : les nouvelles commandes seraient ignorées car situées sous le repère, et leurs identifiants réutilisés écraseraient d'anciennes commandes.
+
+La fonction \tech{check\_source\_not\_reset()} compare donc, avant toute écriture, le maximum de la source à celui de Bronze. Si la source est en retard, elle lève une erreur \tech{SourceResetError}. Airflow la traduit en échec définitif, sans nouvelle tentative, puisque attendre ne corrigerait rien. Le message indique l'outil de restauration, qui reconstruit la source à partir de Bronze et repositionne la séquence.
+
+\section{L'orchestration avec Airflow}
+\subsection{Le DAG}
+Le DAG \tech{orchestrate} s'exécute toutes les heures. Il enchaîne dix tâches en série (\cref{fig:dag}). L'ordre est strict : une couche n'est construite que lorsque la précédente a été contrôlée.
+
+\begin{figure}[htbp]\centering
+\resizebox{\textwidth}{!}{\input{figures/dag}}
+\caption{Les dix tâches du DAG \texttt{orchestrate}. Les contrôles sont en vert, la publication Gold en jaune}\label{fig:dag}
+\end{figure}
+
+\begin{table}[htbp]
+\centering\caption{Rôle de chaque tâche}\label{tab:taches}
+{\tabfont
+\begin{tabularx}{\textwidth}{L{4.1cm}Y}
+\toprule \throw\thd{Tâche} & \thd{Action}\\ \midrule
+\tech{ingest\_cdc} & Vérifie la source, puis copie les changements vers Bronze\\
+\tech{clean\_target} & Supprime les artefacts et journaux dbt de l'exécution précédente\\
+\tech{source\_freshness} & Mesure l'ancienneté de la dernière modification des commandes ; avertit au-delà de deux heures, sans bloquer\\
+\tech{silver\_technical} & Met à jour les six tables techniques par fusion incrémentale\\
+\tech{silver\_technical\_tests} & Exécute 106 tests sur ces tables\\
+\tech{silver\_business} & Reconstruit la table large \tech{obt\_b}\\
+\tech{silver\_business\_tests} & Exécute 6 tests sur la table large\\
+\tech{gold\_dimensions} & Met à jour les cinq snapshots, puis construit les sept dimensions\\
+\tech{gold\_facts} & Construit la table de faits\\
+\tech{gold\_facts\_tests} & Exécute 41 tests sur l'ensemble de Gold\\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+Le contrôle de fraîcheur n'est qu'un avertissement parce que le générateur n'est pas toujours allumé. Une source calme n'est pas une source en panne. La sémantique serait différente dans un magasin réel, où deux heures sans vente en journée constitueraient un incident.
+
+\subsection{Temps limites et reprises}
+Le pipeline dialogue avec un service distant. Une connexion peut se bloquer sans renvoyer d'erreur ; la tâche attendrait alors indéfiniment. Chaque niveau a donc sa propre limite (\cref{tab:limites}).
+
+\begin{table}[htbp]
+\centering\caption{Limites de temps et de concurrence du pipeline}\label{tab:limites}
+{\tabfont
+\begin{tabularx}{\textwidth}{L{4.4cm}L{3.6cm}Y}
+\toprule \throw\thd{Niveau} & \thd{Valeur} & \thd{Effet recherché}\\ \midrule
+Requête vers la source & 120~s & Ne pas retenir une connexion PostgreSQL\\
+Appel réseau Databricks & 120~s, 5 essais & Détecter rapidement une connexion muette\\
+Tâche Airflow & 20~min & Arrêter un traitement bloqué\\
+Reprises d'une tâche & 2, délai croissant & Absorber une coupure passagère\\
+Exécution du DAG & 55~min & Ne pas déborder sur l'heure suivante\\
+Exécutions simultanées & 1 & Éviter deux écritures concurrentes des mêmes tables\\
+Arrêt du worker & 15~min de grâce & Laisser finir la tâche lors d'un redéploiement\\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+L'option \tech{catchup} est désactivée. Après une interruption, rejouer chaque heure manquée serait inutile : la première exécution lit déjà tous les changements accumulés depuis le dernier repère. Cette simplification est une conséquence directe du choix d'un curseur lu dans la destination.
+
+\section{Que se passe-t-il en cas d'échec ?}
+Trois situations se distinguent. Si l'ingestion échoue, Bronze conserve les lots déjà fusionnés et la reprise complète le reste. Si un test Silver bloquant échoue, Gold n'est pas touché : les utilisateurs continuent de consulter la version précédente, ancienne mais cohérente. Si un test Gold échoue, l'exécution est signalée en erreur, mais les tables viennent d'être remplacées.
+
+\begin{vigilance}[Les tests Gold détectent, ils n'empêchent pas]
+La tâche \tech{gold\_facts\_tests} s'exécute après la publication. Les contrôles placés en Silver arrêtent la grande majorité des erreurs en amont, mais une anomalie introduite par la construction de Gold serait visible jusqu'à sa correction.
+
+Une publication en deux temps est donc prête : Gold est construit et contrôlé dans un schéma de travail, puis copié vers le schéma lu par Power BI. Une version refusée n'atteint jamais ce schéma. Ce mode est désactivé par défaut. Il a réussi ses essais locaux, mais doit être répété sur Databricks avant d'être activé. Les huit tables y sont remplacées l'une après l'autre, et non en un seul instant.
+\end{vigilance}
+
+\FloatBarrier
+\section*{Conclusion}
+L'ingestion repose sur peu de mécanismes, mais complémentaires : un curseur attribué par la base, un repère relu dans la destination, un recouvrement et une fusion sur la clé. Airflow les entoure de limites et de reprises. Les données arrivées en Bronze restent cependant celles d'un système de caisse ; le chapitre suivant les transforme en modèle d'analyse.

@@ -1,0 +1,11 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\foreach \x/\n in {0/0,3/500,6/{1\,000},9/{1\,500}}{
+\draw[grisclair] (\x,-.5)--(\x,1.6);
+\node[below,text=gris,font=\sffamily\footnotesize] at (\x,-.5) {\n~\$};}
+\node[left] at (-.1,1.08) {24 commandes payées en moins};
+\node[left] at (-.1,.12) {Panier moyen plus faible};
+\fill[wsfblue] (0,.86) rectangle (8.174,1.30);
+\fill[wsfsky] (0,-.10) rectangle (5.281,.34);
+\node[right,font=\sffamily\bfseries\footnotesize] at (8.174,1.08) {$-$\num{1362.34}~\$};
+\node[right,font=\sffamily\bfseries\footnotesize] at (5.281,.12) {$-$\num{880.09}~\$};
+\end{tikzpicture}

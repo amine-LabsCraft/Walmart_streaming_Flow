@@ -1,0 +1,115 @@
+\chapter{Étude de l'existant et choix technologiques}\label{ch:existant}
+\chapintro{Après avoir posé la problématique, il faut examiner ce qui existait et les manières possibles d'y répondre. Ce chapitre analyse la première version de la plateforme, rappelle les notions utiles, puis justifie les technologies retenues.}
+
+\section{La première version de la plateforme}
+La première chaîne fonctionnait de bout en bout. Une base PostgreSQL hébergée par un service externe alimentait un traitement d'ingestion exécuté par Databricks ; Airflow déclenchait ce traitement puis dbt ; la couche Gold exposait directement des tables historisées. Elle a permis de valider l'idée générale, mais son usage a révélé plusieurs faiblesses, résumées dans le \cref{tab:existant}.
+
+\begin{table}[htbp]
+\centering\caption{Limites de la première version et réponses apportées}\label{tab:existant}
+{\tabfont
+\begin{tabularx}{\textwidth}{L{2.6cm}YY}
+\toprule \throw\thd{Sujet} & \thd{Limite constatée} & \thd{Réponse dans la version actuelle}\\ \midrule
+Base source & Service distant : dépendance au réseau et à un compte externe & PostgreSQL 16 local dans Docker, initialisé automatiquement\\
+Ingestion & Traitement distant suivi de loin par Airflow ; une base locale lui est inaccessible & Le worker Airflow lit la source et pousse lui-même les changements\\
+Réalisme & Commandes tirées au hasard, à toute heure et dans tout magasin & Règles métier centralisées dans un module unique\\
+Dimensions Gold & Tables historisées exposées telles quelles : plusieurs lignes par client & Une ligne par clé dans Gold, historique dans un schéma séparé\\
+Calendrier & Pas de dimension de dates ni d'heures & \tech{dim\_date}, \tech{dim\_time} et \tech{dim\_order\_profile}\\
+Incidents & Une tâche bloquée faisait échouer l'exécution & Délais bornés et deux reprises automatiques\\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+Le troisième point mérite un commentaire. Dans le jeu initial, les ventes étaient réparties presque uniformément sur vingt-quatre heures. Aucune analyse d'affluence n'avait de sens, et un tableau de bord parfaitement construit n'aurait montré que du bruit. La qualité analytique commence donc dans la source, bien avant la première requête de transformation.
+
+\section{Notions mobilisées}
+Cinq notions reviennent dans la suite du rapport. Elles sont présentées ici brièvement, avec la position du projet pour chacune.
+
+\subsection{Traitement transactionnel et traitement analytique}
+Une base OLTP est optimisée pour de petites écritures concurrentes et cohérentes ; un système OLAP l'est pour l'agrégation de grands ensembles de lignes \cite{kleppmann2017}. Interroger directement la base des caisses pour produire des tableaux de bord mélange les deux usages : les requêtes lourdes gênent les écritures, et le schéma normalisé complique l'analyse. La séparation entre PostgreSQL et Databricks découle de ce constat.
+
+\subsection{Lots, micro-lots et flux}
+Un traitement par lots s'applique à un ensemble fini de données. Un traitement de flux s'applique à des données non bornées et doit arbitrer entre exactitude, latence et coût \cite{akidau2015}. Entre les deux, le \emph{micro-batch} traite régulièrement de petits lots de changements. Notre pipeline appartient à cette dernière famille, avec un intervalle d'une heure.
+
+La \cref{fig:horloges} représente la conséquence de ce choix. Une commande est visible dans PostgreSQL dès sa validation, mais n'apparaît dans Gold qu'après l'exécution suivante.
+
+\begin{figure}[htbp]\centering
+\input{figures/horloges}
+\caption{Les deux horloges de la plateforme : génération continue et traitement horaire}\label{fig:horloges}
+\end{figure}
+
+\subsection{Capture des changements}
+Capturer les changements consiste à identifier les lignes créées ou modifiées depuis la dernière lecture. Trois approches sont courantes \cite{reis2022,kleppmann2017}. La relecture complète est simple mais coûteuse. La lecture du journal de transactions est la plus exhaustive, suppressions comprises, mais demande un connecteur spécialisé et une infrastructure dédiée. La capture par requête filtre sur une colonne croissante, date ou numéro de version. Nous avons retenu la troisième, en la renforçant pour compenser ses défauts connus (\cref{sec:overlap}).
+
+\subsection{Lakehouse et architecture médaillon}
+Le \emph{lakehouse} applique à des fichiers stockés dans un lac de données des garanties habituellement réservées aux entrepôts : transactions, gestion du schéma, performances de requête \cite{armbrust2021}. Delta Lake fournit ces garanties par un journal de transactions placé au-dessus des fichiers de données \cite{armbrust2020}. L'architecture médaillon y ajoute une convention d'organisation : Bronze conserve les données reçues, Silver les nettoie et les rapproche, Gold les présente sous une forme prête à l'emploi \cite{databricks-medallion}.
+
+\subsection{Modélisation dimensionnelle}
+Le schéma en étoile sépare les mesures, rangées dans une table de faits, des axes d'analyse, rangés dans des dimensions \cite{kimball2013}. La première décision de conception est celle du \emph{grain}, c'est-à-dire ce que représente exactement une ligne de la table de faits. Microsoft recommande également ce schéma pour les modèles Power BI, dont les filtres se propagent des dimensions vers les faits \cite{powerbi-star}.
+
+\section{Choix technologiques}
+Chaque technologie répond à un besoin du projet. Les fiches suivantes précisent la raison du choix, et aussi ce qu'il coûte.
+
+\fiche{PostgreSQL 16, base opérationnelle}
+{Enregistrer des commandes complètes, concurrentes et modifiables.}
+{Transactions ACID, déclencheurs, séquences et verrous consultatifs dans un produit libre.}
+{Atomicité d'une commande et de ses lignes ; curseur de changement attribué par la base elle-même.}
+{Une seule instance locale, sans réplication. Le schéma ne déclare qu'une clé étrangère.}
+
+\fiche{Python et Flask, génération et pilotage}
+{Produire des ventes vraisemblables et les commander depuis une page web.}
+{Règles métier lisibles dans un module pur ; Flask suffit à une interface locale de quelques routes \cite{flask-docs}.}
+{Règles partagées entre le générateur et le script de réalignement de l'historique.}
+{Application locale destinée à un seul utilisateur, sans authentification.}
+
+\fiche{Apache Airflow 3.2.2, orchestration}
+{Enchaîner dix étapes dépendantes, les planifier, les relancer et en garder la trace.}
+{Dépendances décrites en Python, planification, reprises et journaux par tâche \cite{airflow-overview}.}
+{Reprise automatique, historique consultable, exécution par un worker Celery dédié \cite{airflow-celery}.}
+{Plusieurs services à exécuter pour un seul DAG : l'infrastructure est lourde au regard du volume.}
+
+\fiche{Databricks et Delta Lake, stockage et calcul analytiques}
+{Stocker les couches analytiques et exécuter des fusions transactionnelles.}
+{Instruction \tech{MERGE} native sur les tables Delta \cite{databricks-merge} et calcul à la demande par un SQL Warehouse \cite{databricks-warehouse}.}
+{Aucun serveur analytique à administrer ; écritures atomiques au niveau de chaque table.}
+{Service payant et distant : le réseau et le démarrage du calcul pèsent sur chaque tâche.}
+
+\fiche{dbt 1.11, transformation et qualité}
+{Versionner les transformations SQL, en connaître les dépendances et les tester.}
+{Modèles incrémentaux, snapshots et tests décrits avec le code \cite{dbt-incremental,dbt-snapshots,dbt-tests}.}
+{Lignage généré, règles de qualité exécutables, logique répétée factorisée dans des macros.}
+{Nombreuses requêtes courtes, donc un coût fixe par modèle et par test.}
+
+\fiche{Docker Compose, environnement reproductible}
+{Démarrer Airflow, Redis, PostgreSQL et la supervision de manière identique.}
+{Services, volumes et dépendances décrits dans des fichiers versionnés \cite{docker-compose}.}
+{Base source initialisée au premier démarrage ; observabilité activable par un profil.}
+{Un seul hôte : la mise en veille du poste interrompt toute la plateforme.}
+
+\fiche{Prometheus, Grafana et Loki, observabilité}
+{Savoir si la chaîne fonctionne, et pourquoi elle ne fonctionne pas.}
+{Métriques, journaux et tableaux de bord réunis dans des outils libres \cite{prometheus-overview,loki-docs}.}
+{Suivi du générateur, de la source, du DAG et de la fraîcheur ; règles d'alerte versionnées.}
+{Neuf services supplémentaires ; l'envoi réel des e-mails d'alerte reste à activer.}
+
+Power BI est l'outil de restitution. Il a été retenu pour son moteur de modèle sémantique et son langage de mesures, bien adaptés à une étoile. Le rapport construit sur Gold est présenté au \cref{ch:restitution}.
+
+\section{Alternatives écartées}
+\begin{table}[htbp]
+\centering\caption{Alternatives étudiées et motifs de rejet}\label{tab:alternatives}
+{\tabfont
+\begin{tabularx}{\textwidth}{L{3.6cm}L{4.5cm}Y}
+\toprule \throw\thd{Alternative} & \thd{Intérêt} & \thd{Pourquoi ne pas l'avoir retenue}\\ \midrule
+Kafka et CDC par journal & Faible latence, suppressions capturées & Infrastructure permanente, sans besoin métier inférieur à l'heure\\
+Rechargement complet & Simplicité, aucune gestion de curseur & Recopie toutes les commandes chaque heure et masque les changements\\
+Ingestion managée par Databricks & Moins de code à maintenir & Ne peut pas joindre une base qui n'écoute que sur le poste local\\
+Scripts planifiés sans Airflow & Aucun service à exploiter & Reprises, dépendances et journaux à réécrire soi-même\\
+Table large unique en Gold & Une seule table à interroger & Attributs répétés, calendrier incomplet, modèle Power BI moins clair\\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+Kafka mérite une justification plus longue, car le mot \emph{streaming} du nom du projet y conduit naturellement. Un bus d'événements deviendrait pertinent si plusieurs consommateurs devaient réagir en quelques secondes, par exemple pour détecter une fraude ou réapprovisionner un rayon. Ici, le seul consommateur est un modèle décisionnel. L'adopter aurait ajouté des composants à exploiter sans améliorer aucun des critères du \cref{tab:objectifs}.
+
+\FloatBarrier
+\section*{Conclusion}
+L'existant fonctionnait mais dépendait d'un service distant, produisait des ventes peu crédibles et exposait un modèle ambigu. Les technologies retenues corrigent ces points en conservant l'idée centrale d'un traitement horaire. Il reste à les assembler : c'est l'objet de la conception.

@@ -1,0 +1,79 @@
+\chapter{Contexte, problématique et objectifs}\label{ch:contexte}
+\chapintro{Ce chapitre situe le projet : le domaine métier simulé, le cadre de travail, la question à laquelle la plateforme répond et les objectifs qui ont servi à l'évaluer.}
+
+\section{Le domaine métier : la grande distribution}
+Le projet modélise un réseau de vingt-cinq supercentres répartis dans neuf provinces canadiennes. Ce choix de domaine n'est pas seulement illustratif. La grande distribution concentre plusieurs propriétés qui mettent à l'épreuve une chaîne de données :
+\begin{itemize}
+  \item \textbf{des volumes réguliers mais inégaux}, avec des pointes à midi et en début de soirée, des samedis chargés et une forte saisonnalité autour du \emph{Black Friday} et de Noël ;
+  \item \textbf{des événements composés}, puisqu'une commande n'a de sens qu'avec toutes ses lignes ;
+  \item \textbf{des objets qui changent d'état}, par exemple une commande en ligne préparée, annulée ou retournée plusieurs jours après l'achat ;
+  \item \textbf{des référentiels vivants}, car les prix évoluent et de nouveaux clients s'inscrivent ;
+  \item \textbf{des fuseaux horaires multiples}, qui obligent à distinguer l'heure vécue en magasin de l'heure technique du système.
+\end{itemize}
+Ces propriétés donnent un contenu concret à des notions souvent présentées de manière abstraite : atomicité, idempotence, historisation, grain d'une table de faits.
+
+\section{Cadre du projet}
+Walmart Streaming Flow est un projet pédagogique et de portfolio réalisé par Amine AIT ALI, Ikram EL-MOUHTARIF et Hafsa CHAFII. Il n'a aucun lien avec Walmart Inc. et n'utilise aucune donnée de l'entreprise : les clients, les employés et les ventes sont synthétiques. L'enseigne sert de cadre métier, reconnaissable par tous, à un exercice d'ingénierie.
+
+Le travail a progressé par étapes successives, visibles dans l'historique Git du dépôt et résumées dans le \cref{tab:demarche}. Cette progression compte autant que l'état final : plusieurs mécanismes décrits plus loin, comme la fenêtre de recouvrement ou les reprises automatiques, sont des réponses à des problèmes rencontrés en cours de route.
+
+\begin{table}[htbp]
+\centering\caption{Principales étapes du projet d'après l'historique Git}\label{tab:demarche}
+{\tabfont
+\begin{tabularx}{\textwidth}{L{3.1cm}Y}
+\toprule \throw\thd{Période (2026)} & \thd{Travaux}\\ \midrule
+25 au 31 juillet & Mise en place du dépôt, première chaîne de bout en bout et documentation de l'architecture\\
+1\textsuperscript{er} au 4 août & Inscription de clients, corrections du modèle Gold, guide Power BI, observabilité Grafana\\
+16 octobre & Remplacement de la base PostgreSQL hébergée par une base locale sous Docker, puis refonte de l'interface Order Pulse\\
+17 octobre & Règles métier de supermarché, modèle Gold en étoile, durcissement du pipeline\\
+18 octobre & Compte à rebours animé dans Order Pulse\\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\section{Problématique}
+Dans une première version, la source était essentiellement un jeu de données chargé une fois, enrichi de commandes tirées au hasard. Un tel pipeline peut être correct sans que l'on sache s'il résisterait à une activité réelle. Dès que la source évolue en permanence, quatre questions se posent :
+\begin{enumerate}
+  \item Comment produire des événements vraisemblables, et non des lignes aléatoires dont aucune analyse ne peut rien dire ?
+  \item Comment repérer ce qui a changé depuis la dernière lecture, sans tout recopier et sans rien oublier ?
+  \item Comment garantir qu'une tâche relancée ou interrompue ne crée pas de doublon ?
+  \item Comment savoir, avant l'utilisateur final, qu'une donnée est fausse, incomplète ou en retard ?
+\end{enumerate}
+
+\begin{retenir}[Problématique retenue]
+Comment faire circuler des événements de vente, produits en continu dans PostgreSQL, jusqu'à un schéma en étoile exploitable dans Power BI, de manière incrémentale, vérifiable et rejouable, tout en conservant un traitement analytique horaire ?
+\end{retenir}
+
+\section{Objectifs}
+Les objectifs fonctionnels décrivent ce que la plateforme doit permettre. Les objectifs techniques décrivent la manière dont elle doit se comporter. Le \cref{tab:objectifs} les associe à un critère observable, repris dans le bilan du \cref{ch:validation}.
+
+\begin{table}[htbp]
+\centering\caption{Objectifs du projet et critères de vérification}\label{tab:objectifs}
+{\tabfont
+\begin{tabularx}{\textwidth}{L{1cm}L{6.1cm}Y}
+\toprule \throw\thd{Réf.} & \thd{Objectif} & \thd{Critère observable}\\ \midrule
+\multicolumn{3}{l}{\bfseries\color{wsfblue}Objectifs fonctionnels}\\
+F1 & Générer des commandes vraisemblables & Règles métier codées et contrôlées par des tests\\
+F2 & Piloter la génération sans écrire de SQL & Interface avec démarrage, arrêt et intervalle réglable\\
+F3 & Propager créations et changements de statut & Suivi d'une commande réelle jusqu'à Gold\\
+F4 & Fournir un modèle prêt pour Power BI & Étoile sans clé orpheline, mesures définies\\
+F5 & Conserver l'historique des référentiels & Versions successives dans les snapshots\\ \addlinespace
+\multicolumn{3}{l}{\bfseries\color{wsfblue}Objectifs techniques}\\
+T1 & Écrire chaque commande de façon atomique & Une seule transaction par commande et ses lignes\\
+T2 & Ne copier que les changements & Filtre sur curseur, volume lu par exécution\\
+T3 & Rendre toute relance sans effet indésirable & \tech{MERGE} sur la clé, reprises réussies\\
+T4 & Bloquer la propagation d'une donnée invalide & Tests placés entre les couches\\
+T5 & Tenir dans la fenêtre horaire & Durée d'exécution nettement inférieure à 55~min\\
+T6 & Superviser la chaîne & Métriques, journaux et règles d'alerte\\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\section{Périmètre}
+Le périmètre couvre la génération, la base source, l'ingestion, la transformation, l'orchestration, la qualité et la supervision. Il va jusqu'à la restitution, avec un modèle préparé pour Power BI et le rapport qui l'exploite. La publication de ce rapport dans un service en ligne n'en fait pas partie.
+
+Trois sujets sont volontairement exclus. Le premier est l'analyse à très faible latence : aucun besoin métier simulé ne la justifie. Le deuxième est la haute disponibilité : la plateforme s'exécute sur un seul poste. Le troisième est l'apprentissage automatique, qui supposerait d'abord des données réelles.
+
+\FloatBarrier
+\section*{Conclusion}
+Le projet part d'une situation banale, une vente en magasin, et s'intéresse à ce qui la rend difficile à exploiter : sa répétition, ses changements d'état et les incidents du système qui la transporte. Le chapitre suivant examine l'existant et les solutions techniques envisageables pour y répondre.

@@ -1,0 +1,63 @@
+\section{Contexte et objectifs}
+\subsection{Une vente peut changer après son enregistrement}
+Le lundi 12~octobre 2026, Camille commande en ligne deux unités à \num{6.47}~\$, un article à \num{19.90}~\$ et un dernier à \num{9.16}~\$. Le ticket indique 42~\$. Le mardi, Camille rapporte tout. Que doit lire le responsable lorsqu'il rouvre les ventes du lundi ?
+
+Dans notre modèle, la commande conserve sa date d'achat. Après le retour, les ventes nettes du lundi diminuent de 42~\$ et la valeur retournée augmente d'autant. Le numéro de commande, les trois lignes et les quatre unités restent consultables. Une journée terminée peut donc encore évoluer.
+
+Ce ticket est fictif. Il sert de fil conducteur à tout le rapport, de la caisse jusqu'à la page de ventes. Les résultats du réseau en sont toujours séparés.
+
+\subsection{Trois doutes à lever avant de décider}
+\textbf{La vente est-elle complète ?} Une commande enregistrée sans l'un de ses articles fausse le panier moyen. Rien ne le signale au lecteur.
+
+\textbf{Le chiffre est-il à jour ?} Les caisses écrivent en continu, mais l'analyse travaille par lots. Un montant exact peut décrire la situation d'hier.
+
+\textbf{Le lecteur voit-il le bon périmètre ?} Un responsable de magasin, un responsable régional et la direction ne lisent pas les mêmes lignes. Leurs totaux diffèrent sans être faux.
+
+Ces trois doutes ont guidé la conception. Le premier relève de la source, le deuxième du traitement et le troisième du rapport.
+
+\subsection{Des objectifs associés à un critère vérifiable}
+Le \tabref{tab:objectifs} relie chaque objectif à ce qui permet de le constater. Son état final figure dans le \tabref{tab:bilan}.
+
+\begin{table}[htbp]\centering
+\caption{Objectifs du projet et critères de vérification}\label{tab:objectifs}
+\begin{tabularx}{\linewidth}{@{}P{52mm}L P{20mm}@{}}
+\toprule \tete{Objectif} & \tete{Critère observable} & \tete{Section}\\\midrule
+Produire des ventes plausibles & Règles d'affluence, de catalogue et de fidélité appliquées par le générateur & \ref{sec:regles}\\
+Écrire une commande entière & Commande et lignes validées dans une seule transaction & \ref{sec:transaction}\\
+Copier seulement les changements & Lignes lues, ajoutées et modifiées comptées à chaque passage & \ref{sec:merge}\\
+Rejouer sans doublon & Aucun ajout lors d'un second passage identique & \ref{sec:merge}\\
+Contrôler avant d'analyser & Contrôles placés entre les couches & \ref{sec:controles}\\
+Tenir dans l'heure & Durée d'un lot inférieure à la limite de 55~minutes & \ref{sec:durees}\\
+Distinguer arrêt et panne & Aucune alerte pour un arrêt voulu & \ref{sec:arret}\\
+Prévenir la bonne personne & Message d'incident et de résolution reçu par le destinataire & \ref{sec:courriels}\\
+Orienter la décision & Une question, un indicateur et un magasin à examiner & \ref{sec:alertes}\\
+Limiter chaque lecteur & Totaux restreints au périmètre du rôle & \ref{sec:roles}\\
+\bottomrule
+\end{tabularx}
+\source{cahier des charges du projet et sections citées.}
+\end{table}
+
+\subsection{Quatre acteurs autour des mêmes ventes}
+Une même personne peut tenir plusieurs de ces rôles. C'est le cas dans notre équipe. Le \tabref{tab:acteurs} fixe ce que chacun attend de la plateforme.
+
+\begin{table}[htbp]\centering
+\caption{Acteurs, questions et parties de la plateforme}\label{tab:acteurs}
+\begin{tabularx}{\linewidth}{@{}P{36mm}L P{48mm}@{}}
+\toprule \tete{Acteur} & \tete{Question} & \tete{Où trouver la réponse}\\\midrule
+Opérateur de caisse & Les ventes sont-elles enregistrées ? & Order Pulse\\
+Ingénieur de données & Le dernier lot est-il complet et contrôlé ? & Airflow, dbt et Grafana\\
+Responsable de magasin & Pourquoi mes ventes baissent-elles ? & Fiche magasin et page Produits\\
+Direction du réseau & Quel magasin examiner en premier ? & Pages Ventes et Alertes\\
+\bottomrule
+\end{tabularx}
+\source{analyse des besoins du projet.}
+\end{table}
+
+\subsection{Un périmètre pédagogique, fixé dès le départ}
+Le réseau compte 25~supercentres dans neuf provinces, 500~produits, 250~employés et environ \num{2000}~clients. Un générateur crée les ventes. Elles ne décrivent ni l'activité de l'enseigne ni les habitudes d'une population observée.
+
+Trois sujets sont exclus. Aucun besoin simulé ne justifie une analyse à la seconde. La plateforme s'exécute sur un seul poste, sans haute disponibilité. Enfin, un modèle prédictif demanderait d'abord des données réelles.
+
+\begin{encadre}{Critère de réussite}
+Un lecteur doit pouvoir relier une variation du réseau à un magasin, puis à un indicateur vérifiable. Il doit aussi distinguer une baisse commerciale, un retour et une donnée en attente de chargement.
+\end{encadre}

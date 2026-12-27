@@ -1,0 +1,13 @@
+\begin{tikzpicture}
+\begin{axis}[rapport,ybar,width=16cm,height=6.2cm,bar width=11pt,ymin=0,ymax=41,ylabel={Durée totale en minutes},
+  xtick={1,...,19},enlarge x limits=.035,
+  xticklabels={16/10 20 h 50,21 h,22 h,22 h 27,23 h,23 h 30,23 h 54,23 h 54 bis,17/10 0 h,1 h,18/10 9 h,10 h,10/12 12 h,13 h,14 h,22/12 14 h,15 h,16 h,24/12 14 h},
+  xticklabel style={rotate=45,anchor=east,font=\sffamily\scriptsize},
+  nodes near coords={\pgfmathprintnumber[fixed,fixed zerofill,precision=1]{\pgfplotspointmeta}},every node near coord/.append style={font=\sffamily\scriptsize,text=encre},
+  legend image code/.code={\path[#1] (0cm,-.08cm) rectangle (.28cm,.14cm);}]
+\addplot[fill=wsfblue,draw=none,bar shift=0pt] coordinates {(1,10.1)(2,10.2)(3,10.0)(4,10.2)(6,11.3)(7,10.4)(9,11.9)(11,10.9)(12,10.0)(13,13.9)(14,14.5)(15,11.0)(17,13.0)(19,12.9)};
+\addplot[fill=wsfyellow,draw=none,bar shift=0pt] coordinates {(8,36.6)(10,28.3)(16,13.8)(18,30.5)};
+\addplot[fill=wsfko,draw=none,bar shift=0pt] coordinates {(5,27.7)};
+\legend{Succès,Succès après une reprise automatique,Échec}
+\end{axis}
+\end{tikzpicture}

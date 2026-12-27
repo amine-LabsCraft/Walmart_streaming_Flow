@@ -1,0 +1,99 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{styles/wsf-common}[2026/12/16 Identite commune Walmart Streaming Flow]
+% ---------------------------------------------------------------------------
+% Couleurs, icones et styles TikZ partages par le rapport et la presentation.
+% Une copie identique se trouve dans Presentation/theme/.
+% ---------------------------------------------------------------------------
+\RequirePackage{fontspec}
+\RequirePackage{xcolor}
+\RequirePackage{tikz}
+\RequirePackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shapes.geometric,shapes.misc,decorations.pathreplacing,matrix}
+
+% --- Palette ---------------------------------------------------------------
+\definecolor{wsfnavy}{HTML}{041E42}
+\definecolor{wsfblue}{HTML}{0053E2}
+\definecolor{wsfsky}{HTML}{4D8DF0}
+\definecolor{wsfpale}{HTML}{EAF2FE}
+\definecolor{wsfyellow}{HTML}{FFC220}
+\definecolor{wsfcream}{HTML}{FFF6DD}
+\definecolor{wsfink}{HTML}{1B2430}
+\definecolor{wsfgrey}{HTML}{5B6675}
+\definecolor{wsfline}{HTML}{C9D3E0}
+\definecolor{wsfmist}{HTML}{F5F7FA}
+\definecolor{wsfbronze}{HTML}{A0622D}
+\definecolor{wsfsilver}{HTML}{7C8896}
+\definecolor{wsfgold}{HTML}{B98300}
+\definecolor{wsfok}{HTML}{1C7A4B}
+\definecolor{wsfko}{HTML}{B3261E}
+
+% --- Icones (polices Font Awesome 5 chargees directement) -------------------
+\newfontfamily\wsfFAS{FontAwesome5Free-Solid-900.otf}
+\newfontfamily\wsfFAB{FontAwesome5Brands-Regular-400.otf}
+\newcommand{\ic}[1]{{\wsfFAS\symbol{"#1}}}
+\newcommand{\icb}[1]{{\wsfFAB\symbol{"#1}}}
+\newcommand{\icDatabase}{\ic{F1C0}}
+\newcommand{\icPython}{\icb{F3E2}}
+\newcommand{\icDocker}{\icb{F395}}
+\newcommand{\icClock}{\ic{F017}}
+\newcommand{\icChart}{\ic{F080}}
+\newcommand{\icCart}{\ic{F07A}}
+\newcommand{\icUser}{\ic{F007}}
+\newcommand{\icServer}{\ic{F233}}
+\newcommand{\icCheck}{\ic{F058}}
+\newcommand{\icLayers}{\ic{F5FD}}
+\newcommand{\icCogs}{\ic{F085}}
+\newcommand{\icWarn}{\ic{F071}}
+\newcommand{\icFlask}{\ic{F0C3}}
+\newcommand{\icBulb}{\ic{F0EB}}
+\newcommand{\icEye}{\ic{F06E}}
+\newcommand{\icHistory}{\ic{F1DA}}
+\newcommand{\icStar}{\ic{F005}}
+\newcommand{\icTable}{\ic{F0CE}}
+\newcommand{\icStore}{\ic{F54E}}
+\newcommand{\icSync}{\ic{F021}}
+\newcommand{\icBell}{\ic{F0F3}}
+\newcommand{\icShield}{\ic{F3ED}}
+\newcommand{\icLink}{\ic{F0C1}}
+
+% --- Styles TikZ -----------------------------------------------------------
+\tikzset{
+  every picture/.append style={line join=round},
+  wsf text/.style={font=\sffamily\small,text=wsfink},
+  wsf note/.style={font=\sffamily\scriptsize,text=wsfgrey,align=center},
+  wsf box/.style={rectangle,rounded corners=2.5pt,draw=wsfblue,line width=.7pt,
+    fill=white,font=\sffamily\small,text=wsfink,align=center,inner sep=5pt},
+  wsf solid/.style={wsf box,fill=wsfnavy,draw=wsfnavy,text=white},
+  wsf blue/.style={wsf box,fill=wsfblue,draw=wsfblue,text=white},
+  wsf pale/.style={wsf box,fill=wsfpale},
+  wsf accent/.style={wsf box,fill=wsfyellow,draw=wsfyellow!80!black},
+  wsf cream/.style={wsf box,fill=wsfcream,draw=wsfgold},
+  wsf ok/.style={wsf box,draw=wsfok,fill=wsfok!7},
+  wsf ko/.style={wsf box,draw=wsfko,fill=wsfko!6},
+  wsf zone/.style={rectangle,rounded corners=5pt,draw=wsfline,line width=.8pt,fill=wsfmist,inner sep=8pt},
+  wsf zone title/.style={font=\sffamily\bfseries\footnotesize,text=wsfgrey},
+  wsf arrow/.style={-{Stealth[length=5.5pt,width=4.5pt]},line width=.9pt,draw=wsfnavy},
+  wsf dash/.style={wsf arrow,dashed,draw=wsfgrey},
+  wsf entity/.style={rectangle,draw=wsfnavy,line width=.7pt,fill=white,
+    inner sep=0pt,font=\sffamily\scriptsize,text=wsfink},
+}
+\pgfplotsset{
+  wsf axis/.style={
+    font=\sffamily\footnotesize,
+    axis line style={wsfline},tick style={wsfline},
+    tick label style={text=wsfink},label style={text=wsfgrey},
+    grid style={wsfline!60,line width=.3pt},
+    axis lines*=left,
+    /pgf/number format/assume math mode=true,
+    legend style={draw=none,fill=none,font=\sffamily\footnotesize,text=wsfink},
+  }
+}
+% Entite relationnelle : \wsfentity{noeud}{position}{titre}{lignes}{largeur}{couleur}
+\newcommand{\wsfentity}[6]{%
+  \node[wsf entity,draw=#6] (#1) at #2 {%
+    \setlength{\tabcolsep}{4pt}\begin{tabular}{p{#5}}
+      \cellcolor{#6}\rule{0pt}{2.5ex}\textcolor{white}{\bfseries #3}\\[1pt]
+      #4
+    \end{tabular}};}
+\endinput

@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[wsf pale,minimum width=2.9cm,minimum height=.95cm] (pe) at (1.5,2.6) {\textbf{Pending}\\[-1pt]\scriptsize commande en ligne};
+  \node[wsf ok,minimum width=3.1cm,minimum height=.95cm] (co) at (8.2,2.6) {\textbf{Completed}\\[-1pt]\scriptsize revenu net};
+  \node[wsf ko,minimum width=2.9cm,minimum height=.95cm] (ca) at (8.2,.2) {\textbf{Cancelled}\\[-1pt]\scriptsize revenu nul};
+  \node[wsf cream,minimum width=2.9cm,minimum height=.95cm] (re) at (14,2.6) {\textbf{Returned}\\[-1pt]\scriptsize montant remboursé};
+  \node[wsf solid,minimum height=.75cm] (mag) at (8.2,4.75) {\icStore\ vente en magasin};
+  \node[wsf solid,minimum height=.75cm] (web) at (1.5,4.75) {\icCart\ commande en ligne};
+  \draw[wsf arrow] (mag)--(co); \draw[wsf arrow] (web)--(pe);
+  \draw[wsf arrow] (pe)--node[above,wsf note]{après 3 min}node[below,wsf note]{95 \%}(co);
+  \draw[wsf arrow] (pe.south)|-node[pos=.75,above,wsf note]{après 3 min}node[pos=.75,below,wsf note]{5 \%}(ca.west);
+  \draw[wsf arrow] (co)--node[above,wsf note]{3 \% par cycle}node[below,wsf note]{achat de 1 à 30 j}(re);
+\end{tikzpicture}

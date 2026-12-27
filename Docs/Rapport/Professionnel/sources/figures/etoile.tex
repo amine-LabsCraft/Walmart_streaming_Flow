@@ -1,0 +1,19 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[wsf entity,draw=wsfblue,rectangle split parts=3,rectangle split part fill={wsfblue,white,wsfpale},text width=3.7cm] (f) at (7.95,0)
+    {\textcolor{white}{\bfseries\ttfamily fact\_orders}
+     \nodepart{two}\textbf{order\_item\_id} (grain)\\ order\_id\\ date\_key, time\_key\\ customer\_id, product\_id\\ store\_id, employee\_id\\ order\_profile\_key
+     \nodepart{three}quantity, unit\_price\\ sales\_amount\\ net\_sales\_amount\\ returned\_amount};
+  \wsfentity{d}{(1.9,3.0)}{dim\_date}{\textbf{date\_key}\\ date, mois, trimestre\\ jour, fériés}{3.3cm}{wsfnavy}
+  \wsfentity{s}{(1.9,0)}{dim\_store}{\textbf{store\_id}\\ nom, ville, province\\ fuseau, horaires}{3.3cm}{wsfnavy}
+  \wsfentity{c}{(1.9,-3.0)}{dim\_customer}{\textbf{customer\_id}\\ ville, province\\ customer\_since}{3.3cm}{wsfnavy}
+  \wsfentity{t}{(14.0,3.0)}{dim\_time}{\textbf{time\_key}\\ heure, moment du jour\\ is\_store\_open}{3.3cm}{wsfnavy}
+  \wsfentity{p}{(14.0,0)}{dim\_product}{\textbf{product\_id}\\ nom, marque, catégorie\\ current\_price}{3.3cm}{wsfnavy}
+  \wsfentity{e}{(14.0,-3.0)}{dim\_employee}{\textbf{employee\_id}\\ poste, role\_group\\ hired\_on}{3.3cm}{wsfnavy}
+  \wsfentity{o}{(7.95,-4.15)}{dim\_order\_profile}{\textbf{order\_profile\_key}\\ canal, paiement, statut\\ is\_net\_sale}{3.7cm}{wsfnavy}
+  \tikzset{card/.style={font=\sffamily\scriptsize\bfseries,text=wsfnavy}}
+  \foreach \a/\b in {d/{f.north west},s/{f.west},c/{f.south west}}
+    \draw[wsfnavy,line width=.9pt] (\a.east)--node[card,pos=.1,above]{1}node[card,pos=.9,above]{n}(\b);
+  \foreach \a/\b in {t/{f.north east},p/{f.east},e/{f.south east}}
+    \draw[wsfnavy,line width=.9pt] (\a.west)--node[card,pos=.1,above]{1}node[card,pos=.9,above]{n}(\b);
+  \draw[wsfnavy,line width=.9pt] (o.north)--node[card,pos=.2,right]{1}node[card,pos=.8,right]{n}(f.south);
+\end{tikzpicture}

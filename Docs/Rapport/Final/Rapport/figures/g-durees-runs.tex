@@ -1,0 +1,13 @@
+\begin{tikzpicture}
+\begin{axis}[wsf axis,ybar,width=15.4cm,height=6.1cm,bar width=11pt,ymin=0,ymax=41,ylabel={Durée totale (min)},ymajorgrids,
+  xtick={1,...,19},enlarge x limits=.04,
+  xticklabels={16/10 20h50,21h,22h,22h27,23h,23h30,23h54,23h54 (2),17/10 00h,01h,18/10 09h,10h,10/12 12h,13h,14h,22/12 14h,15h,16h,24/12 14h},
+  xticklabel style={rotate=45,anchor=east,font=\sffamily\scriptsize},
+  nodes near coords={\pgfmathprintnumber[use comma,fixed,precision=1]{\pgfplotspointmeta}},every node near coord/.append style={font=\sffamily\scriptsize,text=wsfink},
+  legend style={at={(.5,1.04)},anchor=south,legend columns=3,column sep=6pt},legend image code/.code={\fill[#1] (0cm,-.08cm) rectangle (.3cm,.12cm);}]
+\addplot[fill=wsfblue,draw=none,bar shift=0pt] coordinates {(1,10.1)(2,10.2)(3,10.0)(4,10.2)(6,11.3)(7,10.4)(9,11.9)(11,10.9)(12,10.0)(13,13.9)(14,14.5)(15,11.0)(17,13.0)(19,12.9)};
+\addplot[fill=wsfyellow!85!wsfgold,draw=none,bar shift=0pt] coordinates {(8,36.6)(10,28.3)(16,13.8)(18,30.5)};
+\addplot[fill=wsfko,draw=none,bar shift=0pt] coordinates {(5,27.7)};
+\legend{Succès,Succès après reprise automatique,Échec (avant les reprises)}
+\end{axis}
+\end{tikzpicture}

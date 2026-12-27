@@ -1,0 +1,22 @@
+\chapter*{Conclusion générale et perspectives}
+\addcontentsline{toc}{chapter}{Conclusion générale et perspectives}
+\markboth{Conclusion générale et perspectives}{}
+Ce projet partait d'une question simple à formuler : comment conduire une vente, depuis la caisse jusqu'à l'analyse, sans la perdre, la dupliquer ni la déformer ? La réponse construite au fil de ce rapport tient moins à une technologie qu'à un enchaînement de garanties.
+
+La source enregistre une commande entière ou rien, et numérote elle-même chacun de ses changements. L'ingestion relit un peu plus que nécessaire et fusionne sur une clé. Airflow borne les attentes et relance ce qui a échoué. dbt vérifie chaque couche avant de construire la suivante. Le modèle en étoile donne un sens stable aux chiffres, avec un grain déclaré et une seule définition du revenu. Prises séparément, ces garanties sont classiques ; leur intérêt apparaît lorsqu'elles se complètent, comme l'ont montré les exécutions interrompues puis reprises sans doublon.
+
+Le projet nous a aussi appris à nommer les choses avec précision. Le terme \emph{streaming} décrit ici la génération des événements, et non leur analyse. Un traitement horaire, clairement assumé, répond au besoin simulé avec bien moins de complexité qu'une architecture de flux complète. Choisir une latence est une décision de conception, pas un aveu de faiblesse.
+
+Les incidents ont été particulièrement formateurs. Un ordinateur qui s'endort pendant une requête a conduit à revoir les délais, les reprises et l'idempotence. Une dimension à deux lignes par client a rappelé que la modélisation se juge à l'usage. Un contrôle resté vert malgré une commande manquante a montré qu'un test doit aussi chercher l'absence. Ces situations apprennent ce qu'un scénario parfait ne montre jamais.
+
+\section*{Perspectives}
+Ces suites sont classées par priorité. Plusieurs ont été essayées localement ; aucune n'est encore en service.
+
+\subsubsection{À court terme} Répéter sur Databricks la publication de Gold en deux temps, puis l'activer. Configurer l'envoi des e-mails et faire confirmer leur réception. Publier le rapport Power BI, affecter ses rôles et planifier son actualisation. Mesurer l'effet d'un nombre de fils dbt plus élevé.
+
+\subsubsection{À moyen terme} Ajouter des tests propres aux règles du générateur. Capturer les suppressions, par un journal dédié ou par la lecture du journal de transactions de PostgreSQL. Relier les ventes à la version de la dimension valide à leur date, lorsque l'historique accumulé le permettra.
+
+\subsubsection{À long terme} Déplacer l'orchestration vers un environnement toujours disponible. Si un besoin de réaction en quelques secondes apparaissait, un bus d'événements pourrait alors compléter le traitement horaire, sans remettre en cause le modèle analytique.
+
+\medskip
+Au terme de ce travail, la plateforme existe, fonctionne et peut être expliquée ligne par ligne, de la commande au rapport Power BI. Elle forme une base saine : ses limites sont connues, ses résultats reproductibles, et les prochaines étapes clairement identifiées.

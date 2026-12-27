@@ -1,0 +1,26 @@
+\begin{tikzpicture}[x=1cm,y=1cm,
+  b/.style={wsf box,minimum width=2.75cm,minimum height=1.0cm,font=\sffamily\footnotesize,inner sep=3pt},
+  m/.style={font=\sffamily\bfseries\footnotesize,text=wsfnavy,align=left,anchor=west}]
+  \foreach \y/\n/\s in {5/Direct/{réglage par défaut},2.5/Répétition/{essai sans lecteur},0/Publication/{version contrôlée}}
+    \node[m] at (0,\y) {\n\\[-1pt]{\mdseries\scriptsize\color{wsfgrey}\s}};
+  % Direct
+  \node[b,draw=wsfgold,fill=wsfyellow!22] (d1) at (4.3,5) {\texttt{gold}\\[-1pt]\scriptsize construction};
+  \node[b] (d2) at (8.1,5) {41 contrôles\\[-1pt]\scriptsize après l'écriture};
+  \node[b,fill=wsfcream,draw=wsfgold] (d3) at (14.3,5) {Lecteurs\\[-1pt]\scriptsize attendre le succès};
+  \draw[wsf arrow] (d1)--(d2); \draw[wsf dash] (d1.north) to[out=18,in=162] node[above,wsf note,pos=.55]{tables déjà lisibles pendant les contrôles} (d3.north);
+  \draw[wsf arrow] (d2)--(d3);
+  % Répétition
+  \node[b] (r1) at (4.3,2.5) {\texttt{gold\_candidate}\\[-1pt]\scriptsize construction};
+  \node[b] (r2) at (8.1,2.5) {41 contrôles\\[-1pt]\scriptsize avant la copie};
+  \node[b] (r3) at (11.6,2.5) {\texttt{gold\_rehearsal}\\[-1pt]\scriptsize copie d'essai};
+  \node[wsf note,anchor=west,align=left] at (13.2,2.5) {\texttt{gold} ne\\change pas};
+  \draw[wsf arrow] (r1)--(r2); \draw[wsf arrow] (r2)--(r3);
+  % Publication
+  \node[b] (p1) at (4.3,0) {\texttt{gold\_candidate}\\[-1pt]\scriptsize construction};
+  \node[b] (p2) at (8.1,0) {41 contrôles\\[-1pt]\scriptsize avant la copie};
+  \node[b,draw=wsfgold,fill=wsfyellow!22,minimum width=2.4cm] (p3) at (11.35,0) {\texttt{gold}\\[-1pt]\scriptsize version copiée};
+  \node[b,fill=wsfcream,draw=wsfgold,minimum width=2.3cm] (p4) at (14.55,0) {Lecteurs};
+  \node[b,dashed,minimum height=.75cm,minimum width=3.2cm] (p5) at (11.35,-1.55) {\texttt{gold\_previous}\\[-1pt]\scriptsize retour arrière};
+  \draw[wsf arrow] (p1)--(p2); \draw[wsf arrow] (p2)--(p3); \draw[wsf arrow] (p3)--(p4); \draw[wsf dash] (p3)--(p5);
+  \draw[wsfline,line width=.5pt] (0,3.85)--(15.8,3.85) (0,1.25)--(15.8,1.25);
+\end{tikzpicture}

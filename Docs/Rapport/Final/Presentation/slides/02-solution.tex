@@ -1,0 +1,64 @@
+% 5 - Solution --------------------------------------------------------------------
+\setrubrique{Solution proposée}
+\begin{frame}{Vendre en continu, analyser chaque heure}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[anchor=west,font=\sffamily\small\bfseries,text=wsfblue] at (0,3.35) {Horloge opérationnelle : une commande toutes les 10 secondes (réglable)};
+  \draw[wsfline,line width=1pt] (0,2.75)--(14,2.75);
+  \foreach \x in {.1,.3,...,13.9} \fill[wsfblue] (\x,2.75) circle (1.6pt);
+  \draw[decorate,decoration={brace,mirror,amplitude=6pt},wsfgold,line width=1pt] (1.6,2.5)--(7.1,2.5);
+  \draw[wsf arrow,draw=wsfgold] (4.35,2.18) to[out=-80,in=110] (7.25,.95);
+  \node[font=\sffamily\footnotesize,text=wsfgold,anchor=east] at (4.6,1.55) {changements accumulés};
+  \draw[wsf arrow,draw=wsfgrey] (0,.6)--(14.1,.6);
+  \foreach \x/\h in {1.6/14 h,7.1/15 h,12.6/16 h}{
+    \fill[wsfnavy,rounded corners=1.5pt] (\x,.36) rectangle (\x+1.05,.84);
+    \node[font=\sffamily\footnotesize,text=wsfgrey,anchor=north] at (\x+.5,.3) {\h};}
+  \node[font=\sffamily\footnotesize,text=wsfgrey] at (3.6,.88) {$\approx$ 11 min};
+  \node[anchor=west,font=\sffamily\small\bfseries,text=wsfnavy] at (0,-.5) {Horloge analytique : un traitement incrémental par heure};
+\end{tikzpicture}
+\vfill
+\retenir{Le nom contient \textit{streaming} : la \textbf{génération} est continue, l'\textbf{analyse} ne l'est pas. Le choix est assumé, car le besoin décisionnel est horaire.}
+\end{frame}
+
+% 6 - Architecture ------------------------------------------------------------------
+\setrubrique{Architecture globale}
+\begin{frame}{Une chaîne courte, du poste local au modèle Gold}
+\centering\vspace{-.05cm}
+\begin{tikzpicture}[x=1cm,y=.93cm,b/.style={wsf box,font=\sffamily\footnotesize,minimum height=.98cm,inner sep=2pt}]
+  \draw[wsf zone] (0,0) rectangle (5.1,4.55); \draw[wsf zone] (5.75,0) rectangle (11.75,4.55);
+  \node[wsf zone title,anchor=west] at (.1,4.2) {POSTE LOCAL (DOCKER)};
+  \node[wsf zone title,anchor=west] at (5.85,4.2) {DATABRICKS, TABLES DELTA};
+  \node[b,fill=wsfnavy,draw=wsfnavy,text=white,text width=1.75cm] (op) at (1.2,3.2) {\icPython\ Order Pulse};
+  \node[b,text width=2.05cm] (pg) at (3.85,3.2) {\icDatabase\ PostgreSQL};
+  \node[b,fill=wsfpale,text width=2.05cm] (af) at (3.85,1.1) {\icClock\ Airflow};
+  \node[b,draw=wsfbronze,fill=wsfbronze!8,text width=1.5cm] (br) at (6.85,1.1) {Bronze};
+  \node[b,draw=wsfsilver,fill=wsfsilver!10,text width=1.5cm] (si) at (8.75,1.1) {Silver};
+  \node[b,text width=1.5cm] (sn) at (8.75,3.2) {\icHistory\ Snapshots};
+  \node[b,draw=wsfgold,fill=wsfcream,text width=1.5cm] (go) at (10.7,2.15) {\icStar\ Gold};
+  \node[b,fill=wsfyellow,draw=wsfyellow!80!black,text width=1.5cm] (bi) at (13.15,2.15) {\icChart\ Power BI\\[-1pt]{\scriptsize import manuel}};
+  \draw[wsf arrow] (op)--(pg); \draw[wsf arrow] (pg)--node[left,wsf note,align=right]{lecture seule,\\ chaque heure}(af);
+  \draw[wsf arrow] (af)--(br); \draw[wsf arrow] (br)--(si); \draw[wsf arrow] (si)--(sn);
+  \draw[wsf arrow] (si.east)--(10.0,1.1)--(10.0,1.65); \draw[wsf arrow] (sn.east)--(10.0,3.2)--(10.0,2.65);
+  \draw[wsf dash] (go)--(bi);
+  \node[wsf note] at (7.75,.28) {dbt construit, historise et teste};
+  \node[b,draw=wsfsky,fill=wsfpale,text width=13.6cm,minimum height=.62cm] at (6.98,-.65) {\icEye\ Observabilité facultative : Prometheus, Alertmanager, Grafana, Loki, Alloy};
+\end{tikzpicture}
+\vfill
+\retenir{La base locale n'est jamais exposée : Airflow \textbf{pousse} les changements.}
+\end{frame}
+
+% 7 - Choix ------------------------------------------------------------------------
+\setrubrique{Choix technologiques}
+\begin{frame}{Chaque outil répond à un besoin, avec un coût accepté}
+\vspace{.2cm}\small\renewcommand{\arraystretch}{1.5}\arrayrulecolor{wsfline}
+\begin{tabularx}{\textwidth}{>{\leavevmode\bfseries\color{wsfnavy}}p{3.5cm}Y>{\leavevmode\color{wsfgrey}}p{4.8cm}}
+\rowcolor{wsfnavy}\textcolor{white}{Outil} & \textcolor{white}{\bfseries Pourquoi lui} & \textcolor{white}{\bfseries Ce qu'il coûte}\\
+PostgreSQL 16 & Transactions et déclencheurs & Une seule instance\\\hline
+Airflow 3.2 & Dépendances, reprises, journaux & Plusieurs services pour un DAG\\\hline
+Databricks, Delta & \tech{MERGE}, calcul à la demande & Service distant et payant\\\hline
+dbt 1.11 & Lignage, tests, snapshots & Beaucoup de courtes requêtes\\\hline
+Prometheus, Grafana & Métriques, journaux, alertes & Neuf services de plus\\
+\end{tabularx}
+\vfill
+\retenir{\textbf{Et Kafka ?} Utile pour réagir en quelques secondes ; ce besoin n'existe pas ici.}
+\end{frame}

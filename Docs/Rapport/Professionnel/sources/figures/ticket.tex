@@ -1,0 +1,31 @@
+\begin{tikzpicture}[x=1cm,y=1cm,
+  c/.style={wsf box,minimum height=.86cm,font=\sffamily\footnotesize,inner sep=3pt},
+  h/.style={font=\sffamily\bfseries\footnotesize,text=wsfgrey}]
+  % Ticket
+  \node[wsf cream,minimum width=4.3cm,minimum height=4.35cm] (t) at (2.2,2.2) {};
+  \node[font=\sffamily\bfseries\small,text=wsfink] at (2.2,4.0) {Ticket de Camille};
+  \node[font=\sffamily\footnotesize,text=wsfink,align=left,anchor=north west] at (.3,3.65)
+    {Article 01\\\quad 2 × 6,47 \$\\Article 02\\\quad 1 × 19,90 \$\\Article 03\\\quad 1 × 9,16 \$};
+  \node[font=\sffamily\footnotesize,text=wsfink,align=right,anchor=north east] at (4.12,3.65)
+    {\\12,94 \$\\\\19,90 \$\\\\9,16 \$};
+  \draw[wsfgold,line width=.7pt] (.35,.77)--(4.05,.77);
+  \node[font=\sffamily\bfseries\small,text=wsfink,anchor=west] at (.3,.42) {Total};
+  \node[font=\sffamily\bfseries\small,text=wsfink,anchor=east] at (4.12,.42) {42,00 \$};
+  % Tables
+  \node[h] at (8.3,4.62) {Une ligne dans \texttt{orders}};
+  \node[c,fill=wsfpale,minimum width=5.2cm] (o) at (8.3,3.98) {\textbf{10125} \enskip \texttt{Pending} \enskip 42,00 \$};
+  \node[h] at (8.3,2.92) {Trois lignes dans \texttt{order\_items}};
+  \node[c,minimum width=5.2cm] (l1) at (8.3,2.28) {30470 \enskip quantité \textbf{2} \enskip 12,94 \$};
+  \node[c,minimum width=5.2cm] (l2) at (8.3,1.32) {30471 \enskip quantité \textbf{1} \enskip 19,90 \$};
+  \node[c,minimum width=5.2cm] (l3) at (8.3,.36) {30472 \enskip quantité \textbf{1} \enskip 9,16 \$};
+  \draw[wsf arrow] (4.38,3.98)--(o.west);
+  \draw[wsf arrow] (4.38,1.32)--(l2.west);
+  \draw[wsf arrow] (4.38,1.5) to[out=0,in=180] (l1.west); \draw[wsf arrow] (4.38,1.14) to[out=0,in=180] (l3.west);
+  % Comptes
+  \node[wsf blue,minimum width=3.4cm,minimum height=1.05cm] (r1) at (14,3.98) {\textbf{1 commande}\\[-1pt]\scriptsize identifiants distincts};
+  \node[wsf blue,minimum width=3.4cm,minimum height=1.05cm] (r2) at (14,2.04) {\textbf{3 lignes de vente}\\[-1pt]\scriptsize grain de la table de faits};
+  \node[wsf blue,minimum width=3.4cm,minimum height=1.05cm] (r3) at (14,.6) {\textbf{4 unités}\\[-1pt]\scriptsize somme des quantités};
+  \draw[wsf arrow] (o)--(r1);
+  \draw[wsf arrow] (l1.east) to[out=0,in=180] (r2.west); \draw[wsf arrow] (l2.east) to[out=0,in=180] (r2.west);
+  \draw[wsf arrow] (l2.east) to[out=0,in=180] (r3.west); \draw[wsf arrow] (l3.east) to[out=0,in=180] (r3.west);
+\end{tikzpicture}

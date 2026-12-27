@@ -1,0 +1,291 @@
+\section{Les sept pages du rapport en grand format}\label{ann:galerie}
+Ces vues proviennent de la version finale dans Power BI Desktop, actualisée le 26~décembre 2026 à 23:26 UTC. Elles partagent la même sélection : du 13~juillet au 11~octobre 2026, sans filtre de province, de canal ni de catégorie. Les données sont simulées. Le \tabref{tab:lecture-pages} indique ce qu'il faut regarder en premier.
+
+\begin{table}[htbp]\centering
+\caption{Point de lecture de chaque page}\label{tab:lecture-pages}
+\begin{tabularx}{\linewidth}{@{}P{34mm}L N{18mm}@{}}
+\toprule \tete{Page} & \tete{À regarder en premier} & \tete{Figure}\\\midrule
+Accueil & La date des données, puis le choix d'une analyse & \ref{fig:g-accueil}\\
+Ventes & La barre de la semaine du 5~octobre & \ref{fig:g-ventes}\\
+Écarts & L'égalité entre la variation et ses deux effets & \ref{fig:g-ecarts}\\
+Magasins & La position de chaque point par rapport aux deux moyennes & \ref{fig:g-magasins}\\
+Produits & L'écart entre le rang en montant et le nombre d'articles & \ref{fig:g-produits}\\
+Clients et horaires & Les cases foncées entre 17~h et 20~h & \ref{fig:g-clients}\\
+Alertes & La première ligne de la liste et son motif à droite & \ref{fig:g-alertes}\\
+Fiche magasin & Les deux pointes de la période précédente et l'absence d'électronique & \ref{fig:g-fiche}\\
+\bottomrule
+\end{tabularx}
+\source{version finale du rapport, décembre 2026.}
+\end{table}
+
+\begin{paysage}
+\begin{figure}[p]\centering
+\capture[width=.985\linewidth]{power-bi-accueil.png}
+\caption{Accueil : date des données et accès aux six analyses}\label{fig:g-accueil}
+\source{Power BI Desktop, version finale, 27 décembre 2026.}
+\end{figure}
+\end{paysage}
+\begin{paysage}
+\begin{figure}[p]\centering
+\capture[width=.985\linewidth]{power-bi-ventes.png}
+\caption{Ventes : résultat du réseau, semaines, provinces et plus fortes baisses}\label{fig:g-ventes}
+\source{Power BI Desktop, version finale, 27 décembre 2026.}
+\end{figure}
+\end{paysage}
+\begin{paysage}
+\begin{figure}[p]\centering
+\capture[width=.985\linewidth]{power-bi-ecarts.png}
+\caption{Écarts : effet du nombre de commandes et effet du panier}\label{fig:g-ecarts}
+\source{Power BI Desktop, version finale, 27 décembre 2026.}
+\end{figure}
+\end{paysage}
+\begin{paysage}
+\begin{figure}[p]\centering
+\capture[width=.985\linewidth]{power-bi-magasins.png}
+\caption{Magasins : commandes, panier et évolution des 25 établissements}\label{fig:g-magasins}
+\source{Power BI Desktop, version finale, 27 décembre 2026.}
+\end{figure}
+\end{paysage}
+\begin{paysage}
+\begin{figure}[p]\centering
+\capture[width=.985\linewidth]{power-bi-produits.png}
+\caption{Produits : dix premiers articles, marques et rang des catégories}\label{fig:g-produits}
+\source{Power BI Desktop, version finale, 27 décembre 2026.}
+\end{figure}
+\end{paysage}
+\begin{paysage}
+\begin{figure}[p]\centering
+\capture[width=.985\linewidth]{power-bi-clients-et-horaires.png}
+\caption{Clients et horaires : commandes par jour et par heure locale}\label{fig:g-clients}
+\source{Power BI Desktop, version finale, 27 décembre 2026.}
+\end{figure}
+\end{paysage}
+\begin{paysage}
+\begin{figure}[p]\centering
+\capture[width=.985\linewidth]{power-bi-alertes.png}
+\caption{Alertes : magasins à examiner et détail de la sélection}\label{fig:g-alertes}
+\source{Power BI Desktop, version finale, 27 décembre 2026.}
+\end{figure}
+\end{paysage}
+
+\begin{paysage}
+\begin{figure}[p]\centering
+\capture[width=.985\linewidth]{power-bi-fiche-magasin.png}
+\caption{Fiche de Québec Lebourgneuf, ouverte depuis Magasins ou depuis une alerte}\label{fig:g-fiche}
+\source{Power BI Desktop, version finale, 27 décembre 2026, magasin sélectionné.}
+\end{figure}
+\end{paysage}
+
+\section{Parcours du jury dans la version web}\label{ann:web}
+Depuis l'accueil de la \figref{fig:web-accueil}, un clic ouvre Produits, puis un autre ouvre Alertes. La barre de navigation reste visible, sans aucun outil de modification. La \figref{fig:web-produits} montre la première arrivée.
+
+\begin{figure}[htbp]\centering
+\capture[width=.92\linewidth]{web-produits.png}
+\caption{Page Produits de la version web}\label{fig:web-produits}
+\source{vue de la restitution web du jeu de données simulé, navigateur local, 27 décembre 2026.}
+\end{figure}
+
+Les valeurs sont celles du rapport Power BI : \num{20.2}~\% du CA net pour les dix premiers produits et \num{460}~références vendues. La période n'a pas de sélecteur, car elle est fixée à l'export.
+
+La \figref{fig:web-alertes} montre la seconde arrivée. Les quatre magasins critiques et les cinq à surveiller se retrouvent, avec le même ordre de priorité.
+
+Les seuils se modifient sur cette page, comme dans Power BI Desktop (\figref{fig:seuils}). Le \tabref{tab:essais-seuil} propose trois essais à faire devant le jury. Les données ne changent pas.
+
+\begin{table}[!htbp]\centering
+\caption{Trois essais de seuil}\label{tab:essais-seuil}
+\begin{tabularx}{\linewidth}{@{}P{42mm}L L@{}}
+\toprule \tete{Réglage} & \tete{Effet attendu} & \tete{Raison}\\\midrule
+Critique à 60~\% & Québec Lebourgneuf passe à surveiller & Son recul est de \num{58.8}~\%\\
+Critique à 20~\% & Aucun statut n'est calculé & Le seuil critique doit dépasser l'autre\\
+Rétablir & Neuf magasins de nouveau signalés & Retour à 30, 20 et 5~\%\\
+\bottomrule
+\end{tabularx}
+\source{règle de la page Alertes, vérifiée par les tests locaux du projet.}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\capture[width=.92\linewidth]{web-alertes.png}
+\caption{Page Alertes de la version web}\label{fig:web-alertes}
+\source{vue de la restitution web du jeu de données simulé, navigateur local, 27 décembre 2026.}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\capture[width=.40\linewidth]{pbi-extrait-seuils.png}
+\caption{Réglage des trois seuils de la page Alertes}\label{fig:seuils}
+\source{agrandissement de la page Alertes, Power BI Desktop, seuils de départ.}
+\end{figure}
+
+\section{Modèle et rôles dans Power BI Desktop}\label{ann:modele}
+La \figref{fig:modele-natif} atteste les sept relations présentes dans le fichier. Trois tables de seuils, sans relation, sont hors du cadre. La \figref{fig:etoile} en donne une lecture agrandie.
+
+\begin{figure}[htbp]\centering
+\capture[width=.68\linewidth]{power-bi-modele.png}
+\caption{La table de faits et ses sept relations}\label{fig:modele-natif}
+\source{vue Modèle de Power BI Desktop, 27 décembre 2026, cadrage sur l'étoile.}
+\end{figure}
+
+La \figref{fig:regle-role} montre la règle du responsable du Québec. Elle vérifie d'abord l'identité, puis la province du magasin.
+
+\begin{figure}[htbp]\centering
+\capture[width=.70\linewidth]{power-bi-regle-role.jpg}
+\caption{Règle de filtrage du rôle régional}\label{fig:regle-role}
+\source{fenêtre de gestion des rôles, Power BI Desktop, version de démonstration avec des identités fictives.}
+\end{figure}
+
+La page complète vue par ce rôle ne contient plus que deux magasins (\figref{fig:g-role-quebec}). Les totaux, la liste et le détail sont recalculés sur les sept magasins visibles.
+
+\begin{paysage}
+\begin{figure}[p]\centering
+\capture[width=.985\linewidth]{power-bi-role-quebec.png}
+\caption{Page Alertes vue par le responsable du Québec}\label{fig:g-role-quebec}
+\source{fonction « Afficher en tant que » de Power BI Desktop, 27 décembre 2026, identité fictive.}
+\end{figure}
+\end{paysage}
+
+\section{Les dix-huit règles d'alerte}\label{ann:alertes}
+Le \tabref{tab:alertes-regles} donne le déclencheur de chaque règle. Les seuils commerciaux de la page Alertes n'y figurent pas, car ils suivent un circuit séparé.
+
+\begin{table}[htbp]\centering
+\caption{Règles de supervision par domaine}\label{tab:alertes-regles}
+{\footnotesize\begin{tabularx}{\linewidth}{@{}P{22mm}L P{62mm}@{}}
+\toprule \tete{Domaine} & \tete{Situation signalée} & \tete{Déclencheur}\\\midrule
+Générateur & Order Pulse ne répond plus & Absent 2~minutes pendant une session déclarée\\
+Générateur & La génération s'est arrêtée sur une erreur & État d'erreur pendant 3~minutes\\
+Générateur & Aucune nouvelle commande malgré l'activité & Deux intervalles manqués, plus 30~secondes\\
+Générateur & Une inscription de client a échoué & Au moins une erreur\\\midrule
+Traitement & Base des ventes injoignable & 2~minutes sans réponse\\
+Traitement & Commandes sans ligne de vente & Au moins une, pendant 5~minutes\\
+Traitement & Lot en échec & Tâche en échec après deux nouvelles tentatives, ou lot de plus de 55~minutes\\
+Traitement & Gold refusée par ses contrôles & Contrôle bloquant en échec après les tentatives\\
+Traitement & Publication de Gold impossible & Échec de la copie contrôlée\\
+Traitement & Lot en retard & Aucun succès depuis 90~minutes\\
+Traitement & Gold en retard sur la source & Changement de plus de 90~minutes absent de Gold\\
+Traitement & Identifiant de ligne vide dans Gold & Au moins un, pendant 5~minutes\\\midrule
+Plateforme & Base interne d'Airflow arrêtée & 2~minutes\\
+Plateforme & Service injoignable & 3~minutes\\
+Plateforme & Exporteur du projet arrêté & 2~minutes\\
+Plateforme & Supervision incomplète & 5~minutes\\
+Plateforme & Notifications suspendues & Affichée, jamais envoyée\\
+Plateforme & Envoi de courriel en échec & Affichée, jamais envoyée\\
+\bottomrule
+\end{tabularx}}
+\source{trois fichiers de règles Prometheus du projet, décembre 2026.}
+\end{table}
+
+\section{Dictionnaire de Gold et lignage dbt}\label{ann:dictionnaire}
+Le \tabref{tab:dictionnaire} décrit les colonnes de la table de faits. Le \tabref{tab:dimensions} résume les sept dimensions et leur nombre de lignes dans le modèle. La \figref{fig:lignage} montre comment dbt construit ces tables. Les flèches bleues relient les six modèles Silver à \texttt{obt\_b}. En violet, les instantanés conservent les versions successives.
+
+\begin{table}[htbp]\centering
+\caption{Colonnes de la table fact\_orders}\label{tab:dictionnaire}
+\begin{tabularx}{\linewidth}{@{}P{42mm}P{28mm}L@{}}
+\toprule \tete{Colonne} & \tete{Rôle} & \tete{Définition}\\\midrule
+\texttt{order\_item\_id} & Clé, grain & Identifiant unique de la ligne de vente\\
+\texttt{order\_id} & Regroupement & Numéro de commande, à compter une seule fois\\
+\texttt{date\_key}, \texttt{time\_key} & Clés étrangères & Jour et heure locale du magasin\\
+\texttt{customer\_id} & Clé étrangère & Client\\
+\texttt{product\_id} & Clé étrangère & Produit\\
+\texttt{store\_id} & Clé étrangère & Magasin, support du filtre des rôles\\
+\texttt{employee\_id} & Clé étrangère & Caissier ou préparateur du même magasin\\
+\texttt{order\_profile\_key} & Clé étrangère & Canal, paiement et statut\\
+\texttt{quantity}, \texttt{unit\_price} & Mesures & Unités vendues et prix au moment de la vente\\
+\texttt{sales\_amount} & Mesure & Montant inscrit, quel que soit le statut\\
+\texttt{net\_sales\_amount} & Mesure & Montant si la commande est honorée, sinon zéro\\
+\texttt{returned\_amount} & Mesure & Montant si la commande est retournée, sinon zéro\\
+\bottomrule
+\end{tabularx}
+\source{modèle \texttt{fact\_orders} et sa description dans le projet dbt.}
+\end{table}
+
+\begin{table}[htbp]\centering
+\caption{Les sept dimensions de Gold}\label{tab:dimensions}
+\begin{tabularx}{\linewidth}{@{}P{42mm}N{18mm}L@{}}
+\toprule \tete{Dimension} & \tete{Lignes} & \tete{Usage}\\\midrule
+\texttt{dim\_date} & \num{1461} & Calendrier de 2024 à 2027, libellés français et jours fériés\\
+\texttt{dim\_time} & 24 & Heure locale et moment de la journée\\
+\texttt{dim\_store} & 25 & Magasin, ville, province et fuseau horaire\\
+\texttt{dim\_product} & 500 & Produit, marque, catégorie et prix actuel\\
+\texttt{dim\_customer} & \num{2005} & Ville et province actuelles du client\\
+\texttt{dim\_employee} & 250 & Poste et groupe de rôle\\
+\texttt{dim\_order\_profile} & 20 & Combinaisons de paiement et de statut\\
+\bottomrule
+\end{tabularx}
+\source{modèle Power BI actualisé le 26 décembre 2026.}
+\end{table}
+
+\begin{paysage}
+\begin{figure}[p]\centering
+\includegraphics[width=.93\linewidth]{dbt-lignage.pdf}
+\caption{Lignage des modèles, de Bronze à la table de faits}\label{fig:lignage}
+\source{schéma du projet, d'après les dépendances des modèles dbt. Les tests sont omis pour faciliter la lecture.}
+\end{figure}
+\end{paysage}
+
+\section{Détail des calculs}\label{ann:calculs}
+On note $N$ le nombre de commandes payées et $P$ le panier moyen. L'indice 0 désigne la période précédente et l'indice 1 la période choisie. La variation du CA net se décompose sans reste :
+\[ N_1P_1-N_0P_0 \;=\; \underbrace{(N_1-N_0)\,P_0}_{\text{effet volume}} \;+\; \underbrace{N_1\,(P_1-P_0)}_{\text{effet panier}} \]
+
+Le \tabref{tab:calcul-effets} applique cette formule au réseau et à Québec Lebourgneuf. Les paniers utilisés ne sont pas arrondis.
+
+\begin{table}[htbp]\centering
+\caption{Décomposition du recul, du réseau au magasin}\label{tab:calcul-effets}
+\begin{tabularx}{\linewidth}{@{}L N{40mm}N{44mm}@{}}
+\toprule \tete{Grandeur} & \tete{Réseau} & \tete{Québec Lebourgneuf}\\\midrule
+$N_0$ puis $N_1$ & \num{2367} puis \num{2343} & 92 puis 78\\
+CA net avant & \num{134361.25}~\$ & \num{8075.34}~\$\\
+CA net après & \num{132118.82}~\$ & \num{3327.24}~\$\\
+Effet volume & $-$\num{1362.34}~\$ & $-$\num{1228.86}~\$\\
+Effet panier & $-$\num{880.09}~\$ & $-$\num{3519.24}~\$\\
+Variation totale & $-$\num{2242.43}~\$ & $-$\num{4748.10}~\$\\
+\bottomrule
+\end{tabularx}
+\source{calcul sur les totaux du modèle Power BI, 26 décembre 2026.}
+\end{table}
+
+La même formule donne deux diagnostics opposés. Dans le réseau, le nombre de commandes domine. Dans le magasin, le panier l'emporte.
+
+\section{Rejouer la démonstration}\label{ann:demo}
+La démonstration ne demande ni Docker ni Databricks. Elle utilise le fichier web ou la copie locale du rapport.
+
+\begin{enumerate}
+\item \textbf{Ouvrir le fichier web} dans un navigateur, puis lire la date de l'export sur l'accueil.
+\item \textbf{Choisir Ventes} et montrer la dernière semaine.
+\item \textbf{Choisir Produits} pour expliquer le poids des téléviseurs.
+\item \textbf{Choisir Alertes}, puis la fiche de Québec Lebourgneuf.
+\item \textbf{Porter le seuil critique à 60~\%}, observer le changement de statut, puis rétablir.
+\item \textbf{Ouvrir la copie Power BI Desktop} et afficher la page sous le rôle du Québec, puis avec une identité inconnue.
+\end{enumerate}
+
+Une session technique complète demande les deux terminaux. L'\extref{ext:commandes} donne les commandes, à lancer depuis la racine du projet.
+
+\begin{extrait}[htbp]
+\caption{Commandes d'une session et vérification locale}\label{ext:commandes}
+\begin{code}
+# Terminal 1 : base des ventes et Airflow
+docker compose -f airflow/docker-compose.yaml up -d
+
+# Terminal 2 : Order Pulse
+uv run "Walmart Data Engineering/Walmart dataset/generator_web_app.py"
+
+# Vérification locale, sans démarrer de service
+.\scripts\verifier-projet.ps1
+\end{code}
+\source{guide d'exploitation du projet, décembre 2026.}
+\end{extrait}
+
+L'ouverture de Docker Desktop redémarre les services déjà créés. Un lot peut alors partir à l'heure suivante. Il faut en tenir compte avant une démonstration.
+
+\section{Glossaire}\label{ann:glossaire}
+\begin{description}[style=nextline,leftmargin=38mm,labelwidth=36mm,itemsep=.2\baselineskip]
+\item[Actualisation] Copie des tables de Gold dans le modèle Power BI. Elle est distincte de l'exécution d'un lot.
+\item[Banc d'essai] Environnement local temporaire, avec une base jetable, séparé des données du projet.
+\item[Effet panier] Part de la variation des ventes liée au montant moyen d'un achat.
+\item[Effet volume] Part de la variation des ventes liée au nombre d'achats.
+\item[Grain] Signification exacte d'une ligne dans une table de faits.
+\item[Instantané] Copie datée des versions successives d'une ligne.
+\item[Lakehouse] Stockage de fichiers complété par des tables transactionnelles. Databricks en est l'implémentation utilisée ici.
+\item[Lot] Une exécution complète des dix tâches du DAG.
+\item[Médaillon] Organisation des données en couches Bronze, Silver et Gold.
+\item[Recouvrement] Marge de lignes relues volontairement pour ne pas en oublier.
+\item[Table de faits] Table qui contient les événements mesurés, ici les lignes de vente.
+\item[Ventes nettes] Montant des commandes honorées, sans les annulations ni les retours.
+\end{description}

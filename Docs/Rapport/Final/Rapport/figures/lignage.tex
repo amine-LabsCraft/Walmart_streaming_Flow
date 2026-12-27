@@ -1,0 +1,29 @@
+\begin{tikzpicture}[x=1cm,y=1cm,
+  n/.style={wsf box,font=\ttfamily\scriptsize,minimum height=.62cm,inner sep=2.5pt,line width=.55pt},
+  b/.style={n,draw=wsfbronze,fill=wsfbronze!8,minimum width=1.75cm},
+  s/.style={n,draw=wsfsilver,fill=wsfsilver!10,minimum width=1.95cm},
+  h/.style={n,minimum width=2.65cm},
+  d/.style={n,draw=wsfgold,fill=wsfyellow!18,minimum width=2.35cm},
+  l/.style={-{Stealth[length=4pt]},draw=wsfgrey,line width=.55pt}]
+  \foreach \k [count=\i from 0] in {customers,products,stores,employees,orders,order_items}{
+    \pgfmathsetmacro{\y}{-1.02*\i}
+    \node[b] (b\i) at (.9,\y) {\detokenize\expandafter{\k}};
+    \node[s] (s\i) at (3.75,\y) {\detokenize\expandafter{\k}\_t};
+    \draw[l] (b\i)--(s\i);}
+  \foreach \k [count=\i from 0] in {customers,products,stores,employees,orders}{
+    \node[h] (h\i) at (7.2,{-1.02*\i}) {\k\_snapshot};
+    \draw[l] (s\i)--(h\i);}
+  \foreach \k [count=\i from 0] in {customer,product,store,employee}{
+    \node[d] (d\i) at (10.7,{-1.02*\i}) {dim\_\k};
+    \draw[l] (h\i)--(d\i);}
+  \node[s,minimum width=2.65cm] (obt) at (7.2,-5.1) {obt\_b};
+  \foreach \i in {0,...,5} \draw[l] (s\i.east) to[out=0,in=180] (obt.west);
+  \node[d] (op) at (10.7,-4.08) {dim\_order\_profile};
+  \node[d,fill=wsfyellow,minimum width=2.35cm] (f) at (14.2,-5.1) {fact\_orders};
+  \draw[l] (obt)--(f); \draw[l] (op.east) to[out=0,in=150] (f.north west);
+  \node[d] (dd) at (14.2,-.5) {dim\_date};
+  \node[d] (dt) at (14.2,-1.5) {dim\_time};
+  \node[wsf note] at (14.2,-2.15) {générées par dbt};
+  \foreach \x/\t in {.9/Bronze,3.75/Silver technique,7.2/Snapshots et OBT,10.7/Dimensions,14.2/{Faits, calendrier}}
+    \node[wsf zone title] at (\x,.72) {\t};
+\end{tikzpicture}

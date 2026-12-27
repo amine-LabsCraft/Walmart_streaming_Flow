@@ -1,0 +1,10 @@
+\begin{tikzpicture}
+\begin{axis}[rapport,xbar,width=13.4cm,height=5.4cm,bar width=9pt,xmin=0,xmax=9.6,ymin=.4,ymax=3.6,y dir=reverse,
+  xlabel={Durée médiane en secondes, six essais par version},ytick={1,2,3},yticklabels={Durée totale,Lecture de Gold,Chargement du modèle},
+  nodes near coords={\pgfmathprintnumber[fixed,fixed zerofill,precision=2]{\pgfplotspointmeta}},every node near coord/.append style={font=\sffamily\footnotesize,text=encre},
+  xmajorgrids,ymajorgrids=false,legend image code/.code={\path[#1] (0cm,-.08cm) rectangle (.28cm,.14cm);}]
+\addplot[fill=grisclair,draw=none,bar shift=5.6pt] coordinates {(8.55,1)(6.62,2)(1.47,3)};
+\addplot[fill=accent,draw=none,bar shift=-5.6pt] coordinates {(5.36,1)(4.01,2)(0.98,3)};
+\legend{Avant,Après}
+\end{axis}
+\end{tikzpicture}
