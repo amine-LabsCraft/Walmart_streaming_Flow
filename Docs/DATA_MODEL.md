@@ -122,7 +122,9 @@ dbt run-operation drop_legacy_gold_tables --args '{apply: true}'  # suppression
 
 ## Tests de qualité
 
-Le projet compte 151 tests : 145 bloquants et 6 avertissements. Un test bloquant en échec arrête le DAG. En Silver, Gold n'est alors pas modifié. Les tests Gold s'exécutent après la publication : ils signalent l'anomalie, mais les tables sont déjà remplacées.
+Le manifeste dbt du projet déclare **20 modèles dbt, 5 snapshots et 153 tests**. Les cinq modèles éphémères sont inclus dans les vingt modèles. Ils ne créent pas de tables supplémentaires. Les trois sélections disjointes comprennent 106 tests après Silver technique, 6 après Silver métier et 41 après Gold. Sur les 153 contrôles, 147 sont bloquants et 6 produisent un avertissement.
+
+Ce décompte décrit la configuration du projet. Une livraison arrêtée sur Silver n’atteint pas les contrôles Gold. En mode direct, les tests Gold portent sur les tables déjà remplacées. Les modes `rehearsal` et `publish` contrôlent une version candidate avant la copie. Voir [le circuit de publication](RUNBOOK.md#publier-gold-après-validation-facultatif) et [les cas de test locaux](../tests/README.md).
 
 | Portée | Tests |
 |---|---|
@@ -133,7 +135,8 @@ Le projet compte 151 tests : 145 bloquants et 6 avertissements. Un test bloquant
 | `orders_t` | `accepted_values` sur `order_status` et `payment_method` ; `assert_in_store_orders_within_opening_hours` (avertissement) : ventes en magasin entre 7 h et 23 h, heure locale |
 | `obt_b` | `order_item_id` non nul et unique ; `order_id`, `customer_id`, `product_id`, `store_name` non nuls |
 | Dimensions Gold | clé `not_null` + `unique` pour chacune des 7 dimensions ; catégories autorisées dans `dim_product` |
-| `fact_orders` | `order_item_id` unique ; chaque clé étrangère non nulle et présente dans sa dimension (`relationships` vers les 7 dimensions) ; `sales_amount > 0` ; `assert_fact_order_totals` (Σ lignes = `orders_t.total_amount`) |
+| `fact_orders` | `order_item_id` unique ; chaque clé étrangère non nulle et présente dans sa dimension (`relationships` vers les 7 dimensions) ; `sales_amount > 0` |
+| Rapprochement Silver → Gold | `assert_fact_order_totals` : mêmes commandes des deux côtés, Σ lignes = `orders_t.total_amount` à 0,01 près ; `assert_fact_lines_match_silver` : mêmes lignes, rattachées au même ticket, avec les mêmes clés, statut, date et quantité ; `assert_fact_amounts_match_silver` : brut, net et retour recalculés depuis Silver, à l'identique |
 
 ---
 

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 345" width="1120" height="345" role="img" aria-labelledby="t d" font-family="Bahnschrift,Segoe UI,Arial,sans-serif">
+<title id="t">Quand une alerte se déclenche</title>
+<desc id="d">90 min + 10 min. Seuil de retard du DAG, puis attente. Condition → Durée requise → Alerte active. Chapitre 4, dossier 35 sur 82.</desc>
+<style>
+.ride{animation:ride 4s ease-in-out infinite alternate}
+.drive{animation:drive 5s ease-in-out infinite alternate}
+.print{animation:print 3s ease-in-out infinite alternate}
+.glow{animation:glow 3s ease-in-out infinite}
+.lift{animation:lift 6s ease-in-out infinite}
+.swing{transform-origin:170px 45px;animation:swing 3s ease-in-out infinite alternate}
+.rise{animation:rise 3s ease-in-out infinite alternate}
+.scan{animation:scan 2s ease-in-out infinite alternate}
+.turn{transform-origin:165px 88px;animation:turn 12s linear infinite}
+.trace{stroke-dasharray:470;animation:trace 5s ease-out infinite}
+.pointer{animation:pointer 4s ease-in-out infinite}
+.track{animation:track 3s linear infinite}
+.stop{animation:stop 9s infinite}
+@keyframes ride{to{transform:translateX(42px)}}
+@keyframes drive{to{transform:translateX(27px)}}
+@keyframes print{to{transform:translateY(10px)}}
+@keyframes glow{50%{opacity:.2}}
+@keyframes lift{0%,15%,100%{transform:none}38%,50%{transform:translateY(-53px)}72%,85%{transform:translateY(-106px)}}
+@keyframes swing{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+@keyframes rise{from{transform:scaleY(.7)}to{transform:scaleY(1)}}
+@keyframes scan{to{transform:translateY(87px)}}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes trace{0%{stroke-dashoffset:470}65%,100%{stroke-dashoffset:0}}
+@keyframes pointer{50%{transform:translate(-32px,-10px)}}
+@keyframes track{to{stroke-dashoffset:-36}}
+@keyframes stop{0%,27%{fill:#ffc220}33%,100%{fill:#d8e7ff}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<defs>
+  <pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.5" fill="#4370ea"/></pattern>
+  <clipPath id="round"><rect x="0" y="0" width="1120" height="345" rx="20" fill="#fff"/></clipPath>
+</defs>
+<g clip-path="url(#round)">
+<rect x="0" y="0" width="1120" height="282" rx="0" fill="#edf4ff"/><rect x="0" y="0" width="1120" height="209" rx="0" fill="#1447d4"/><path d="M800 0h320v209H682Z" fill="url(#dots)"/>
+<path d="M68 0v51M204 0v51" stroke="#b6d4ff" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="33" y="50" width="214" height="120" rx="12" fill="#0b1f63"/><rect x="27" y="43" width="214" height="120" rx="12" fill="#fff"/><path d="M39 43h190q12 0 12 12v39H27V55q0-12 12-12Z" fill="#ffc220"/><text x="134" y="79" text-anchor="middle" font-weight="700" font-size="29" fill="#0b1f63">Allée 06</text><text x="134" y="138" text-anchor="middle" font-weight="700" font-size="32" fill="#0b1f63">Superviser</text>
+<text x="278" y="86" text-anchor="start" font-weight="700" font-size="51" fill="#fff">90 min + 10 min</text>
+<text x="279" y="125" text-anchor="start" font-weight="500" font-size="24" fill="#e5eeff">Seuil de retard</text><text x="279" y="156" text-anchor="start" font-weight="500" font-size="24" fill="#e5eeff">du DAG, puis attente</text>
+<g transform="translate(759 8)"><rect x="5" y="174" width="326" height="7" rx="3" fill="#0b1f63"/><rect x="59" y="126" width="211" height="48" rx="6" fill="#0b1f63"/><circle cx="165" cy="88" r="86" fill="#0b1f63"/><circle cx="165" cy="88" r="74" fill="#fff"/><g transform="rotate(0 165 88)"><rect x="162" y="22" width="6" height="12" rx="2" fill="#1447d4"/></g><g transform="rotate(30 165 88)"><rect x="162" y="22" width="6" height="12" rx="2" fill="#1447d4"/></g><g transform="rotate(60 165 88)"><rect x="162" y="22" width="6" height="12" rx="2" fill="#1447d4"/></g><g transform="rotate(90 165 88)"><rect x="162" y="22" width="6" height="12" rx="2" fill="#1447d4"/></g><g transform="rotate(120 165 88)"><rect x="162" y="22" width="6" height="12" rx="2" fill="#1447d4"/></g><g transform="rotate(150 165 88)"><rect x="162" y="22" width="6" height="12" rx="2" fill="#1447d4"/></g><g transform="rotate(180 165 88)"><rect x="162" y="22" width="6" height="12" rx="2" fill="#1447d4"/></g><g transform="rotate(210 165 88)"><rect x="162" y="22" width="6" height="12" rx="2" fill="#1447d4"/></g><g transform="rotate(240 165 88)"><rect x="162" y="22" width="6" height="12" rx="2" fill="#1447d4"/></g><g transform="rotate(270 165 88)"><rect x="162" y="22" width="6" height="12" rx="2" fill="#1447d4"/></g><g transform="rotate(300 165 88)"><rect x="162" y="22" width="6" height="12" rx="2" fill="#1447d4"/></g><g transform="rotate(330 165 88)"><rect x="162" y="22" width="6" height="12" rx="2" fill="#1447d4"/></g><path d="M165 88l-30-16" stroke="#0b1f63" fill="none" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><g class="turn" style="animation-delay:0s"><path d="M165 88V38" stroke="#1447d4" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g><circle cx="165" cy="88" r="9" fill="#ffc220"/><g class="glow" style="animation-delay:0s"><circle cx="69" cy="146" r="6" fill="#ffc220"/><circle cx="261" cy="146" r="6" fill="#ffc220"/></g></g>
+<path d="M0 209H1120" stroke="#0b1f63" stroke-width="7"/>
+<path class="track" d="M0 209H1120" stroke="#b6d4ff" stroke-width="3" stroke-dasharray="9 9"/>
+<g transform="translate(22 246)"><circle class="stop" style="animation-delay:0s" cx="22" r="20" fill="#ffc220"/><text x="22" y="8" text-anchor="middle" font-weight="700" font-size="22" fill="#0b1f63">1</text><text x="57" y="8" text-anchor="start" font-weight="600" font-size="24" fill="#0b1f63">Condition</text><path d="M332 -9l10 9-10 9" stroke="#1447d4" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(393 246)"><circle class="stop" style="animation-delay:3s" cx="22" r="20" fill="#b6d4ff"/><text x="22" y="8" text-anchor="middle" font-weight="700" font-size="22" fill="#0b1f63">2</text><text x="57" y="8" text-anchor="start" font-weight="600" font-size="24" fill="#0b1f63">Durée requise</text><path d="M332 -9l10 9-10 9" stroke="#1447d4" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(764 246)"><circle class="stop" style="animation-delay:6s" cx="22" r="20" fill="#b6d4ff"/><text x="22" y="8" text-anchor="middle" font-weight="700" font-size="22" fill="#0b1f63">3</text><text x="57" y="8" text-anchor="start" font-weight="600" font-size="24" fill="#0b1f63">Alerte active</text></g>
+<rect x="0" y="281" width="1120" height="64" rx="0" fill="#0b1f63"/><text x="26" y="321" text-anchor="start" font-weight="600" font-size="21" fill="#fff">Dossier 35 / 82</text><g transform="translate(201 292)"><rect x="0" y="0" width="100" height="5" rx="2" fill="#6ca3ff"/><text x="50" y="35" text-anchor="middle" font-weight="500" font-size="19" fill="#fff">Caisse</text></g><g transform="translate(314 292)"><rect x="0" y="0" width="100" height="5" rx="2" fill="#6ca3ff"/><text x="50" y="35" text-anchor="middle" font-weight="500" font-size="19" fill="#fff">Livraison</text></g><g transform="translate(427 292)"><rect x="0" y="0" width="100" height="5" rx="2" fill="#6ca3ff"/><text x="50" y="35" text-anchor="middle" font-weight="500" font-size="19" fill="#fff">Calcul</text></g><g transform="translate(540 292)"><rect x="0" y="0" width="100" height="5" rx="2" fill="#ffc220"/><path d="M44 6h12l-6 6Z" fill="#ffc220"/><text x="50" y="35" text-anchor="middle" font-weight="700" font-size="19" fill="#ffc220">Enquête</text></g><g transform="translate(653 292)"><rect x="0" y="0" width="100" height="5" rx="2" fill="#395592"/><text x="50" y="35" text-anchor="middle" font-weight="500" font-size="19" fill="#afc8ff">Rapport</text></g><g transform="translate(766 292)"><rect x="0" y="0" width="100" height="5" rx="2" fill="#395592"/><text x="50" y="35" text-anchor="middle" font-weight="500" font-size="19" fill="#afc8ff">Contrôle</text></g><g transform="translate(879 292)"><rect x="0" y="0" width="100" height="5" rx="2" fill="#395592"/><text x="50" y="35" text-anchor="middle" font-weight="500" font-size="19" fill="#afc8ff">Preuves</text></g><g transform="translate(992 292)"><rect x="0" y="0" width="100" height="5" rx="2" fill="#395592"/><text x="50" y="35" text-anchor="middle" font-weight="500" font-size="19" fill="#afc8ff">Jury</text></g>
+</g>
+</svg>

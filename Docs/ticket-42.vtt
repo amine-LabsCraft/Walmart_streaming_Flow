@@ -1,0 +1,49 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.000
+Lundi, Camille commande pour 42 dollars en ligne.
+
+00:00:04.000 --> 00:00:08.000
+Le lendemain, son ticket est toujours là. Mais où est passé l’argent ?
+
+00:00:08.000 --> 00:00:12.000
+À 14 h 09, le paiement est accepté.
+
+00:00:12.000 --> 00:00:16.000
+À 15 heures, Airflow livre les changements à l’entrepôt.
+
+00:00:16.000 --> 00:00:20.000
+Le panier se répartit sur trois lignes.
+
+00:00:20.000 --> 00:00:24.000
+En additionnant leurs montants, on retrouve exactement 42 dollars.
+
+00:00:24.000 --> 00:00:28.000
+Mardi, à 10 h 20, Camille rapporte tout le panier.
+
+00:00:28.000 --> 00:00:32.000
+À 11 heures, le traitement retrouve le ticket et met son statut à jour.
+
+00:00:32.000 --> 00:00:36.000
+Dans Power BI, les ventes du lundi baissent de 42 dollars.
+
+00:00:36.000 --> 00:00:40.000
+Pourquoi le lundi, alors que le retour a eu lieu mardi ?
+
+00:00:40.000 --> 00:00:44.000
+La commande garde sa date d’achat.
+
+00:00:44.000 --> 00:00:48.000
+Son statut a changé. Sa contribution aux ventes nettes passe à zéro.
+
+00:00:48.000 --> 00:00:52.000
+Pour vérifier, suivons le même numéro de commande.
+
+00:00:52.000 --> 00:00:56.000
+On retrouve bien trois lignes, un seul ticket et 42 dollars retournés.
+
+00:00:56.000 --> 00:01:00.000
+Alors, où sont passés les 42 dollars ?
+
+00:01:00.000 --> 00:01:04.000
+Dans les retours. À la caisse, le ticket suivant vient de sortir.

@@ -16,7 +16,7 @@
 <rect x="666" y="110" width="269" height="120" rx="12" fill="#fff7ed" stroke="#ff694b" stroke-width="2"/>
 <text x="684" y="146" font-size="19" font-weight="700" fill="#0f172a">walmart_dbt/</text>
 <text x="684" y="176" font-size="17" fill="#334155">Silver, historique, Gold</text>
-<text x="684" y="200" font-size="17" fill="#334155">151 tests</text>
+<text x="684" y="200" font-size="17" fill="#334155">153 tests</text>
 <line x1="937" y1="170" x2="974" y2="170" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
 <rect x="978" y="110" width="269" height="120" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
 <text x="996" y="146" font-size="19" font-weight="700" fill="#0f172a">Databricks</text>

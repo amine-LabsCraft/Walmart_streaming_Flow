@@ -1,24 +1,135 @@
+<p align="center">
+  <a href="#le-ticket-de-42-dollars"><b>Le récit</b></a> &nbsp; · &nbsp;
+  <a href="#de-la-caisse-aux-alertes">Vidéo de 5 min</a> &nbsp; · &nbsp;
+  <a href="#le-film-en-huit-chapitres">Les chapitres</a> &nbsp; · &nbsp;
+  <a href="Docs/README.md#visiter-les-dossiers">Les dossiers</a> &nbsp; · &nbsp;
+  <a href="Docs/index.html">Médiathèque locale</a> &nbsp; · &nbsp;
+  <a href="Docs/Rapport/README.md">Rapports</a> &nbsp; · &nbsp;
+  <a href="#explorer-le-magasin-par-sujet">Les outils</a> &nbsp; · &nbsp;
+  <a href="#démarrer">Démarrer le projet</a>
+</p>
+
 <h1 align="center">
-  <img src="Docs/images/accueil/magasin.svg" alt="Walmart Streaming Flow : des ventes en continu, une livraison chaque heure, des données prêtes à analyser">
+  <a href="Docs/film.html#prologue"><img src="Docs/images/accueil/magasin.svg" alt="Walmart Streaming Flow : des ventes en continu, une livraison chaque heure, des données prêtes à analyser"></a>
 </h1>
+
+## Le ticket de 42 dollars
+
+**Lundi, 14 h 05.** Camille valide une commande en ligne. La caisse imprime un ticket de **42 $** pour quatre unités de trois articles différents.
+
+**Mardi, après la livraison de 11 h.** Dans Power BI, le responsable sélectionne lundi. Les ventes ont baissé de **42 $** depuis la veille. Le numéro de commande est toujours là. Les trois lignes aussi.
+
+> **Où sont passés les 42 $ ?**
+>
+> [Commencer l’enquête à la caisse →](Walmart%20Data%20Engineering/README.md) · [Tester les deux horloges](Docs/visite.html?ticket#source)
+
+## De la caisse aux alertes
+
+[![Voir la présentation de Walmart Streaming Flow en français. Du ticket de Camille aux sept pages du rapport, en cinq minutes.](Docs/films/presentation.png)](Docs/films/presentation.mp4)
+
+**[▶ Voir la présentation · 5 min](Docs/films/presentation.mp4)** · [Chapitres, transcription et commandes](Docs/films/presentation.md) · [Sous-titres français](Docs/films/presentation.vtt)
+
+Pourquoi un magasin dont les ventes progressent apparaît-il dans les alertes ? À **1 min 15**, suivez l’enquête dans le rapport. À **3 min 15**, passez aux deux terminaux pour lancer la simulation.
+
+### Suivre le ticket dans les dossiers
+
+**[▶ Voir les treize scènes en 2 min 26](Docs/ticket-42-parcours.mp4)** · [Écouter l’histoire](Docs/ticket-42-parcours.mp3) · [Lire les sous-titres et choisir une scène](Docs/films/README.md)
+
+Pour explorer les dossiers dans l’ordre, ouvrez [le film depuis le prologue](Docs/film.html#prologue) dans votre copie locale. Cliquez sur **Lancer le film** et laissez **Enchaîner** coché jusqu’à la dernière question du jury.
+
+<details>
+<summary><b>Déplier le ticket et refaire le calcul</b></summary>
+
+| Sur le ticket | Quantité | Prix unitaire | Montant |
+|---|---:|---:|---:|
+| Article 01 | 2 | 6,47 $ | 12,94 $ |
+| Article 02 | 1 | 19,90 $ | 19,90 $ |
+| Article 03 | 1 | 9,16 $ | 9,16 $ |
+| **Une commande · Trois lignes** | **4 unités** | | **42,00 $** |
+
+La première ligne compte deux unités. Les trois lignes partagent le même numéro de commande. Si vous comptez les lignes, vous trouverez trois ventes apparentes là où Camille n’a passé qu’une seule commande.
+
+</details>
+
+### Choisir son parcours
+
+| Je veux… | Point de départ |
+|---|---|
+| Comprendre le principe en une minute | [Voir le résumé](Docs/ticket-42.mp4) · [Écouter le récit](Docs/ticket-42.mp3) · [Lire les huit scènes](Docs/ticket-42.md) |
+| Lire à mon rythme sur GitHub | [Choisir un chapitre](#le-film-en-huit-chapitres) ou [un dossier par sujet](Docs/README.md#les-huit-allées) |
+| Suivre chaque dossier automatiquement | [▶ Lancer le film intégral](Docs/film.html#prologue) |
+| Vérifier une notion ou un calcul | [Rechercher dans les guides interactifs](Docs/visite.html#source) |
+| Voir le résultat final | **[Télécharger le rapport interactif · 7 pages avec Alertes](powerbi/rapport/partage/Walmart_Streaming_Flow_V2.zip?raw=true)** · [Parcourir les pages en images](powerbi/rapport/v2/captures/README.md) · [Ouvrir la page web locale](powerbi/rapport/Walmart_Streaming_Flow_V2.html) |
+| Comprendre une alerte | [Voir les 9 magasins signalés](powerbi/rapport/v2/maquette-alertes/README.md) · [Comparer les périmètres RLS](Docs/ALERTES_MAGASINS.md#vérifier-le-périmètre-dans-power-bi) |
+| Préparer la soutenance | [Rapport professionnel · 73 pages](Docs/Rapport/Professionnel/a-remettre/rapport.pdf) · [Mémoire · 66 pages](Docs/Rapport/Final/Rapport/Walmart_Streaming_Flow_Rapport_PFE.pdf) · [Soutenance · 27 diapositives](Docs/Rapport/Final/Presentation/Walmart_Streaming_Flow_Soutenance.pdf) · [Recette finale](Docs/RECETTE_CORRECTIONS.md) |
+| Vérifier le code, plateforme arrêtée | [Tests locaux](tests/README.md) · [Scripts PowerShell](scripts/README.md) |
+
+Les pages HTML s’ouvrent dans un navigateur depuis une copie locale du projet. Sur GitHub, suivez **Dossier suivant** ou **Suite** dans chaque README.
+
+### Les deux horloges de l’enquête
+
+À la caisse, **Order Pulse** simule les achats de 25 supercentres canadiens. **PostgreSQL** garde le ticket et ses articles. Dans l’entrepôt, **Airflow** regroupe les changements chaque heure. **dbt** prépare les tables dans **Databricks**. **Power BI** utilise ces tables pour calculer les ventes.
+
+Tout au long du trajet, gardez trois questions en tête.
+
+1. **Quel ticket suit-on ?** Un même numéro peut figurer sur plusieurs lignes.
+2. **Quelle heure regarde-t-on ?** L’achat, sa modification et le traitement peuvent avoir lieu à des moments différents.
+3. **Quel montant additionne-t-on ?** La valeur imprimée sur le ticket et sa contribution aux ventes nettes peuvent évoluer différemment.
+
+<details>
+<summary><b>Comment piloter le film et la lecture vocale ?</b></summary>
+
+**Chapitres** permet de chercher un dossier et **Tout lire** affiche son explication complète. Les huit résumés et les cinq scènes supplémentaires ont leur propre narration française et leurs sous-titres. Entre les vidéos, le navigateur peut lire les explications avec une voix française installée sur votre appareil.
+
+</details>
+
+### Le film en huit chapitres
+
+Choisissez un titre pour lire son premier README, une durée pour le voir en vidéo ou [le sommaire détaillé](Docs/README.md#le-récit-par-chapitre) pour rejoindre une étape précise.
+
+<!-- sommaire-histoire -->
+
+**82 dossiers** · Le [prologue](Docs/film.html#prologue) dure 1 min 08 s. Comptez environ 2 h 03 min pour la lecture continue à vitesse normale.
+
+| Chapitre | Question à résoudre | Film local |
+|---|---|---|
+| [1. Un panier de 42 $](Walmart%20Data%20Engineering/README.md) | Comment reconnaître un ticket parmi ses lignes ? | [▶ 11 min 40 s](Docs/film.html#source) |
+| [2. La livraison de 15 h](airflow/README.md) | Quand la caisse transmet-elle un changement ? | [▶ 9 min 45 s](Docs/film.html#airflow) |
+| [3. Un ticket, plusieurs lignes](airflow/walmart_dbt/README.md) | Pourquoi trois lignes valent-elles 42 $ et non 126 $ ? | [▶ 21 min 26 s](Docs/film.html#dbt) |
+| [4. Les 42 $ disparus](airflow/walmart_dbt/analyses/README.md) | Comment savoir si la livraison a pris du retard ? | [▶ 23 min 16 s](Docs/film.html#analyses) |
+| [5. Ce que le rapport raconte](powerbi/README.md) | Pourquoi le chiffre du lundi a-t-il changé ? | [▶ 13 min 25 s](Docs/film.html#power) |
+| [6. Le chiffre à l’épreuve](.claude/skills/walmart-controle/README.md) | Comment vérifier le calcul sans se fier à la carte ? | [▶ 13 min 46 s](Docs/film.html#controle) |
+| [7. Les preuves derrière le ticket](Docs/README.md) | Où trouver la preuve derrière un chiffre ? | [▶ 23 min 39 s](Docs/film.html#docs) |
+| [8. La dernière question du jury](Docs/Rapport/Final/Presentation/theme/README.md) | Comment expliquer les 42 $ au jury ? | [▶ 5 min 54 s](Docs/film.html#beamer) |
+
+<!-- /sommaire-histoire -->
+
+<details>
+<summary><b>Voir ou écouter uniquement le résumé</b></summary>
+
+[![Le ticket de 42 dollars, résumé animé et sous-titré](Docs/images/ticket-42.png)](Docs/ticket-42.mp4)
+
+[Film court](Docs/ticket-42.mp4) · [Récit audio](Docs/ticket-42.mp3) · [Transcription et description des scènes](Docs/ticket-42.md)
+
+</details>
+
+*Le panier de Camille est fictif. Toutes les données sont synthétiques. Ce projet pédagogique est indépendant de Walmart Inc.*
+
+## Explorer le magasin par sujet
+
+Les chapitres suivent l’histoire de Camille. Les huit allées ci-dessous regroupent les outils par fonction. Le [plan des dossiers](Docs/README.md#visiter-les-dossiers) permet aussi de retrouver un fichier directement.
 
 <p align="center">
   <a href="#1-générer-les-ventes"><img src="Docs/images/accueil/allee_1_generer.svg" width="158" alt="Allée 1 : générer les ventes avec Order Pulse"></a>
   <a href="#2-copier-les-changements"><img src="Docs/images/accueil/allee_2_copier.svg" width="158" alt="Allée 2 : copier les changements"></a>
   <a href="#3-transformer-avec-dbt"><img src="Docs/images/accueil/allee_3_transformer.svg" width="158" alt="Allée 3 : transformer avec dbt"></a>
-  <a href="#4-contrôler-la-qualité"><img src="Docs/images/accueil/allee_4_controler.svg" width="158" alt="Allée 4 : contrôler la qualité avec 151 tests"></a>
+  <a href="#4-contrôler-la-qualité"><img src="Docs/images/accueil/allee_4_controler.svg" width="158" alt="Allée 4 : contrôler la qualité avec 153 tests"></a>
   <br>
   <a href="#5-orchestrer-avec-airflow"><img src="Docs/images/accueil/allee_5_orchestrer.svg" width="158" alt="Allée 5 : orchestrer avec Airflow"></a>
   <a href="#6-superviser-la-plateforme"><img src="Docs/images/accueil/allee_6_superviser.svg" width="158" alt="Allée 6 : superviser avec Grafana"></a>
   <a href="#7-analyser-dans-power-bi"><img src="Docs/images/accueil/allee_7_analyser.svg" width="158" alt="Allée 7 : analyser dans Power BI"></a>
   <a href="#démarrer"><img src="Docs/images/accueil/allee_8_demarrer.svg" width="158" alt="Démarrer le projet en 4 commandes"></a>
 </p>
-
-Un générateur simule les ventes de 25 supercentres canadiens, sans s'arrêter. Chaque heure, un pipeline copie les changements dans Databricks, les contrôle et les range dans un schéma en étoile, prêt pour Power BI.
-
-**Suivez les panneaux :** les allées 1 à 7 refont le trajet d'une vente, de la caisse au rapport.
-
-Projet pédagogique, sans lien avec Walmart Inc. Toutes les données sont synthétiques.
 
 ## L'objectif
 
@@ -35,7 +146,7 @@ La **génération** est donc continue, mais l'**analyse** n'est pas en temps ré
 
 ## Les outils
 
-![Le rayon des outils : Python, Flask, PostgreSQL, Docker, Airflow, Databricks, dbt, Prometheus, Grafana, et une place réservée pour Power BI](Docs/images/accueil/rayon_outils.svg)
+![Les outils du projet, du générateur Python au rapport Power BI](Docs/images/accueil/rayon_outils.svg)
 
 <details>
 <summary><b>Le rôle et la version de chaque outil</b></summary>
@@ -46,12 +157,12 @@ La **génération** est donc continue, mais l'**analyse** n'est pas en temps ré
 | [Flask](https://flask.palletsprojects.com/) | 3.1 | Interface Order Pulse |
 | [PostgreSQL](https://www.postgresql.org/) | 16 | Base source des ventes |
 | [Docker](https://www.docker.com/) | Compose | Services locaux : base source, Airflow, supervision |
-| [Airflow](https://airflow.apache.org/) | 3.2 | Exécution horaire des 10 tâches |
+| [Airflow](https://airflow.apache.org/) | 3.2 | 10 tâches en mode direct, 11 avec la publication contrôlée |
 | [Databricks](https://www.databricks.com/) | Delta Lake | Stockage et calcul des couches Bronze, Silver et Gold |
 | [dbt](https://www.getdbt.com/) | 1.11 | Transformations SQL, historique et tests |
 | [Prometheus](https://prometheus.io/) | 3.13 | Métriques et règles d'alerte |
 | [Grafana](https://grafana.com/) | 13.1 | Tableaux de bord ; Loki et Alloy fournissent les journaux |
-| [Power BI](https://powerbi.microsoft.com/) | À construire | Rapport sur le schéma en étoile |
+| [Power BI](https://powerbi.microsoft.com/) | Desktop | [Rapport de sept pages](powerbi/rapport/README.md) sur le schéma en étoile |
 
 </details>
 
@@ -73,10 +184,10 @@ La base PostgreSQL n'écoute que sur le poste local. Databricks ne peut pas la l
 | 1. Générer | Commandes, clients et changements de statut | Python, Flask, PostgreSQL | Fait |
 | 2. Copier | Tables `bronze_local` | Python, Databricks | Fait |
 | 3.&nbsp;Transformer | Tables Silver, historique et Gold | dbt | Fait |
-| 4. Contrôler | 151 tests de données | dbt | Fait |
-| 5.&nbsp;Orchestrer | Un DAG horaire de 10 tâches | Airflow | Fait |
-| 6.&nbsp;Superviser | 4 tableaux de bord et 11 règles d'alerte | Prometheus, Grafana, Loki | Fait |
-| 7. Analyser | Un rapport de 6 pages | Power BI | Maquettes prêtes, rapport à construire |
+| 4. Contrôler | 153 tests de données | dbt | Fait |
+| 5.&nbsp;Orchestrer | Un DAG horaire, 10 ou 11 tâches | Airflow | Fait |
+| 6.&nbsp;Superviser | 4 tableaux de bord et 18 règles d'alerte | Prometheus, Grafana, Loki | Fait |
+| 7. Analyser | Sept pages dont Alertes, trois rôles essayés dans Desktop | Power BI | [Rapport et démonstration](Docs/POWER_BI.md) |
 
 <details>
 <summary><b>Le schéma d'architecture complet</b></summary>
@@ -220,27 +331,28 @@ Code : [`airflow/walmart_dbt/`](airflow/walmart_dbt) · Détails : [Docs/DATA_MO
 
 Chaque livraison passe au lecteur. Les tests vérifient les clés, les relations, les montants, les dates, les statuts et les règles métier.
 
-![Un code-barres de 152 barres, une par contrôle : 107 sur Silver technique, 6 sur Silver métier et 39 sur Gold](Docs/images/accueil/code_barres.svg)
+![153 contrôles dbt répartis entre les trois étapes](Docs/images/accueil/code_barres.svg)
 
-| Contrôle | Tests exécutés | Si un test bloquant échoue |
+| Étape | Tests déclarés | Effet d’une erreur bloquante |
 |---|---:|---|
-| Silver technique | 107 | Le DAG s'arrête, Gold n'est pas modifié |
-| Silver métier | 6 | Le DAG s'arrête, Gold n'est pas modifié |
-| Gold | 39 | L'erreur est signalée, mais les tables sont déjà publiées |
+| Silver technique | 106 | Le traitement s’arrête avant Silver métier |
+| Silver métier | 6 | Gold conserve la version précédente |
+| Gold | 41 | En mode direct, la version est déjà visible. Avec une version candidate, la copie est bloquée |
 
-Le projet compte 151 tests. Le total est de 152 exécutions, car un test est lancé à deux étapes. Six tests signalent un problème sans arrêter le pipeline.
+Le manifeste dbt du projet recense **153 tests distincts**, dont 147 bloquants et 6 avertissements. Le rapprochement entre Silver et Gold est sélectionné une seule fois, à l’étape Gold. Pour savoir lesquels ont effectivement réussi, consultez les résultats de l’exécution concernée.
 
 Code : [`tests/`](airflow/walmart_dbt/tests) · Détails : [Tests de qualité](Docs/DATA_MODEL.md#tests-de-qualité)
 
 ## 5. Orchestrer avec Airflow
 
-Chaque heure, Airflow remplit une carte de 10 tampons. Gold n'est mis à jour que si les contrôles Silver sont passés.
+Une fois par heure, Airflow démarre un lot si la plateforme fonctionne. La carte décrit les dix tâches du mode direct. Les contrôles Silver doivent réussir avant de construire Gold.
 
 ![Une carte de fidélité de dix tampons, un par tâche du DAG orchestrate, avec un contrôle avant Gold](Docs/images/accueil/carte_dag.svg)
 
-- Les 10 tâches s'enchaînent en série, une seule exécution à la fois.
+- Les dix tâches s’enchaînent en série, avec un seul lot actif.
+- En mode `rehearsal` ou `publish`, la onzième tâche `publish_gold` copie la version candidate testée. Une répétition laisse les tables des lecteurs intactes. [Choisir le mode de publication](Docs/RUNBOOK.md#publier-gold-après-validation-facultatif)
 - Chaque tâche est limitée à 20 minutes et relancée deux fois en cas d'échec.
-- Une exécution complète dure environ 11 minutes.
+- Pour mesurer la durée du dernier lot, relevez ses heures de début et de fin dans Airflow.
 
 <details>
 <summary><b>Le schéma du DAG</b></summary>
@@ -253,30 +365,22 @@ Code : [`orchestration.py`](airflow/dags/orchestration.py)
 
 ## 6. Superviser la plateforme
 
-Quatre tableaux de bord et onze règles d'alerte suivent le générateur, le pipeline, la fraîcheur des données et l'état des services.
+Quatre tableaux de bord Grafana rassemblent les mesures de Prometheus et les journaux de Loki. Les **18 règles techniques** suivent la plateforme pendant les sessions de travail.
 
-![Un poste de surveillance avec quatre écrans Grafana et onze voyants d'alerte](Docs/images/accueil/poste.svg)
-
-Prometheus collecte les métriques, Loki les journaux, et Grafana les affiche. Cette partie est facultative : le pipeline tourne aussi sans elle.
+![Les quatre tableaux de bord et les trois familles de règles](Docs/images/accueil/poste.svg)
 
 <details>
-<summary><b>Ce que surveille chaque voyant</b></summary>
+<summary><b>Quelle alerte faut-il consulter ?</b></summary>
 
-| Voyant | Il s'allume quand | Gravité |
-|---|---|---|
-| Générateur injoignable | Ses métriques manquent depuis 2 minutes | Avertissement |
-| Générateur à l'arrêt | Il est en marche, mais ne crée plus de commandes | Avertissement |
-| Générateur en erreur | Une erreur est apparue dans les 5 dernières minutes | Avertissement |
-| Source en panne | PostgreSQL ne répond plus depuis 2 minutes | Critique |
-| DAG en retard | Aucune exécution réussie depuis plus de 90 minutes | Avertissement |
-| Commande sans ligne | Une commande n'a aucun produit dans la source | Critique |
-| Gold en retard | Gold a plus de 90 minutes de retard sur la source | Avertissement |
-| Ligne sans identifiant | Une ligne de Gold n'a pas de `order_item_id` | Critique |
-| Service injoignable | Une interface web ne répond plus depuis 2 minutes | Critique |
-| Exporteur injoignable | Les métriques du projet ne sont plus collectées | Critique |
-| Base Airflow en panne | La base interne d'Airflow ne répond plus | Critique |
+| Famille | Règles | Exemple |
+|---|---:|---|
+| Générateur | 4 | Order Pulse est attendu, mais ne répond plus |
+| Pipeline | 8 | Une commande est sans ligne ou la version candidate de Gold est refusée |
+| Plateforme | 6 | L’exporteur ne répond plus ou les notifications sont suspendues |
 
-Les alertes se lisent à l'écran : aucune notification n'est encore envoyée.
+Les [règles Prometheus](airflow/monitoring/prometheus/rules/README.md) décrivent chaque seuil. [Alertmanager](airflow/monitoring/alertmanager/README.md) regroupe les incidents. L’envoi par e-mail est facultatif et désactivé par défaut. Les deux règles de suivi des notifications restent à l’écran.
+
+Le poste peut rester éteint entre deux séances. Le [script de session](scripts/README.md) indique quand Order Pulse est attendu. Les [alertes de vente](Docs/ALERTES_MAGASINS.md) suivent, elles, les magasins et les retours.
 
 </details>
 
@@ -284,26 +388,43 @@ Code : [`airflow/monitoring/`](airflow/monitoring) · Détails : [Docs/MONITORIN
 
 ## 7. Analyser dans Power BI
 
-Les tables Gold sont prêtes à être chargées. Le rapport reste à construire : ces maquettes montrent ses six pages, sans données.
+Sur les treize semaines présentées, les ventes nettes du réseau reculent de **2 242 $**. La page Écarts permet de distinguer la baisse du nombre de commandes et celle du panier moyen. Quel effet pèse le plus ?
 
-<table>
-  <tr>
-    <td width="50%"><a href="powerbi/exploration/maquettes/1-synthese.svg"><img src="powerbi/exploration/maquettes/1-synthese.svg" alt="Maquette de la page Synthèse"></a><br><b>Synthèse</b><br>Les ventes vont-elles bien, et où regarder ?</td>
-    <td width="50%"><a href="powerbi/exploration/maquettes/2-comprendre-l-ecart.svg"><img src="powerbi/exploration/maquettes/2-comprendre-l-ecart.svg" alt="Maquette de la page Comprendre l'écart"></a><br><b>Comprendre l'écart</b><br>Pourquoi le chiffre d'affaires a-t-il changé ?</td>
-  </tr>
-  <tr>
-    <td width="50%"><a href="powerbi/exploration/maquettes/3-magasins.svg"><img src="powerbi/exploration/maquettes/3-magasins.svg" alt="Maquette de la page Magasins"></a><br><b>Magasins</b><br>Quels magasins portent les ventes, et lesquels sont différents ?</td>
-    <td width="50%"><a href="powerbi/exploration/maquettes/4-produits.svg"><img src="powerbi/exploration/maquettes/4-produits.svg" alt="Maquette de la page Produits"></a><br><b>Produits</b><br>Quels produits et quelles marques font les ventes ?</td>
-  </tr>
-  <tr>
-    <td width="50%"><a href="powerbi/exploration/maquettes/5-clients-et-horaires.svg"><img src="powerbi/exploration/maquettes/5-clients-et-horaires.svg" alt="Maquette de la page Clients et horaires"></a><br><b>Clients et horaires</b><br>Qui achète, quand, et par quel canal ?</td>
-    <td width="50%"><a href="powerbi/exploration/maquettes/6-fiche-magasin.svg"><img src="powerbi/exploration/maquettes/6-fiche-magasin.svg" alt="Maquette de la page Fiche magasin"></a><br><b>Fiche magasin</b><br>Que doit vérifier le responsable de ce magasin ?</td>
-  </tr>
-</table>
+[![Rapport Power BI, vue du réseau du 13 juillet au 11 octobre 2026](powerbi/rapport/v2/captures/02-ventes.png)](powerbi/rapport/v2/captures/README.md)
 
-Le guide [Docs/POWER_BI.md](Docs/POWER_BI.md) décrit les 7 relations, les mesures DAX et une première version du rapport en neuf pages. Le fichier `.pbix` n'est pas dans le dépôt.
+<details>
+<summary><b>Découvrir la décomposition des 2 242 $</b></summary>
+
+Les 24 commandes en moins représentent **1 362 $** de baisse. La diminution du panier moyen explique les **880 $** restants. Ces chiffres portent sur les données simulées du 13 juillet au 11 octobre 2026, comparées aux 91 jours précédents.
+
+[![Les deux effets et leur répartition par province et catégorie](powerbi/rapport/v2/captures/03-ecarts.png)](powerbi/rapport/v2/captures/README.md)
+
+[Mesures DAX](powerbi/rapport/v2/AMELIORATIONS.md#mesures) · [Contrôles des chiffres](powerbi/rapport/controles.md)
+
+</details>
+
+[**Découvrir les sept pages**](powerbi/rapport/v2/captures/README.md) · [Parcours Power BI](powerbi/README.md) · [Choix page par page](powerbi/rapport/v2/AMELIORATIONS.md)
+
+### Quel magasin mérite notre attention ?
+
+Les **42 $ de Camille** servent à expliquer un retour. Changeons d’échelle. Sur les treize semaines de la V2, **9 magasins sur 25** déclenchent une alerte commerciale. Québec Lebourgneuf et Ottawa Merivale concentrent **57,9 %** des baisses de CA des magasins signalés.
+
+[![Alertes magasins, les neuf cas à examiner et le détail de Québec Lebourgneuf](powerbi/rapport/v2/captures/07-alertes.png)](powerbi/rapport/v2/maquette-alertes/README.md)
+
+[**Essayer les seuils**](powerbi/rapport/Walmart_Streaming_Flow_V2.html#alertes) · [Voir le calcul des 15 916,93 $](Docs/ALERTES_MAGASINS.md) · [Poursuivre le film](Docs/film.html#alertes)
+
+<details>
+<summary><b>Pourquoi la baisse cumulée dépasse-t-elle le recul du réseau ?</b></summary>
+
+Six des neuf magasins en alerte cumulent 15 916,93 $ de baisses. Sur l’ensemble du réseau, les hausses ramènent le recul net à 2 242 $. Les trois autres magasins en alerte progressent. À Montréal Marché Central, par exemple, les ventes augmentent de 12,5 %, mais le taux de retour de 5,6 % place le magasin sous surveillance.
+
+</details>
+
+Le rapport comprend sept pages en mode Import, dont les alertes. Le fichier web montre les 25 magasins. Dans la copie privée Power BI Desktop, les [trois rôles simulés](powerbi/rapport/sept-pages/DEMONSTRATION.md) en montrent respectivement 25, 7 et 1. [Versions, fraîcheur et limites](Docs/POWER_BI.md)
 
 ## Le pipeline dynamique
+
+[Avancer l’horloge du ticket de Camille et comparer la caisse au rapport](Docs/visite.html?ticket#fact)
 
 Le pipeline est dit dynamique parce que les données bougent sans cesse et qu'il s'y adapte seul. La source évolue en continu, chaque exécution trouve elle-même ce qui a changé, puis Gold est mis à jour.
 
@@ -369,7 +490,15 @@ Code : [`orchestration.py`](airflow/dags/orchestration.py) · Détails : [Protec
 
 ## Démarrer
 
-**Prérequis :** Docker Desktop, [uv](https://docs.astral.sh/uv/) et un SQL Warehouse Databricks, qui est un service payant.
+**Choisissez le parcours adapté à votre séance.**
+
+| Objectif | Ce qu’il faut lancer |
+|---|---|
+| Présenter les résultats figés | Ouvrir [le rapport à sept pages](powerbi/rapport/Walmart_Streaming_Flow_V2.html) depuis le dossier local, ou depuis [l’archive à transmettre](powerbi/rapport/partage/Walmart_Streaming_Flow_V2.zip?raw=true) |
+| Vérifier le code sans services | [Préparer les dépendances](tests/README.md), puis exécuter `.\scripts\verifier-projet.ps1` |
+| Produire de nouvelles commandes | Démarrer la plateforme dans le terminal 1 et Order Pulse dans le terminal 2. Suivre le [RUNBOOK](Docs/RUNBOOK.md) |
+
+**Pour exécuter le pipeline complet**, prévoyez Docker Desktop, [uv](https://docs.astral.sh/uv/) et un SQL Warehouse Databricks, qui est un service payant.
 
 **1. Préparer la configuration**
 
@@ -383,7 +512,7 @@ Créez ensuite `airflow/.env` avec `DATABRICKS_HOST`, `DATABRICKS_TOKEN`, `DATAB
 
 > **Attention :** ces fichiers contiennent vos secrets. Ils ne doivent jamais être commités.
 
-**2. Démarrer la plateforme**
+**2. Démarrer la plateforme dans le terminal 1**
 
 ```powershell
 docker compose `
@@ -395,13 +524,13 @@ docker compose `
   up -d --build
 ```
 
-**3. Lancer le générateur**
+**3. Lancer le générateur dans le terminal 2**
 
 ```powershell
 uv run "Walmart Data Engineering/Walmart dataset/generator_web_app.py"
 ```
 
-**4. Lancer le pipeline sans attendre l'heure suivante** (dans un second terminal)
+**4. Déclencher le DAG depuis le terminal 1 sans attendre l’heure suivante**
 
 ```powershell
 docker compose -f airflow/docker-compose.yaml exec airflow-apiserver airflow dags trigger orchestrate
@@ -420,7 +549,9 @@ Identifiants locaux, contrôles, arrêt et dépannage : [Docs/RUNBOOK.md](Docs/R
 
 ![Plan d'un magasin vu du dessus, une salle par dossier : caisses, quai de livraison, entrepôt, surveillance, accueil et vitrine](Docs/images/accueil/plan_depot.svg)
 
-Chaque dossier a son propre README, avec un schéma et la liste de ses fichiers :
+[**Parcourir les guides par allée**](Docs/README.md#visiter-les-dossiers) · [Visite interactive hors ligne](Docs/visite.html)
+
+Chaque guide explique une étape, pose une question concrète et renvoie au fichier qui permet de vérifier la réponse. Pour utiliser la recherche interactive, ouvrez `Docs/visite.html` dans un navigateur depuis votre copie du projet.
 
 | Salle | Partie | README |
 |---|---|---|
@@ -428,6 +559,8 @@ Chaque dossier a son propre README, avec un schéma et la liste de ses fichiers 
 | Quai de livraison | Orchestration | [airflow](airflow/README.md) · [dags](airflow/dags/README.md) |
 | Entrepôt | Transformation | [walmart_dbt](airflow/walmart_dbt/README.md) · [models](airflow/walmart_dbt/models/README.md) · [snapshots](airflow/walmart_dbt/snapshots/README.md) · [tests](airflow/walmart_dbt/tests/README.md) |
 | Surveillance | Supervision | [monitoring](airflow/monitoring/README.md) · [grafana](airflow/monitoring/grafana/README.md) · [prometheus](airflow/monitoring/prometheus/README.md) |
+| Vitrine | Analyse | [Power BI](powerbi/README.md) · [Captures](powerbi/rapport/v2/captures/README.md) · [Démonstration des rôles](powerbi/rapport/sept-pages/DEMONSTRATION.md) |
+| Soutenance | Présenter le projet | [Rapports et sources](Docs/Rapport/README.md) · [Présentation](Docs/Rapport/Final/Presentation/README.md) · [Vérifications](Docs/Rapport/Professionnel/controle-interne/verification.md) |
 | Accueil | Documentation | [Docs](Docs/README.md) · [images](Docs/images/README.md) |
 
 <details>
@@ -449,8 +582,10 @@ Walmart Streaming Flow/
 │   ├── walmart_dbt/                      modèles, snapshots, macros et tests dbt
 │   ├── monitoring/                       Prometheus, Grafana, Loki, Alloy, exporteur
 │   └── tools/                            maintien du poste en éveil
-├── powerbi/exploration/                  maquettes du rapport et mesures DAX
+├── powerbi/rapport/                      rapport à sept pages, mesures et captures
 ├── Docs/                                 documentation détaillée et schémas
+├── scripts/                             vérification locale et gestion de session
+├── tests/                               scénarios de contrôle sur données de test
 ├── pyproject.toml, uv.lock               environnement Python
 └── README.md
 ```
@@ -469,10 +604,13 @@ Walmart Streaming Flow/
 
 ## Les limites et la suite
 
-- [ ] Construire et valider le rapport Power BI.
-- [ ] Tester Gold avant de le publier.
-- [ ] Ajouter des tests unitaires Python et une intégration continue.
-- [ ] Envoyer une notification quand une alerte se déclenche.
+- [x] Construire et valider le [rapport Power BI à sept pages](powerbi/rapport/v2/AMELIORATIONS.md).
+- [x] Proposer un [circuit de publication après validation](Docs/RUNBOOK.md#publier-gold-après-validation-facultatif) en complément du mode direct.
+- [x] Vérifier le projet [à la demande](scripts/README.md), même lorsque les services sont arrêtés.
+- [x] Préparer les [notifications techniques facultatives](Docs/MONITORING.md#alertes-et-e-mails).
+- [x] Ajouter une [page d’alertes commerciales aux seuils réglables](powerbi/rapport/v2/maquette-alertes/README.md).
+- [x] Essayer les trois rôles de la septième page dans Desktop et [documenter leurs périmètres](powerbi/rapport/sept-pages/DEMONSTRATION.md).
+- [ ] Vérifier les connexions réelles dans Power BI Service si une publication est prévue.
 - [ ] Détecter les suppressions dans la base source.
 - [ ] Héberger l'orchestration ailleurs que sur un poste personnel.
 
@@ -485,12 +623,12 @@ Walmart Streaming Flow/
 | Explorer les tables et les tests | [DATA_MODEL.md](Docs/DATA_MODEL.md) |
 | Installer, lancer ou dépanner | [RUNBOOK.md](Docs/RUNBOOK.md) |
 | Suivre l'état de la plateforme | [MONITORING.md](Docs/MONITORING.md) |
-| Construire le rapport | [POWER_BI.md](Docs/POWER_BI.md) |
+| Explorer le rapport et ses calculs | [Power BI](powerbi/rapport/README.md) |
 
 ## L'auteur
 
 <p align="center">
-  <a href="https://github.com/amine-LabsCraft"><img src="Docs/images/signature.svg" alt="Merci de votre visite. Vous avez été servi par Amine Ait Ali, Data Engineering et Analytics Engineering. 25 magasins, 26 tables Databricks, 10 tâches Airflow, 151 tests dbt, 11 règles d'alerte. Total : 1 pipeline."></a>
+  <a href="https://github.com/amine-LabsCraft"><img src="Docs/images/signature.svg" alt="Merci de votre visite. Vous avez été servi par Amine Ait Ali, Data Engineering et Analytics Engineering. 25 magasins, 26 tables Databricks, 10 tâches Airflow, 153 tests dbt, 18 règles d'alerte. Total : 1 pipeline."></a>
 </p>
 
 <p align="center">

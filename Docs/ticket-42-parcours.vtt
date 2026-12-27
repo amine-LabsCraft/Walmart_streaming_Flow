@@ -1,0 +1,109 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.000
+Lundi, Camille commande pour 42 dollars en ligne.
+
+00:00:04.000 --> 00:00:08.000
+Le lendemain, son ticket est toujours là. Mais où est passé l’argent ?
+
+00:00:08.000 --> 00:00:12.000
+À 14 h 09, le paiement est accepté.
+
+00:00:12.000 --> 00:00:16.000
+À 15 heures, Airflow livre les changements à l’entrepôt.
+
+00:00:16.000 --> 00:00:20.000
+Le panier se répartit sur trois lignes.
+
+00:00:20.000 --> 00:00:24.000
+En additionnant leurs montants, on retrouve exactement 42 dollars.
+
+00:00:24.000 --> 00:00:27.900
+La caisse ferme pour la nuit. Faut-il prévenir quelqu’un ?
+
+00:00:27.900 --> 00:00:32.500
+Avant de couper le générateur, on déclare la fin de la session.
+
+00:00:32.500 --> 00:00:35.650
+La surveillance sait alors que cet arrêt est prévu.
+
+00:00:35.650 --> 00:00:40.000
+Mais si le traitement des commandes échoue, l’alerte reste visible.
+
+00:00:40.000 --> 00:00:44.000
+Mardi, à 10 h 20, Camille rapporte tout le panier.
+
+00:00:44.000 --> 00:00:48.000
+À 11 heures, le traitement retrouve le ticket et met son statut à jour.
+
+00:00:48.000 --> 00:00:52.000
+Dans Power BI, les ventes du lundi baissent de 42 dollars.
+
+00:00:52.000 --> 00:00:56.000
+Pourquoi le lundi, alors que le retour a eu lieu mardi ?
+
+00:00:56.000 --> 00:01:00.650
+Le retour de Camille nous donne une piste. Regardons les magasins.
+
+00:01:00.650 --> 00:01:05.000
+À Montréal, au Marché Central, les ventes progressent.
+
+00:01:05.000 --> 00:01:09.800
+Pourtant, le taux de retour atteint 5,6 %.
+
+00:01:09.800 --> 00:01:13.000
+Voilà pourquoi le magasin apparaît dans la liste.
+
+00:01:13.000 --> 00:01:17.000
+La commande garde sa date d’achat.
+
+00:01:17.000 --> 00:01:21.000
+Son statut a changé. Sa contribution aux ventes nettes passe à zéro.
+
+00:01:21.000 --> 00:01:24.700
+Comment refaire l’enquête, une fois le magasin fermé ?
+
+00:01:24.700 --> 00:01:28.730
+Sur notre ordinateur, deux scripts ont chacun leur rôle.
+
+00:01:28.730 --> 00:01:32.100
+Le premier indique quand la caisse doit fonctionner.
+
+00:01:32.100 --> 00:01:37.000
+Le second lance les vérifications locales, puis s’arrête.
+
+00:01:37.000 --> 00:01:41.150
+Reprenons les trois articles de Camille sur un ticket de test.
+
+00:01:41.150 --> 00:01:43.950
+Ajoutons un dollar à la première ligne.
+
+00:01:43.950 --> 00:01:48.950
+Retirons un dollar à la deuxième. Le total reste à 42 dollars.
+
+00:01:48.950 --> 00:01:53.000
+Pour repérer les deux erreurs, il faut comparer les lignes.
+
+00:01:53.000 --> 00:01:57.000
+Dans notre boutique de test, gardons le ticket original.
+
+00:01:57.000 --> 00:02:00.700
+Faisons-en une copie, puis retirons le dernier article.
+
+00:02:00.700 --> 00:02:05.400
+Le contrôle accepte l’original et signale la ligne manquante sur la copie.
+
+00:02:05.400 --> 00:02:10.000
+Le jury peut maintenant refaire l’expérience avec le même ticket.
+
+00:02:10.000 --> 00:02:14.000
+Pour vérifier, suivons le même numéro de commande.
+
+00:02:14.000 --> 00:02:18.000
+On retrouve bien trois lignes, un seul ticket et 42 dollars retournés.
+
+00:02:18.000 --> 00:02:22.000
+Alors, où sont passés les 42 dollars ?
+
+00:02:22.000 --> 00:02:26.000
+Dans les retours. À la caisse, le ticket suivant vient de sortir.

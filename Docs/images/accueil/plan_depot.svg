@@ -146,7 +146,7 @@
 <circle cx="1084" cy="264" r="4" fill="#ff9d94"/>
 <circle cx="1104" cy="264" r="4" fill="#ff9d94"/>
 <circle cx="1124" cy="264" r="4" fill="#ff9d94"/>
-<text x="1024" y="312" font-size="18" font-weight="500" fill="#0b1f63" text-anchor="middle">11 voyants</text>
+<text x="1024" y="312" font-size="18" font-weight="500" fill="#0b1f63" text-anchor="middle">18 règles</text>
 <text x="60" y="424" font-size="27" font-weight="700" fill="#0b1f63">Caisses</text>
 <text x="60" y="451" font-size="18.5" font-weight="600" fill="#1447d4" class="m">Walmart Data Engineering/</text>
 <rect x="62" y="516" width="92" height="42" rx="4" fill="#1447d4"/>
@@ -173,7 +173,7 @@
 <text x="628" y="688" font-size="21" font-weight="700" fill="#0b1f63">Entrée</text>
 <text x="724" y="470" font-size="27" font-weight="700" fill="#0b1f63">Accueil</text>
 <text x="724" y="497" font-size="18.5" font-weight="600" fill="#1447d4" class="m">Docs/</text>
-<text x="724" y="522" font-size="19" font-weight="500" fill="#0b1f63">6 guides, schémas</text>
+<text x="724" y="522" font-size="19" font-weight="500" fill="#0b1f63">7 guides, schémas</text>
 <text x="724" y="545" font-size="19" font-weight="500" fill="#0b1f63">et mode d'emploi</text>
 <rect x="724" y="582" width="156" height="38" rx="4" fill="#1447d4"/>
 <rect x="724" y="582" width="156" height="8" rx="3" fill="#ffc220"/>
@@ -183,7 +183,7 @@
 <rect x="846" y="558" width="10" height="24" rx="1" fill="#ffc220"/>
 <text x="930" y="470" font-size="27" font-weight="700" fill="#0b1f63">Vitrine</text>
 <text x="930" y="497" font-size="18.5" font-weight="600" fill="#1447d4" class="m">powerbi/</text>
-<text x="930" y="614" font-size="19" font-weight="500" fill="#0b1f63">6 maquettes de pages</text>
+<text x="930" y="614" font-size="19" font-weight="500" fill="#0b1f63">V2 et alertes</text>
 <path d="M932 516h200v74h-200z" fill="#e6eeff" stroke="#1447d4" stroke-width="4" stroke-dasharray="10 8"/>
 <rect x="954" y="556" width="24" height="24" fill="#1447d4"/>
 <rect x="992" y="542" width="24" height="38" fill="#ffc220"/>

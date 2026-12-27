@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 668" width="1200" height="668" role="img" aria-labelledby="t d" font-family="Bahnschrift,'DIN Alternate','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
 <title id="t">Walmart Streaming Flow</title>
-<desc id="d">Coupe d'un supermarché. À gauche, le poste local : une caisse Order Pulse écrit chaque vente dans PostgreSQL. Chaque heure, un camion Airflow livre les changements à l'entrepôt Databricks, où ils montent de Bronze à Silver puis Gold. À droite, la vitrine Power BI est en chantier. Au sous-sol, Prometheus, Grafana et Loki surveillent le trajet.</desc>
+<desc id="d">Une caisse Order Pulse écrit chaque vente dans PostgreSQL. Chaque heure, Airflow livre les changements à Databricks, où ils passent de Bronze à Silver puis Gold. La vitrine Power BI ouvre six pages de rapport. Au sous-sol, Prometheus, Grafana et Loki surveillent le trajet.</desc>
 <style>
 .m{font-family:'Cascadia Mono','SF Mono',Menlo,Consolas,'Roboto Mono','DejaVu Sans Mono',monospace}
 .aiguille{transform-origin:607px 366px;animation:tour 12s linear infinite}
@@ -10,7 +10,7 @@
 .ticket{animation:ticket 2s ease-in-out infinite}
 .roue{animation:roue 12s step-end infinite}
 .art{animation:tapis 6s linear infinite}.a1{animation-delay:-2s}.a2{animation-delay:-4s}
-.grue{transform-origin:1070px 262px;animation:grue 6s ease-in-out infinite alternate}
+.ventes{transform-origin:1100px 419px;animation:ventes 12s ease-in-out infinite}
 .lampe{animation:lampe 3s ease-in-out infinite alternate}
 .cable{animation:cable 1.6s linear infinite}
 @keyframes tour{to{transform:rotate(360deg)}}
@@ -22,7 +22,7 @@
 @keyframes ticket{0%{transform:translateY(24px);opacity:0}12%{opacity:1}40%,50%{transform:none;opacity:1}88%{transform:translate(88px,-22px);opacity:1}100%{transform:translate(90px,-4px);opacity:0}}
 @keyframes roue{0%{transform:none}14.5%{transform:translateY(-24px)}31%{transform:translateY(-48px)}47.5%{transform:translateY(-72px)}64%{transform:translateY(-96px)}80.5%{transform:translateY(-120px)}97%{transform:translateY(-144px)}}
 @keyframes tapis{from{transform:none}to{transform:translateX(100px)}}
-@keyframes grue{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@keyframes ventes{0%,49%,100%{transform:scaleY(.64)}63%,88%{transform:scaleY(1)}}
 @keyframes lampe{to{fill:#4f7df5}}
 @keyframes cable{to{stroke-dashoffset:-24}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
@@ -146,16 +146,18 @@
 <path d="M918 323l3.6 7.6 8.3 1-6.1 5.7 1.6 8.2-7.4-4.1-7.4 4.1 1.6-8.2-6.1-5.7 8.3-1z" fill="#ffffff"/>
 <path d="M766 274V524M792 274V524" fill="none" stroke="#a9c4ff" stroke-width="3"/>
 <g class="cage"><rect x="758" y="478" width="42" height="46" rx="3" fill="#ffffff" stroke="#1447d4" stroke-width="4"/><g class="lot lg"><rect x="767" y="494" width="24" height="26" rx="2" fill="#ffc220"/><rect x="776.8" y="494" width="4.3" height="26" fill="#ffffff"/></g><g class="lot ls"><rect x="767" y="494" width="24" height="26" rx="2" fill="#8f9fba"/><rect x="776.8" y="494" width="4.3" height="26" fill="#ffffff"/></g><g class="lot lb"><rect x="767" y="494" width="24" height="26" rx="2" fill="#c27a42"/><rect x="776.8" y="494" width="4.3" height="26" fill="#ffffff"/></g></g>
-<!-- vitrine : Power BI, à construire -->
-<path d="M1166 524V262M1180 524V262M1166 524l14-26-14-26 14-26-14-26 14-26-14-26 14-26-14-26 14-26-14-26M1036 262H1190M1040 262l20-14 20 14 20-14 20 14 20-14 20 14 12-14" fill="none" stroke="#a9c4ff" stroke-width="3" stroke-linejoin="round"/>
-<rect x="1160" y="240" width="26" height="24" rx="3" fill="#ffc220"/>
-<path d="M1044 524V398H1156V524" fill="#1b50e2" stroke="#ffffff" stroke-width="4" stroke-dasharray="9 7"/>
-<rect x="1040" y="352" width="120" height="38" rx="5" fill="#ffc220"/>
-<text x="1100" y="379" font-size="23" font-weight="700" fill="#0b1f63" text-anchor="middle">Power BI</text>
-<rect x="1058" y="486" width="18" height="38" fill="#ffc220"/>
-<rect x="1086" y="458" width="18" height="66" fill="#ffc220"/>
-<rect x="1115" y="428" width="17" height="95" fill="none" stroke="#ffc220" stroke-width="3" stroke-dasharray="6 5"/>
-<g class="grue"><path d="M1070 262V306" fill="none" stroke="#ffffff" stroke-width="2.5"/><path d="M1056 318l14-13 14 13" fill="none" stroke="#ffffff" stroke-width="2.5"/><rect x="1052" y="317" width="36" height="14" rx="2" fill="#ffc220"/></g>
+<!-- La vitrine se met à jour après le passage dans Gold. -->
+<path d="M1100 468V519M1059 520H1141" stroke="#a9c4ff" stroke-width="9" stroke-linecap="round"/>
+<rect x="1026" y="276" width="148" height="204" rx="12" fill="#0b1f63" stroke="#fff" stroke-width="4"/>
+<rect x="1037" y="287" width="126" height="38" rx="5" fill="#ffc220"/>
+<text x="1100" y="314" font-size="23" font-weight="700" fill="#0b1f63" text-anchor="middle">Power BI</text>
+<g class="ventes" fill="#ffc220">
+  <rect x="1054" y="382" width="20" height="37" rx="3"/>
+  <rect x="1089" y="363" width="20" height="56" rx="3"/>
+  <rect x="1124" y="343" width="20" height="76" rx="3"/>
+</g>
+<path d="M1043 424H1157" stroke="#b6d4ff" stroke-width="3"/>
+<text x="1100" y="459" font-size="23" font-weight="600" fill="#fff" text-anchor="middle">6 pages</text>
 <!-- camion : Airflow -->
 <path d="M488 536H724" fill="none" stroke="#5d7fe0" stroke-width="4" stroke-dasharray="20 14"/>
 <g class="camion"><rect x="486" y="440" width="98" height="66" rx="4" fill="#ffffff"/><rect x="486" y="484" width="98" height="9" fill="#1447d4"/><text x="535" y="474" font-size="25" font-weight="700" fill="#0b1f63" text-anchor="middle">Airflow</text><path d="M588 506V456h20c9 0 14 8 16 17l8 5c4 3 5 6 5 10v18z" fill="#ffc220"/><path d="M596 463h11c6 0 8 6 10 13h-21z" fill="#0b1f63"/><rect x="484" y="504" width="152" height="8" rx="2" fill="#0b1f63"/><circle cx="510" cy="512" r="12" fill="#0b1f63" stroke="#ffffff" stroke-width="2"/><circle cx="510" cy="512" r="4.5" fill="#ffffff"/><circle cx="610" cy="512" r="12" fill="#0b1f63" stroke="#ffffff" stroke-width="2"/><circle cx="610" cy="512" r="4.5" fill="#ffffff"/></g>

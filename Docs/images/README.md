@@ -1,38 +1,111 @@
-[Projet](../../README.md) / [Docs](../README.md) / **images**
+[Magasin](../../README.md) / [Docs](../README.md) / **images**
 
-# Images du projet
+# Les illustrations du projet
 
-Chaque schéma existe en deux formats : SVG pour le modifier, PNG pour l'afficher. Exceptions : Order Pulse est une capture d'écran, et les images de la page d'accueil existent seulement en SVG.
+La visite du magasin donne une vue d’ensemble. Les schémas techniques permettent ensuite de vérifier un branchement, une clé ou l’ordre des tâches.
+
+[![Allée 8 · Démarrer — Vue générale → Zoom technique → Source SVG](dossiers/visite-images.svg)](../../README.md#démarrer)
+
+<!-- visite:images -->
+
+**[▶ Film · 1 min 29 s](../film.html#images)** · [Guide interactif](../visite.html#images) · [Dossier suivant →](dossiers/README.md)
+
+> **[Chapitre 7 · Les preuves derrière le ticket](../README.md#chapitre-7)** · Étape 6 sur 16
+>
+> Une image du pipeline montre pourquoi la caisse et le rapport n’avancent pas au même rythme. Pour comprendre ce qui reste après un retour, il faut se rapprocher du ticket.
+
+### Une carte pour chaque échelle
+
+L’architecture montre les services. Le schéma Airflow montre les tâches. Le dessin des dépendances de dbt relie les tables. L’étoile montre comment les faits rencontrent leurs dimensions.
+
+<details>
+<summary><b>Une capture ou un dessin ?</b></summary>
+
+Une capture représente un état de l’interface à un instant donné. Un schéma explique le mécanisme. Les fichiers SVG gardent les formes et les animations. Les images PNG facilitent la consultation d’un état fixe.
+
+</details>
+
+<details>
+<summary>Explorer les 2 sous-dossiers</summary>
+
+| Dossier | Ce que vous y trouverez |
+|---|---|
+| [accueil](accueil/README.md) | Les panneaux de la visite |
+| [dossiers](dossiers/README.md) | Les schémas des dossiers |
+
+</details>
+
+[Ouvrir `star_schema.svg`](star_schema.svg) · [Explorer les animations](accueil/README.md)
+
+### Testez votre lecture
+
+<!-- /visite -->
+
+<details>
+<summary><b>Quel dessin ouvrir pour savoir pourquoi une commande peut avoir plusieurs lignes ?</b></summary>
+
+Le schéma en étoile place le fait au centre des dimensions. Le schéma du dossier fact détaille les champs du ticket. Les deux répondent à des niveaux de lecture différents.
+
+[Consulter `star_schema.svg`](star_schema.svg)
+
+</details>
+
+**Dans ce dossier** · [Les panneaux de la visite](accueil/README.md) · [Les schémas des dossiers](dossiers/README.md)
+
+Les schémas techniques sont disponibles en SVG et en PNG. Les animations et les bandeaux des guides utilisent directement le SVG. Order Pulse apparaît sous forme de capture.
+
+[Feuilleter la galerie locale](../index.html#images) · [Retrouver les vidéos et leur transcription](../films/README.md)
 
 ## Schémas principaux
 
-### Pipeline animé
+<details>
+<summary><b>Pipeline animé</b></summary>
 
 ![Pipeline animé](pipeline_anime.svg)
 
-### Vue d'ensemble des technologies
+</details>
+
+<details>
+<summary><b>Vue d&#x27;ensemble des technologies</b></summary>
 
 ![Vue d'ensemble des technologies](overview.png)
 
-### Architecture
+</details>
+
+<details>
+<summary><b>Architecture</b></summary>
 
 ![Architecture](architecture.png)
 
-### DAG Airflow
+</details>
+
+<details>
+<summary><b>DAG Airflow</b></summary>
 
 ![DAG Airflow](airflow_dag.png)
 
-### Lignage dbt
+</details>
+
+<details>
+<summary><b>Lignage dbt</b></summary>
 
 ![Lignage dbt](dbt_lineage.png)
 
-### Schéma en étoile Gold
+</details>
+
+<details>
+<summary><b>Schéma en étoile Gold</b></summary>
 
 ![Schéma en étoile Gold](star_schema.png)
 
-### Interface Order Pulse
+</details>
+
+<details>
+<summary><b>Interface Order Pulse</b></summary>
 
 ![Interface Order Pulse](order_pulse.png)
+
+</details>
 
 ## Visuels de la page d'accueil
 
@@ -48,9 +121,9 @@ Ces images illustrent le [README du projet](../../README.md). La plupart sont an
 | [Le palettier](accueil/palettier.svg) | Les 26 tables, couche par couche |
 | [Les étiquettes de prix](accueil/etiquettes.svg) | L'historique SCD2 d'un produit |
 | [Le ticket en étoile](accueil/ticket_etoile.svg) | `fact_orders` et ses sept dimensions |
-| [Le code-barres](accueil/code_barres.svg) | Les 152 tests exécutés à chaque passage |
-| [La carte de fidélité](accueil/carte_dag.svg) | Les dix tâches du DAG |
-| [Le poste de surveillance](accueil/poste.svg) | Les quatre tableaux de bord et les onze alertes |
+| [Le code-barres](accueil/code_barres.svg) | Les 153 tests dbt déclarés |
+| [La carte de fidélité](accueil/carte_dag.svg) | Les dix tâches du mode direct |
+| [Le poste de surveillance](accueil/poste.svg) | Les quatre tableaux de bord et les dix-huit règles |
 | [La vie d'une commande](accueil/vie_commande.svg) | Une commande en ligne, puis son retour |
 | [Le plan du magasin](accueil/plan_depot.svg) | Les dossiers du dépôt |
 | [Le ticket de caisse final](signature.svg) | La signature de l'auteur |
@@ -90,7 +163,30 @@ Le dossier [accueil/](accueil) contient aussi les huit panneaux d'allée et les 
 | [Quatre tableaux de bord](dossiers/dashboards.png) | [dashboards.svg](dossiers/dashboards.svg) |
 | [Le stockage des journaux](dossiers/loki.png) | [loki.svg](dossiers/loki.svg) |
 | [La collecte des métriques](dossiers/prometheus.png) | [prometheus.svg](dossiers/prometheus.svg) |
-| [Onze règles d'alerte](dossiers/rules.png) | [rules.svg](dossiers/rules.svg) |
+| [Les dix-huit règles techniques](dossiers/rules.png) | [rules.svg](dossiers/rules.svg) |
 | [Trouver le port d'Order Pulse](dossiers/runtime.png) | [runtime.svg](dossiers/runtime.svg) |
 
 Pour régénérer un PNG après une modification, suivez la commande donnée dans [Docs/README.md](../README.md#schémas).
+
+---
+
+[Plan des allées](../README.md#visiter-les-dossiers)
+
+<!-- histoire -->
+
+## La suite du ticket
+
+Un PNG et un SVG du même nom se contredisent. Que vérifier ?
+
+**[Suite · Les schémas des dossiers →](dossiers/README.md)**
+
+[← Les panneaux de la visite](accueil/README.md) · [Sommaire du chapitre](../README.md#chapitre-7) · [Racine](../../README.md#le-ticket-de-42-dollars)
+
+<details>
+<summary>Revoir les treize scènes en 2 min 26</summary>
+
+[Film sous-titré](../ticket-42-parcours.mp4) · [Audio](../ticket-42-parcours.mp3) · [Transcription](../films/README.md)
+
+</details>
+
+<!-- /histoire -->

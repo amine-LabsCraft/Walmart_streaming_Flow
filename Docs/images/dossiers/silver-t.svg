@@ -19,5 +19,5 @@
 <line x1="1172" y1="170" x2="1209" y2="170" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
 <rect x="1213" y="110" width="347" height="120" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
 <text x="1231" y="146" font-size="19" font-weight="700" fill="#0f172a">Contrôle</text>
-<text x="1231" y="176" font-size="17" fill="#334155">107 tests</text>
+<text x="1231" y="176" font-size="17" fill="#334155">106 tests</text>
 </svg>

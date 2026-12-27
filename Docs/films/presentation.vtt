@@ -1,0 +1,276 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:04.990
+Lundi, Camille passe une
+commande de 42 dollars.
+
+00:00:05.050 --> 00:00:09.190
+Mardi, les ventes de
+lundi ont baissé d’autant.
+
+00:00:09.250 --> 00:00:13.200
+Pourtant, le ticket est toujours là.
+
+00:00:13.260 --> 00:00:15.200
+Qu’est-ce qui a changé ?
+
+00:00:15.260 --> 00:00:19.340
+C’est le point de départ
+de Walmart Streaming Flow.
+
+00:00:19.400 --> 00:00:23.090
+Le projet suit chaque vente,
+de la caisse au tableau de bord,
+
+00:00:23.150 --> 00:00:25.800
+dans 25 magasins simulés au Canada.
+
+00:00:25.860 --> 00:00:30.190
+On peut même remonter d’une
+alerte jusqu’au magasin concerné.
+
+00:00:30.250 --> 00:00:33.770
+Pour suivre le ticket,
+ouvrez le dossier des données.
+
+00:00:33.830 --> 00:00:37.920
+Le générateur, Order Pulse,
+écrit dans la base de données.
+
+00:00:37.980 --> 00:00:41.590
+Une commande, trois
+lignes, quatre articles.
+
+00:00:41.650 --> 00:00:45.190
+Compter les lignes donnerait
+déjà un résultat faux.
+
+00:00:45.250 --> 00:00:48.080
+Regardez maintenant le dossier Airflow.
+
+00:00:48.140 --> 00:00:52.390
+Chaque heure, le premier traitement
+récupère les changements.
+
+00:00:52.450 --> 00:00:57.370
+Si Camille reçoit un remboursement,
+son achat garde le même numéro.
+
+00:00:57.430 --> 00:01:00.190
+C’est la version de la
+commande qui change.
+
+00:01:00.250 --> 00:01:04.040
+Dans Databricks, la couche Bronze
+conserve les données brutes.
+
+00:01:04.100 --> 00:01:09.440
+Les modèles dbt les contrôlent et
+les organisent dans la couche Silver.
+
+00:01:09.500 --> 00:01:15.140
+Enfin, Power BI lit les tables Gold
+pour calculer les ventes nettes.
+
+00:01:15.200 --> 00:01:19.710
+Partons de l’accueil.
+Chaque carte ouvre une analyse.
+
+00:01:19.770 --> 00:01:25.060
+Pour savoir si les ventes progressent,
+choisissez la première carte, à gauche.
+
+00:01:25.120 --> 00:01:30.210
+Vérifiez la période sélectionnée
+avant d’interpréter les chiffres.
+
+00:01:30.270 --> 00:01:35.590
+Sur treize semaines, les ventes
+nettes dépassent 132 000 dollars.
+
+00:01:35.650 --> 00:01:39.040
+Elles reculent de 1,7 %.
+
+00:01:39.100 --> 00:01:40.590
+Regardez les deux canaux.
+
+00:01:40.650 --> 00:01:43.040
+En magasin, les ventes résistent.
+
+00:01:43.100 --> 00:01:45.120
+En ligne, elles chutent.
+
+00:01:45.180 --> 00:01:48.660
+D’où vient cette baisse ?
+Ouvrez la page des écarts.
+
+00:01:48.720 --> 00:01:52.220
+Le réseau compte 24 commandes de moins.
+
+00:01:52.280 --> 00:01:56.950
+À lui seul, ce changement
+explique 61 % de la baisse.
+
+00:01:57.010 --> 00:02:00.280
+Le reste vient du panier moyen.
+
+00:02:00.340 --> 00:02:03.950
+Dans Magasins, ouvrez la
+fiche de Québec Lebourgneuf.
+
+00:02:04.010 --> 00:02:07.400
+Les ventes y ont chuté de près de 59 %.
+
+00:02:08.430 --> 00:02:12.800
+Regardez le panier moyen. Il a perdu
+plus de la moitié de sa valeur.
+
+00:02:15.200 --> 00:02:18.630
+Dans Produits, le classement
+dépend de la question posée.
+
+00:02:18.690 --> 00:02:22.290
+Par chiffre d’affaires,
+un téléviseur arrive en tête,
+
+00:02:22.350 --> 00:02:25.240
+avec douze unités vendues.
+
+00:02:25.300 --> 00:02:26.760
+Passez aux quantités.
+
+00:02:26.820 --> 00:02:30.140
+Cette fois, ce sont les bananes
+qui arrivent en premier.
+
+00:02:30.200 --> 00:02:33.160
+À quelle heure faut-il
+renforcer les équipes ?
+
+00:02:33.220 --> 00:02:37.440
+Dans la grille des horaires,
+croisez la ligne du samedi
+
+00:02:37.500 --> 00:02:39.890
+avec la colonne de 19 heures.
+
+00:02:39.950 --> 00:02:45.130
+On y compte 48 commandes,
+cumulées sur treize semaines.
+
+00:02:45.190 --> 00:02:48.720
+Ouvrez les alertes. Neuf magasins
+demandent votre attention,
+
+00:02:48.780 --> 00:02:51.420
+dont quatre en situation critique.
+
+00:02:51.480 --> 00:02:54.440
+La première ligne nous
+ramène à Québec Lebourgneuf.
+
+00:02:54.500 --> 00:03:00.170
+À droite, la courbe compare ses ventes
+à celles de la période précédente.
+
+00:03:00.230 --> 00:03:03.660
+Mais pourquoi signaler le
+Marché Central de Montréal,
+
+00:03:03.720 --> 00:03:05.640
+alors que ses ventes progressent ?
+
+00:03:05.700 --> 00:03:10.770
+Regardez les retours. Leur
+taux dépasse le seuil de 5 %.
+
+00:03:10.830 --> 00:03:15.240
+Vous pouvez modifier les seuils
+pour tester une autre règle.
+
+00:03:15.300 --> 00:03:17.960
+Pour lancer le projet,
+
+00:03:18.020 --> 00:03:22.060
+dans un terminal, copiez la
+commande pour cloner le dépôt,
+
+00:03:22.120 --> 00:03:25.230
+puis entrez dans le dossier.
+
+00:03:25.290 --> 00:03:30.190
+La dernière commande installe
+les dépendances de Python.
+
+00:03:30.250 --> 00:03:33.920
+Ouvrez ensuite le fichier
+de configuration locale.
+
+00:03:33.980 --> 00:03:39.900
+Renseignez l’adresse de Databricks,
+le jeton et la clé de chiffrement.
+
+00:03:41.050 --> 00:03:45.180
+Gardez ces valeurs sur votre machine.
+
+00:03:45.240 --> 00:03:48.110
+Copiez le modèle de configuration,
+
+00:03:48.170 --> 00:03:52.410
+puis lancez les services
+dans le premier terminal.
+
+00:03:52.470 --> 00:03:56.300
+Avec la deuxième commande,
+vérifiez leur état.
+
+00:04:00.440 --> 00:04:04.860
+Dans un deuxième terminal,
+lancez le générateur.
+
+00:04:04.920 --> 00:04:10.230
+Ouvrez l’adresse indiquée
+et cliquez sur Démarrer.
+
+00:04:10.290 --> 00:04:13.400
+Surveillez le compteur de commandes.
+
+00:04:15.210 --> 00:04:17.350
+Revenons au ticket de Camille.
+
+00:04:17.410 --> 00:04:19.970
+Mardi, sa commande a été remboursée.
+
+00:04:20.030 --> 00:04:25.570
+Voilà pourquoi les ventes nettes
+de lundi ont baissé de 42 dollars.
+
+00:04:25.630 --> 00:04:30.150
+La commande reste visible,
+avec ses trois lignes.
+
+00:04:30.210 --> 00:04:31.890
+Une dernière précision.
+
+00:04:31.950 --> 00:04:36.920
+Les ventes sont simulées et le
+rapport utilise une copie des données.
+
+00:04:36.980 --> 00:04:41.330
+Après chaque traitement,
+il faut actualiser cette copie.
+
+00:04:41.390 --> 00:04:45.140
+La page web garde les
+chiffres du dernier export.
+
+00:04:45.200 --> 00:04:49.490
+Pour reproduire le parcours,
+ouvrez le guide de démarrage.
+
+00:04:49.550 --> 00:04:52.950
+Vous avez une idée pour
+améliorer une alerte ?
+
+00:04:53.010 --> 00:04:56.300
+Proposez un test ou une modification.

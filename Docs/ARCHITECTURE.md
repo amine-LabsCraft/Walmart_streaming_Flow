@@ -61,11 +61,15 @@ Databricks ne peut pas joindre une base qui tourne sur le poste local. C'est don
 | `orders`, `order_items` | `order_id`, `order_item_id` | `change_version > max(change_version) - 1000` |
 | `customers`, `products`, `stores`, `employees` | identifiant | `updated_timestamp >= max(updated_timestamp) - 10 min` |
 
-- Au premier run, le schéma `walmart.bronze_local` et ses tables sont créés et remplis par `INSERT`.
-- Les runs suivants font un `MERGE` sur la clé primaire. Un run relancé est idempotent.
+- Au premier run, le schéma `walmart.bronze_local` et ses tables sont créés.
+- **Lecture par lots** : les six tables sont lues au même instant (`REPEATABLE READ`, lecture seule). Une ligne d'article ne peut donc pas arriver sans sa commande pendant que le générateur continue d'écrire. PostgreSQL garde les résultats dans des curseurs conservés après le `COMMIT` (`WITH HOLD`). Le worker en lit 1 000 lignes, les écrit, puis passe aux suivantes. Aucune transaction ne reste ouverte sur la source pendant les écritures distantes.
+- **Écriture par `MERGE`** sur la clé primaire, y compris au premier chargement : un lot envoyé deux fois n'ajoute rien. Les lots suivent l'ordre du watermark, puis de la clé. Après une panne, le run suivant reprend donc au bon endroit.
+- **Lignes relues ou modifiées** : le log de `ingest_cdc` compte séparément les lignes lues (`read`, marge comprise), ajoutées (`inserted`) et modifiées (`updated`). Une ligne relue sans changement n'est pas réécrite.
 - **Fenêtre de recouvrement** : une transaction reçoit son `change_version` (ou son `updated_timestamp`) avant son `COMMIT`. Elle peut donc devenir visible *après* une transaction plus récente. Sans marge, une ingestion lancée entre les deux avancerait le watermark au-delà de cette ligne, qui serait perdue pour toujours. Chaque run relit donc les 1 000 dernières versions et les 10 dernières minutes ; le `MERGE` rend ces relectures sans effet. Les modèles `silver_t` appliquent la même marge (variables dbt `cdc_overlap_versions` et `cdc_overlap_minutes`).
 - **Garde « source réinitialisée »** : si le `change_version` maximal de la source est inférieur au watermark du bronze, la base source a été recréée. La tâche échoue alors immédiatement, sans nouvelle tentative et sans rien écrire, avec un message qui renvoie vers la procédure de restauration. Sans cette garde, les nouvelles commandes seraient ignorées et les `order_id` réutilisés écraseraient l'historique.
 - Les écritures passent par le SQL Warehouse (`DATABRICKS_HTTP_PATH`).
+
+Les limites de cette méthode (transaction très tardive, suppression physique) sont dans [RUNBOOK.md](RUNBOOK.md#limites-de-la-copie).
 
 > Si le volume `walmart-source-db` est recréé, il faut réaligner la source sur le bronze **avant** de générer de nouvelles commandes ; voir [RUNBOOK.md](RUNBOOK.md#réinitialiser-la-base-source).
 
@@ -85,11 +89,19 @@ Le projet dbt `airflow/walmart_dbt` construit les couches Silver et Gold. Le dé
 
 ---
 
+### Du lot horaire au rapport importé
+
+Le modèle Power BI lit les huit tables de l’étoile Gold après une livraison validée. Le lot Airflow, l’actualisation du modèle et l’export des agrégats web ont trois horloges distinctes. Une commande récente peut donc être présente dans PostgreSQL sans être visible dans la copie web.
+
+Dans la copie de démonstration, la sécurité au niveau des lignes s’applique à `dim_store` et se propage vers `fact_orders`. Les [alertes commerciales](ALERTES_MAGASINS.md) comparent les performances des magasins. Les [alertes de supervision](MONITORING.md) suivent la disponibilité et la qualité du pipeline.
+
 ## 4. Orchestration
 
 ![DAG Airflow orchestrate](images/airflow_dag.png)
 
-Le DAG `orchestrate` (`airflow/dags/orchestration.py`) tourne toutes les heures. Il exécute dix tâches en série et s'arrête à la première erreur : un test Silver bloquant en échec empêche la publication Gold. Les tests Gold s'exécutent après la publication : ils signalent l'anomalie sans l'annuler.
+Quand la plateforme fonctionne, Airflow planifie le DAG `orchestrate` (`airflow/dags/orchestration.py`) toutes les heures. En mode direct, il exécute dix tâches en série. L’échec d’un test Silver bloquant empêche la construction de Gold. Les tests Gold s’exécutent sur des tables déjà lisibles et signalent les anomalies sans annuler les écritures.
+
+Un second circuit, livré mais non activé, construit et teste Gold dans un schéma candidat avant de le copier vers les lecteurs. Il ajoute une onzième tâche, `publish_gold`. Ses modes, ses garanties et ses limites sont dans [RUNBOOK.md](RUNBOOK.md#publier-gold-après-validation-facultatif).
 
 Résilience :
 - **un seul run à la fois** (`max_active_runs=1`) ;
@@ -106,7 +118,7 @@ Services Docker d'Airflow : `airflow-apiserver` (:8080), `airflow-scheduler`, `a
 
 ## 5. Observabilité
 
-Le profil Docker `observability` ajoute Prometheus, Grafana, Loki, Alloy, Blackbox exporter, postgres-exporter, cAdvisor et `walmart-exporter`. Ces composants lisent sans jamais écrire. Le détail est dans [MONITORING.md](MONITORING.md).
+Le profil Docker `observability` ajoute Prometheus, Alertmanager, Grafana, Loki, Alloy, Blackbox exporter, postgres-exporter, cAdvisor et `walmart-exporter`. Ces composants lisent sans jamais écrire dans les données. Alertmanager peut envoyer un e-mail par incident et par destinataire ; cet envoi est désactivé par défaut. Le détail est dans [MONITORING.md](MONITORING.md#alertes-et-e-mails).
 
 ---
 
@@ -120,8 +132,10 @@ Les secrets restent dans des fichiers `.env` ignorés par Git.
 | `airflow/.env` | `FERNET_KEY`, `AIRFLOW_UID` | Configuration Airflow |
 | `airflow/.env` | `DBT_TARGET`, `DBT_CATALOG`, `DBT_SCHEMA`, `DBT_THREADS` | Paramètres dbt |
 | `airflow/.env` (optionnel) | `WALMART_BRONZE_SCHEMA` | Schéma bronze cible, par défaut `bronze_local` |
+| `airflow/.env` (optionnel) | `WALMART_GOLD_MODE` | Publication de Gold : `direct` (par défaut), `rehearsal` ou `publish` |
 | `Walmart Data Engineering/.env` (optionnel) | `POSTGRES_CONNECTION` | URL source du générateur, par défaut `postgresql://walmart:walmart@localhost:5433/walmart` |
 | `airflow/monitoring/.env.monitoring` | `GRAFANA_ADMIN_*`, `WALMART_DATABRICKS_METRICS_ENABLED` | Monitoring |
+| `airflow/monitoring/.env.alertes.local` (optionnel) | `WALMART_ALERT_*`, `WALMART_SMTP_*` | Destinataires et compte d'envoi des alertes |
 
 `airflow/walmart_dbt/profiles.yml` est local : il se crée à partir de `profiles.example.yml`, qui lit les mêmes variables d'environnement.
 

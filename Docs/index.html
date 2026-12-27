@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Le ticket de 42 $ · Médiathèque de Walmart Streaming Flow</title>
+<link rel="stylesheet" href="lecteurs/mediatheque.css">
+<script defer src="lecteurs/catalogue.js"></script>
+<script defer src="lecteurs/mediatheque.js"></script>
+</head>
+<body>
+<a class="skip" href="#collection">Aller au catalogue</a>
+<header><div class="wrap top">
+<a class="logo" href="./index.html"><svg width="33" height="32" viewBox="0 0 33 32" aria-hidden="true"><path stroke="#ffbf21" stroke-width="5" d="M4 28V17M15 28V10M26 28V3"/></svg>Walmart Streaming Flow</a>
+<nav aria-label="Accès directs"><a href="film.html#prologue">Film continu</a><a href="visite.html#source">Visite libre</a><a href="#rapports">Rapports</a><a href="../powerbi/rapport/Walmart_Streaming_Flow_V2.html">Power BI ↗</a></nav>
+</div></header>
+<main>
+<div class="hero"><div class="wrap feature">
+<section>
+<div class="kicker">Une histoire de données <span></span> 13 scènes</div>
+<h1>Où sont passés les <em>42&nbsp;$</em> ?</h1>
+<p>Lundi, Camille passe une commande. Mardi, les ventes du lundi ont baissé de 42&nbsp;$. Pourtant, les trois lignes du ticket sont toujours là.</p>
+<div class="actions"><button id="play"><svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path d="M1 1v16l14-8Z" fill="currentColor"/></svg>Voir le film <small>2:26</small></button><button id="listen"><svg width="21" height="20" viewBox="0 0 22 21" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 15v-4a9 9 0 0118 0v4M2 12h4v7H4a2 2 0 01-2-2ZM20 12h-4v7h2a2 2 0 002-2Z"/></svg>Écouter le récit</button></div>
+</section>
+<div class="art">
+<button type="button" class="ticket" id="ticket" aria-label="Voir le calcul après le retour de la commande" aria-pressed="false">
+<span class="brand">ORDER PULSE <span>◆</span></span>
+<span class="line"><span id="day">LUNDI</span><span id="hour">14 H 05</span></span>
+<span class="details">
+<span class="line"><span>02 × 6,47</span><span>12,94 $</span></span>
+<span class="line"><span>01 × 19,90</span><span>19,90 $</span></span>
+<span class="line"><span>01 × 9,16</span><span>9,16 $</span></span>
+</span>
+<span class="line amount"><span id="what">TOTAL</span><strong id="sum">42,00 $</strong></span>
+<span class="bars"></span>
+<span class="flip" id="flip">Voir le lendemain ↗</span>
+</button></div>
+</div></div>
+<section class="wrap library" id="collection">
+<div class="intro"><h2>Médiathèque</h2>
+<label class="search"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="search" aria-label="Rechercher dans la médiathèque" placeholder="Chercher un sujet, un fichier…" autocomplete="off"></label></div>
+<nav id="tabs" aria-label="Collections"></nav>
+<div class="overview"><span id="count" role="status"></span><button id="clear" hidden>Tout afficher ×</button></div>
+<div id="list"></div>
+<noscript>Activez JavaScript ou ouvrez le <a href="README.md">sommaire Markdown</a>.</noscript>
+</section>
+</main>
+<footer><div class="wrap"><span>Walmart Streaming Flow · Projet pédagogique sur données simulées</span><a href="ORGANISATION.md">Guide de mise à jour</a><a href="../README.md">README racine ↗</a></div></footer>
+<dialog id="reader" aria-labelledby="title">
+<div class="head"><button id="back" aria-label="Revenir à la ressource précédente" hidden>←</button><h2 id="title"></h2><button id="close" aria-label="Fermer">×</button></div>
+<div id="content"></div>
+<div class="bottom"><a id="original" target="_blank" rel="noopener">Ouvrir le fichier ↗</a><a id="related" hidden></a></div>
+</dialog>
+</body>
+</html>

@@ -116,12 +116,16 @@ Ces changements sont des `UPDATE` : ils font avancer `change_version`, passent p
 
 | Mesure | Définition |
 |---|---|
-| Revenue (net) | `SUM(net_sales_amount)` : commandes complétées uniquement |
+| Revenue (net) | `SUM(net_sales_amount)` : commandes complétées, si la commande et la ligne sont actives (`is_active = 'Y'`) |
 | Gross Sales | Commandes complétées + retournées |
-| Returns Amount | `SUM(returned_amount)` |
+| Returns Amount | `SUM(returned_amount)` : commandes retournées, sans tenir compte des indicateurs d'activité |
 | Orders | Toutes les commandes passées |
 
-Les annulations et les commandes web en préparation ne comptent pas dans le revenu. Le détail des mesures est dans [POWER_BI.md](POWER_BI.md).
+Les annulations et les commandes web en préparation ne comptent pas dans le revenu. `sales_amount` garde le montant de chaque ligne quel que soit le statut : ce n'est pas *Gross Sales*.
+
+> **Point à trancher.** Une ligne inactive sort du revenu net, mais resterait comptée dans les retours. Aujourd'hui, ce cas n'existe pas : le générateur et `realign_business_data.py` écrivent toujours `is_active = 'Y'` pour les commandes et leurs lignes. Le calcul n'a donc pas été modifié.
+
+Le test `assert_fact_amounts_match_silver` recalcule ces trois montants depuis Silver à chaque run. Le détail des mesures est dans [POWER_BI.md](POWER_BI.md).
 
 ## 9. Réalignement de l'historique
 

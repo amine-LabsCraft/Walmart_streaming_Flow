@@ -1,9 +1,9 @@
 # Runbook — démarrer, exécuter, arrêter
 
-Toutes les commandes se lancent dans PowerShell, depuis la racine du projet :
+Toutes les commandes se lancent dans PowerShell, depuis la racine du projet. Si le projet se trouve dans vos documents OneDrive, utilisez la commande suivante. Adaptez le chemin si vous avez choisi un autre emplacement.
 
 ```powershell
-Set-Location "C:\Users\amine\OneDrive\Documents\Walmart Streaming Flow"
+Set-Location -LiteralPath (Join-Path $HOME "OneDrive\Documents\Walmart Streaming Flow")
 ```
 
 > N'utilisez jamais `docker compose down -v` sans le vouloir vraiment : `-v` efface les volumes (historique Airflow, base source, Prometheus, Grafana, Loki).
@@ -63,7 +63,9 @@ docker compose -f airflow/docker-compose.yaml ps
 | `walmart-source-db` | Base source PostgreSQL (127.0.0.1:5433) |
 | `airflow-apiserver`, `airflow-scheduler`, `airflow-dag-processor`, `airflow-worker` | Airflow |
 | `postgres`, `redis` | Métadonnées et broker Airflow |
-| `prometheus`, `grafana`, `loki`, `alloy`, `walmart-exporter`, … | Observabilité |
+| `prometheus`, `grafana`, `loki`, `alloy`, `walmart-exporter`, `alertmanager`, … | Observabilité |
+
+`airflow-init` et `alertmanager-config` préparent leurs fichiers, puis s'arrêtent : c'est normal.
 
 Au premier démarrage, `walmart-source-db` charge le schéma `raw` et les CSV en quelques secondes.
 
@@ -151,7 +153,9 @@ Ouvrez <http://127.0.0.1:3000> et le dossier **Walmart Streaming Flow** (voir [M
 
 ### Power BI
 
-Actualisez le rapport après chaque run réussi (voir [POWER_BI.md](POWER_BI.md)).
+Pour une présentation sur les données figées, ouvrez [le rapport web V2](../powerbi/rapport/Walmart_Streaming_Flow_V2.html) ou [la page Alertes](../powerbi/rapport/v2/maquette-alertes/Alertes.html). Aucun terminal n’est nécessaire pour cette lecture.
+
+Pour afficher de nouvelles commandes dans Desktop, vérifiez le mode de publication et le dernier lot réussi. En mode direct, attendez le succès de `gold_facts_tests`. En mode `publish`, attendez le succès de `publish_gold`. Une répétition dans `gold_rehearsal` laisse `gold` inchangé. L’actualisation du modèle Import et la génération d’un nouvel export HTML sont deux étapes distinctes. [Guide Power BI](POWER_BI.md)
 
 ---
 
@@ -163,6 +167,7 @@ Actualisez le rapport après chaque run réussi (voir [POWER_BI.md](POWER_BI.md)
 | Airflow | <http://localhost:8080> |
 | Grafana | <http://127.0.0.1:3000> |
 | Prometheus | <http://127.0.0.1:9090> |
+| Alertes en cours (Alertmanager) | <http://127.0.0.1:9093> |
 | Alloy | <http://127.0.0.1:12345> |
 | Base source | `postgresql://walmart:walmart@localhost:5433/walmart` |
 
@@ -182,6 +187,53 @@ docker compose `
   --profile observability `
   down
 ```
+
+Un arrêt voulu n'envoie aucun e-mail.
+
+---
+
+## Alertes et e-mails (facultatif)
+
+Les alertes suivent la supervision : rien à lancer en plus. L'envoi d'e-mails est **désactivé** tant que vous n'avez pas suivi [Activer l'envoi](MONITORING.md#activer-lenvoi). Les alertes en cours restent visibles sur <http://127.0.0.1:9093>.
+
+| Besoin | Commande |
+|---|---|
+| Savoir ce qui est attendu | `.\scripts\session-alertes.ps1` |
+| Être prévenu si Order Pulse s'arrête pendant 4 heures | `.\scripts\session-alertes.ps1 Attendre -Minutes 240` |
+| Fermer Order Pulse plus tôt que prévu | `.\scripts\session-alertes.ps1 Liberer` |
+| Faire une maintenance sans e-mail | `.\scripts\session-alertes.ps1 Pause -Minutes 30` |
+| Finir la pause | `.\scripts\session-alertes.ps1 Reprendre` |
+
+Sans déclaration, le terminal 2 peut rester fermé. Chaque e-mail nomme la rubrique de ce document à ouvrir. Alertes, réglages et limites : [MONITORING.md](MONITORING.md#alertes-et-e-mails).
+
+---
+
+## Vérifier le projet (facultatif)
+
+Un seul script contrôle le projet à la demande, puis se termine. Il ne démarre, n'arrête et ne modifie rien. Aucun terminal supplémentaire ne reste ouvert.
+
+À faire une fois, avec une connexion internet :
+
+```powershell
+uv sync --group verification --inexact
+```
+
+`--inexact` garde les modules déjà installés. Les commandes habituelles du projet n'installent jamais ce groupe.
+
+| Situation | Commande | Contrôles |
+|---|---|---|
+| Tout est arrêté | `.\scripts\verifier-projet.ps1` | Fichiers du projet, puis tests locaux sur des données inventées |
+| Terminal 1 actif | `.\scripts\verifier-projet.ps1 -Mode Plateforme` | Les mêmes, puis les conteneurs PostgreSQL, Redis et Airflow |
+| Terminaux 1 et 2 actifs | `.\scripts\verifier-projet.ps1 -Mode Session` | Les mêmes, puis `GET /api/status` d'Order Pulse |
+
+- **Supervision** : ajoutez `-AvecObservabilite` si vous l'avez démarrée. Sans cette option, son absence n'est pas une erreur.
+- **Port d'Order Pulse** : il est lu dans `airflow/monitoring/runtime/generator-targets.json`. Si ce fichier est absent ou périmé, donnez le port affiché dans le terminal 2 : `-Mode Session -PortGenerateur 5051`.
+- **Génération en pause** : c'est un état normal. Une génération arrêtée sur une erreur est signalée à part.
+- **Durée** : une à deux minutes et demie, selon la charge du PC.
+
+Le bilan distingue trois états : `réussi`, `échoué` et `non exécuté`, avec le motif. Le code de sortie est `0` si rien n'a échoué, `1` sinon. Un composant hors du mode choisi est `non exécuté` et ne fait pas échouer le bilan.
+
+> **Ce que ces tests ne prouvent pas.** Le SQL du projet est exécuté sur DuckDB et sur un PostgreSQL temporaire, avec un double de Databricks. Seul un run réel valide le SQL Warehouse, ses droits et Power BI. Le détail des tests est dans [tests/README.md](../tests/README.md).
 
 ---
 
@@ -217,11 +269,33 @@ uv run "Walmart Data Engineering/Walmart dataset/realign_business_data.py" --app
 | Worker recréé pendant une tâche (`docker compose up` après un changement de configuration) | Arrêt progressif Celery : le worker termine sa tâche (jusqu'à 15 min, `stop_grace_period`) avant de s'arrêter. Sinon, la tâche est relancée par les nouvelles tentatives | `docker-compose.yaml` |
 | PC en veille (veille moderne Windows) pendant un run | Order Pulse empêche la mise en veille automatique tant que la génération tourne. Sinon, au réveil, Airflow détecte la tâche sans heartbeat, l'arrête puis la **relance automatiquement** | `continuous_order_generator.py` (`keep_system_awake`), `orchestration.py` |
 | Ligne validée en retard (sa transaction se termine après une plus récente) : le watermark l'aurait dépassée | Fenêtre de recouvrement : 1 000 versions / 10 min relues à chaque run, sans doublon grâce au `MERGE` | `walmart_ingestion.py`, macro dbt `incremental_cdc_filter` |
+| Copie coupée au milieu d'une table | Les lots de 1 000 lignes suivent l'ordre du watermark et passent tous par un `MERGE` : la nouvelle tentative reprend sans trou ni doublon | `walmart_ingestion.py` |
+| Commande vendue pendant la copie : ses lignes arriveraient sans elle | Les six tables sont lues au même instant (`REPEATABLE READ`), puis la transaction source se termine avant les écritures distantes | `walmart_ingestion.py` |
+| Gros rattrapage qui remplirait la mémoire du worker | PostgreSQL garde les résultats, le worker ne lit que 1 000 lignes à la fois | `walmart_ingestion.py` |
 | Base source recréée (volume supprimé) : séquence et identifiants repartent en arrière | `ingest_cdc` échoue immédiatement (`SourceResetError`, sans nouvelle tentative) avant toute écriture | `walmart_ingestion.py`, `orchestration.py` |
+| Test Silver lancé sur un Gold pas encore reconstruit | Les tests qui lisent aussi Gold attendent `gold_facts_tests` (`--indirect-selection buildable`) | `orchestration.py` |
+| Version de Gold refusée par les tests, mais déjà lisible | Circuit candidat, tests, publication, à activer après une répétition : [Publier Gold après validation](#publier-gold-après-validation-facultatif) | `gold_publication.py`, `WALMART_GOLD_MODE` |
 | Reconstruction de l'image avec des versions plus récentes et incompatibles | Toutes les dépendances Python de l'image Airflow sont figées | `airflow/requirements.txt` |
 | SQL Warehouse jamais arrêté à cause du monitoring | Résultat Gold mis en cache 15 min dans l'exporter | `WALMART_GOLD_CACHE_SECONDS` |
 
 Toutes les tâches sont idempotentes (`MERGE` sur la clé primaire, snapshots basés sur `updated_at`) : une nouvelle tentative ne crée jamais de doublon.
+
+### Limites de la copie
+
+La copie lit les lignes dont le compteur ou l'horodatage a avancé. Trois cas lui échappent :
+
+| Cas | Ce qui se passe | Que faire |
+|---|---|---|
+| Transaction source restée ouverte pendant plus de 1 000 versions (`orders`, `order_items`) ou 10 minutes (autres tables) | Sa ligne arrive sous la marge relue : elle n'est jamais copiée. Le générateur valide chaque commande aussitôt ; le cas concerne surtout une correction manuelle laissée ouverte | Donnez une nouvelle version à la ligne : `UPDATE raw.orders SET updated_timestamp = updated_timestamp WHERE order_id = …`. Pour les autres tables, mettez l'heure UTC actuelle dans `updated_timestamp` |
+| Ligne supprimée physiquement dans PostgreSQL | Elle reste dans Bronze, Silver et Gold. Son absence d'un lot ne prouve rien : un lot ne contient que les lignes modifiées | Désactivez la ligne avec `is_active = 'N'` au lieu de la supprimer. Supprimer la dernière commande déclenche aussi `SourceResetError` |
+| Base recréée, puis alimentée jusqu'à dépasser l'ancien compteur avant le run suivant | `SourceResetError` ne la voit plus : les compteurs semblent continuer | Restaurez la source avant de relancer Order Pulse : [Réinitialiser la base source](#réinitialiser-la-base-source) |
+
+Pour vérifier une copie, mettez Order Pulse en pause, lancez un run, puis comparez les deux côtés :
+
+```sql
+SELECT COUNT(*) AS commandes, SUM(total_amount) AS total FROM raw.orders;                       -- PostgreSQL
+SELECT COUNT(*) AS commandes, SUM(total_amount) AS total FROM walmart.bronze_local.orders;      -- Databricks
+```
 
 > **Code de sortie `-15` (SIGTERM)** : la tâche a été arrêtée de l'extérieur, et la cause est dans les dernières lignes du log de la tâche. Causes possibles :
 > - délai dépassé ;
@@ -246,6 +320,71 @@ powershell -ExecutionPolicy Bypass -File airflow/tools/keep_awake.ps1
 
 > Ne modifiez pas les fichiers dbt pendant qu'un run est en cours : le projet est monté en direct dans les conteneurs, un run en cours lirait un mélange de l'ancienne et de la nouvelle version.
 
+## Publier Gold après validation (facultatif)
+
+Par défaut, dbt écrit directement dans `walmart.gold`, puis lance les tests Gold. Un test en échec signale l'anomalie, mais Power BI peut déjà la lire.
+
+Le circuit de publication inverse cet ordre. Les huit tables sont construites et testées dans `walmart.gold_candidate`. Elles ne sont copiées dans `gold` que si tous les tests bloquants ont réussi. Les lecteurs gardent les mêmes tables et les mêmes colonnes.
+
+| `WALMART_GOLD_MODE` | dbt construit dans | La version testée va dans | Ce que voient les lecteurs |
+|---|---|---|---|
+| `direct` (par défaut) | `gold` | — | Gold avant la fin des tests |
+| `rehearsal` (répétition) | `gold_candidate` | `gold_rehearsal` | Rien de nouveau : `gold` reste figé |
+| `publish` | `gold_candidate` | `gold` | Uniquement des versions testées |
+
+> **Non activé.** Le circuit est testé en local avec un double de Databricks (`tests/test_gold_publication.py`, `tests/test_pipeline.py`). Il n'a pas encore tourné sur le SQL Warehouse. Gardez `direct` tant que la répétition ci-dessous n'a pas réussi.
+
+### 1. Répéter sans toucher aux lecteurs
+
+1. Dans `airflow/.env`, ajoutez la ligne `WALMART_GOLD_MODE=rehearsal`.
+2. Relancez la commande de [démarrage habituelle](#1-démarrer-la-plateforme-terminal-1). Les conteneurs Airflow sont recréés avec la variable. Les volumes ne changent pas.
+3. Laissez passer deux runs. Le DAG compte alors onze tâches : `publish_gold` suit `gold_facts_tests`.
+4. Lisez le journal. Chaque run doit se terminer par `published` :
+
+```powershell
+docker compose -f airflow/docker-compose.yaml exec airflow-worker python /opt/airflow/dags/gold_publication.py status
+```
+
+5. Essayez le retour arrière, puis vérifiez que la ligne `rolled_back` apparaît dans le journal :
+
+```powershell
+docker compose -f airflow/docker-compose.yaml exec airflow-worker python /opt/airflow/dags/gold_publication.py rollback
+```
+
+6. Dans l'éditeur SQL, comparez la répétition au candidat. Le premier run suivant doit remettre les deux nombres à égalité :
+
+```sql
+SELECT 'candidat' AS version, COUNT(*) AS lignes, SUM(net_sales_amount) AS net FROM walmart.gold_candidate.fact_orders
+UNION ALL
+SELECT 'répétition', COUNT(*), SUM(net_sales_amount) FROM walmart.gold_rehearsal.fact_orders;
+```
+
+Conditions pour passer à `publish` : les deux runs ont réussi, le retour arrière a fonctionné, et la durée de `publish_gold` laisse le DAG sous sa limite de 55 minutes. Le jeton doit pouvoir créer des schémas dans le catalogue `walmart`.
+
+### 2. Activer
+
+Remplacez la valeur par `WALMART_GOLD_MODE=publish`, puis relancez la commande de démarrage. La première publication copie d'abord le `gold` actuel dans `gold_previous`.
+
+Actualisez Power BI **après** le succès de `publish_gold`, jamais pendant.
+
+### 3. Revenir en arrière
+
+| Besoin | Action |
+|---|---|
+| Remettre la version précédente en ligne | Mettez le DAG en pause dans Airflow, attendez la fin du run, lancez la commande `rollback` ci-dessus. Corrigez la cause avant de réactiver le DAG : le run suivant publie un nouveau candidat |
+| Réparer tout de suite une copie coupée (Docker arrêté pendant `publish_gold`) | Même commande avec `repair`. Sans action, `gold_dimensions` répare au run suivant |
+| Revenir au fonctionnement habituel | Si la dernière ligne du journal est `replacing`, lancez `repair`. Retirez la ligne `WALMART_GOLD_MODE` de `airflow/.env`, puis relancez la commande de démarrage |
+
+`gold_previous` garde une seule version : celle que la dernière publication a remplacée. Un second retour arrière ne remonte pas plus loin.
+
+### Ce que le circuit garantit, et ce qu'il ne garantit pas
+
+- **Garanti par le code et les tests locaux.** Aucune copie sans succès des tests du même run, même si la tâche de test est forcée au vert dans Airflow. La version copiée est exactement la version testée. Relancer le même lot ne change rien. Un échec pendant la copie remet la version précédente.
+- **Pas garanti : une bascule des huit tables en une fois.** Chaque table est remplacée par son propre commit, dimensions d'abord, `fact_orders` en dernier. Pendant la copie, un lecteur peut voir de nouvelles dimensions avec les anciennes ventes. Les montants viennent toujours d'une seule version, car ils sont tous dans `fact_orders`.
+- **Power BI lit les huit tables par des requêtes séparées.** Même une bascule unique ne protégerait pas une actualisation lancée au milieu. Seul le moment de l'actualisation l'évite.
+- **Historique commun.** `walmart.snapshots` ne dépend pas du mode. Un candidat refusé laisse ses versions dans l'historique : elles viennent de données Silver déjà testées, et la relance ne les double pas.
+- **Piste pour plus tard.** Databricks documente des [transactions multi-tables](https://docs.databricks.com/aws/en/transactions/). Elles demandent des tables gérées avec les *catalog commits* et n'acceptent pas `CLONE`. Elles ne sont ni utilisées ni testées ici.
+
 ## Dépannage
 
 | Symptôme | Action |
@@ -253,7 +392,12 @@ powershell -ExecutionPolicy Bypass -File airflow/tools/keep_awake.ps1
 | `ingest_cdc` en échec de connexion | `walmart-source-db` doit être `healthy` ; vérifiez `DATABRICKS_*` dans `airflow/.env` et que le SQL Warehouse démarre |
 | `source_freshness` en avertissement | Normal si aucune commande depuis plus de 2 h |
 | Un test dbt échoue | Ouvrez le log de la tâche dans Airflow ; les échecs de relations sont stockés dans `walmart.dbt_test__audit` |
-| Générateur `DOWN` dans Prometheus | Le terminal 2 doit être ouvert ; vérifiez `airflow/monitoring/runtime/generator-targets.json` |
+| `assert_fact_order_totals`, `assert_fact_lines_match_silver` ou `assert_fact_amounts_match_silver` échoue | Le log donne les numéros de commande ou de ligne. Comparez-les dans `silver_t` et `gold`. En mode `direct`, n'actualisez pas Power BI avant un run réussi |
+| `publish_gold` échoue avec `No tested version was recorded` | Les tests du même run n'ont pas réussi. Rien n'a été copié : corrigez la cause, puis relancez tout le run |
+| Générateur `DOWN` dans Prometheus | Normal si le terminal 2 est fermé. Sinon, vérifiez `airflow/monitoring/runtime/generator-targets.json` |
+| Aucun e-mail pour une alerte visible sur `127.0.0.1:9093` | `docker logs --tail 20 airflow-alertmanager-config-1` dit si l'envoi est actif et pourquoi. Vérifiez aussi qu'aucune pause n'est en cours |
+| E-mails envoyés, mais pas reçus | `docker logs --tail 50 airflow-alertmanager-1` donne la réponse du serveur SMTP. Cherchez ensuite dans les indésirables |
+| Un e-mail annonce une panne attendue | Lancez `.\scripts\session-alertes.ps1 Pause` avant une maintenance, ou `Liberer` si Order Pulse doit rester fermé |
 | Un conteneur n'est pas sain | `docker compose -f airflow/docker-compose.yaml logs --tail 100 <service>` |
 | Tâche en échec avec `exit code -15` | Lire la fin du log et le log du scheduler (`without a heartbeat` = PC en veille ou worker arrêté ; sinon délai `execution_timeout` dépassé). Les nouvelles tentatives relancent la tâche automatiquement : vérifier que le run finit en succès avant toute action. |
 | Erreur Power BI « cyclic reference » | Voir [POWER_BI.md](POWER_BI.md#actualisation-fiable) : désactiver la date/heure automatique, actualiser après le succès du DAG, réessayer. |

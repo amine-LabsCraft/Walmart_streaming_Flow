@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" role="img" aria-labelledby="t d" font-family="Bahnschrift,'DIN Alternate','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
 <title id="t">Le DAG Airflow, comme une carte de fidélité</title>
-<desc id="d">Une carte de dix tampons, un par tâche : ingest_cdc, clean_target, source_freshness, silver_technical, silver_technical_tests, silver_business, silver_business_tests, gold_dimensions, gold_facts, gold_facts_tests. Un test Silver bloquant en échec arrête la carte avant Gold.</desc>
+<desc id="d">En mode direct, une carte de dix tampons, un par tâche : ingest_cdc, clean_target, source_freshness, silver_technical, silver_technical_tests, silver_business, silver_business_tests, gold_dimensions, gold_facts, gold_facts_tests. Un test Silver bloquant en échec arrête la carte avant Gold.</desc>
 <style>
 .m{font-family:'Cascadia Mono','SF Mono',Menlo,Consolas,'Roboto Mono','DejaVu Sans Mono',monospace}
 .tp{animation:tp 17s cubic-bezier(.2,.9,.3,1) infinite backwards}
@@ -43,7 +43,7 @@
 <g class="tp" style="animation-delay:-5.50s;transform-origin:1056px 224px"><g transform="translate(1056 224) rotate(-12)"><circle cx="0" cy="0" r="54" fill="#ffffff"/><circle cx="0" cy="0" r="45" fill="none" stroke="#1447d4" stroke-width="2.5"/><path d="M-24 2l16 17 33-37" fill="none" stroke="#1447d4" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g></g>
 <text x="1056" y="311" font-size="20" font-weight="600" fill="#ffffff" text-anchor="middle" class="m">silver</text>
 <text x="1056" y="333" font-size="20" font-weight="600" fill="#ffffff" text-anchor="middle" class="m">_technical_tests</text>
-<text x="1056" y="355" font-size="18.5" font-weight="500" fill="#a9c4ff" text-anchor="middle">107 contrôles</text>
+<text x="1056" y="355" font-size="18.5" font-weight="500" fill="#a9c4ff" text-anchor="middle">106 contrôles</text>
 <circle cx="128" cy="456" r="58" fill="#0f3bb8" stroke="#a9c4ff" stroke-width="2.5" stroke-dasharray="6 6"/>
 <text x="128" y="470" font-size="42" font-weight="700" fill="#5d86f2" text-anchor="middle">6</text>
 <g class="tp" style="animation-delay:-4.75s;transform-origin:128px 456px"><g transform="translate(128 456) rotate(6)"><circle cx="0" cy="0" r="54" fill="#ffc220"/><circle cx="0" cy="0" r="45" fill="none" stroke="#0b1f63" stroke-width="2.5"/><path d="M0-31l9.1 19.6 21.4 2.7-15.8 14.7 4.1 21.2L0 17.7l-18.8 10.5 4.1-21.2-15.8-14.7 21.4-2.7z" fill="#0b1f63"/></g></g>
@@ -72,7 +72,7 @@
 <g class="tp" style="animation-delay:-1.75s;transform-origin:1056px 456px"><g transform="translate(1056 456) rotate(8)"><circle cx="0" cy="0" r="54" fill="#ffc220"/><circle cx="0" cy="0" r="45" fill="none" stroke="#0b1f63" stroke-width="2.5"/><path d="M-24 2l16 17 33-37" fill="none" stroke="#0b1f63" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g></g>
 <text x="1056" y="543" font-size="20" font-weight="600" fill="#ffffff" text-anchor="middle" class="m">gold</text>
 <text x="1056" y="565" font-size="20" font-weight="600" fill="#ffffff" text-anchor="middle" class="m">_facts_tests</text>
-<text x="1056" y="587" font-size="18.5" font-weight="500" fill="#a9c4ff" text-anchor="middle">39 contrôles</text>
+<text x="1056" y="587" font-size="18.5" font-weight="500" fill="#a9c4ff" text-anchor="middle">41 contrôles</text>
 <path d="M476.0 400V604" fill="none" stroke="#e23a2e" stroke-width="5" stroke-dasharray="14 9"/>
 <rect x="375" y="365" width="202" height="30" rx="6" fill="#e23a2e"/>
 <text x="476" y="387" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">contrôle avant Gold</text>
