@@ -8,7 +8,7 @@ Un ticket de 42 $ disparaît des ventes nettes alors que la commande existe touj
 |---|---|---|
 | [00:00](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=films/presentation.mp4#t=0) | Les trois lignes du panier de Camille | [Refaire le calcul](../../README.md#le-ticket-de-42-dollars) |
 | [00:30](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=films/presentation.mp4#t=30) | Order Pulse, PostgreSQL, Airflow, dbt et Databricks | [Architecture](../ARCHITECTURE.md) |
-| [01:15](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=films/presentation.mp4#t=75) | Les sept pages de la V2 et les seuils d’alerte | [Captures du rapport](../../powerbi/rapport/v2/captures/README.md) |
+| [01:15](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=films/presentation.mp4#t=75) | Les sept pages du rapport et les seuils d’alerte | [Captures du rapport](../../powerbi/rapport/captures/README.md) |
 | [03:15](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=films/presentation.mp4#t=195) | Installation, deux terminaux et premier compteur | [Commandes à copier](#commandes-à-copier) |
 | [04:15](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=films/presentation.mp4#t=255) | Remboursement, actualisation et contribution | [Guide Power BI](../POWER_BI.md) |
 
@@ -20,7 +20,7 @@ Le MP4 contient les cinq chapitres et une piste française activable dans les le
 - **48 commandes** ont été payées le samedi entre 19 h et 20 h, heure locale des magasins, sur l’ensemble des treize semaines.
 - **5,6 %** de retours en valeur placent Montréal Marché Central sous surveillance, malgré une hausse des ventes de **12,5 %**. [Revoir les règles d’alerte](../ALERTES_MAGASINS.md).
 
-Ces chiffres proviennent des captures de l’export web V2 sur données simulées, du 13 juillet au 11 octobre 2026. Les filtres et seuils de cet export agissent sur la copie embarquée. Une nouvelle exécution du générateur peut donner d’autres résultats.
+Ces chiffres proviennent des captures de l’export web sur données simulées, du 13 juillet au 11 octobre 2026. Les filtres et seuils de cet export agissent sur la copie embarquée. Une nouvelle exécution du générateur peut donner d’autres résultats.
 
 ## Commandes à copier
 
@@ -72,7 +72,7 @@ uv run "Walmart Data Engineering/Walmart dataset/generator_web_app.py"
 
 Ouvrez l’adresse affichée par le terminal. Le port proposé est généralement 5050. Choisissez un intervalle et cliquez sur **Démarrer**. Le premier résultat attendu est une hausse du compteur de commandes. Cliquez sur **Arrêter** quand vous avez généré assez de données.
 
-La capture du film montre le compteur avant démarrage. Le parcours d’une nouvelle vente jusqu’au rapport nécessite aussi le traitement Airflow et une actualisation du modèle Import après publication de Gold. L’export HTML reste figé jusqu’à sa régénération.
+La capture du film montre le compteur après une première commande. Le parcours d’une nouvelle vente jusqu’au rapport nécessite aussi le traitement Airflow et une actualisation du modèle Import après publication de Gold. L’export HTML reste figé jusqu’à sa régénération.
 
 ## Transcription française
 
@@ -128,4 +128,4 @@ La capture du film montre le compteur avant démarrage. Le parcours d’une nouv
 
 [Proposer un test](../../tests/README.md) · [Retrouver le projet sur GitHub](https://github.com/amine-LabsCraft/Walmart_streaming_Flow)
 
-*Projet réalisé par Amine AIT ALI, Ikram EL-MOUHTARIF et Hafsa CHAFII. Captures et schémas issus du dépôt. Voix française synthétique et musique instrumentale originale produites avec Sound pour cette présentation.*
+*Projet réalisé par Amine AIT ALI, Ikram EL-MOUHTARIF et Hafsa CHAFII. Captures et schémas issus du dépôt. Voix française de synthèse, Sarah d’ElevenLabs. Musique instrumentale originale créée avec Sound.*

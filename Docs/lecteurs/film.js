@@ -14,12 +14,15 @@
     return b;
   };
   const normalize = str => str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-  const indexOf = id => scenes.findIndex(s=>s.id===id);
+  // Un lien ou une reprise enregistrés avec l'ancien nom d'un dossier ouvrent son remplaçant.
+  const moved = {v2:'rapport'};
+  const indexOf = id => scenes.findIndex(s=>s.id===(moved[id]||id));
   const video=$('video'), synth=window.speechSynthesis;
   const memory='walmart.ticket42.projection.v1';
   let pos=0,part=0,offset=0,running=false,finished=false,rate=1;
   let clipTimer=0;
-  let last=performance.now(),voice,utterance,startedAt=0,spokenUntil=0,voiceFailed=false,clipFailed=false;
+  let last=performance.now(),voice,utterance,startedAt=0,voiceFailed=false,clipFailed=false;
+  let phrases=[],speechTimer=0,progress=null,cursor=null,activeLine=null;
   const scene=()=>scenes[pos];
   const cue=()=>scene().cues[part];
   const elapsed=()=>scene().cues.slice(0,part).reduce((n,c)=>n+c.seconds,0)+offset;
@@ -34,8 +37,12 @@
     } catch { /* La visite fonctionne aussi sans stockage local. */ }
   }
   function voices(){
+    // Utiliser les voix installées. Aucun texte du projet n'est envoyé à un service distant.
+    const score=v=>4*Number(/^fr[-_]FR$/i.test(v.lang))+
+      2*Number(/\b(Hortense|Julie|Denise|Audrey|Amélie|Marie|Virginie|Aurélie)\b/i.test(v.name))+
+      Number(/\b(Julie|Denise)\b/i.test(v.name))+.5*Number(v.default);
     voice=synth?.getVoices().filter(v=>v.localService && /^fr([-_]|$)/i.test(v.lang))
-      .sort((a,b)=>Number(b.lang==='fr-FR')-Number(a.lang==='fr-FR'))[0];
+      .sort((a,b)=>score(b)-score(a))[0];
     $('sound').options[0].disabled=!voice;
     if (!voice && $('sound').value==='voice') $('sound').value='clips';
     else if (voice && !running && !$('sound').dataset.picked) $('sound').value='voice';
@@ -46,15 +53,20 @@
     const hint=finished ? 'Fin du récit. Vous pouvez revenir au prologue ou revoir un chapitre.' :
       voiceFailed && sound==='voice' ? 'La lecture vocale est indisponible. Les explications continuent à l’écran.' :
       clipFailed && cue().kind==='clip' ? 'Vidéo indisponible. Le résumé reste affiché en toutes lettres.' :
-      sound==='voice' ? 'Lecture française sur cet appareil. Les scènes animées gardent leur narration enregistrée.' :
+      sound==='voice' ? 'La phrase lue sur cet appareil est surlignée. Les scènes animées gardent leur voix enregistrée.' :
       sound==='clips' ? 'Les explications défilent en texte. Les treize scènes sont sonorisées.' :
       'Lecture silencieuse. Les explications et les résumés restent visibles.';
     $('notice').textContent=hint+(!finished && !$('auto').checked ? ' Arrêt à la fin de chaque dossier.' : '');
   }
   function stopSound(){
     clearTimeout(clipTimer);
+    clearTimeout(speechTimer);
+    speechTimer=0;
+    progress=null;
+    highlight(null);
     if (utterance) {
-      utterance.onend=null; utterance.onerror=null; utterance=null;
+      utterance.onstart=utterance.onboundary=utterance.onend=utterance.onerror=null;
+      utterance=null;
       synth.cancel();
     }
     video.pause();
@@ -77,17 +89,101 @@
     if (video.ended && running && !clipFailed && cue().kind==='clip') next(false);
   });
   function spoken(str){
-    return textOnly(str).replace(/(\d+),(\d+)\s*\$/g,'$1 dollars et $2 centimes')
-      .replace(/(\d+)\s*\$/g,'$1 dollars').replace(/(\d+) h (\d\d)/g,'$1 heures $2')
-      .replace(/(\d+) h\b/g,'$1 heures').replace(/\bDAX\b/g,'dax')
-      .replace(/\bdbt\b/gi,'dé bé té').replace(/\bDAG\b/g,'dag').replace(/\bPower BI\b/gi,'Power bi aï')
-      .replace(/\bPostgreSQL\b/g,'Postgres').replaceAll('_',' ');
+    return textOnly(str)
+      .replace(/(\d+),(\d{2})\s*\$/g,(_,v,c)=>v+' dollar'+(+v>1?'s':'')+(+c?' et '+Number(c)+' cents':''))
+      .replace(/(\d+)\s*\$/g,(_,v)=>v+' dollar'+(+v>1?'s':''))
+      .replace(/(\d+)\s*h\s*(\d\d)\b/g,(_,h,m)=>h+' heures'+(+m?' '+Number(m):''))
+      .replace(/(\d+) h\b/g,'$1 heures').replace(/\s*%/g,' pour cent')
+      .replace(/\bPower BI\b/gi,'Power bi aï').replace(/\bDAX\b/g,'dax')
+      .replace(/\bdbt\b/gi,'dé bé té').replace(/\bDAG\b/g,'dag')
+      .replace(/\bPostgreSQL\b/g,'Postgres').replace(/\bSQL\b/g,'S Q L')
+      .replace(/\bCA\b/g,'chiffre d’affaires').replace(/\bJSON\b/g,'ji son')
+      .replace(/\bREADME\b/gi,'ride mi')
+      .replace(/\b(PBIP|PDF|CSV|SVG|PNG|API|HTTP|HTML|CSS)\b/g,s=>s.split('').join(' '))
+      .replaceAll('_',' ').replace(/\s+/g,' ').trim();
+  }
+  function highlight(node){
+    if(activeLine===node) return;
+    activeLine?.classList.remove('speaking');
+    activeLine=node;
+    node?.classList.add('speaking');
+  }
+  // Chaque phrase conserve son texte original et une copie adaptée à la prononciation.
+  function prepareText(item){
+    const copy=$('copy');
+    copy.replaceChildren();
+    const title=spoken(item.title);
+    phrases=[{node:$('cueTitle'),text:title+(/[.!?…]$/.test(title)?'':'.')}];
+    for(const raw of item.text.split(/(?<=[.!?…])(?=\s+\S)/u)){
+      const line=document.createElement('span');
+      const space=raw.match(/^\s*/)[0];
+      raw.slice(space.length).split('`').forEach((word,i)=>{
+        if(i%2){const code=document.createElement('code');code.textContent=word;line.append(code)}
+        else line.append(word);
+      });
+      copy.append(space,line);
+      phrases.push({node:line,text:spoken(raw)});
+    }
+    const weight=p=>Math.max(1,p.text.split(/\s+/).length);
+    const total=phrases.reduce((n,p)=>n+weight(p),0);
+    let count=0;
+    for(const p of phrases){
+      p.from=item.seconds*count/total;
+      count+=weight(p);
+      p.to=item.seconds*count/total;
+    }
+  }
+  function wordStart(text,n){
+    let i=Math.max(0,Math.min(text.length-1,n));
+    while(i>0&&!/\s/.test(text[i-1]))i--;
+    return i;
+  }
+  function readPhrase(index,start=0){
+    const p=phrases[index];
+    const u=new SpeechSynthesisUtterance(p.text.slice(start));
+    const point=i=>p.from+(p.to-p.from)*i/p.text.length;
+    cursor={index,start};
+    u.voice=voice;u.lang=voice.lang;u.rate=rate*.96;
+    startedAt=performance.now();
+    u.onstart=()=>{
+      if(utterance!==u)return;
+      highlight(p.node);
+      progress={p,index,start,at:performance.now(),boundary:false};
+    };
+    // Les moteurs français qui fournissent les limites de mots pilotent aussi la reprise.
+    u.onboundary=e=>{
+      if(utterance!==u||e.name==='sentence'||!Number.isFinite(e.charIndex))return;
+      const i=start+e.charIndex;
+      if(i>=p.text.length)return;
+      if(progress)progress.boundary=true;
+      cursor={index,start:wordStart(p.text,i)};
+      offset=Math.max(offset,point(i));
+      drawTime();
+    };
+    u.onerror=()=>{
+      if(utterance!==u)return;
+      utterance=null;progress=null;cursor=null;highlight(null);
+      voiceFailed=true;info();
+    };
+    u.onend=()=>{
+      if(utterance!==u)return;
+      utterance=null;progress=null;offset=p.to;drawTime();
+      const more=index+1<phrases.length;
+      cursor={index:index+1,start:0};
+      speechTimer=setTimeout(()=>{
+        speechTimer=0;
+        if(!running)return;
+        if(more)readPhrase(index+1);
+        else next(false);
+      },(more?(index===0?190:130):360)/rate);
+    };
+    utterance=u;
+    try{synth.speak(u)}catch{u.onerror()}
   }
   function startSound(){
     const item=cue();
     stopSound();
     startedAt=performance.now();
-    spokenUntil=0;
     if (item.kind==='clip') {
       clipFailed=false;
       video.muted=$('sound').value==='silent';
@@ -99,16 +195,12 @@
         clipFailed=true; info();
       });
     } else if (voice && !voiceFailed && $('sound').value==='voice') {
-      const message=spoken(item.title+'. '+item.text).split(/\s+/);
-      // En reprise, revenir au début de la phrase pour conserver le contexte.
-      let start=Math.floor(message.length*offset/item.seconds);
-      while (start>0 && !/[.!?]$/.test(message[start-1])) start--;
-      const u=new SpeechSynthesisUtterance(message.slice(start).join(' '));
-      u.lang=voice.lang; u.voice=voice; u.rate=rate;
-      u.onend=()=>{ if (u===utterance) {utterance=null;spokenUntil=performance.now()+450/rate} };
-      u.onerror=()=>{ if(u===utterance){voiceFailed=true;utterance=null;info()} };
-      utterance=u;
-      synth.speak(u);
+      if(cursor?.index===phrases.length){next(false);return}
+      const index=cursor?.index??phrases.findIndex(p=>p.to>offset);
+      if(index===-1){next(false);return}
+      const p=phrases[index];
+      const start=cursor?.start??wordStart(p.text,Math.floor((offset-p.from)*p.text.length/(p.to-p.from)));
+      readPhrase(index,start);
     }
   }
   function drawTime(){
@@ -142,10 +234,15 @@
     $('opening').hidden=!intro;
     $('picture').hidden=$('clue').hidden=intro||clip;
     video.hidden=!clip;
-    // À l'arrêt, montrer la scène après le volet jaune. La lecture repart du repère exact.
+    // À l'arrêt, montrer une image lisible. La lecture repart du repère exact.
     if (clip && !play) video.currentTime=c.start+(offset || 1.65);
     if (!clip&&!intro) {
-      $('diagram').src=c.image||s.image;
+      const src=c.image||s.image;
+      if($('diagram').getAttribute('src')!==src){
+        $('diagram').classList.remove('entering');
+        $('diagram').onload=()=>$('diagram').classList.add('entering');
+        $('diagram').src=src;
+      }
       $('diagram').alt=c.image ? c.title+' · '+s.title : s.steps;
       $('key').textContent=s.key;
       $('caption').textContent=c.image ? c.title : s.steps;
@@ -153,11 +250,7 @@
     $('cueCount').textContent='Passage '+(part+1)+' sur '+s.cues.length;
     $('type').textContent=clip&&!part?'En images':types[c.kind];
     $('cueTitle').textContent=c.title;
-    $('copy').replaceChildren();
-    c.text.split('`').forEach((str,n)=>{
-      if (n%2) {const code=document.createElement('code');code.textContent=str;$('copy').append(code)}
-      else $('copy').append(str);
-    });
+    prepareText(c);
     $('reveal').hidden=c.kind!=='question';
     $('back').disabled=pos===0 && part===0;
     $('forward').disabled=!hasNext();
@@ -199,7 +292,7 @@
   function go(n,p=0,play=running,seconds=0){
     if(!scenes[n]?.cues[p]) return;
     const changed=pos!==n || !$('heading').textContent;
-    stopSound();finished=false;
+    stopSound();finished=false;cursor=null;
     pos=n;part=p;offset=seconds;
     if(changed){$('more').open=false;showFolder()}
     showCue(play);setRun(play);
@@ -219,16 +312,27 @@
     const c=cue();
     if (c.kind==='clip'&&!clipFailed) {
       if(!video.seeking) {
-        offset=clipPosition();
+        const actual=clipPosition();
+        if(actual>offset+.001)startedAt=now;
+        offset=actual;
         if(video.ended || offset>=c.seconds-.010*rate) {next(false);return}
       }
-      if (now-startedAt>1000*(c.seconds/rate+4)) {clipFailed=true;video.pause();info()}
+      if(now-startedAt>45000){clipFailed=true;video.pause();info()}
+    } else if(utterance||speechTimer) {
+      if(progress&&!progress.boundary){
+        // Certains appareils ne signalent que le début et la fin d'une phrase.
+        const {p,index,start,at}=progress;
+        const fraction=Math.min(.93,(now-at)*rate/1000/Math.max(.55,utterance.text.split(/\s+/).length*.42));
+        const heard=start+(p.text.length-start)*fraction;
+        offset=Math.max(offset,p.from+(p.to-p.from)*heard/p.text.length);
+        cursor={index,start:wordStart(p.text,Math.floor(heard))};
+      }
+      if(utterance&&now-startedAt>1000*(c.seconds*2.8/rate+6)){
+        stopSound();voiceFailed=true;cursor=null;info();
+      }
     } else {
       offset=Math.min(c.seconds,offset+delta*rate);
-      if (utterance && now-startedAt>1000*(c.seconds*2.8/rate+6)) {
-        stopSound();voiceFailed=true;info();
-      }
-      if (offset>=c.seconds && !utterance && now>=spokenUntil){next(false);return}
+      if(offset>=c.seconds){next(false);return}
     }
     drawTime();
   }
@@ -282,7 +386,7 @@
   $('speed').onchange=()=>{rate=Number($('speed').value);if(running)setRun(true)};
   $('auto').onchange=info;
   $('sound').onchange=()=>{
-    $('sound').dataset.picked='1';voiceFailed=false;
+    $('sound').dataset.picked='1';voiceFailed=false;cursor=null;
     if (running) setRun(true);else info();
   };
   $('seek').oninput=()=>{

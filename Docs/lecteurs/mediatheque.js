@@ -8,7 +8,7 @@
   const { items, texts, tracks } = window.mediatheque;
   const labels = {selection:'Sélection', rapports:'Rapports', guides:'Guides', parcours:'Parcours', images:'Images', videos:'Vidéos', audios:'Audios', soutenance:'Soutenance', tout:'Tout'};
   const selection = ['films/presentation.mp4','Rapport/Professionnel/a-remettre/rapport.pdf','Rapport/Final/Rapport/Walmart_Streaming_Flow_Rapport_PFE.pdf',
-    '../powerbi/rapport/Walmart_Streaming_Flow_V2.html','../powerbi/rapport/sept-pages/DEMONSTRATION.md',
+    '../powerbi/rapport/Walmart_Streaming_Flow.html','../powerbi/rapport/alertes/demonstration.md',
     'ARCHITECTURE.md','RUNBOOK.md','ALERTES_MAGASINS.md','DATA_MODEL.md','film.html#prologue','films/README.md'];
   const paths = new Map(items.map(item => [item.path, item]));
   const normalize = text => text.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase();
@@ -136,13 +136,38 @@
       const start = el('button', code === 'MP4' ? '▶ Lancer la vidéo' : '▶ Écouter le récit', 'start-media');
       start.type = 'button';
       start.hidden = true;
+      const from = chapter ? Number(anchor.slice(2)) : 0;
+      let silent = false;
+      const sound = on => {
+        silent = !on;
+        media.muted = !on;
+        start.textContent = on ? '▶ Lancer la vidéo' : 'Activer le son';
+        // Seul le film principal n'a pas de texte dans l'image. Il montre ses sous-titres tant que le son est coupé.
+        if (it.path === 'films/presentation.mp4') media.textTracks[0].mode = on ? 'hidden' : 'showing';
+      };
       const play = () => {
         media.play().catch(() => {
-          if (media.isConnected && !media.error && media.paused) start.hidden = false;
+          if (!media.isConnected || media.error || !media.paused) return;
+          start.hidden = false;
+          // Avant le premier geste, un navigateur refuse souvent le son. L'histoire commence alors sans lui.
+          if (code === 'MP4' && !silent && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            sound(false);
+            media.play().catch(() => sound(true));
+          }
         });
       };
-      start.onclick = play;
-      media.addEventListener('playing', () => { start.hidden = true; });
+      start.onclick = () => {
+        start.hidden = true;
+        if (silent) {
+          sound(true);
+          if (media.currentTime < from + 12) media.currentTime = from;
+        }
+        play();
+      };
+      media.addEventListener('volumechange', () => {
+        if (silent && !media.muted) { sound(true); start.hidden = true; }
+      });
+      media.addEventListener('playing', () => { if (!silent) start.hidden = true; });
       content.append(start,media);
       play();
     }
