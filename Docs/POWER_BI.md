@@ -10,7 +10,7 @@
 |---|---|---|
 | [Rapport Power BI](../powerbi/rapport/conception.md) | Examiner sept pages en mode Import, avec une fiche accessible depuis Magasins | Les chiffres dépendent du dernier chargement du modèle |
 | [Version web](../powerbi/rapport/site/README.md) | Parcourir les sept pages hors ligne, sans Desktop | Les 285 sélections proviennent de l’export. La page montre les 25 magasins à toute personne qui l’ouvre |
-| [PDF navigable](../powerbi/rapport/partage/Walmart_Streaming_Flow.pdf) | Imprimer ou feuilleter les pages et les fiches des magasins | Une période fixe, sans filtre |
+| [PDF navigable](https://amine-labscraft.github.io/Walmart_streaming_Flow/powerbi/rapport/partage/Walmart_Streaming_Flow.pdf) | Imprimer ou feuilleter les pages et les fiches des magasins | Une période fixe, sans filtre |
 | [Page Alertes](../powerbi/rapport/alertes/README.md) | Essayer les seuils et comprendre la règle | La page web montre tous les magasins simulés |
 | [Démonstration des trois rôles](../powerbi/rapport/alertes/demonstration.md) | Montrer dans Desktop ce que voient la direction, la région et le magasin | Le fichier Power BI reste sur le poste. Rien n’est publié dans le Service |
 

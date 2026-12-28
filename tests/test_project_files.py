@@ -39,7 +39,7 @@ def files(*suffixes: str) -> list[str]:
 
 
 def test_github_media_links_open_the_player():
-    """The GitHub file viewer cannot play these files. Check each player link against its offline source."""
+    """GitHub cannot show these files: films open in the player, PDF files on the public site, the rest is downloaded."""
     source = (ROOT / "Docs/lecteurs/catalogue.js").read_text(encoding="utf-8")
     catalog = json.loads(source.split("window.mediatheque=", 1)[1].strip().removesuffix(";"))
     media = {entry["path"] for entry in catalog["items"] if entry["group"] in ("audios", "videos")}
@@ -49,6 +49,11 @@ def test_github_media_links_open_the_player():
         for href in re.findall(r'(?:\]\(|href=")([^)"\n]+)[)"]', text):
             link = urlsplit(href)
             assert not link.path.lower().endswith((".mp3", ".mp4")), (name, href)
+            if not link.scheme and link.path:
+                file = (ROOT / name).parent / unquote(link.path)
+                assert file.suffix != ".pdf" or "sources" in file.parts, (name, href)
+                if file.suffix == ".zip" or file.suffix == ".csv" and file.stat().st_size > 2_000_000:
+                    assert link.query == "raw=true", (name, href)
             query = parse_qs(link.query)
             if "media" in query:
                 assert link.netloc == "amine-labscraft.github.io"
@@ -81,6 +86,7 @@ def test_picture_opens(name):
 
 # -- Links of the guides ----------------------------------------------------
 
+PUBLIC = "https://amine-labscraft.github.io/Walmart_streaming_Flow/"
 LINK = re.compile(r"\]\(\s*<?([^)\s>]+)>?(?:\s+\"[^\"]*\")?\s*\)|(?:src|href|srcset)=\"([^\"]+)\"")
 CODE = re.compile(r"^(```|~~~).*?^\1", re.MULTILINE | re.DOTALL)
 
@@ -113,12 +119,14 @@ def anchors(name: str) -> set[str]:
 def test_links_lead_somewhere(name):
     broken = []
     for first, second in LINK.findall(re.sub(r"`[^`\n]*`", "", markdown(name))):
-        target = first or second
-        if re.match(r"[a-z][a-z0-9+.-]*:|//", target, re.IGNORECASE):
+        target, folder = first or second, (ROOT / name).parent
+        if target.startswith(PUBLIC):
+            target, folder = target.removeprefix(PUBLIC), ROOT
+        elif re.match(r"[a-z][a-z0-9+.-]*:|//", target, re.IGNORECASE):
             continue
         path, _, anchor = unquote(target).partition("#")
         path = path.partition("?")[0]
-        file = (ROOT / name).parent / path if path else ROOT / name
+        file = folder / path if path else ROOT / name
         if not file.exists():
             broken.append(target)
         elif anchor and file.suffix == ".md":

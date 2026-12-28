@@ -19,6 +19,7 @@ import pytest
 
 from support import dax
 from support.mini_dbt import ROOT
+from test_project_files import PUBLIC, files
 
 REPORT = ROOT / "powerbi" / "rapport"
 SITE = REPORT / "site"
@@ -307,6 +308,13 @@ def test_the_public_site_serves_the_current_report(public_site):
         assert (report / "partage" / name).read_bytes() == (SHARE / name).read_bytes()
     assert {path.name for path in (report / "captures").glob("*.png")} == {path.name for path in (REPORT / "captures").glob("*.png")}
     assert not list(public_site.rglob("*.pbix")) and not list(public_site.rglob("*.abf"))
+    # Every public address written in the guides is served, the reports in PDF included.
+    addresses = {found for name in files(".md") for found in re.findall(
+        re.escape(PUBLIC) + r'([^)"\s#?]*)', (ROOT / name).read_text(encoding="utf-8-sig"))}
+    assert "Docs/Rapport/Professionnel/a-remettre/rapport.pdf" in addresses
+    unserved = [found for found in addresses
+                if not (public_site / found).is_file() and not (public_site / found / "index.html").is_file()]
+    assert unserved == []
     # A picture moved with its folder is found again from its former address.
     missing = (public_site / "404.html").read_text(encoding="utf-8")
     assert "'/rapport/v2/','/rapport/'" in missing and "'Flow_V2.','Flow.'" in missing

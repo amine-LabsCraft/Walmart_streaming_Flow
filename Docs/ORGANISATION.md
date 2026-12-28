@@ -43,7 +43,7 @@ python -X utf8 Docs/actualiser-catalogue.py --check
 3. Examinez chaque page, recompilez les sources extraites dans un autre dossier et contrôlez les fichiers de livraison. Ne conservez dans le projet que les livrables actifs et leurs sources.
 4. Mettez à jour les liens, les nombres de pages et le catalogue. Testez le résultat depuis la copie locale avant de présenter le rapport.
 
-Les documents de contrôle servent à justifier le résultat. Le rapport professionnel à remettre est [le PDF seul](Rapport/Professionnel/a-remettre/rapport.pdf). La version web de la démonstration affiche tout le réseau simulé. Elle ne constitue pas un test de restriction d’accès.
+Les documents de contrôle servent à justifier le résultat. Le rapport professionnel à remettre est [le PDF seul](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/Rapport/Professionnel/a-remettre/rapport.pdf). La version web de la démonstration affiche tout le réseau simulé. Elle ne constitue pas un test de restriction d’accès.
 
 
 ## Publier les médias sur GitHub Pages

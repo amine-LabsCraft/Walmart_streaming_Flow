@@ -1,4 +1,5 @@
 """Assemble le site public hors du dépôt de travail, sans lancer la plateforme."""
+from html import unescape
 import json
 from pathlib import Path
 import re
@@ -12,7 +13,8 @@ REPORT = ROOT / "powerbi/rapport"
 SITE = Path(sys.argv[1]).resolve()
 SITE.mkdir(parents=True, exist_ok=False)
 catalogue = (DOCS / "lecteurs/catalogue.js").read_text(encoding="utf-8")
-entries = json.loads(catalogue.split("window.mediatheque=", 1)[1].strip().removesuffix(";"))["items"]
+library = json.loads(catalogue.split("window.mediatheque=", 1)[1].strip().removesuffix(";"))
+entries = library["items"]
 
 
 def copy(source):
@@ -37,6 +39,11 @@ for entry in entries:
     path = resolve(entry["path"])
     if path.suffix in {".png", ".svg", ".mp3", ".mp4", ".pdf", ".zip", ".html"}:
         copy(path)
+# Le lecteur affiche aussi les captures des guides qu'il contient.
+for text in library["texts"].values():
+    for link in map(unescape, re.findall(r'(?:src|href)="([^"]+)"', text)):
+        if re.search(r"^(?!https?:).+\.(?:png|svg)$", link):
+            copy(resolve(link))
 for pattern in ("*.vtt", "films/*.vtt", "lecteurs/*.js", "lecteurs/*.css"):
     for item in DOCS.glob(pattern):
         copy(item)

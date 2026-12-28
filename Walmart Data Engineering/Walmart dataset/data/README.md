@@ -39,7 +39,7 @@ L’ensemble contient 10 000 commandes et 30 021 lignes. Camille est un exemple 
 
 </details>
 
-[Ouvrir `order_items.csv`](order_items.csv) · [Compter les tickets dans Gold](../../../airflow/walmart_dbt/models/gold/fact/README.md)
+[Ouvrir `order_items.csv`](order_items.csv?raw=true) · [Compter les tickets dans Gold](../../../airflow/walmart_dbt/models/gold/fact/README.md)
 
 ### Testez votre lecture
 
@@ -50,7 +50,7 @@ L’ensemble contient 10 000 commandes et 30 021 lignes. Camille est un exemple 
 
 Une ligne décrit un produit dans un panier. Un panier de trois produits différents donne un seul `order_id` et trois `order_item_id`. La quantité peut encore dépasser trois.
 
-[Consulter `order_items.csv`](order_items.csv)
+[Consulter `order_items.csv`](order_items.csv?raw=true)
 
 </details>
 
@@ -65,7 +65,7 @@ Ces six fichiers CSV remplissent la base source à sa création. Toutes les donn
 
 ## Reconstituer le premier ticket
 
-Dans [orders.csv](orders.csv), la commande 1 affiche **4 202,65 $**. Retrouvez-la dans les cinq premières lignes de [order_items.csv](order_items.csv) et essayez de compter les articles avant d’ouvrir la réponse.
+Dans [orders.csv](orders.csv), la commande 1 affiche **4 202,65 $**. Retrouvez-la dans les cinq premières lignes de [order_items.csv](order_items.csv?raw=true) et essayez de compter les articles avant d’ouvrir la réponse.
 
 <details>
 <summary><b>Un ticket, cinq lignes… combien d’unités ?</b></summary>
@@ -92,7 +92,7 @@ Dans le fichier de départ, la commande porte le statut `Pending`. Son montant e
 | [products.csv](products.csv) | 500 | `product_id` | Produits, catégorie, marque et prix |
 | [customers.csv](customers.csv) | 2 000 | `customer_id` | Clients et leur ville |
 | [orders.csv](orders.csv) | 10 000 | `order_id` | En-têtes de commandes |
-| [order_items.csv](order_items.csv) | 30 021 | `order_item_id` | Produits de chaque commande |
+| [order_items.csv](order_items.csv?raw=true) | 30 021 | `order_item_id` | Produits de chaque commande |
 
 Modifier un CSV ne change pas une base déjà créée : ces fichiers ne sont lus qu'au premier démarrage. Recréer la base demande une procédure précise, décrite dans le [RUNBOOK](../../../Docs/RUNBOOK.md#réinitialiser-la-base-source).
 

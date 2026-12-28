@@ -24,7 +24,7 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 Docs/preparer-pages.py _site
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
           # Le site préparé ne contient que des ressources publiques sélectionnées.

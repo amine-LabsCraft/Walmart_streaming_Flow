@@ -55,7 +55,7 @@ Ouvrez Écarts pour séparer l’effet du volume et celui du panier. Comparez en
 
 ## Du réseau au magasin
 
-**[Télécharger le rapport interactif · 7 pages avec Alertes](rapport/partage/Walmart_Streaming_Flow.zip?raw=true)** · [Page web](https://amine-labscraft.github.io/Walmart_streaming_Flow/powerbi/rapport/Walmart_Streaming_Flow.html) · [PDF aux onglets cliquables](rapport/partage/Walmart_Streaming_Flow.pdf)
+**[Télécharger le rapport interactif · 7 pages avec Alertes](rapport/partage/Walmart_Streaming_Flow.zip?raw=true)** · [Page web](https://amine-labscraft.github.io/Walmart_streaming_Flow/powerbi/rapport/Walmart_Streaming_Flow.html) · [PDF aux onglets cliquables](https://amine-labscraft.github.io/Walmart_streaming_Flow/powerbi/rapport/partage/Walmart_Streaming_Flow.pdf)
 
 Sur la page Alertes, partez des **9 alertes sur 25 magasins**, choisissez le Québec et ouvrez Québec Lebourgneuf. Le panier moyen pèse davantage que le nombre de commandes dans son recul. Le [calcul détaillé](../Docs/ALERTES_MAGASINS.md) explique la différence entre une baisse locale et la variation nette du réseau.
 

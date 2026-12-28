@@ -1,15 +1,15 @@
 # Recette finale du projet
 
-[Accueil](../README.md) · [Rapport illustré](Rapport/Professionnel/a-remettre/rapport.pdf) · [Sources](Rapport/Sources_professionnelles.zip) · [Soutenance](Rapport/Final/Presentation/Walmart_Streaming_Flow_Soutenance.pdf)
+[Accueil](../README.md) · [Rapport illustré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/Rapport/Professionnel/a-remettre/rapport.pdf) · [Sources](Rapport/Sources_professionnelles.zip?raw=true) · [Soutenance](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/Rapport/Final/Presentation/Walmart_Streaming_Flow_Soutenance.pdf)
 
 **Périmètre.** Une vente réelle a traversé la plateforme le 28 décembre 2026, d'Order Pulse à Power BI. La démonstration utilise les données simulées du 13 juillet au 11 octobre 2026. Les essais locaux emploient des données inventées. Aucun accès à Power BI Service et aucun envoi de courriel ne font partie de cette recette.
 
 ## Démonstration depuis un poste arrêté
 
-1. Téléchargez [le dossier de remise](../powerbi/rapport/partage/Walmart_Streaming_Flow.zip), extrayez ses trois fichiers et ouvrez le HTML. Docker et Databricks peuvent rester arrêtés.
+1. Téléchargez [le dossier de remise](../powerbi/rapport/partage/Walmart_Streaming_Flow.zip?raw=true), extrayez ses trois fichiers et ouvrez le HTML. Docker et Databricks peuvent rester arrêtés.
 2. Depuis Accueil, choisissez Produits. Comparez le classement par chiffre d’affaires avec celui par quantité. Ouvrez Alertes et examinez la fiche de Québec Lebourgneuf.
 3. Vérifiez les seuils de 30 %, 20 % et 5 %. Expliquez pourquoi Montréal Marché Central reste à surveiller malgré la progression de ses ventes. Réinitialisez les filtres.
-4. Gardez le [PDF navigable](../powerbi/rapport/partage/Walmart_Streaming_Flow.pdf) pour le cas où le navigateur serait indisponible.
+4. Gardez le [PDF navigable](https://amine-labscraft.github.io/Walmart_streaming_Flow/powerbi/rapport/partage/Walmart_Streaming_Flow.pdf) pour le cas où le navigateur serait indisponible.
 
 Le HTML et le PDF exposent les 25 magasins simulés. Seul le modèle Power BI applique les rôles. Pour une session avec génération de commandes, suivez les deux terminaux du [guide d’exploitation](RUNBOOK.md). Après un lot réussi, actualisez le modèle Import dans Power BI. Pour modifier l’instantané web, régénérez l’export.
 
@@ -23,7 +23,7 @@ La session du 28 décembre 2026 a créé une inscription et une commande dans Or
 
 | Contrôle | Résultat attendu | Résultat observé | Preuve | Statut |
 |---|---|---|---|---|
-| Création | Un client et une commande enregistrés depuis l'interface | Inscription à 10:30:15, commande de 96,95 $ à 10:30:39 | [Rapport](Rapport/Professionnel/a-remettre/rapport.pdf), figure 22 | Validé |
+| Création | Un client et une commande enregistrés depuis l'interface | Inscription à 10:30:15, commande de 96,95 $ à 10:30:39 | [Rapport](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/Rapport/Professionnel/a-remettre/rapport.pdf), figure 22 | Validé |
 | Passage du lot | Dix tâches réussies, sans reprise | 9 min 42 s, 153 contrôles dbt réussis : 106, 6 et 41 | Rapport, figures 23 et 24 | Validé |
 | Conservation | Quatre lignes et le même montant dans chaque couche | 96,95 $ dans Bronze, Silver technique, Silver métier et Gold | Rapport, figure 14 | Validé |
 | Effet dans Power BI | Les cartes varient des montants calculés dans PostgreSQL | +1 commande payée, +96,95 $ et +1 inscrit sur la période isolée, sans écart | Rapport, figure 44 et tableau 31 | Validé |
@@ -44,7 +44,7 @@ Une deuxième commande, en attente depuis octobre, est devenue payée pendant le
 | Comptes réels | Vérifier chaque compte en lecture dans le service | Le rapport n'est pas publié. Les dimensions client et employé demandent une vérification distincte. | [Limites des rôles](ALERTES_MAGASINS.md) et rapport, section 8.3 | Non testé |
 | Actualisation | Séparer Gold, le modèle importé et l'export web | Médiane de 8,55 s puis 5,36 s, sur six essais par version. Le panneau d'accueil guide l'utilisateur. | Rapport, figures 40 et 41, et [guide Power BI](POWER_BI.md) | Validé |
 | Remise hors ligne | Sept pages en lecture seule, avec un accès direct à Produits et Alertes | Archive extraite dans un dossier vide, trois fichiers identiques. Edge à 100 % et 125 % réussit 42 puis 41 vérifications, sans requête externe. | [Version web](https://amine-labscraft.github.io/Walmart_streaming_Flow/powerbi/rapport/Walmart_Streaming_Flow.html) et [mode d'emploi](../powerbi/rapport/partage/LISEZ-MOI.txt) | Validé |
-| PDF des tableaux de bord | Chaque lien mène à la bonne page | 35 pages, 171 signets et 526 liens internes | [PDF](../powerbi/rapport/partage/Walmart_Streaming_Flow.pdf) | Validé |
+| PDF des tableaux de bord | Chaque lien mène à la bonne page | 35 pages, 171 signets et 526 liens internes | [PDF](https://amine-labscraft.github.io/Walmart_streaming_Flow/powerbi/rapport/partage/Walmart_Streaming_Flow.pdf) | Validé |
 | Alertes et courriels | Signaler une panne, ignorer un arrêt voulu, écrire à un seul destinataire | 67 essais d'alerte et 44 essais de messagerie. Les messages restent dans une boîte de ce poste. | [Supervision](MONITORING.md) et [tests](../tests/README.md) | Validé en simulation |
 | Films | Image, voix et sous-titres accordés | Le film principal dure 300 secondes et porte 75 sous-titres. Les 16 médias se lancent, avancent et s'arrêtent sur ordinateur, et 9 sur un écran de téléphone simulé. Si le navigateur bloque le son, le film commence en silence, avec un bouton pour l'activer. | [Chapitres et commandes](films/presentation.md) | Validé en local |
 | Rapport et oral | Les trois auteurs et les sept pages figurent dans la remise | Rapport de 81 pages, mémoire de 68 pages et 27 diapositives, dont 5 de secours. Les informations académiques non communiquées restent à compléter. | [Vérification](Rapport/Professionnel/controle-interne/verification.md) et [notes orales](Rapport/Final/Presentation/Notes_Orales.md) | Partiel |

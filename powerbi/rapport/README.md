@@ -6,7 +6,7 @@ Le rapport compte sept pages. Les ventes se lisent à l’échelle du réseau, p
 
 [![Allée 7 · Analyser — Thème → Pages natives → Vérification](parcours.svg)](../../README.md#7-analyser-dans-power-bi)
 
-**[Télécharger le rapport interactif · 7 pages avec Alertes](partage/Walmart_Streaming_Flow.zip?raw=true)** · [Page web](https://amine-labscraft.github.io/Walmart_streaming_Flow/powerbi/rapport/Walmart_Streaming_Flow.html) · [PDF aux onglets cliquables](partage/Walmart_Streaming_Flow.pdf)
+**[Télécharger le rapport interactif · 7 pages avec Alertes](partage/Walmart_Streaming_Flow.zip?raw=true)** · [Page web](https://amine-labscraft.github.io/Walmart_streaming_Flow/powerbi/rapport/Walmart_Streaming_Flow.html) · [PDF aux onglets cliquables](https://amine-labscraft.github.io/Walmart_streaming_Flow/powerbi/rapport/partage/Walmart_Streaming_Flow.pdf)
 
 <!-- visite:rapport -->
 

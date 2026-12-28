@@ -1,6 +1,6 @@
 // Depuis la racine : node Docs/actualiser-visite.mjs [--check]
 // Le sommaire de Docs/README.md détermine les dossiers de la visite.
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
 import { basename, dirname, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { scenes, banner } from './illustrer-guides.mjs';
@@ -23,21 +23,24 @@ function local(base, target) {
     base = media ? docs : root;
     target = media || url.pathname.slice(new URL(site).pathname.length);
   }
-  const file = resolve(base, decodeURIComponent(target));
+  const file = resolve(base, decodeURIComponent(target.replace(/\?raw=true$/,'')));
   if (!file.startsWith(root + sep) || !existsSync(file)) throw new Error(target);
   return file;
 }
-// Un lien relatif vers un gros MP4 ouvre l'aperçu de code de GitHub.
-// Dans les README, utiliser le lecteur. Les données des lecteurs restent relatives.
+// GitHub n'affiche ni les films, ni les archives, ni les gros PDF ou CSV.
+// Dans les README, un film s'ouvre dans le lecteur, un PDF dans le navigateur, et le reste se télécharge.
+// Les données des lecteurs restent relatives.
 function publicLinks(file, content) {
-  return content.replace(/(\]\(|href=")([^)"\n]+?\.(?:mp[34]|html)(?:[?#][^)"\n]*)?)(?=[)"])/g, (match, prefix, link) => {
+  return content.replace(/(\]\(|href=")([^)"\n]+?\.(?:mp[34]|html|pdf|zip|csv)(?:[?#][^)"\n]*)?)(?=[)"])/g, (match, prefix, link) => {
     if (/^(?:[a-z]+:|\/)/i.test(link)) return match;
     const [path] = link.split(/[?#]/);
     const suffix = link.slice(path.length);
-    const target = hrefFrom(root, local(dirname(file),path));
+    const source = local(dirname(file),path);
+    const target = hrefFrom(root, source);
     if (/^Docs\/.+\.mp[34]$/.test(target)) return prefix+site+'Docs/?media='+target.slice(5)+suffix;
-    if (/^Docs\/[^/]+\.html$/.test(target) || target==='powerbi/rapport/Walmart_Streaming_Flow.html')
-      return prefix+site+target+suffix;
+    if (/^Docs\/[^/]+\.html$/.test(target) || target==='powerbi/rapport/Walmart_Streaming_Flow.html'
+        || target.endsWith('.pdf') && !target.includes('/sources/')) return prefix+site+target+suffix;
+    if (!suffix && (target.endsWith('.zip') || target.endsWith('.csv') && statSync(source).size>2e6)) return match+'?raw=true';
     return match;
   });
 }

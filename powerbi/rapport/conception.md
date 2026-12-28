@@ -9,8 +9,8 @@ Les chiffres cités portent sur la période d’ouverture du rapport, du 13 juil
 | À ouvrir | Contenu |
 |---|---|
 | [Version web](https://amine-labscraft.github.io/Walmart_streaming_Flow/powerbi/rapport/Walmart_Streaming_Flow.html) | Les sept pages dans un seul fichier, à ouvrir dans un navigateur |
-| [PDF](partage/Walmart_Streaming_Flow.pdf) | Les mêmes vues et les 25 fiches magasin, en 35 feuilles reliées par des liens |
-| [Dossier de remise](partage/Walmart_Streaming_Flow.zip) | La version web, le PDF et un mode d’emploi |
+| [PDF](https://amine-labscraft.github.io/Walmart_streaming_Flow/powerbi/rapport/partage/Walmart_Streaming_Flow.pdf) | Les mêmes vues et les 25 fiches magasin, en 35 feuilles reliées par des liens |
+| [Dossier de remise](partage/Walmart_Streaming_Flow.zip?raw=true) | La version web, le PDF et un mode d’emploi |
 | [Captures](captures/README.md) | Les sept pages dans Power BI Desktop |
 | [Mesures DAX](mesures/README.md) | Les 235 mesures, en trois fichiers |
 | [Projet Power BI](projet/README.md) | Les pages, le modèle et les rôles, sans données |
@@ -177,13 +177,13 @@ Ces durées viennent du moteur, avec un entrepôt déjà démarré. À l’écra
 
 [`Walmart_Streaming_Flow.html`](https://amine-labscraft.github.io/Walmart_streaming_Flow/powerbi/rapport/Walmart_Streaming_Flow.html) reprend les sept pages dans un fichier de 1,2 Mo. Il s’ouvre d’un double clic, sans Power BI, sans installation et sans connexion.
 
-- **Partager.** Envoyer l’[archive](partage/Walmart_Streaming_Flow.zip), qui contient aussi le PDF et un mode d’emploi. GitHub montre le code d’une page HTML, pas la page.
+- **Partager.** Envoyer l’[archive](partage/Walmart_Streaming_Flow.zip?raw=true), qui contient aussi le PDF et un mode d’emploi. GitHub montre le code d’une page HTML, pas la page.
 - **Explorer.** Trois filtres (province, canal, catégorie), des graphiques cliquables, un tri sur la liste des magasins, les seuils des alertes et un bouton « Tableau » pour lire les valeurs d’un graphique.
 - **Dater les chiffres.** Sur l’accueil, « Données de l’export » donne les mêmes trois dates que Power BI.
 - **Retrouver une vue.** L’adresse garde la page et les filtres. Le bouton Retour du navigateur fonctionne.
 - **Lire sur téléphone.** Les pages passent en une colonne. L’ouvrir dans un navigateur, car l’aperçu des messageries peut bloquer le script.
 
-Le **[PDF](partage/Walmart_Streaming_Flow.pdf)** contient les pages et les 25 fiches magasin, reliées par un sommaire, les onglets et les noms de magasins. Les filtres restent propres à la version web.
+Le **[PDF](https://amine-labscraft.github.io/Walmart_streaming_Flow/powerbi/rapport/partage/Walmart_Streaming_Flow.pdf)** contient les pages et les 25 fiches magasin, reliées par un sommaire, les onglets et les noms de magasins. Les filtres restent propres à la version web.
 
 Les chiffres sont ceux du modèle. Un [script en lecture seule](site/exporter-donnees.ps1) relève les totaux avec les mesures du rapport pour 285 combinaisons de filtres. Le fichier ne contient ni commande individuelle ni information sur un client. La période est fixe et aucun filtre de date n’est proposé. Les ventes postérieures au 11 octobre 2026 se consultent donc dans Power BI.
 
