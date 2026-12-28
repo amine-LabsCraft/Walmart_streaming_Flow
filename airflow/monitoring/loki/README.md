@@ -60,8 +60,18 @@ Les journaux locaux sont conservés sept jours. Vérifiez la fenêtre temporelle
 Dans Grafana, ouvrez **Explore**, choisissez **Loki**, puis saisissez :
 
 ```text
-{service="airflow-worker"} |= "ERROR"
+{service="airflow-task", task_id="gold_facts_tests"} | level="error"
 ```
+
+| Pour retrouver | Requête |
+|---|---|
+| La sortie d'une tâche ou de dbt | `{service="airflow-task", task_id="silver_technical"}` |
+| Tout un run | `{service="airflow-task"} \| run_id="<identifiant du run>"` |
+| Un conteneur, par exemple l'exporteur | `{service="walmart-exporter"}` |
+
+[![Journaux d’un seul lot : 106, 6 et 41 contrôles réussis, aucune erreur](../../../Docs/images/essai-journal-dbt.png)](../../../Docs/images/essai-journal-dbt.png)
+
+Ici, l’identifiant du run isole le lot du 28 décembre 2026. Les lignes `TOTAL=106`, `TOTAL=6` à 10 h 38 et `TOTAL=41` sont les 153 contrôles de dbt. Les autres lignes viennent des modèles et des snapshots.
 
 Les journaux arrivent par [alloy](../alloy).
 

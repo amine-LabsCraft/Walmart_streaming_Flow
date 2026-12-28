@@ -11,6 +11,7 @@ import os
 import shutil
 import subprocess
 import sys
+import threading
 import time
 from pathlib import Path
 from unittest import mock
@@ -158,6 +159,53 @@ def test_failed_gold_query_publishes_no_figure():
     }
 
 
+def gold_figures(collector) -> dict[str, float]:
+    settings = {"POSTGRES_CONNECTION": "", "AIRFLOW_DB_CONNECTION": "", "WALMART_SESSION_FILE": "absent.json",
+                "WALMART_DATABRICKS_METRICS_ENABLED": "true"}
+    with mock.patch.dict(os.environ, settings), mock.patch.object(exporter, "GOLD_WAIT_SECONDS", 0.05):
+        return {
+            sample.name.removeprefix("walmart_gold_"): sample.value
+            for metric in collector.collect() for sample in metric.samples if "_gold_" in sample.name
+        }
+
+
+def test_a_sleeping_warehouse_does_not_hold_the_scrape():
+    """Databricks needs about 15 seconds to wake up and Prometheus gives up after 10."""
+    awake, readings = threading.Event(), []
+
+    def slow_reading():
+        readings.append(len(readings) + 1)
+        assert awake.wait(30)
+        return {"enabled": 1.0, "up": 1.0, "rows": 30_485.0}
+
+    collector = exporter.CachedCollector()
+    with mock.patch.object(collector, "_gold_values", slow_reading):
+        assert [gold_figures(collector) for _ in range(3)] == [{"monitoring_enabled": 1}] * 3
+        awake.set()
+        collector._gold_reading.join(30)
+        assert gold_figures(collector) == {"monitoring_enabled": 1, "up": 1, "fact_rows": 30_485}
+    assert readings == [1]  # one request at a time, then the cache
+
+
+def test_previous_gold_figures_stay_until_the_new_ones_arrive():
+    awake, answers = threading.Event(), iter([30_481.0, 30_485.0])
+
+    def reading():
+        rows = next(answers)
+        assert rows == 30_481 or awake.wait(30)
+        return {"enabled": 1.0, "up": 1.0, "rows": rows}
+
+    with mock.patch.dict(os.environ, {"WALMART_GOLD_CACHE_SECONDS": "900"}):
+        collector = exporter.CachedCollector()
+    with mock.patch.object(collector, "_gold_values", reading):
+        assert gold_figures(collector)["fact_rows"] == 30_481
+        collector._cache["gold"].collected_at -= 901
+        assert gold_figures(collector)["fact_rows"] == 30_481  # still being read
+        awake.set()
+        collector._gold_reading.join(30)
+        assert gold_figures(collector)["fact_rows"] == 30_485
+
+
 def test_order_pulse_counts_its_errors_from_zero():
     """A counter that appears with the first error hides that error from Prometheus."""
     dataset = ROOT / "Walmart Data Engineering" / "Walmart dataset"
@@ -192,6 +240,23 @@ def test_task_being_retried_is_not_a_failure(airflow):
     airflow.add_run("success")
     airflow.add_run("running", others="up_for_retry")
     assert failed_tasks(airflow) == set()
+
+
+def test_attempts_recovered_by_a_retry_are_counted(airflow):
+    """The counter of Airflow is born at 1 with the first failure: Prometheus would read 0."""
+    airflow.add_run("success")
+    assert measures(airflow=airflow.url)["walmart_airflow_failed_attempts_24h"] == 0
+
+    for task, hours in (("ingest_cdc", 2), ("gold_facts", 30)):
+        run(airflow.url, """
+            INSERT INTO task_instance_history
+                (task_instance_id, dag_id, run_id, task_id, state, pool, pool_slots, try_number, end_date, span_status)
+            VALUES (gen_random_uuid(), 'orchestrate', 'run 1', %s, 'failed', 'default_pool', 1, 1,
+                now() - %s * INTERVAL '1 hour', 'not_started')
+            """, (task, hours))
+    values = measures(airflow=airflow.url)
+    assert values["walmart_airflow_failed_attempts_24h"] == 1  # the older one is left out
+    assert failed_tasks(airflow) == set()  # and the run itself succeeded
 
 
 def test_next_run_does_not_hide_the_failure_before_it_ends(airflow):

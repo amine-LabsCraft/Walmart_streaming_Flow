@@ -91,13 +91,17 @@ Cette partie facultative montre si les ventes arrivent, si le pipeline réussit 
 | [alertmanager](alertmanager/README.md) | Regroupe les alertes et peut les envoyer par e-mail (désactivé par défaut) |
 | [grafana](grafana) | Affiche les tableaux de bord |
 | [loki](loki) | Conserve les journaux pendant 7 jours |
-| [alloy](alloy) | Transmet les métriques d'Airflow et les journaux Docker |
+| [alloy](alloy) | Transmet les métriques d'Airflow, les journaux des conteneurs et ceux des tâches |
 | [blackbox](blackbox) | Vérifie que les services répondent |
 | [exporters](exporters/README.md) | Rôle des services de mesure |
 | [walmart-exporter](exporters/walmart-exporter) | Mesure la source, le DAG et, sur option, Gold |
 | [runtime](runtime) | Port d'Order Pulse et état déclaré de la session |
 
 Deux services n'ont pas de dossier : `airflow-postgres-exporter`, pour la base interne d'Airflow, et `cadvisor`, pour les ressources des conteneurs. Ils sont définis dans [docker-compose.monitoring.yml](docker-compose.monitoring.yml).
+
+## Voir une vente traverser la supervision
+
+[Les quatre tableaux pendant une vente réelle](grafana/dashboards/README.md#quatre-vues-pendant-une-vente-réelle) · [Les délais mesurés, de PostgreSQL à Power BI](../../Docs/MONITORING.md#une-vente-suivie-de-bout-en-bout)
 
 ## Démarrer
 

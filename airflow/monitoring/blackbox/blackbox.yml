@@ -7,6 +7,8 @@ modules:
       preferred_ip_protocol: ip4
       follow_redirects: true
       # Airflow answers 200 even when its scheduler or DAG processor is stopped:
-      # the failure is only written in the body.
+      # the failure is only written in the body. The probe names the services this
+      # platform runs. It has no triggerer, and Airflow reports for ever as
+      # unhealthy the last one it saw.
       fail_if_body_matches_regexp:
-        - '"status": ?"unhealthy"'
+        - '"(metadatabase|scheduler|dag_processor)": ?\{"status": ?(null|"unhealthy")'

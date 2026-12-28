@@ -90,7 +90,8 @@
       "fieldConfig": {
         "defaults": {
           "color": {
-            "mode": "continuous-GrYlRd"
+            "fixedColor": "green",
+            "mode": "fixed"
           },
           "thresholds": {
             "mode": "absolute",
@@ -146,7 +147,8 @@
       "fieldConfig": {
         "defaults": {
           "color": {
-            "mode": "continuous-BlPu"
+            "fixedColor": "blue",
+            "mode": "fixed"
           }
         },
         "overrides": []
@@ -391,7 +393,8 @@
               "mode": "normal"
             }
           },
-          "unit": "ops"
+          "decimals": 0,
+          "unit": "short"
         },
         "overrides": []
       },
@@ -419,20 +422,22 @@
       "targets": [
         {
           "editorMode": "code",
-          "expr": "clamp_min(walmart_generator_orders_total - (walmart_generator_orders_total offset 1m), 0)",
-          "legendFormat": "Orders / min",
+          "expr": "clamp_min(walmart_generator_orders_total - (walmart_generator_orders_total offset $__interval), 0)",
+          "legendFormat": "Orders",
           "range": true,
           "refId": "A"
         },
         {
           "editorMode": "code",
-          "expr": "clamp_min(walmart_generator_signups_total - (walmart_generator_signups_total offset 1m), 0)",
-          "legendFormat": "Signups / min",
+          "expr": "clamp_min(walmart_generator_signups_total - (walmart_generator_signups_total offset $__interval), 0)",
+          "legendFormat": "Signups",
           "range": true,
           "refId": "B"
         }
       ],
+      "interval": "1m",
       "title": "Event Throughput",
+      "description": "Orders and signups created during each interval, one minute or more. Total is the number of events over the selected period.",
       "type": "timeseries"
     },
     {
@@ -540,7 +545,8 @@
       "options": {
         "legend": {
           "calcs": [
-            "sum"
+            "mean",
+            "lastNotNull"
           ],
           "displayMode": "table",
           "placement": "bottom",
@@ -554,13 +560,14 @@
       "targets": [
         {
           "editorMode": "code",
-          "expr": "rate(walmart_generator_order_items_sum[5m]) / clamp_min(rate(walmart_generator_order_items_count[5m]), 0.000000001)",
+          "expr": "rate(walmart_generator_order_items_sum[5m]) / (rate(walmart_generator_order_items_count[5m]) > 0)",
           "legendFormat": "Items / order",
           "range": true,
           "refId": "A"
         }
       ],
       "title": "Average Items per Generated Order",
+      "description": "Average over the last five minutes. Empty when no order was generated.",
       "type": "timeseries"
     }
   ],
@@ -581,5 +588,5 @@
   "timezone": "browser",
   "title": "03 · Generator & Source",
   "uid": "walmart-generator-source",
-  "version": 2
+  "version": 3
 }

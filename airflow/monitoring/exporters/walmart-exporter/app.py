@@ -36,6 +36,9 @@ DAG_ID = "orchestrate"
 LONGEST_RUN = timedelta(minutes=57)
 # Task name published when a run fails without any failed task.
 RUN_TIMEOUT = "dagrun_timeout"
+# A sleeping SQL warehouse needs about 15 seconds to answer, more than a scrape
+# may last. Past this delay the scrape leaves with the previous Gold figures.
+GOLD_WAIT_SECONDS = 2.0
 
 # (metric, key of the collected value, help text)
 SOURCE_METRICS = (
@@ -55,6 +58,7 @@ AIRFLOW_METRICS = (
     ("walmart_airflow_last_success_timestamp_seconds", "last_success", "Last successful orchestrate DAG run (0: none yet)."),
     ("walmart_airflow_last_failure_timestamp_seconds", "last_failure", "Last failed orchestrate DAG run (0: none yet)."),
     ("walmart_airflow_running_dag_runs", "running", "Currently running orchestrate DAG runs."),
+    ("walmart_airflow_failed_attempts_24h", "failed_attempts", "Failed orchestrate task attempts over 24 hours, recovered ones included."),
     ("walmart_airflow_dag_paused", "paused", "Whether the orchestrate DAG is paused in Airflow."),
 )
 GOLD_METRICS = (
@@ -109,6 +113,7 @@ class CachedCollector:
         )
         self._lock = threading.Lock()
         self._cache: dict[str, CacheEntry] = {}
+        self._gold_reading: threading.Thread | None = None
 
     def _cached(
         self,
@@ -128,6 +133,29 @@ class CachedCollector:
         with self._lock:
             self._cache[name] = CacheEntry(time.monotonic(), values)
         return values
+
+    def _gold_in_time(self) -> dict[str, float]:
+        """Gold figures, renewed in a thread: the other figures never wait for Databricks."""
+        with self._lock:
+            cached = self._cache.get("gold")
+            if cached and time.monotonic() - cached.collected_at < self._gold_cache_seconds:
+                return cached.values
+            if self._gold_reading is None or not self._gold_reading.is_alive():
+                self._gold_reading = threading.Thread(target=self._read_gold, daemon=True)
+                self._gold_reading.start()
+            reading = self._gold_reading
+
+        reading.join(GOLD_WAIT_SECONDS)
+        with self._lock:
+            cached = self._cache.get("gold")
+        if cached:
+            return cached.values
+        return {"enabled": float(enabled("WALMART_DATABRICKS_METRICS_ENABLED"))}
+
+    def _read_gold(self) -> None:
+        values = self._gold_values()
+        with self._lock:
+            self._cache["gold"] = CacheEntry(time.monotonic(), values)
 
     def _source_values(self) -> dict[str, float]:
         dsn = os.getenv("POSTGRES_CONNECTION")
@@ -231,12 +259,14 @@ class CachedCollector:
                     )
                     last_success, last_failure, running, paused = cursor.fetchone()
                     failed_tasks = self._failed_tasks(cursor)
+                    failed_attempts = self._failed_attempts(cursor)
             values = {
                 "up": 1.0,
                 "last_success": as_epoch(last_success),
                 "last_failure": as_epoch(last_failure),
                 "running": float(running or 0),
                 "failed_tasks": failed_tasks,
+                "failed_attempts": failed_attempts,
             }
             if paused is not None:
                 values["paused"] = float(paused)
@@ -244,6 +274,28 @@ class CachedCollector:
         except Exception:
             LOGGER.exception("Airflow metadata metrics collection failed")
             return {"up": 0.0}
+
+    @staticmethod
+    def _failed_attempts(cursor: Any) -> float:
+        """Attempts that failed over 24 hours, even when a retry then succeeded.
+
+        Airflow moves an attempt to the history when it plays the task again.
+        Its own failure counter is born with the first failure, already at 1:
+        Prometheus sees no increase and would report 0.
+        """
+        cursor.execute(
+            """
+            SELECT COUNT(*)
+            FROM (
+                SELECT dag_id, state, end_date FROM task_instance
+                UNION ALL
+                SELECT dag_id, state, end_date FROM task_instance_history
+            ) AS attempts
+            WHERE dag_id = %s AND state = 'failed' AND end_date > NOW() - INTERVAL '24 hours'
+            """,
+            (DAG_ID,),
+        )
+        return float(cursor.fetchone()[0])
 
     @staticmethod
     def _failed_tasks(cursor: Any) -> dict[str, float]:
@@ -422,7 +474,7 @@ class CachedCollector:
             failed_tasks.add_metric([task], failed)
         yield failed_tasks
 
-        yield from self.gauges(self._cached("gold", self._gold_values, self._gold_cache_seconds), GOLD_METRICS)
+        yield from self.gauges(self._gold_in_time(), GOLD_METRICS)
         yield from self.gauges(self._session_values(), SESSION_METRICS)
 
 

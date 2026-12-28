@@ -96,6 +96,10 @@ Ces dix tâches composent le mode direct. Les deux modes avec une version candid
 | 9 | `gold_facts` | Reconstruit `fact_orders` |
 | 10 | `gold_facts_tests` | Sélectionne 41 tests, dont les rapprochements avec Silver |
 
+[![Les dix tâches réussies du lot du 28 décembre 2026, avec leur durée](../../Docs/images/essai-airflow.png)](../../Docs/images/essai-airflow.png)
+
+Ce lot du 28 décembre 2026 a duré 9 min 42 s, sans nouvelle tentative. L’étape la plus longue est `silver_technical_tests`, avec 3 min 16 s. Les 153 contrôles ont réussi.
+
 La tâche supplémentaire `publish_gold` copie la version validée vers `gold_rehearsal` en répétition ou vers `gold` en publication. Une erreur bloquante empêche la copie. En mode direct, les tables peuvent déjà être visibles pendant les contrôles. [Choisir le bon mode](../../Docs/RUNBOOK.md#publier-gold-après-validation-facultatif)
 
 ## Réglages de sécurité

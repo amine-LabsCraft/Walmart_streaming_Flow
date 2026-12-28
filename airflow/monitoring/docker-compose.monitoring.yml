@@ -139,6 +139,8 @@ services:
     volumes:
       - ./monitoring/alloy/config.alloy:/etc/alloy/config.alloy:ro
       - /var/run/docker.sock:/var/run/docker.sock:ro
+      # The tasks and dbt write their logs in these files only.
+      - ${AIRFLOW_PROJ_DIR:-.}/logs:/var/log/airflow:ro
       - alloy-data:/var/lib/alloy
     depends_on:
       prometheus:
@@ -199,7 +201,7 @@ services:
       context: ./monitoring/exporters/walmart-exporter
       dockerfile: Dockerfile
     # A new version is built by the usual start command; the same one is not.
-    image: walmart-observability-exporter:1.1.0
+    image: walmart-observability-exporter:1.3.0
     profiles: [observability]
     env_file:
       - ${ENV_FILE_PATH:-.env}

@@ -64,6 +64,76 @@ loki.source.docker "containers" {
   forward_to = [loki.write.local.receiver]
 }
 
+// Airflow writes the output of each task, dbt included, in its own file: it
+// never reaches the container logs. Finished runs are left aside after 3 hours.
+local.file_match "airflow_tasks" {
+  path_targets = [{
+    "__path__" = "/var/log/airflow/dag_id=orchestrate/run_id=*/task_id=*/attempt=*.log",
+  }]
+  ignore_older_than = "3h"
+  sync_period       = "15s"
+}
+
+discovery.relabel "airflow_tasks" {
+  targets = local.file_match.airflow_tasks.targets
+
+  rule {
+    source_labels = ["__path__"]
+    regex         = ".*/task_id=([^/]+)/.*"
+    target_label  = "task_id"
+  }
+
+  rule {
+    target_label = "service"
+    replacement  = "airflow-task"
+  }
+
+  rule {
+    target_label = "project"
+    replacement  = "walmart-streaming-flow"
+  }
+}
+
+loki.source.file "airflow_tasks" {
+  targets    = discovery.relabel.airflow_tasks.output
+  forward_to = [loki.process.airflow_tasks.receiver]
+
+  // A folder shared by Windows sends no change notification: it is polled.
+  file_watch {
+    min_poll_frequency = "2s"
+    max_poll_frequency = "5s"
+  }
+}
+
+// Keeps the message, its own time and level. The run stays searchable without
+// becoming a label: there would be one log stream per run.
+loki.process "airflow_tasks" {
+  forward_to = [loki.write.local.receiver]
+
+  stage.json {
+    expressions = {time = "timestamp", level = "level", run_id = "run_id", event = "event"}
+  }
+
+  stage.timestamp {
+    source = "time"
+    format = "RFC3339Nano"
+  }
+
+  stage.structured_metadata {
+    values = {level = "", run_id = ""}
+  }
+
+  stage.output {
+    source = "event"
+  }
+
+  stage.decolorize { }
+
+  stage.label_drop {
+    values = ["filename"]
+  }
+}
+
 loki.write "local" {
   endpoint {
     url = "http://loki:3100/loki/api/v1/push"

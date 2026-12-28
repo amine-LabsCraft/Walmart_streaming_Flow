@@ -66,6 +66,14 @@ Vérifiez d’abord la clé dans Silver technique, puis la jointure de `obt_b`. 
 | [silver_b](silver_b) | `silver_b` | 1 | Reconstruite |
 | [gold](gold) | `gold` | 8 tables et 5 requêtes éphémères | Reconstruite |
 
+## Une commande, quatre couches
+
+[![La commande 10150 : quatre lignes et 96,95 $ dans Bronze, Silver technique, Silver métier et Gold](../../../Docs/images/essai-databricks.png)](../../../Docs/images/essai-databricks.png)
+
+La commande 10150 garde ses quatre lignes et son montant de 96,95 $ dans chaque couche. La requête a été lancée dans Databricks le 28 décembre 2026 à 10 h 40 UTC.
+
+## Les dépendances
+
 Le schéma montre les dépendances entre modèles. Les [snapshots](../snapshots) sont dans leur propre dossier : ils lisent `silver_t` et alimentent quatre dimensions.
 
 Vue complète des dépendances : [projet dbt](..)

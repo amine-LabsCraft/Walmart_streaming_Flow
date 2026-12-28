@@ -67,13 +67,15 @@ Ce petit service Python transforme l'état du pipeline en métriques pour Promet
 | Préfixe | Exemples |
 |---|---|
 | `walmart_source_` | Nombre de commandes, dernière modification, commandes sans ligne |
-| `walmart_airflow_` | Dernier succès, dernier échec, tâches en échec définitif, DAG en pause |
+| `walmart_airflow_` | Dernier succès, dernier échec, tâches en échec définitif, tentatives échouées en 24 heures, DAG en pause |
 | `walmart_gold_` | Nombre de lignes, dernière mise à jour, clés vides |
 | `walmart_session_`, `walmart_notifications_` | Order Pulse attendu ou non, pause des notifications |
 
 Une valeur qui n'a pas pu être mesurée est absente. Un zéro voudrait dire « aucune anomalie » et fermerait une alerte encore vraie.
 
 Les résultats sont gardés en mémoire 30 secondes, ou 15 minutes pour Gold. Ce délai évite de garder le SQL Warehouse Databricks allumé en permanence.
+
+Un Warehouse endormi met environ 15 secondes à répondre, alors que Prometheus abandonne un relevé après 10 secondes. La lecture de Gold se poursuit donc en arrière-plan : le relevé part avec les valeurs précédentes et les nouvelles arrivent au suivant.
 
 Activation du suivi de Gold : [supervision](../..)
 

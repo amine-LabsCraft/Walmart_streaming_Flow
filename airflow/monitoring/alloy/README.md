@@ -2,13 +2,13 @@
 
 # Les deux circuits d’Alloy
 
-Le collecteur reçoit les métriques Airflow et lit les journaux Docker. Il envoie les séries numériques à Prometheus et les messages à Loki.
+Le collecteur reçoit les métriques d’Airflow. Il lit aussi les journaux des conteneurs et ceux des tâches. Les nombres vont à Prometheus, les messages à Loki.
 
 [![Allée 6 · Superviser — Airflow et Docker → Alloy → Deux destinations](../../../Docs/images/dossiers/visite-alloy.svg)](../../../README.md#6-superviser-la-plateforme)
 
 <!-- visite:alloy -->
 
-**[▶ Film · 1 min 19 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#alloy)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#alloy) · [Dossier suivant →](../loki/README.md)
+**[▶ Film · 1 min 23 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#alloy)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#alloy) · [Dossier suivant →](../loki/README.md)
 
 > **[Chapitre 4 · Les 42 $ disparus](../../../Docs/README.md#chapitre-4)** · Étape 10 sur 16
 >
@@ -21,7 +21,7 @@ Alloy reçoit des mesures émises par Airflow et les achemine vers Prometheus. U
 <details>
 <summary><b>Le trajet du texte</b></summary>
 
-Alloy lit aussi les messages des conteneurs et leur associe des étiquettes. Le service Loki reçoit ces journaux. Une étiquette de service aide à retrouver la bonne exécution parmi de nombreuses lignes.
+Alloy lit aussi les messages des conteneurs et la sortie des tâches Airflow, puis leur associe des étiquettes. Le service Loki reçoit ces journaux. Le nom de la tâche aide à retrouver la bonne exécution parmi de nombreuses lignes.
 
 </details>
 
@@ -52,9 +52,11 @@ Commencez par la découverte des conteneurs et les étapes de transmission vers 
 | Circuit | Entrée | Sortie |
 |---|---|---|
 | Métriques | Airflow envoie ses mesures en OTLP | Prometheus |
-| Journaux | Alloy lit les journaux des conteneurs Docker | Loki |
+| Journaux | Alloy lit les journaux des conteneurs Docker et les fichiers des tâches Airflow | Loki |
 
-Chaque journal reçoit le nom du conteneur, le nom du service et le projet. Ces étiquettes servent à filtrer dans Grafana.
+Chaque journal de conteneur reçoit le nom du conteneur, le nom du service et le projet. Ces étiquettes servent à filtrer dans Grafana.
+
+Airflow écrit la sortie de chaque tâche, dbt compris, dans un fichier du dossier `airflow/logs`. Elle n'apparaît pas dans les journaux du conteneur. Alloy lit donc ces fichiers en lecture seule, avec le service `airflow-task` et le nom de la tâche. L'identifiant du run reste une donnée de recherche, pas une étiquette : Loki garde ainsi peu de flux.
 
 Interface : <http://127.0.0.1:12345>. Elle montre l'état de chaque étape.
 

@@ -61,6 +61,36 @@ Ouvrez Airflow Pipeline pour vérifier l’heure du dernier succès et les tâch
 | [generator-source.json](generator-source.json) | 9 | Les ventes arrivent-elles dans PostgreSQL ? |
 | [data-freshness-quality.json](data-freshness-quality.json) | 8 | Les données sont-elles récentes et complètes ? |
 
+## Quatre vues pendant une vente réelle
+
+Le 28 décembre 2026, un client s’inscrit dans Order Pulse à 10 h 30 min 15 s. Une commande de 96,95 $ suit à 10 h 30 min 39 s, puis un lot démarre à 10 h 31. Les heures sont en UTC. Cliquez sur une image pour l’ouvrir en taille réelle.
+
+### 1. Les services répondent-ils ?
+
+[![Platform Overview : quatre services disponibles, mémoire des conteneurs et journaux Docker](../../../../Docs/images/essai-grafana-1-plateforme.png)](../../../../Docs/images/essai-grafana-1-plateforme.png)
+
+Oui, les quatre restent disponibles. La mémoire monte pendant le lot, de 10 h 31 à 10 h 41, puis redescend.
+
+### 2. Le lot a-t-il réussi, et où passe le temps ?
+
+[![Airflow Pipeline : 15,4 minutes depuis le dernier succès, aucun lot en cours, durée des tâches](../../../../Docs/images/essai-grafana-2-pipeline.png)](../../../../Docs/images/essai-grafana-2-pipeline.png)
+
+Le lot se termine en 9 min 42 s. Le contrôle de Silver technique en prend 3 min 16 s, soit un tiers. L’échec en rouge appartient à un lot précédent, coupé par la mise en veille du PC.
+
+### 3. La vente est-elle dans PostgreSQL ?
+
+[![Generator & Source : une commande, une inscription, 10 150 commandes et 30 485 lignes dans la source](../../../../Docs/images/essai-grafana-3-generateur.png)](../../../../Docs/images/essai-grafana-3-generateur.png)
+
+Oui. Une commande et une inscription apparaissent à 10 h 31. La base compte alors 10 150 commandes, 30 485 lignes et 2 006 clients. L’âge de la dernière commande passe au rouge après cinq minutes : ici, la génération était arrêtée volontairement.
+
+### 4. Gold a-t-elle rattrapé la source ?
+
+[![Data Freshness & Quality : aucun retard de Gold, 30 485 lignes dans la source et dans Gold](../../../../Docs/images/essai-grafana-4-fraicheur.png)](../../../../Docs/images/essai-grafana-4-fraicheur.png)
+
+Oui. Les deux côtés comptent 30 485 lignes et le retard vaut zéro. Le tableau ne l’affiche qu’à 10 h 55, car il relit Gold toutes les 15 minutes au plus. Le trou à 10 h 55 vient d’un relevé perdu pendant le réveil de l’entrepôt. L’exporteur a été corrigé depuis.
+
+[**Lire les délais mesurés, de PostgreSQL à Power BI**](../../../../Docs/MONITORING.md#une-vente-suivie-de-bout-en-bout)
+
 ## Par où commencer en cas de problème
 
 1. **Platform Overview** : un service est-il arrêté ?

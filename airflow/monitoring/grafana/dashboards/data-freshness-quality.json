@@ -275,8 +275,12 @@
                 "value": null
               },
               {
-                "color": "green",
+                "color": "red",
                 "value": 1
+              },
+              {
+                "color": "green",
+                "value": 2
               }
             ]
           },
@@ -289,6 +293,10 @@
                   "color": "blue"
                 },
                 "1": {
+                  "text": "FAILED",
+                  "color": "red"
+                },
+                "2": {
                   "text": "ENABLED",
                   "color": "green"
                 }
@@ -323,13 +331,14 @@
       "targets": [
         {
           "editorMode": "code",
-          "expr": "walmart_gold_monitoring_enabled",
+          "expr": "walmart_gold_monitoring_enabled + (walmart_gold_up or walmart_gold_monitoring_enabled * 0)",
           "legendFormat": "Gold",
           "range": true,
           "refId": "A"
         }
       ],
       "title": "Gold Monitoring",
+      "description": "DISABLED: no query is sent. FAILED: the last query to Gold did not answer, so the Gold panels are empty.",
       "type": "stat"
     },
     {
@@ -480,7 +489,20 @@
             }
           }
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Source order items"
+            },
+            "properties": [
+              {
+                "id": "custom.lineWidth",
+                "value": 6
+              }
+            ]
+          }
+        ]
       },
       "gridPos": {
         "h": 9,
@@ -513,13 +535,21 @@
         },
         {
           "editorMode": "code",
+          "expr": "walmart_source_order_items",
+          "legendFormat": "Source order items",
+          "range": true,
+          "refId": "B"
+        },
+        {
+          "editorMode": "code",
           "expr": "walmart_gold_fact_rows",
           "legendFormat": "Gold fact rows",
           "range": true,
-          "refId": "B"
+          "refId": "C"
         }
       ],
       "title": "Source and Gold Volume",
+      "description": "One Gold row is one order item: the two lines meet when every item has been processed.",
       "type": "timeseries"
     }
   ],
@@ -541,5 +571,5 @@
   "timezone": "browser",
   "title": "04 · Data Freshness & Quality",
   "uid": "walmart-data-freshness",
-  "version": 2
+  "version": 3
 }

@@ -47,7 +47,9 @@ La sonde vérifie la réponse du service. Pour le résultat du traitement, consu
 
 </details>
 
-[blackbox.yml](blackbox.yml) définit une sonde nommée `http_2xx`. Elle envoie une requête HTTP et attend une réponse valide en 5 secondes au plus. Airflow répond même quand son planificateur est arrêté : la sonde échoue donc aussi si la réponse contient `unhealthy`.
+[blackbox.yml](blackbox.yml) définit une sonde nommée `http_2xx`. Elle envoie une requête HTTP et attend une réponse valide en 5 secondes au plus. Airflow répond même quand son planificateur est arrêté : la sonde lit donc la réponse. Elle échoue si la base interne, le planificateur ou le processeur de DAG est déclaré `unhealthy`.
+
+La plateforme n'a pas de service triggerer. Airflow déclare toujours `unhealthy` le dernier qu'il a connu : la sonde n'en tient pas compte.
 
 | Service testé | Adresse interne |
 |---|---|

@@ -17,6 +17,7 @@ flowchart LR
     Generator -. métriques .-> Prometheus
     Source -. lecture seule .-> Exporter["Walmart Exporter"]
     Airflow -. OpenTelemetry .-> Alloy
+    Airflow -. journaux des tâches .-> Alloy
     Gold -. agrégats optionnels .-> Exporter
     Exporter --> Prometheus
     Alloy --> Prometheus
@@ -24,7 +25,7 @@ flowchart LR
     Prometheus --> Grafana
     Loki --> Grafana
     Prometheus -- alertes --> Alertmanager
-    Alertmanager -. "e-mails, si activés" .-> Destinataires
+    Alertmanager -. "e-mails, si activés" .-> Destinataire
 ```
 
 ## Démarrage
@@ -67,9 +68,41 @@ base source n’est à recopier dans `.env.monitoring`.
 ## Dashboards provisionnés
 
 1. **Platform Overview** : disponibilité des services, mémoire des conteneurs et logs Docker.
-2. **Airflow Pipeline** : dernier succès, DAG actifs, échecs et durée des tâches.
-3. **Generator & Source** : mode, commandes, inscriptions, âge du dernier événement, articles moyens et volumes PostgreSQL.
-4. **Data Freshness & Quality** : fraîcheur technique basée sur les insertions/modifications, retard de traitement Source–Gold, dates métier futures, commandes orphelines et `order_item_id` nuls.
+2. **Airflow Pipeline** : dernier succès, runs en cours, tentatives échouées en 24 heures, durée des tâches et journaux d'Airflow et de dbt.
+3. **Generator & Source** : mode, commandes, inscriptions, âge du dernier événement, articles moyens et volumes PostgreSQL. Sans commande récente, l'âge et la moyenne restent vides.
+4. **Data Freshness & Quality** : fraîcheur technique basée sur les insertions/modifications, retard de traitement Source–Gold, dates métier futures, commandes orphelines et `order_item_id` nuls. Le panneau **Gold Monitoring** distingue un suivi désactivé d'une lecture en échec.
+
+[Voir les quatre tableaux pendant une vente réelle](../airflow/monitoring/grafana/dashboards/README.md#quatre-vues-pendant-une-vente-réelle)
+
+## Une vente suivie de bout en bout
+
+Une commande de 96,95 $ a été créée dans Order Pulse le 28 décembre 2026. Les heures sont en UTC. Le délai part de son écriture dans PostgreSQL.
+
+| Étape | Heure | Délai | Ce qui rythme l’étape |
+|---|---|---:|---|
+| Commande écrite dans PostgreSQL | 10:30:39 | 0 s | Le clic dans Order Pulse |
+| Compteur relevé par Prometheus | 10:30:50 | 11 s | Un relevé toutes les 15 s |
+| Commande visible dans Grafana | 10:31:09 | 30 s | Une page rafraîchie toutes les 10 s |
+| Lignes copiées dans Bronze | 10:32:21 | 1 min 42 s | Un lot lancé à la main à 10:31:55 |
+| Silver technique à jour | 10:34:01 | 3 min 22 s | L’attente de la tâche précédente |
+| Silver métier à jour | 10:37:41 | 7 min 02 s | 106 contrôles avant cette étape |
+| Lignes présentes dans Gold | 10:40:06 | 9 min 27 s | Les dimensions, puis les faits |
+| Derniers contrôles réussis | 10:41:37 | 10 min 58 s | 153 contrôles au total |
+| Chiffres à jour dans Power BI | 10:43:52 | 13 min 12 s | Une actualisation demandée à 10:43:39 |
+| Gold relue par la supervision | 10:55:21 | 24 min 42 s | Une lecture de Gold toutes les 15 min au plus |
+
+Le lot horaire ajoute l’attente du prochain départ, jusqu’à une heure. Power BI ne change jamais seul. Il faut lancer l’actualisation.
+
+### Lire les deux mesures de fraîcheur
+
+| Panneau | Calcul | Le 28 décembre |
+|---|---|---|
+| **Source Change Age** | Heure actuelle moins dernier changement de la source | 25 min à 10 h 56 : aucune vente depuis 10 h 30 |
+| **Source → Gold Processing Lag** | Dernier changement de la source moins dernier lot Gold, jamais sous zéro | 0 s : le lot de 10 h 37 a suivi la vente |
+
+Entre deux lectures de Gold, le tableau garde la valeur précédente. Il affichait encore 13,8 minutes de retard à 10 h 51, alors que la vente était déjà dans Gold. En cas de doute, comparez avec l’heure du dernier succès dans **Airflow Pipeline**.
+
+L’exporteur lit Gold en arrière-plan. Si l’entrepôt met plus de deux secondes à se réveiller, le relevé rend les dernières valeurs connues. Les mesures de PostgreSQL et d’Airflow ne sont donc plus perdues pendant ce réveil.
 
 ## Procédure de travail quotidienne
 
@@ -129,7 +162,7 @@ Les [fichiers de règles](../airflow/monitoring/prometheus/rules/README.md) déc
 
 Prometheus évalue les règles. [Alertmanager](../airflow/monitoring/alertmanager/README.md) décide ensuite qui prévenir, à quel rythme, et quelles alertes retenir. Il démarre et s'arrête avec la supervision : aucun terminal, aucune tâche planifiée ne s'ajoute.
 
-> Le circuit complet est testé sur ce PC, avec de vrais Prometheus et Alertmanager, une boîte aux lettres locale et des adresses fictives. **L'envoi réel est désactivé.** Il reste à raccorder un compte SMTP, puis à constater la réception chez chaque destinataire.
+> Le circuit complet est testé sur ce PC, avec de vrais Prometheus et Alertmanager, une boîte aux lettres locale et une adresse fictive. **L'envoi réel est désactivé.** Il reste à raccorder un compte SMTP, puis à constater la réception.
 
 ### Ce qui déclenche une alerte
 
@@ -183,7 +216,7 @@ Le script écrit `airflow/monitoring/runtime/session.json`, propre à ce poste, 
 
 ### Un incident, un message
 
-- **Une copie par personne.** Chaque destinataire a son propre envoi et ne voit aucune autre adresse. Une adresse refusée ne bloque pas les autres.
+- **Un seul destinataire.** Le projet écrit à une adresse, sans copie visible ou cachée. Une adresse en trop ou illisible bloque l'envoi. Le motif s'affiche sans l'adresse.
 - **Une panne, une alerte.** Si la base source tombe, les échecs du DAG et d'Order Pulse qui en découlent sont retenus. Les alertes d'un même composant partagent un message.
 - **Pas de répétition.** Un incident ouvert est rappelé toutes les 4 heures (`WALMART_ALERT_REPEAT_INTERVAL`). Un retour à la normale envoie un seul message, avec la durée. Si la panne revient ensuite, c'est un nouvel incident.
 - **Pas de fausse résolution.** Une mesure perdue ne ferme pas une alerte : la dernière valeur connue est gardée une heure.
@@ -192,7 +225,7 @@ Les e-mails sont en HTML, avec une version texte identique. Ils contiennent des 
 
 ### Activer l'envoi
 
-Il faut un compte qui accepte l'envoi SMTP par mot de passe. Les adresses des destinataires ne servent pas à choisir ce compte.
+Il faut un compte qui accepte l'envoi SMTP par mot de passe. L'adresse du destinataire ne sert pas à choisir ce compte.
 
 - **Gmail** : `smtp.gmail.com:587`, avec la validation en deux étapes et un [mot de passe d'application](https://support.google.com/accounts/answer/185833), jamais le mot de passe du compte.
 - **Outlook.com** : les comptes personnels n'acceptent plus ce type de connexion depuis septembre 2024.
@@ -229,9 +262,9 @@ Aux démarrages suivants, la commande habituelle suffit. Un réglage absent ou i
 
 ### Vérifier la réception réelle
 
-Ce contrôle envoie de vrais messages : prévenez d'abord les destinataires. Il arrête Grafana, sans effet sur les données. Attendez que la supervision tourne depuis plus de cinq minutes.
+Ce contrôle envoie de vrais messages : prévenez d'abord le destinataire. Il arrête Grafana, sans effet sur les données. Attendez que la supervision tourne depuis plus de cinq minutes.
 
-1. Vérifiez la dernière ligne de préparation. Elle doit annoncer l'envoi activé et le bon nombre de destinataires :
+1. Vérifiez la dernière ligne de préparation. Elle doit annoncer l'envoi activé et un destinataire sur un attendu :
 
 ```powershell
 docker logs --tail 5 airflow-alertmanager-config-1
@@ -249,7 +282,7 @@ docker stop airflow-grafana-1
 docker start airflow-grafana-1
 ```
 
-4. Demandez à **chaque** destinataire de confirmer les deux messages, y compris dans les indésirables. Un message accepté par le serveur n'est pas une preuve de réception.
+4. Demandez au destinataire de confirmer les deux messages, y compris dans les indésirables. Un message accepté par le serveur n'est pas une preuve de réception.
 
 Si rien n'arrive, lisez le journal, qui reste sur ce PC : `docker logs --tail 50 airflow-alertmanager-1`.
 
@@ -265,13 +298,13 @@ Remettez `WALMART_ALERT_EMAIL_ENABLED=false`, puis relancez la commande de l'ét
 - **Résolution** : pas de message de retour à la normale si l'incident se termine pendant une pause, ou pendant que la plateforme est arrêtée.
 - **Pause** : elle agit en moins d'une minute. À la fin, les incidents encore ouverts partent dans les 5 minutes.
 - **Heure** : elle est toujours suivie de son décalage UTC. Il vient des données de fuseau du conteneur, qui peuvent être plus anciennes que celles de Windows.
-- **Fichiers privés** : le projet est dans OneDrive, donc `.env.alertes.local` et le mot de passe y sont copiés. `docker compose config` affiche aussi les adresses : ne partagez pas sa sortie.
+- **Fichiers privés** : le projet est dans OneDrive, donc `.env.alertes.local` et le mot de passe y sont copiés. `docker compose config` affiche aussi l'adresse : ne partagez pas sa sortie.
 
 ## Règles de sécurité et non-régression
 
 - Grafana, Prometheus et Alertmanager sont liés à `127.0.0.1`.
 - Les secrets restent dans les fichiers `.env` et dans `alertmanager/secrets`, ignorés par Git.
-- Les adresses des destinataires n'entrent que dans un conteneur sans réseau, qui prépare la configuration puis s'arrête.
+- L'adresse du destinataire n'entre que dans un conteneur sans réseau, qui prépare la configuration puis s'arrête.
 - Le Walmart Exporter utilise uniquement des `SELECT`.
 - Aucune dépendance Airflow ne pointe vers Grafana ou Prometheus.
 - Une panne de l’observabilité ne change pas le statut du DAG métier.
