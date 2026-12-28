@@ -8,6 +8,7 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "Docs"
+REPORT = ROOT / "powerbi/rapport"
 SITE = Path(sys.argv[1]).resolve()
 SITE.mkdir(parents=True, exist_ok=False)
 catalogue = (DOCS / "lecteurs/catalogue.js").read_text(encoding="utf-8")
@@ -54,12 +55,35 @@ for name in ("index.html", "film.html", "visite.html", "pipeline_interactif.html
                     if image.suffix not in {".svg", ".png"}:
                         raise ValueError(image)
                     copy(image)
-for name in ("v2/maquette-alertes/Alertes.html", "sept-pages/Walmart_Streaming_Flow_sept_pages.html",
-             "partage/Walmart_Streaming_Flow_V2.pdf", "partage/Walmart_Streaming_Flow_V2.zip"):
-    copy(ROOT / "powerbi/rapport" / name)
+for name in ("partage/Walmart_Streaming_Flow.pdf", "partage/Walmart_Streaming_Flow.zip"):
+    copy(REPORT / name)
 for folder in ("captures", "ressources"):
-    for path in (ROOT / "powerbi/rapport/v2" / folder).glob("*.png"):
+    for path in (REPORT / folder).glob("*.png"):
         copy(path)
+
+# Les adresses déjà partagées ouvrent le rapport, sur la page demandée. Elles n'existent que sur le site.
+SIGNPOST = """<!doctype html><html lang="fr"><meta charset="utf-8"><title>{title}</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{{margin:15vh auto;padding:0 1.5rem;max-width:34rem;font:1.1rem/1.5 "Segoe UI",system-ui,sans-serif;color:#081946}}a{{color:#134cd2;font-weight:600}}</style>
+<h1>{title}</h1><p>{text}</p><p><a id="lien" href="{link}">{action}</a></p>
+<script>{script}</script></html>"""
+for former, link in (("Walmart_Streaming_Flow_V2.html", "Walmart_Streaming_Flow.html"),
+                     ("sept-pages/Walmart_Streaming_Flow_sept_pages.html", "../Walmart_Streaming_Flow.html"),
+                     ("v2/maquette-alertes/Alertes.html", "../../Walmart_Streaming_Flow.html#alertes")):
+    page = SITE / "powerbi/rapport" / former
+    page.parent.mkdir(parents=True, exist_ok=True)
+    page.write_text(SIGNPOST.format(
+        title="Le rapport a changé d’adresse", text="Les sept pages sont réunies dans un seul fichier.",
+        link=link, action="Ouvrir le rapport",
+        script="const lien=document.getElementById('lien');"
+               "location.replace(location.hash?lien.href.split('#')[0]+location.hash:lien.href)"), encoding="utf-8")
+# GitHub Pages sert ce fichier pour toute adresse absente. Il retrouve les images et documents déplacés.
+(SITE / "404.html").write_text(SIGNPOST.format(
+    title="Cette page n’existe pas", text="Le document a peut-être été déplacé. La médiathèque donne accès à tous les contenus.",
+    link="/Walmart_streaming_Flow/Docs/", action="Ouvrir la médiathèque",
+    script="const p=location.pathname,n=p.replace('/rapport/v2/maquette-alertes/','/rapport/alertes/')"
+           ".replace('/rapport/v2/','/rapport/').replace('/rapport/sept-pages/','/rapport/').replace('Flow_V2.','Flow.');"
+           "if(n!==p)location.replace(n+location.search+location.hash)"), encoding="utf-8")
 
 (SITE / "index.html").write_text(
     '<!doctype html><html lang="fr"><meta charset="utf-8"><title>Walmart Streaming Flow</title>'

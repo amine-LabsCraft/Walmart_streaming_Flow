@@ -247,7 +247,7 @@ def test_rehearsal_plays_the_circuit_without_touching_gold(play):
 
 def test_published_tables_keep_the_power_bi_contract(play):
     """Same table names, and every column the semantic model reads."""
-    model = ROOT / "powerbi/rapport/v2/projet/Walmart_Streaming_Flow_V2.SemanticModel/definition/tables"
+    model = ROOT / "powerbi/rapport/projet/Walmart_Streaming_Flow.SemanticModel/definition/tables"
     if not model.is_dir():
         pytest.skip("the Power BI project is absent from this copy")
     runner = play("publish")

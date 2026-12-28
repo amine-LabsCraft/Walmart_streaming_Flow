@@ -30,12 +30,12 @@ Un badge jaune aide à localiser la sélection. Une étiquette de période et un
 
 | Dossier | Ce que vous y trouverez |
 |---|---|
-| [references](references/README.md) | La composition des six pages |
+| [references](references/README.md) | La composition des sept pages |
 | [assets](assets/README.md) | Les originaux graphiques |
 
 </details>
 
-[Ouvrir `SKILL.md`](SKILL.md) · [Voir les fonds utilisés](../../../powerbi/rapport/v2/ressources/README.md)
+[Ouvrir `SKILL.md`](SKILL.md) · [Voir les fonds utilisés](../../../powerbi/rapport/ressources/README.md)
 
 ### Testez votre lecture
 
@@ -50,7 +50,7 @@ Le plan donne les rectangles du corps de page. Le guide de conception fixe les p
 
 </details>
 
-**Dans ce dossier** · [Les originaux graphiques](assets/README.md) · [La composition des six pages](references/README.md)
+**Dans ce dossier** · [Les originaux graphiques](assets/README.md) · [La composition des sept pages](references/README.md)
 
 ---
 
@@ -60,9 +60,9 @@ Le plan donne les rectangles du corps de page. Le guide de conception fixe les p
 
 ## La suite du ticket
 
-Le détail magasin crée-t-il un septième onglet ?
+Le détail magasin crée-t-il un huitième onglet ?
 
-**[Suite · La composition des six pages →](references/README.md)**
+**[Suite · La composition des sept pages →](references/README.md)**
 
 [← Les formules du rapport](../walmart-kpi/references/README.md) · [Sommaire du chapitre](../../../Docs/README.md#chapitre-5) · [Racine](../../../README.md#le-ticket-de-42-dollars)
 

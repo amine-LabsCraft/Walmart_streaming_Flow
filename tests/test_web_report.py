@@ -10,6 +10,7 @@ import json
 import re
 import shutil
 import subprocess
+import sys
 import zipfile
 from pathlib import Path
 from typing import Any
@@ -20,8 +21,8 @@ from support import dax
 from support.mini_dbt import ROOT
 
 REPORT = ROOT / "powerbi" / "rapport"
-SITE = REPORT / "v2" / "site"
-PAGE = REPORT / "Walmart_Streaming_Flow_V2.html"
+SITE = REPORT / "site"
+PAGE = REPORT / "Walmart_Streaming_Flow.html"
 SHARE = REPORT / "partage"
 SECTIONS = ["Accueil", "Ventes", "Écarts", "Magasins", "Produits", "Clients et horaires", "Alertes"]
 DATA = json.loads((SITE / "donnees.json").read_text(encoding="utf-8"))
@@ -195,10 +196,17 @@ def test_no_sentence_gives_a_wrong_reason():
 
 
 def test_the_dates_are_told_apart():
-    """Period shown, last purchase, last Gold batch, refresh of the report, export: in this order."""
+    """Period shown, last purchase, last Gold batch, refresh of the report, export: in this order.
+
+    The last three can share a day, so they are compared to the minute. The purchase carries the
+    local time of the store, which is always behind UTC in Canada.
+    """
     meta = DATA["meta"]
     start, end = meta["periode"]
-    assert start < end < meta["derniere"][:10] < meta["lot"][:10] < meta["modele"][:10] <= meta["export"]
+    assert all(re.fullmatch(r"\d{4}-\d{2}-\d{2} \d{2}:\d{2}", meta[key]) for key in ("derniere", "lot", "modele"))
+    assert start < end < meta["derniere"][:10]
+    assert meta["derniere"] < meta["lot"] < meta["modele"]
+    assert meta["modele"][:10] <= meta["export"]
     script = (SITE / "app.js").read_text(encoding="utf-8")
     for text in ("Modèle actualisé", "Dernier lot Gold", "Dernière commande", "copie figée"):
         assert text in script, text
@@ -233,15 +241,15 @@ def test_the_page_is_rebuilt_from_its_sources(tmp_path: Path):
     node = shutil.which("node")
     if not node:
         pytest.skip("Node.js absent")
-    copy = tmp_path / "rapport" / "v2"
+    copy = tmp_path / "rapport"
     shutil.copytree(SITE, copy / "site")
     shutil.copytree(SITE.parent / "ressources" / "sources", copy / "ressources" / "sources")
     subprocess.run([node, "construire.mjs"], cwd=copy / "site", check=True, capture_output=True, timeout=60)
-    built = [path for path in (tmp_path / "rapport").rglob("*.html") if path.parent != copy / "site"]
+    built = [path for path in copy.rglob("*.html") if path.parent != copy / "site"]
     assert [path.name for path in built] == [PAGE.name]  # the copy for the team is only made on request
     assert built[0].read_bytes() == PAGE.read_bytes(), "reconstruire la page publiée"
     subprocess.run([node, "construire.mjs", "--avis"], cwd=copy / "site", check=True, capture_output=True, timeout=60)
-    (team,) = (tmp_path / "rapport" / "partage").glob("*.html")
+    (team,) = (copy / "partage").glob("*.html")
     assert built[0].read_bytes() == PAGE.read_bytes()
     assert "Donner mon avis" in team.read_text(encoding="utf-8")
 
@@ -266,14 +274,39 @@ def test_the_archive_holds_the_published_files():
     assert re.split(r",\s+", listed) == SECTIONS
 
 
-@pytest.mark.parametrize("former, target", [
-    ("sept-pages/Walmart_Streaming_Flow_sept_pages.html", "Walmart_Streaming_Flow_V2.html"),
-    ("v2/maquette-alertes/Alertes.html", "Walmart_Streaming_Flow_V2.html#alertes"),
+@pytest.fixture(scope="module")
+def public_site(tmp_path_factory) -> Path:
+    """The public site, built in an empty folder like GitHub Pages does."""
+    site = tmp_path_factory.mktemp("pages") / "site"
+    subprocess.run([sys.executable, "-X", "utf8", str(ROOT / "Docs" / "preparer-pages.py"), str(site)],
+                   check=True, capture_output=True, timeout=120)
+    return site
+
+
+@pytest.mark.parametrize("former, anchor", [
+    ("Walmart_Streaming_Flow_V2.html", ""),
+    ("sept-pages/Walmart_Streaming_Flow_sept_pages.html", ""),
+    ("v2/maquette-alertes/Alertes.html", "alertes"),
 ])
-def test_a_former_address_leads_to_the_report(former, target):
-    text = (REPORT / former).read_text(encoding="utf-8")
+def test_a_former_address_leads_to_the_report(public_site, former, anchor):
+    """Shared links keep working. Their pages exist on the site only, never in the project."""
+    page = public_site / "powerbi" / "rapport" / former
+    text = page.read_text(encoding="utf-8")
     (link,) = re.findall(r'<a id="lien" href="([^"]+)"', text)
-    path, _, anchor = link.partition("#")
-    assert (REPORT / former).parent.joinpath(path).resolve() == PAGE.resolve()
-    assert target.partition("#")[2] == anchor and "location.replace(lien.href" in text
+    path, _, found = link.partition("#")
+    assert page.parent.joinpath(path).resolve() == (public_site / "powerbi" / "rapport" / PAGE.name).resolve()
+    assert found == anchor and "location.replace(" in text
     assert len(text) < 3000  # a signpost, not a second report
+    assert not (REPORT / former).exists()
+
+
+def test_the_public_site_serves_the_current_report(public_site):
+    report = public_site / "powerbi" / "rapport"
+    assert (report / PAGE.name).read_bytes() == PAGE.read_bytes()
+    for name in ("Walmart_Streaming_Flow.pdf", "Walmart_Streaming_Flow.zip"):
+        assert (report / "partage" / name).read_bytes() == (SHARE / name).read_bytes()
+    assert {path.name for path in (report / "captures").glob("*.png")} == {path.name for path in (REPORT / "captures").glob("*.png")}
+    assert not list(public_site.rglob("*.pbix")) and not list(public_site.rglob("*.abf"))
+    # A picture moved with its folder is found again from its former address.
+    missing = (public_site / "404.html").read_text(encoding="utf-8")
+    assert "'/rapport/v2/','/rapport/'" in missing and "'Flow_V2.','Flow.'" in missing

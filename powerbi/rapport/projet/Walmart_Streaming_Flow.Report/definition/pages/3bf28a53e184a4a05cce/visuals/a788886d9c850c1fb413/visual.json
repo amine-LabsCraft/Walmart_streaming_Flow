@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "a788886d9c850c1fb413",
+  "position": {
+    "x": 38,
+    "y": 262,
+    "z": 11000,
+    "height": 290,
+    "width": 864,
+    "tabOrder": 3000
+  },
+  "visualGroup": {
+    "displayName": "Classement par quantités",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

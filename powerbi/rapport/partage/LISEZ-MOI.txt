@@ -6,7 +6,7 @@ SUR ORDINATEUR
 
 1. Extrayez d'abord l'archive : clic droit, puis « Extraire tout ».
 
-2. Ouvrez Walmart_Streaming_Flow_V2.html d'un double clic.
+2. Ouvrez Walmart_Streaming_Flow.html d'un double clic.
    Le rapport s'affiche dans Edge ou Chrome. Rien à installer, aucune connexion.
 
 3. Cliquez sur une carte de l'accueil ou sur un onglet du haut.
@@ -26,7 +26,7 @@ Alertes      Neuf magasins sur 25 sont à examiner. Choisissez une ligne
 
 SUR TÉLÉPHONE OU SUR PAPIER
 
-Ouvrez Walmart_Streaming_Flow_V2.pdf. Le sommaire, les onglets et les noms
+Ouvrez Walmart_Streaming_Flow.pdf. Le sommaire, les onglets et les noms
 de magasins sont cliquables. Les filtres existent seulement dans la page web.
 
 

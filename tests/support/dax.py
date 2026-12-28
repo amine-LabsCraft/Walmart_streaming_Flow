@@ -30,9 +30,9 @@ import pytest
 from support.mini_dbt import ROOT
 
 REPORT = ROOT / "powerbi" / "rapport"
-BASE = REPORT / "mesures-ajoutees.dax"
-TEXTS = REPORT / "v2" / "mesures-v2.dax"
-ALERTS = REPORT / "sept-pages" / "mesures-alertes.dax"
+BASE = REPORT / "mesures" / "base.dax"
+TEXTS = REPORT / "mesures" / "pages.dax"
+ALERTS = REPORT / "mesures" / "alertes.dax"
 PROGRAMS = Path(os.environ.get("ProgramFiles", "C:/Program Files"))
 ENGINES = "Microsoft SQL Server/MSAS*/OLAP/bin/msmdsrv.exe"
 CLIENTS = (

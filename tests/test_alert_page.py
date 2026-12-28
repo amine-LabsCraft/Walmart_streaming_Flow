@@ -1,7 +1,7 @@
 """The Alertes page: its rule, its settings, and what each reader may see.
 
-The rule exists twice. The DAX formulas of ``sept-pages/mesures-alertes.dax`` run
-here on invented purchases, the script of the web page on its own export. Both are
+The rule exists twice. The DAX formulas of ``mesures/alertes.dax`` run here
+on invented purchases, the script of the web page on its own export. Both are
 compared with a third version, written below in plain Python.
 
 Roles and accounts are invented, except for the three rules written in the shared
@@ -26,7 +26,7 @@ from support.mini_dbt import ROOT, DuckDBEngine, Project
 from support.shop import END, PRIOR_START, START, STORES, Selection, expected, seed_shop, shop_lines
 from test_web_report import DATA, NETWORK, ONCE_WRONG, PAGE, REPORT, SITE, shown
 
-PROJECT = REPORT / "v2" / "projet" / "Walmart_Streaming_Flow_V2.SemanticModel" / "definition"
+PROJECT = REPORT / "projet" / "Walmart_Streaming_Flow.SemanticModel" / "definition"
 DEFAULT = (30, 20, 5)
 SETTINGS = [DEFAULT, (45, 20, 5), (25, 10, 3), (50, 5, 10.5), (99, 98, 0)]
 CRITICAL, WATCH, CALM, UNKNOWN = 1, 2, 3, 4
@@ -105,7 +105,7 @@ def limits(settings: tuple[float, float, float]) -> list[str]:
 def test_the_file_describes_the_whole_page():
     formulas, settings = dax.alert_formulas()
     elsewhere = {**dax.read_measures(dax.BASE), **dax.read_measures(dax.TEXTS)}
-    assert len(formulas) == 63 and not formulas.keys() & elsewhere.keys()
+    assert len(formulas) == 64 and not formulas.keys() & elsewhere.keys()
     # The rest of the report uses the page, and the page uses the rest: nothing is left undefined.
     known = formulas.keys() | elsewhere.keys()
     for name, text in {**elsewhere, **formulas}.items():
@@ -331,15 +331,15 @@ def test_no_file_of_the_report_names_an_account_or_a_server():
         assert not re.search(r"databricks\.(com|net)|/warehouses/(?!a-renseigner)", text), path.name
     # Check the actual delivery, independently of how many design drafts exist.
     report = ROOT / "powerbi" / "rapport"
-    project = report / "v2" / "projet"
-    pages = project / "Walmart_Streaming_Flow_V2.Report" / "definition" / "pages"
-    model = project / "Walmart_Streaming_Flow_V2.SemanticModel" / "definition"
+    project = report / "projet"
+    pages = project / "Walmart_Streaming_Flow.Report" / "definition" / "pages"
+    model = project / "Walmart_Streaming_Flow.SemanticModel" / "definition"
     order = json.loads((pages / "pages.json").read_text(encoding="utf-8-sig"))["pageOrder"]
     assert len(order) == len(set(order)) == 7
     required = {
-        report / "Walmart_Streaming_Flow_V2.html",
-        report / "sept-pages" / "mesures-alertes.dax",
-        project / "Walmart_Streaming_Flow_V2.pbip",
+        report / "Walmart_Streaming_Flow.html",
+        report / "mesures" / "alertes.dax",
+        project / "Walmart_Streaming_Flow.pbip",
         model / "model.tmdl", model / "tables" / "fact_orders.tmdl",
         pages.parent / "report.json", pages / "pages.json",
         *(pages / name / "page.json" for name in order),
@@ -358,7 +358,7 @@ def test_an_incomplete_export_is_refused(tmp_path):
     node = shutil.which("node")
     if not node:
         pytest.skip("Node.js absent")
-    copy = tmp_path / "rapport" / "v2"
+    copy = tmp_path / "rapport"
     shutil.copytree(SITE, copy / "site")
     shutil.copytree(SITE.parent / "ressources" / "sources", copy / "ressources" / "sources")
     export = tmp_path / "export"
@@ -371,4 +371,4 @@ def test_an_incomplete_export_is_refused(tmp_path):
     refused = subprocess.run([node, "construire.mjs", str(export)], cwd=copy / "site", capture_output=True, timeout=60)
     assert refused.returncode != 0 and "Export incomplet" in refused.stderr.decode("utf-8")
     assert (copy / "site" / "donnees.json").read_bytes() == (SITE / "donnees.json").read_bytes()
-    assert not (tmp_path / "rapport" / PAGE.name).exists()
+    assert not (copy / PAGE.name).exists()

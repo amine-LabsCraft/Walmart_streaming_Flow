@@ -2,17 +2,15 @@
 
 # Le rapport Power BI de référence
 
-Le rapport comporte un accueil et cinq analyses. Les ventes se lisent à l’échelle du réseau, puis par province, magasin, produit ou créneau horaire. La fiche d’un magasin se consulte sur la page de comparaison.
+Le rapport compte sept pages. Les ventes se lisent à l’échelle du réseau, puis par province, magasin, produit ou créneau horaire. La page Alertes indique les magasins à examiner en premier.
 
 [![Allée 7 · Analyser — Thème → Pages natives → Vérification](parcours.svg)](../../README.md#7-analyser-dans-power-bi)
 
-La page **Alertes** s’y ajoute. Elle indique les magasins à examiner en premier. Le rapport compte sept pages.
-
-**[Télécharger le rapport interactif · 7 pages avec Alertes](partage/Walmart_Streaming_Flow_V2.zip?raw=true)** · [Page web](https://amine-labscraft.github.io/Walmart_streaming_Flow/powerbi/rapport/Walmart_Streaming_Flow_V2.html) · [PDF aux onglets cliquables](partage/Walmart_Streaming_Flow_V2.pdf)
+**[Télécharger le rapport interactif · 7 pages avec Alertes](partage/Walmart_Streaming_Flow.zip?raw=true)** · [Page web](https://amine-labscraft.github.io/Walmart_streaming_Flow/powerbi/rapport/Walmart_Streaming_Flow.html) · [PDF aux onglets cliquables](partage/Walmart_Streaming_Flow.pdf)
 
 <!-- visite:rapport -->
 
-**[▶ Film · 1 min 30 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#rapport)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#rapport) · [Dossier suivant →](../../.claude/skills/walmart-controle/README.md)
+**[▶ Film · 1 min 29 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#rapport)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#rapport) · [Dossier suivant →](../../.claude/skills/walmart-controle/README.md)
 
 > **[Chapitre 5 · Ce que le rapport raconte](../../Docs/README.md#chapitre-5)** · Étape 10 sur 10
 >
@@ -30,15 +28,20 @@ Pour vérifier le chiffre à l’écran, comparez les mêmes dates, la même pro
 </details>
 
 <details>
-<summary>Explorer le sous-dossier</summary>
+<summary>Explorer les 6 sous-dossiers</summary>
 
 | Dossier | Ce que vous y trouverez |
 |---|---|
-| [v2](v2/README.md) | La deuxième version du rapport |
+| [mesures](mesures/README.md) | Les mesures du rapport |
+| [projet](projet/README.md) | Le projet de travail Power BI |
+| [ressources](ressources/README.md) | Les ressources visuelles du rapport |
+| [site](site/README.md) | Le rapport web hors ligne |
+| [alertes](alertes/README.md) | Les alertes des magasins |
+| [captures](captures/README.md) | Comparer les captures du rapport |
 
 </details>
 
-[Ouvrir `Walmart-Canada.json`](Walmart-Canada.json) · [Lire les indicateurs affichés](v2/captures/README.md)
+[Ouvrir `Walmart-Canada.json`](ressources/Walmart-Canada.json) · [Lire les indicateurs affichés](captures/README.md)
 
 ### Testez votre lecture
 
@@ -47,34 +50,40 @@ Pour vérifier le chiffre à l’écran, comparez les mêmes dates, la même pro
 <details>
 <summary><b>Comment distinguer une vraie interaction d’un simple fond ?</b></summary>
 
-Dans le rapport, une sélection modifie les indicateurs concernés. Une image PNG seule reste identique. Vérifiez aussi les destinations des six boutons d’analyse de l’accueil.
+Dans le rapport, une sélection modifie les indicateurs concernés. Une image PNG seule reste identique. Vérifiez aussi les destinations des six cartes d’analyse de l’accueil.
 
-[Consulter `Walmart-Canada.json`](Walmart-Canada.json)
+[Consulter `Walmart-Canada.json`](ressources/Walmart-Canada.json)
 
 </details>
 
-## Quelle preuve consulter ?
+## Choisir un point de départ
 
-| Pour vérifier… | Support |
+| Besoin | À ouvrir |
 |---|---|
-| L’aspect des sept pages | [Captures du rapport](v2/captures/README.md) et [choix page par page](v2/AMELIORATIONS.md) |
-| Le même chiffre, des achats à la version web | [Contrôles du rapport](controles.md) |
-| Les seuils de la page Alertes | [Neuf alertes, deux questions](v2/maquette-alertes/README.md) |
-| Le périmètre d’un lecteur | [Démonstration des trois rôles](sept-pages/DEMONSTRATION.md) et [règles RLS](../../Docs/ALERTES_MAGASINS.md#vérifier-le-périmètre-dans-power-bi) |
+| Parcourir les sept pages sans Power BI Desktop | [Page web](https://amine-labscraft.github.io/Walmart_streaming_Flow/powerbi/rapport/Walmart_Streaming_Flow.html) et [sa fabrication](site/README.md) |
+| Regarder chaque page en image | [Captures du rapport](captures/README.md) |
+| Comprendre les choix, page par page | [Choix de conception](conception.md) |
+| Repérer les magasins à examiner | [Page Alertes](alertes/README.md) |
+| Montrer ce que voit chaque responsable | [Démonstration des trois rôles](alertes/demonstration.md) et [règles RLS](../../Docs/ALERTES_MAGASINS.md#vérifier-le-périmètre-dans-power-bi) |
+
+> **La page web et le PDF montrent les 25 magasins à toute personne qui les ouvre.** Un filtre de province y est un choix du lecteur, pas une protection. Seul le fichier Power BI limite chaque responsable à ses magasins.
 
 ## Du résultat au calcul
 
-[![Page Ventes avec les indicateurs et les écarts par province](v2/captures/02-ventes.png)](v2/captures/README.md)
+[![Page Ventes avec les indicateurs et les écarts par province](captures/02-ventes.png)](captures/README.md)
 
 | À retrouver | Point d’entrée |
 |---|---|
-| Le calcul des ventes, retours et paniers | [66 mesures de base](mesures-ajoutees.dax) |
-| Les comparaisons, les phrases et les dates | [100 mesures des pages](v2/mesures-v2.dax) |
-| Les seuils, les statuts et les priorités | [63 mesures de la page Alertes](sept-pages/mesures-alertes.dax) |
-| Les pages, les relations et les rôles | [Projet Power BI sans données](v2/projet/README.md) |
-| Les couleurs et les cadres | [Thème](Walmart-Canada.json) et [fonds de page](v2/ressources/README.md) |
+| Une formule, des ventes aux alertes | [Les 235 mesures](mesures/README.md) |
+| Le même chiffre, des achats à la version web | [Contrôles du rapport](controles.md) |
+| Les pages, les relations et les rôles | [Projet Power BI sans données](projet/README.md) |
+| Les couleurs et les cadres | [Thème](ressources/Walmart-Canada.json) et [fonds de page](ressources/README.md) |
 
-Le fichier Power BI complet contient les tables importées, l’adresse de l’espace Databricks et les comptes des responsables. Il reste donc hors du dépôt. La page web et la galerie permettent de parcourir le rapport sans Power BI Desktop.
+## Vérifié avec une vente réelle
+
+Une inscription et une commande de 96,95 $ ont été créées dans Order Pulse le 28 décembre 2026. Après le lot Airflow et l’actualisation, le rapport compte une commande payée, 96,95 $ de CA net et un client inscrit de plus. [Comparer avant et après](controles.md#une-vente-réelle-avant-et-après)
+
+Le fichier Power BI complet contient les tables importées et l’adresse de l’espace Databricks. Il reste donc hors du dépôt.
 
 ---
 

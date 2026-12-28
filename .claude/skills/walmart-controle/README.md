@@ -34,7 +34,7 @@ Comparez le total exact, puis les commandes distinctes et les montants retourné
 
 </details>
 
-[Ouvrir `SKILL.md`](SKILL.md) · [Vérifier les captures](../../../powerbi/rapport/v2/captures/README.md)
+[Ouvrir `SKILL.md`](SKILL.md) · [Vérifier les captures](../../../powerbi/rapport/captures/README.md)
 
 ### Testez votre lecture
 

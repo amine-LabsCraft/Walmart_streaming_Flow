@@ -1,0 +1,82 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "08a0ddffbfdfe968edd8",
+  "position": {
+    "x": 258,
+    "y": 146,
+    "z": 17000,
+    "height": 90,
+    "width": 160,
+    "tabOrder": 13000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_orders"
+                    }
+                  },
+                  "Property": "CA des 10 premiers produits"
+                }
+              },
+              "queryRef": "fact_orders.CA des 10 premiers produits",
+              "nativeQueryRef": "CA de ces 10 produits",
+              "displayName": "CA de ces 10 produits"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_orders"
+                    }
+                  },
+                  "Property": "Références vendues"
+                }
+              },
+              "queryRef": "fact_orders.Références vendues",
+              "nativeQueryRef": "Références vendues",
+              "displayName": "Références vendues"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "stylePreset": [
+        {
+          "properties": {
+            "name": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Appui'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'CA net des dix premiers produits et nombre de références vendues'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

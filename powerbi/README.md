@@ -2,11 +2,9 @@
 
 # La vitrine Power BI
 
-Le rapport part d’une question simple. Quand les ventes bougent, faut-il regarder le nombre de commandes, le panier moyen ou les deux ? L’accueil ouvre cinq analyses alimentées par les lignes de vente de Gold.
+Le rapport part d’une question simple. Quand les ventes bougent, faut-il regarder le nombre de commandes, le panier moyen ou les deux ? L’accueil ouvre six analyses alimentées par les lignes de vente de Gold.
 
-[![Allée 7 · Analyser — Modèle Gold → Mesures DAX → 5 analyses](../Docs/images/dossiers/visite-power.svg)](../README.md#7-analyser-dans-power-bi)
-
-La page **Alertes** complète ces cinq analyses. Avec l’accueil, le rapport compte sept pages.
+[![Allée 7 · Analyser — Modèle Gold → Mesures DAX → 6 analyses](../Docs/images/dossiers/visite-power.svg)](../README.md#7-analyser-dans-power-bi)
 
 <!-- visite:power -->
 
@@ -36,7 +34,7 @@ Dans Alertes, choisissez un magasin. Vérifiez si la baisse des ventes ou les re
 
 </details>
 
-[Ouvrir `mesures-ajoutees.dax`](rapport/mesures-ajoutees.dax) · [Parcourir les sept pages](rapport/v2/captures/README.md)
+[Ouvrir `base.dax`](rapport/mesures/base.dax) · [Parcourir les sept pages](rapport/captures/README.md)
 
 ### Testez votre lecture
 
@@ -47,21 +45,21 @@ Dans Alertes, choisissez un magasin. Vérifiez si la baisse des ventes ou les re
 
 Ouvrez Écarts pour séparer l’effet du volume et celui du panier. Comparez ensuite les magasins ou les catégories sur le même périmètre de dates et de canal.
 
-[Consulter `mesures-ajoutees.dax`](rapport/mesures-ajoutees.dax)
+[Consulter `base.dax`](rapport/mesures/base.dax)
 
 </details>
 
-[![Accueil du rapport Power BI et accès aux six analyses](rapport/v2/captures/01-accueil.png)](rapport/v2/captures/README.md)
+[![Accueil du rapport Power BI et accès aux six analyses](rapport/captures/01-accueil.png)](rapport/captures/README.md)
 
-**Parcourir le rapport** · [Sept pages en images](rapport/v2/captures/README.md) · [Choix page par page](rapport/v2/AMELIORATIONS.md)
+**Parcourir le rapport** · [Sept pages en images](rapport/captures/README.md) · [Choix page par page](rapport/conception.md)
 
 ## Du réseau au magasin
 
-**[Télécharger le rapport interactif · 7 pages avec Alertes](rapport/partage/Walmart_Streaming_Flow_V2.zip?raw=true)** · [Page web](https://amine-labscraft.github.io/Walmart_streaming_Flow/powerbi/rapport/Walmart_Streaming_Flow_V2.html) · [PDF aux onglets cliquables](rapport/partage/Walmart_Streaming_Flow_V2.pdf)
+**[Télécharger le rapport interactif · 7 pages avec Alertes](rapport/partage/Walmart_Streaming_Flow.zip?raw=true)** · [Page web](https://amine-labscraft.github.io/Walmart_streaming_Flow/powerbi/rapport/Walmart_Streaming_Flow.html) · [PDF aux onglets cliquables](rapport/partage/Walmart_Streaming_Flow.pdf)
 
 Sur la page Alertes, partez des **9 alertes sur 25 magasins**, choisissez le Québec et ouvrez Québec Lebourgneuf. Le panier moyen pèse davantage que le nombre de commandes dans son recul. Le [calcul détaillé](../Docs/ALERTES_MAGASINS.md) explique la différence entre une baisse locale et la variation nette du réseau.
 
-Dans Power BI Desktop, trois rôles limitent chaque responsable à ses magasins. Ce fichier est privé, car il contient les données et les comptes. La [fiche de démonstration](rapport/sept-pages/DEMONSTRATION.md) donne les gestes, les résultats par responsable et ce qui reste à prouver. Les filtres de la page web ne remplacent pas ces rôles.
+Dans Power BI Desktop, trois rôles limitent chaque responsable à ses magasins. Ce fichier reste local, car il contient les données importées. La [fiche de démonstration](rapport/alertes/demonstration.md) donne les gestes, les résultats par responsable et ce qui reste à prouver. Les filtres de la page web ne remplacent pas ces rôles.
 
 ## Six analyses depuis l’accueil
 
@@ -79,7 +77,7 @@ Dans Power BI Desktop, trois rôles limitent chaque responsable à ses magasins.
 
 ---
 
-[Plan des allées](../Docs/README.md#visiter-les-dossiers) · [Rapport V2](rapport/v2/README.md)
+[Plan des allées](../Docs/README.md#visiter-les-dossiers) · [Le rapport](rapport/README.md)
 
 <!-- histoire -->
 

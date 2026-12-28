@@ -10,16 +10,16 @@ Un montant passe par quatre endroits : les lignes d’achat, les tables Gold, le
 
 | Version | Référence pour les chiffres | Référence pour l’affichage |
 |---|---|---|
-| Rapport Power BI, V2 à sept pages | 229 mesures : [66 de base](mesures-ajoutees.dax), [100 des pages](v2/mesures-v2.dax) et [63 de la page Alertes](sept-pages/mesures-alertes.dax) | [Captures](v2/captures/README.md) et [projet sans données](v2/projet/README.md) |
-| Version web et PDF | [Totaux exportés](v2/site/donnees.json) du rapport | [Page HTML](https://amine-labscraft.github.io/Walmart_streaming_Flow/powerbi/rapport/Walmart_Streaming_Flow_V2.html) |
+| Rapport Power BI à sept pages | 235 mesures : [66 de base](mesures/base.dax), [105 des pages](mesures/pages.dax) et [64 de la page Alertes](mesures/alertes.dax) | [Captures](captures/README.md) et [projet sans données](projet/README.md) |
+| Version web et PDF | [Totaux exportés](site/donnees.json) du rapport | [Page HTML](https://amine-labscraft.github.io/Walmart_streaming_Flow/powerbi/rapport/Walmart_Streaming_Flow.html) |
 
-Le modèle contient exactement les 229 mesures de ces trois fichiers.
+Le modèle contient exactement les 235 mesures de ces trois fichiers.
 
 ## Lire les chiffres
 
 | Sujet | Règle |
 |---|---|
-| Données | Simulées. Dernière commande le 18 octobre 2026 à 7 h 27 |
+| Données | Simulées. Dernière commande le 28 décembre 2026 à 7 h 00, heure du magasin |
 | Période d’ouverture | Du 13 juillet au 11 octobre 2026, comparée aux 91 jours précédents, du 13 avril au 12 juillet |
 | Devise | Dollars canadiens |
 | CA net | Commandes complétées. Les retours, les annulations et les commandes en préparation n’y comptent pas |
@@ -28,7 +28,8 @@ Le modèle contient exactement les 229 mesures de ces trois fichiers.
 | Magasin à surveiller | Le CA net recule d’au moins 20 %, ou les retours dépassent 5 % |
 | Baisses cumulées | Somme des reculs des magasins en alerte. Les hausses n’y sont pas déduites |
 | Marques | Les produits frais sans marque sont exclus du classement (5 693 $). Les marques maison sont en bleu marine |
-| Visuels par mois | Mois complets seulement. Le dernier est septembre 2026 |
+| Visuels par mois | Mois complets seulement. Un mois est complet quand il est terminé et que chacune de ses trois dizaines de jours contient une commande. Une interruption des ventes ne crée donc pas un mois vide |
+| Clients inscrits | Clients inscrits à la fin de la période. La carte reste vide pour un responsable limité à certains magasins, car une inscription n’appartient à aucun magasin |
 
 **Un dollar d’écart entre Power BI et la version web.** Montréal Marché Central fait exactement 6 696,50 $. Power BI affiche 6 696 $, la version web 6 697 $. Les deux arrondis sont corrects.
 
@@ -44,7 +45,7 @@ Ces règles viennent des cahiers des charges du rapport. Une modification qui en
 | Visuels | Visuels fournis avec Power BI seulement. Ni visuel externe, ni carte en ligne | Fichiers du projet |
 | Personnes | Aucun nom, aucune adresse, aucun salaire, aucun classement d’employés | `test_power_bi_measures.py` |
 | Seuils exacts | À −30 % et à −20 % : à surveiller. À 5 % de retours : pas d’alerte. Deux motifs : un seul magasin compté | `test_alert_page.py` |
-| Rôles | Direction 25 magasins, Québec 7, Lebourgneuf 1. Un autre compte n’en voit aucun | `test_alert_page.py`, [démonstration](sept-pages/DEMONSTRATION.md) |
+| Rôles | Direction 25 magasins, Québec 7, Lebourgneuf 1. Un autre compte n’en voit aucun | `test_alert_page.py`, [démonstration](alertes/demonstration.md) |
 | Modèle | Le travail sur les pages ne change ni les relations, ni les tables, ni les règles de calcul de Gold | `test_power_bi_measures.py` |
 | Fichiers partagés | Aucun compte réel, aucun serveur, aucune donnée importée | `test_alert_page.py`, `test_power_bi_measures.py` |
 
@@ -109,11 +110,28 @@ Après le retour du mardi, le net du lundi baisse de 42 $ et les retours du lund
 
 La version web contient 210 sélections du réseau et 75 fiches magasin. Pour chacune, les totaux des canaux, provinces, catégories, magasins, semaines et heures ont été additionnés. Une commande de plusieurs catégories compte une fois pour le réseau et une fois dans chaque catégorie : la somme des catégories dépasse donc le total.
 
+## Une vente réelle, avant et après
+
+Le 28 décembre 2026, une inscription et une commande de 96,95 $ ont été créées dans Order Pulse. Le lot Airflow les a portées dans Gold, puis le rapport a été actualisé. Les filtres sont les mêmes avant et après.
+
+[![Trois cartes du rapport avant et après la vente : CA net, commandes payées et clients inscrits](../../Docs/images/essai-avant-apres.png)](../../Docs/images/essai-avant-apres.png)
+
+| Période de 2026 | Commandes payées | CA net | Clients inscrits | Clients acheteurs |
+|---|---:|---:|---:|---:|
+| 19 octobre au 31 décembre | aucune → 1 | aucun → 96,95 $ | 2 005 → 2 006 | aucun → 1 |
+| 12 octobre au 31 décembre | 114 → 116 | 6 253,90 $ → 6 422,77 $ | 2 005 → 2 006 | 106 → 108 |
+| 13 juillet au 11 octobre | 2 343 | 132 118,82 $ | 2 002 | 924 |
+| Tout l’historique | 9 812 → 9 814 | 559 632,89 $ → 559 801,76 $ | 2 005 → 2 006 | 1 475 |
+
+La première période isole la vente. La deuxième contient aussi une commande en ligne du 18 octobre, payée à la même minute pour 71,92 $. La hausse de 168,87 $ est la somme des deux. La période de référence, elle, ne bouge pas.
+
+L’acheteur n’est pas le nouvel inscrit. Order Pulse choisit un client existant : il compte donc comme acheteur de la période, mais pas comme nouvel acheteur de tout l’historique.
+
 ## Quatre dates différentes
 
 | Date | Où la trouver | Ce qu’elle prouve |
 |---|---|---|
-| Achat | `order_timestamp`, `date_key`, et « Dernière commande » : 18 octobre 2026, 7 h 27 | Le jour et l’heure de la commande. Un retour garde cette date |
+| Achat | `order_timestamp`, `date_key`, et « Dernière commande » : 28 décembre 2026, 7 h 00 | Le jour et l’heure de la commande. Un retour garde cette date |
 | Changement vu par le traitement | `updated_timestamp` dans la source, `processed_at` dans Silver et Gold, et horodatage « Dernier lot Gold » | La ligne a changé dans la source, ou les tables ont été recalculées |
 | Actualisation du rapport | Horodatage de la dernière actualisation sur Accueil | Le moment où Power BI a lu Gold |
 | Export web | Accueil de la page web, bouton « Données de l’export » | L’actualisation du rapport dont les totaux ont été copiés |
@@ -135,5 +153,5 @@ Ces tests n’ouvrent pas Power BI Desktop et ne modifient aucun fichier du rapp
 ## Ce qui reste à vérifier
 
 - Les mesures ont été testées dans SQL Server Analysis Services 2022. Le moteur de Power BI Desktop est plus récent.
-- Les tables Gold réelles ont été relues lors de l’actualisation du modèle : 11 554 valeurs de contrôle sont restées identiques. Elles n’ont pas été comparées à un calcul SQL séparé dans Databricks.
+- Les tables Gold réelles ont été relues lors de l’actualisation du modèle : 11 554 valeurs de contrôle sont restées identiques. Seule la commande du 28 décembre 2026 a été relue en SQL dans Databricks, avec [le même montant dans chaque couche](../../airflow/walmart_dbt/models/README.md#une-commande-quatre-couches).
 - Les données du réseau inventé vérifient les calculs. Elles ne disent rien des ventes.

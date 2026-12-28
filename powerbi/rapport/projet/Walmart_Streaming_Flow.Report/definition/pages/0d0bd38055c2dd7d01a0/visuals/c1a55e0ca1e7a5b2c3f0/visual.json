@@ -1,0 +1,86 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "c1a55e0ca1e7a5b2c3f0",
+  "position": {
+    "x": 448,
+    "y": 146,
+    "z": 7500,
+    "height": 90,
+    "width": 192,
+    "tabOrder": 7500
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_orders"
+                    }
+                  },
+                  "Property": "Clients inscrits"
+                }
+              },
+              "queryRef": "fact_orders.Clients inscrits",
+              "nativeQueryRef": "Clients inscrits",
+              "displayName": "Clients inscrits"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "referenceLabel": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_orders"
+                    }
+                  },
+                  "Property": "Détail inscrits"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 0
+                }
+              }
+            ],
+            "metadata": "fact_orders.Clients inscrits",
+            "id": "field-f447b8ea-2b7e-5aab-9a2b-17755599ea7c",
+            "order": 0
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Clients inscrits dans tout le réseau à la fin de la période, et nouvelles inscriptions. Réservé aux comptes qui voient tous les magasins.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

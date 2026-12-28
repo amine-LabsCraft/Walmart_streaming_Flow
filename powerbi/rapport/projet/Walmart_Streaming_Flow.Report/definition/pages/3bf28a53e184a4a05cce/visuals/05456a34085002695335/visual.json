@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "05456a34085002695335",
+  "position": {
+    "x": 38,
+    "y": 262,
+    "z": 10000,
+    "height": 290,
+    "width": 864,
+    "tabOrder": 3000
+  },
+  "visualGroup": {
+    "displayName": "Classement par CA net",
+    "groupMode": "ScaleMode"
+  }
+}

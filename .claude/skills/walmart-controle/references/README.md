@@ -8,7 +8,7 @@ La requête DAX rassemble des résultats agrégés pour comparer les ventes, les
 
 <!-- visite:temoin -->
 
-**[▶ Film · 1 min 14 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#temoin)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#temoin) · [Dossier suivant →](../../../../powerbi/rapport/v2/README.md)
+**[▶ Film · 1 min 14 s](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#temoin)** · [Guide interactif](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/visite.html#temoin) · [Dossier suivant →](../../../../powerbi/rapport/mesures/README.md)
 
 > **[Chapitre 6 · Le chiffre à l’épreuve](../../../../Docs/README.md#chapitre-6)** · Étape 2 sur 9
 >
@@ -48,9 +48,9 @@ Comparez les montants exacts avant formatage. Une différence de plusieurs dolla
 
 ## La suite du ticket
 
-Comment contrôler le résultat affiché ?
+Faut-il soustraire les retours du CA net ?
 
-**[Suite · La deuxième version du rapport →](../../../../powerbi/rapport/v2/README.md)**
+**[Suite · Les mesures du rapport →](../../../../powerbi/rapport/mesures/README.md)**
 
 [← Les vérifications du rapport](../README.md) · [Sommaire du chapitre](../../../../Docs/README.md#chapitre-6) · [Racine](../../../../README.md#le-ticket-de-42-dollars)
 

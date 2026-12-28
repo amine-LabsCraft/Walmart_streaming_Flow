@@ -2,17 +2,17 @@
 
 # Lire et présenter le rapport Power BI
 
-[Rapport web V2](https://amine-labscraft.github.io/Walmart_streaming_Flow/powerbi/rapport/Walmart_Streaming_Flow_V2.html) · [Galerie V2](../powerbi/rapport/v2/captures/README.md) · [Alertes et RLS](ALERTES_MAGASINS.md) · [Film du projet](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#power)
+[Rapport web](https://amine-labscraft.github.io/Walmart_streaming_Flow/powerbi/rapport/Walmart_Streaming_Flow.html) · [Galerie](../powerbi/rapport/captures/README.md) · [Alertes et RLS](ALERTES_MAGASINS.md) · [Film du projet](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#power)
 
 ## Quel support ouvrir ?
 
 | Support | Usage | Limite |
 |---|---|---|
-| [Rapport V2](../powerbi/rapport/v2/AMELIORATIONS.md) | Examiner sept pages en mode Import, avec une fiche accessible depuis Magasins | Les chiffres dépendent du dernier chargement du modèle |
-| [Version web](../powerbi/rapport/v2/site/README.md) | Ouvrir la restitution hors ligne sur un ordinateur sans Desktop | Les 285 sélections proviennent de l’export, sans accès direct à Gold |
-| [Page Alertes](../powerbi/rapport/v2/maquette-alertes/README.md) | Essayer les seuils et comprendre la règle | La page web montre tous les magasins simulés |
-| [Version web à sept pages](../powerbi/rapport/sept-pages/README.md) | Parcourir les sept pages et utiliser le PDF navigable | Montre les 25 magasins à toute personne qui l’ouvre |
-| [Copie privée à sept pages](../powerbi/rapport/sept-pages/DEMONSTRATION.md) | Montrer dans Desktop ce que voient la direction, la région et le magasin | Le fichier et les comptes restent hors du dépôt. Rien n’est publié dans le Service |
+| [Rapport Power BI](../powerbi/rapport/conception.md) | Examiner sept pages en mode Import, avec une fiche accessible depuis Magasins | Les chiffres dépendent du dernier chargement du modèle |
+| [Version web](../powerbi/rapport/site/README.md) | Parcourir les sept pages hors ligne, sans Desktop | Les 285 sélections proviennent de l’export. La page montre les 25 magasins à toute personne qui l’ouvre |
+| [PDF navigable](../powerbi/rapport/partage/Walmart_Streaming_Flow.pdf) | Imprimer ou feuilleter les pages et les fiches des magasins | Une période fixe, sans filtre |
+| [Page Alertes](../powerbi/rapport/alertes/README.md) | Essayer les seuils et comprendre la règle | La page web montre tous les magasins simulés |
+| [Démonstration des trois rôles](../powerbi/rapport/alertes/demonstration.md) | Montrer dans Desktop ce que voient la direction, la région et le magasin | Le fichier Power BI reste sur le poste. Rien n’est publié dans le Service |
 
 Pour naviguer dans les fichiers HTML, ouvrez-les depuis une copie locale en conservant l’arborescence. Sur GitHub, utilisez les captures et les explications en ligne.
 
@@ -26,13 +26,13 @@ Pour naviguer dans les fichiers HTML, ouvrez-les depuis une copie locale en cons
 | Magasins | Qui contribue à la baisse ? | Comparer les magasins puis ouvrir la fiche de Québec Lebourgneuf |
 | Produits | Les meilleures ventes en dollars sont-elles aussi les plus vendues ? | Basculer entre CA net et quantités |
 | Clients et horaires | À quel moment les achats se concentrent-ils ? | Vérifier la durée couverte par chaque créneau |
-| [Alertes](ALERTES_MAGASINS.md) · version à sept pages | Où intervenir en premier ? | Reproduire les 4 cas critiques et les 5 cas à surveiller |
+| [Alertes](ALERTES_MAGASINS.md) | Où intervenir en premier ? | Reproduire les 4 cas critiques et les 5 cas à surveiller |
 
-La période témoin va du **13 juillet au 11 octobre 2026**, comparée aux 91 jours précédents. Les chiffres concernent les données simulées agrégées de la V2. Le panier de Camille à 42 $ est un exemple pédagogique indépendant.
+La période témoin va du **13 juillet au 11 octobre 2026**, comparée aux 91 jours précédents. Les chiffres concernent les données simulées agrégées du rapport. Le panier de Camille à 42 $ est un exemple pédagogique indépendant.
 
 ## Du modèle à l’écran
 
-`fact_orders` contient une ligne par article de commande. Les sept dimensions métier permettent de filtrer par date, heure, magasin, produit, client, employé et profil de commande. Voir le [modèle de données](DATA_MODEL.md) et les [mesures de la V2](../powerbi/rapport/v2/mesures-v2.dax).
+`fact_orders` contient une ligne par article de commande. Les sept dimensions métier permettent de filtrer par date, heure, magasin, produit, client, employé et profil de commande. Voir le [modèle de données](DATA_MODEL.md) et les [mesures du rapport](../powerbi/rapport/mesures/README.md).
 
 - **Commandes passées.** Compter les numéros de commande distincts. Additionner les lignes gonflerait le résultat.
 - **Ventes nettes.** Additionner `net_sales_amount`. Un retour intégral a déjà ramené cette contribution à zéro.

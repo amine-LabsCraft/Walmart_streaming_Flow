@@ -1,6 +1,6 @@
 """The report's DAX formulas, from invented purchases to the value on the page.
 
-Purchases -> the project's dbt SQL -> Gold tables -> the 229 published formulas,
+Purchases -> the project's dbt SQL -> Gold tables -> the 235 published formulas,
 in an Analysis Services engine started for these tests. Power BI Desktop is never
 opened. The tests that read the Power BI project are skipped when it is absent.
 """
@@ -25,10 +25,10 @@ from support.shop import (
     seed_shop, shop_lines,
 )
 
-PBIP = ROOT / "powerbi" / "rapport" / "v2" / "projet"
-MODEL = PBIP / "Walmart_Streaming_Flow_V2.SemanticModel" / "definition" / "tables"
-PAGES = PBIP / "Walmart_Streaming_Flow_V2.Report" / "definition" / "pages"
-EXPORT = ROOT / "powerbi" / "rapport" / "v2" / "site" / "exporter-donnees.ps1"
+PBIP = ROOT / "powerbi" / "rapport" / "projet"
+MODEL = PBIP / "Walmart_Streaming_Flow.SemanticModel" / "definition" / "tables"
+PAGES = PBIP / "Walmart_Streaming_Flow.Report" / "definition" / "pages"
+EXPORT = ROOT / "powerbi" / "rapport" / "site" / "exporter-donnees.ps1"
 needs_pbip = pytest.mark.skipif(not MODEL.is_dir(), reason="projet PBIP absent de cette copie")
 PERIOD = {"start": START, "end": END}
 SELECTIONS = {
@@ -293,13 +293,13 @@ def test_a_sentence_says_why_a_value_is_missing(name, purchases, report):
 
 
 def test_every_measure_is_written_once_and_runs_everywhere(report):
-    """The three files hold the 229 measures between them. None fails on an everyday selection."""
+    """The three files hold the 235 measures between them. None fails on an everyday selection."""
     parts = [dax.read_measures(dax.BASE), dax.read_measures(dax.TEXTS), dax.alert_formulas()[0]]
     published = dax.published_measures()
-    assert [len(part) for part in parts] == [66, 100, 63] and len(published) == 229
+    assert [len(part) for part in parts] == [66, 105, 64] and len(published) == 235
     for key, selection in SELECTIONS.items():
         values = report.values("monday", published, selection)
-        assert len(values) == 229, key
+        assert len(values) == 235, key
         broken = {name: value for name, value in values.items()
                   if isinstance(value, str) and re.search(r"\b(nan|infinity|blank)\b|∞", value, re.I)}
         assert not broken, key
@@ -313,12 +313,79 @@ def test_the_dates_of_the_refresh_panel(purchases, report):
         "Modèle actualisé": f"{dax.REFRESHED:%d/%m/%Y à %H:%M} UTC",
         "Dernier lot Gold": f"{batch:%d/%m/%Y à %H:%M} UTC",
         "Dernière commande reçue": f"{order:%d/%m/%Y à %H:%M}",
-        "Fraîcheur accueil": f"Données actualisées le {dax.REFRESHED:%d/%m/%Y à %H:%M} UTC",
+        "Fraîcheur accueil": f"Données actualisées le {dax.REFRESHED:%d/%m/%Y à %H:%M} UTC. "
+                             f"Dernière commande : {order:%d/%m/%Y à %H:%M}.",
     }
     assert len(set(wanted.values())) == 4  # otherwise a mix-up would go unseen
     for selection in (SELECTIONS["network"], SELECTIONS["three filters"], Selection(orders=(-1,))):
         shown = report.values("monday", wanted, selection)
         assert {name: plain(value) for name, value in shown.items()} == wanted
+
+
+# ---------------------------------------------------------------------------
+# One registration and one sale, months after the others
+# ---------------------------------------------------------------------------
+
+LATE = dt.datetime(2026, 12, 28, 9, 30)
+NEWCOMER = 9100  # registered, has not bought anything
+WINDOWS = {
+    "with earlier sales": Selection(start=dt.date(2026, 10, 12), end=dt.date(2026, 12, 31)),
+    "without any other sale": Selection(start=dt.date(2026, 10, 19), end=dt.date(2026, 12, 31)),
+}
+
+
+@pytest.fixture(scope="module")
+def late_sale(purchases, report, tmp_path_factory):
+    """The network of Monday, then one client registers and Camille pays 42 $ in the store."""
+    ticket = [line for line in purchases["monday"] if line.order_id == 4201]
+    sale = [replace(line, order_item_id=90_001 + number, order_id=NEWCOMER, when=LATE, payment="Debit Card")
+            for number, line in enumerate(ticket)]
+    project = Project(DuckDBEngine())
+    seed_shop(project, purchases["monday"] + sale, tmp_path_factory.mktemp("december"),
+              registered={NEWCOMER: f"{LATE:%Y-%m-%d} 09:29:00"})
+    project.build_silver()
+    project.build_gold()
+    tables = {name: project.engine.query(f"SELECT * FROM {project.relation(name)}") for name in dax.TABLES}
+    project.engine.close()
+    report.engine.load("december", tables, dax.published_measures(),
+                       {"Region": 'dim_store[store_province] = "Québec"'})
+    return purchases["monday"] + sale
+
+
+@pytest.mark.parametrize("window", WINDOWS)
+def test_a_sale_and_a_registration_move_each_card_by_one(window, purchases, report, late_sale):
+    """Same dates and same filters before and after: the difference is the sale, to the cent."""
+    selection = WINDOWS[window]
+    before, after = (report.indicators(model, selection) for model in ("monday", "december"))
+    for lines, found in ((purchases["monday"], before), (late_sale, after)):
+        assert not differences(found, expected(lines, selection))
+    gained = {name: round(float(after[name] or 0) - float(before[name] or 0), 2) for name in ("placed", "paid", "net")}
+    assert gained == {"placed": 1, "paid": 1, "net": 42.00}
+    registered = [report.values(model, ["Clients inscrits"], selection)["Clients inscrits"]
+                  for model in ("monday", "december")]
+    assert registered[1] - registered[0] == 1  # the newcomer, who is not among the buyers
+
+
+def test_a_late_sale_leaves_the_reference_period_alone(report, late_sale):
+    """Two months without a sale are not two complete months, and the opening figures stay the same."""
+    names = [*INDICATORS.values(), "Clients inscrits", "Fin du dernier mois complet", "Titre dernier mois"]
+    before, after = (report.values(model, names, SELECTIONS["network"]) for model in ("monday", "december"))
+    assert before == after
+    assert str(after["Fin du dernier mois complet"]).startswith("2026-09-30")
+
+
+def test_registrations_are_shown_for_the_whole_network_only(report, late_sale):
+    """A registration belongs to no store. A regional manager must not read the total of the network."""
+    names = ["Clients inscrits", "Détail inscrits"]
+    selection = WINDOWS["without any other sale"]
+    total = report.values("december", names, selection)
+    assert total["Clients inscrits"] > 1 and plain(total["Détail inscrits"]) == "+1 sur la période"
+    filtered = report.values("december", names, replace(selection, store="Laval"))
+    assert filtered == {"Clients inscrits": total["Clients inscrits"], "Détail inscrits": "Réseau entier, hors filtres"}
+    ((shown, detail),) = report.engine.query("december", f"""EVALUATE CALCULATETABLE (
+        ROW ( "a", [Clients inscrits], "b", [Détail inscrits] ), {", ".join(selection.dax())} )""",
+        "Region", "personne@exemple.test")[0]
+    assert shown is None and detail == "Réservé à la vue réseau"
 
 
 # ---------------------------------------------------------------------------
@@ -369,7 +436,7 @@ def test_the_model_holds_the_published_formulas():
         text, re.M | re.S)
     model = {name.strip("'").replace("''", "'"): without_blanks(body.replace("```", "")) for name, body in blocks}
     published = {name: without_blanks(body) for name, body in dax.published_measures().items()}
-    assert len(model) == 229
+    assert len(model) == 235
     assert model == published
     for name, table in dax.alert_formulas()[1].items():
         text = (MODEL / f"{name}.tmdl").read_text(encoding="utf-8-sig")

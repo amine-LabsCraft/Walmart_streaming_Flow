@@ -1,6 +1,6 @@
 [Magasin](../../../../README.md) / [.claude](../../../README.md) / [skills](../../README.md) / [walmart-design](../README.md) / **references**
 
-# La composition des six pages
+# La composition des sept pages
 
 Le plan associe un objectif, des emplacements et des interactions à chaque vue, de la page d’accueil au détail d’un magasin.
 
@@ -25,14 +25,14 @@ Alertes classe les magasins selon la baisse des ventes et le taux de retour. Vé
 
 </details>
 
-[Ouvrir `pages.md`](pages.md) · [Observer chaque page](../../../../powerbi/rapport/v2/captures/README.md)
+[Ouvrir `pages.md`](pages.md) · [Observer chaque page](../../../../powerbi/rapport/captures/README.md)
 
 ### Testez votre lecture
 
 <!-- /visite -->
 
 <details>
-<summary><b>Le détail magasin crée-t-il un septième onglet ?</b></summary>
+<summary><b>Le détail magasin crée-t-il un huitième onglet ?</b></summary>
 
 Il s’affiche à l’intérieur de Magasins au moyen des groupes de visuels et des signets prévus.
 

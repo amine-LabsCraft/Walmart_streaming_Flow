@@ -192,8 +192,12 @@ def return_order(lines: list[Line], order: int) -> list[Line]:
     return [replace(line, status="Returned") if line.order_id == order else line for line in lines]
 
 
-def seed_shop(project: Any, lines: list[Line], folder: Path) -> None:
-    """Write the Bronze tables the project declares as sources."""
+def seed_shop(project: Any, lines: list[Line], folder: Path, registered: dict[int, str] | None = None) -> None:
+    """Write the Bronze tables the project declares as sources.
+
+    ``registered`` gives the registration time of some clients, who may never have bought.
+    """
+    registered = registered or {}
     cities = {city: number for number, city in enumerate(
         (city for group in STORES.values() for city in group), start=1)}
     provinces = {city: province for province, group in STORES.items() for city in group}
@@ -211,8 +215,9 @@ def seed_shop(project: Any, lines: list[Line], folder: Path) -> None:
         order["total_amount"] += line.amount
     tables = {
         "customers": [{"customer_id": number, "first_name": "Client", "last_name": f"{number:04}",
-                       "email": f"client{number}@example.invalid", "phone": "000", **place, **stamps}
-                      for number in sorted({line.customer_id for line in lines})],
+                       "email": f"client{number}@example.invalid", "phone": "000", **place, **stamps,
+                       "created_timestamp": registered.get(number, CREATED)}
+                      for number in sorted({line.customer_id for line in lines} | registered.keys())],
         "stores": [{"store_id": number, "store_name": f"Walmart Supercentre {city}", "city": city,
                     "province": provinces[city], "country": "Canada", **stamps}
                    for city, number in cities.items()],

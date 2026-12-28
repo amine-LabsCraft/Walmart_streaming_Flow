@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Walmart_Streaming_Flow"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "cb08606e-7005-43fc-914a-879e329e8696"
+  }
+}

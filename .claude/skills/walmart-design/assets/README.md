@@ -25,7 +25,7 @@ Une somme de ventes ne doit jamais être inscrite définitivement sur le décor.
 
 </details>
 
-[Ouvrir `Walmart-Canada.json`](Walmart-Canada.json) · [Voir les fichiers du rapport](../../../../powerbi/rapport/v2/ressources/README.md)
+[Ouvrir `Walmart-Canada.json`](Walmart-Canada.json) · [Voir les fichiers du rapport](../../../../powerbi/rapport/ressources/README.md)
 
 ### Testez votre lecture
 
@@ -79,7 +79,7 @@ Comment distinguer une vraie interaction d’un simple fond ?
 
 **[Suite · Le rapport Power BI de référence →](../../../../powerbi/rapport/README.md)**
 
-[← La composition des six pages](../references/README.md) · [Sommaire du chapitre](../../../../Docs/README.md#chapitre-5) · [Racine](../../../../README.md#le-ticket-de-42-dollars)
+[← La composition des sept pages](../references/README.md) · [Sommaire du chapitre](../../../../Docs/README.md#chapitre-5) · [Racine](../../../../README.md#le-ticket-de-42-dollars)
 
 <details>
 <summary>Revoir les treize scènes en 2 min 26</summary>

@@ -2,13 +2,13 @@
 
 # Quel magasin examiner en premier ?
 
-[![Les magasins signalés sur la page Alertes](../powerbi/rapport/v2/captures/07-alertes.png)](https://amine-labscraft.github.io/Walmart_streaming_Flow/powerbi/rapport/v2/maquette-alertes/Alertes.html)
+[![Les magasins signalés sur la page Alertes](../powerbi/rapport/captures/07-alertes.png)](https://amine-labscraft.github.io/Walmart_streaming_Flow/powerbi/rapport/Walmart_Streaming_Flow.html#alertes)
 
-[Ouvrir la page Alertes](https://amine-labscraft.github.io/Walmart_streaming_Flow/powerbi/rapport/v2/maquette-alertes/Alertes.html) · [Voir la page Power BI](../powerbi/rapport/sept-pages/README.md) · [Présenter en 90 secondes](../powerbi/rapport/sept-pages/DEMONSTRATION.md) · [Reprendre le film](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#alertes) · [Revoir les sept pages](../powerbi/rapport/v2/AMELIORATIONS.md)
+[Ouvrir la page Alertes](https://amine-labscraft.github.io/Walmart_streaming_Flow/powerbi/rapport/Walmart_Streaming_Flow.html#alertes) · [Voir la page Power BI](../powerbi/rapport/README.md) · [Présenter en 90 secondes](../powerbi/rapport/alertes/demonstration.md) · [Reprendre le film](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/film.html#alertes) · [Revoir les sept pages](../powerbi/rapport/conception.md)
 
-Le ticket de Camille explique comment un retour peut modifier les ventes d’une journée passée. Ici, on change d’échelle. Le responsable compare 25 magasins sur treize semaines. Les montants proviennent des agrégats simulés de la V2. Aucune ligne ne permet d’attribuer une baisse au ticket pédagogique de 42 $.
+Le ticket de Camille explique comment un retour peut modifier les ventes d’une journée passée. Ici, on change d’échelle. Le responsable compare 25 magasins sur treize semaines. Les montants proviennent des agrégats simulés du rapport. Aucune ligne ne permet d’attribuer une baisse au ticket pédagogique de 42 $.
 
-> **Démonstration.** La page Alertes existe dans Power BI, dans une copie privée à sept pages. Les trois rôles y ont été essayés à l’écran. La [version web à sept pages](../powerbi/rapport/sept-pages/README.md) fonctionne hors ligne. Le fichier HTML contient les agrégats du réseau. Un filtre de province peut y être retiré par le lecteur.
+> **Démonstration.** La page Alertes existe dans Power BI, dans une copie privée à sept pages. Les trois rôles y ont été essayés à l’écran. La [version web à sept pages](../powerbi/rapport/README.md) fonctionne hors ligne. Le fichier HTML contient les agrégats du réseau. Un filtre de province peut y être retiré par le lecteur.
 
 ## Neuf magasins à examiner
 
@@ -55,7 +55,7 @@ Les six magasins en alerte dont les ventes reculent cumulent **15 916,93 $** de 
 1. Choisir **Québec** dans le filtre. Deux magasins sur sept demandent une vérification.
 2. Sélectionner **Québec Lebourgneuf**. Le panneau compare les mêmes treize semaines des deux périodes en les alignant par rang.
 3. Lire **3 327,24 $** de CA, contre **8 075,34 $** auparavant. Les commandes passent de 92 à 78 et le panier moyen de 87,78 $ à 42,66 $.
-4. Ouvrir la [fiche du magasin](https://amine-labscraft.github.io/Walmart_streaming_Flow/powerbi/rapport/Walmart_Streaming_Flow_V2.html#magasins/quebec-lebourgneuf) pour chercher quels produits ou créneaux méritent une analyse.
+4. Ouvrir la [fiche du magasin](https://amine-labscraft.github.io/Walmart_streaming_Flow/powerbi/rapport/Walmart_Streaming_Flow.html#magasins/quebec-lebourgneuf) pour chercher quels produits ou créneaux méritent une analyse.
 
 | Calcul | Formule au niveau du magasin | Contribution |
 |---|---|---:|
@@ -80,16 +80,16 @@ Le tableau donne les résultats de référence du modèle local. Ils ont été r
 Dans la **copie locale RLS**, les règles de sécurité sur les lignes comparent l’identité de connexion à celle du rôle et filtrent `dim_store`. La relation sur `store_id` propage ce filtre à `fact_orders`. Chaque rôle a un seul titulaire. Le rôle Direction voit les 25 magasins. La vue auteur sert de témoin : Power BI Desktop n’applique pas les rôles à l’auteur du fichier.
 
 - **Contrôlé dans le moteur.** Dix-huit associations de compte et de rôle ont été interrogées, dont un compte fictif. Seules les trois associations prévues retournent des magasins. Retirer les filtres ou demander Laval par son identifiant ne montre rien de plus.
-- **Contrôlé à l’écran.** Dans *Modeling → View as*, un seul rôle et *Other user*. Les trois titulaires, les comptes inversés et un compte fictif ont été essayés. Sous le rôle magasin, effacer les filtres ne fait jamais réapparaître Laval. Le [déroulé et le statut de chaque essai](../powerbi/rapport/sept-pages/DEMONSTRATION.md) sont dans la fiche de démonstration.
+- **Contrôlé à l’écran.** Dans *Modeling → View as*, un seul rôle et *Other user*. Les trois titulaires, les comptes inversés et un compte fictif ont été essayés. Sous le rôle magasin, effacer les filtres ne fait jamais réapparaître Laval. Le [déroulé et le statut de chaque essai](../powerbi/rapport/alertes/demonstration.md) sont dans la fiche de démonstration.
 - **À distinguer.** Une simulation ne prouve pas une connexion réelle avec les comptes universitaires. Aucun accès au Service n’a été accordé. Les tables des clients et des employés ne sont pas filtrées par ces rôles. La copie privée et ses identifiants ne sont pas distribués avec ce guide. Les rôles d’espace de travail et les autorisations d’export sont distincts de la [sécurité des lignes](https://learn.microsoft.com/fr-fr/fabric/security/service-admin-row-level-security).
 
 ## Quel type d’alerte cherchez-vous ?
 
 | Situation | Point de départ |
 |---|---|
-| Le panier moyen baisse ou les retours augmentent | [Alertes commerciales](../powerbi/rapport/v2/maquette-alertes/README.md) |
+| Le panier moyen baisse ou les retours augmentent | [Alertes commerciales](../powerbi/rapport/alertes/README.md) |
 | Les données sont anciennes ou le DAG a échoué | [Supervision technique](MONITORING.md) |
 | La plateforme est arrêtée volontairement | [Sessions et notifications](RUNBOOK.md#alertes-et-e-mails-facultatif) |
 | Les chiffres web diffèrent de Desktop | [Rapport et contrôles](POWER_BI.md) |
 
-[Retour au chapitre 6](README.md#chapitre-6) · [Suite du parcours](../powerbi/rapport/v2/captures/README.md)
+[Retour au chapitre 6](README.md#chapitre-6) · [Suite du parcours](../powerbi/rapport/captures/README.md)

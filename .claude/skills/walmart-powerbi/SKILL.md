@@ -7,9 +7,9 @@ effort: max
 
 # Reprendre le rapport d'Amine
 
-Le rapport est construit. La seule version à reprendre est la V2 à sept pages : Accueil, Ventes, Écarts, Magasins, Produits, Clients et horaires, Alertes.
+Le rapport est construit. Il compte sept pages : Accueil, Ventes, Écarts, Magasins, Produits, Clients et horaires, Alertes.
 
-Lis d'abord `powerbi/rapport/v2/README.md`, qui dit quel fichier ouvrir, puis `powerbi/rapport/controles.md`, qui fixe les règles à garder. Lis ensuite les trois autres fichiers SKILL.md de ce dossier. Utilise exclusivement les fichiers de la V2 à sept pages.
+Lis d'abord `powerbi/rapport/README.md`, qui dit quel fichier ouvrir, puis `powerbi/rapport/controles.md`, qui fixe les règles à garder. Lis ensuite les trois autres fichiers SKILL.md de ce dossier. Le fichier à ouvrir est `powerbi/rapport/Walmart_Streaming_Flow.pbix`. Il reste local.
 
 Power BI est prêt et les données sont chargées. Si une modification à l'écran est nécessaire, demande à Amine via Computer Use le contrôle souris et clavier « Full Control » de Power BI Desktop uniquement, si tu ne l'as pas déjà. Reste dans la session interactive de l'utilisateur.
 
