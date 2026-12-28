@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 345" width="1120" height="345" role="img" aria-labelledby="t d" font-family="Bahnschrift,Segoe UI,Arial,sans-serif">
 <title id="t">Les deux circuits d’Alloy</title>
-<desc id="d">2 circuits. Les métriques et les journaux Docker. Airflow et Docker → Alloy → Deux destinations. Chapitre 4, dossier 37 sur 82.</desc>
+<desc id="d">2 circuits. Les métriques et les journaux. Airflow et Docker → Alloy → Deux destinations. Chapitre 4, dossier 37 sur 82.</desc>
 <style>
 .ride{animation:ride 4s ease-in-out infinite alternate}
 .drive{animation:drive 5s ease-in-out infinite alternate}
@@ -36,8 +36,8 @@
 <g clip-path="url(#round)">
 <rect x="0" y="0" width="1120" height="282" rx="0" fill="#edf4ff"/><rect x="0" y="0" width="1120" height="209" rx="0" fill="#1447d4"/><path d="M800 0h320v209H682Z" fill="url(#dots)"/>
 <path d="M68 0v51M204 0v51" stroke="#b6d4ff" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="33" y="50" width="214" height="120" rx="12" fill="#0b1f63"/><rect x="27" y="43" width="214" height="120" rx="12" fill="#fff"/><path d="M39 43h190q12 0 12 12v39H27V55q0-12 12-12Z" fill="#ffc220"/><text x="134" y="79" text-anchor="middle" font-weight="700" font-size="29" fill="#0b1f63">Allée 06</text><text x="134" y="138" text-anchor="middle" font-weight="700" font-size="32" fill="#0b1f63">Superviser</text>
-<text x="278" y="86" text-anchor="start" font-weight="700" font-size="52" fill="#fff">2 circuits</text>
-<text x="279" y="125" text-anchor="start" font-weight="500" font-size="24" fill="#e5eeff">Les métriques et</text><text x="279" y="156" text-anchor="start" font-weight="500" font-size="24" fill="#e5eeff">les journaux Docker</text>
+<text x="278" y="100" text-anchor="start" font-weight="700" font-size="52" fill="#fff">2 circuits</text>
+<text x="279" y="141" text-anchor="start" font-weight="500" font-size="24" fill="#e5eeff">Les métriques et les journaux</text>
 <g transform="translate(759 8)"><rect x="5" y="174" width="326" height="7" rx="3" fill="#0b1f63"/><rect x="47" y="12" width="244" height="138" rx="10" fill="#0b1f63"/><rect x="57" y="22" width="224" height="116" rx="4" fill="#fff"/><rect x="143" y="150" width="52" height="20" rx="0" fill="#b6d4ff"/><rect x="110" y="168" width="118" height="6" rx="3" fill="#fff"/><rect x="57" y="22" width="224" height="21" rx="3" fill="#b6d4ff"/><circle cx="68" cy="32" r="3" fill="#1447d4"/><circle cx="79" cy="32" r="3" fill="#fff"/><circle cx="90" cy="32" r="3" fill="#fff"/><path d="M72 64h192M72 86h192M72 108h192" stroke="#b6d4ff" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g class="trace" style="animation-delay:0s"><path d="M75 95h21l13-27 16 43 20-55 15 39h23l21-19 17 9 39-24" stroke="#1447d4" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g><circle cx="260" cy="61" r="8" fill="#ffc220"/></g>
 <path d="M0 209H1120" stroke="#0b1f63" stroke-width="7"/>
 <path class="track" d="M0 209H1120" stroke="#b6d4ff" stroke-width="3" stroke-dasharray="9 9"/>

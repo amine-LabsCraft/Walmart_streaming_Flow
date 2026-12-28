@@ -102,7 +102,7 @@ Ces changements sont des `UPDATE` : ils font avancer `change_version`, passent p
 
 - Chaque tick du générateur insère **exactement une** commande. Les étapes du cycle de vie ne font que des mises à jour.
 - Le CDC fusionne (`MERGE`) sur la clé primaire à chaque couche (`bronze_local`, `silver_t`). Une commande modifiée reste une seule ligne par `order_id`.
-- En Gold, `Orders = DISTINCTCOUNT(fact_orders[order_id])` compte chaque commande passée **une fois**, quel que soit son statut. Le statut est porté par `dim_order_profile`, et chaque dimension a une ligne par clé : aucun filtre de version n'est nécessaire.
+- Dans le rapport, `Commandes passées = DISTINCTCOUNTNOBLANK(fact_orders[order_id])` compte chaque commande **une fois**, quel que soit son statut. Le statut est porté par `dim_order_profile`, et chaque dimension a une ligne par clé : aucun filtre de version n'est nécessaire.
 - Grafana affiche les compteurs en différence exacte (`x - x offset 1m`), sans l'extrapolation de `increase()` qui transformait 1 commande en « 2,4 ».
 
 ## 7. Temps
@@ -112,20 +112,21 @@ Ces changements sont des `UPDATE` : ils font avancer `change_version`, passent p
 | `order_timestamp` | Heure **locale du magasin** (heure métier) : affluence, heatmaps |
 | `created_timestamp`, `updated_timestamp` | Heure **UTC technique**, croissante ; sert aux watermarks d'ingestion |
 
-## 8. Revenu dans le dashboard
+## 8. Revenu dans le rapport Power BI
 
 | Mesure | Définition |
 |---|---|
-| Revenue (net) | `SUM(net_sales_amount)` : commandes complétées, si la commande et la ligne sont actives (`is_active = 'Y'`) |
-| Gross Sales | Commandes complétées + retournées |
-| Returns Amount | `SUM(returned_amount)` : commandes retournées, sans tenir compte des indicateurs d'activité |
-| Orders | Toutes les commandes passées |
+| CA net | `SUM(net_sales_amount)` : commandes complétées, si la commande et la ligne sont actives (`is_active = 'Y'`) |
+| Montant retourné | `SUM(returned_amount)` : commandes retournées, sans tenir compte des indicateurs d'activité |
+| Taux de retour en valeur | Montant retourné divisé par la somme du CA net et du montant retourné |
+| Commandes passées | Toutes les commandes, quel que soit leur statut |
+| Commandes payées | Commandes complétées dont le montant net est positif |
 
-Les annulations et les commandes web en préparation ne comptent pas dans le revenu. `sales_amount` garde le montant de chaque ligne quel que soit le statut : ce n'est pas *Gross Sales*.
+Les annulations et les commandes web en préparation ne comptent pas dans le revenu. `sales_amount` garde le montant de chaque ligne quel que soit le statut : ce n'est pas un chiffre d'affaires.
 
 > **Point à trancher.** Une ligne inactive sort du revenu net, mais resterait comptée dans les retours. Aujourd'hui, ce cas n'existe pas : le générateur et `realign_business_data.py` écrivent toujours `is_active = 'Y'` pour les commandes et leurs lignes. Le calcul n'a donc pas été modifié.
 
-Le test `assert_fact_amounts_match_silver` recalcule ces trois montants depuis Silver à chaque run. Le détail des mesures est dans [POWER_BI.md](POWER_BI.md).
+Le test `assert_fact_amounts_match_silver` recalcule `sales_amount`, `net_sales_amount` et `returned_amount` depuis Silver à chaque run. Les formules sont dans [les mesures du rapport](../powerbi/rapport/mesures/README.md).
 
 ## 9. Réalignement de l'historique
 

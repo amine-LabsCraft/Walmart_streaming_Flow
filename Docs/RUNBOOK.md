@@ -14,11 +14,21 @@ Set-Location -LiteralPath (Join-Path $HOME "OneDrive\Documents\Walmart Streaming
 
 | Élément | Vérification |
 |---|---|
+| Git | `git --version` |
 | Docker Desktop démarré | `docker version` affiche une section `Server` |
 | uv (Python 3.11) | `uv --version` |
 | `airflow/.env` | contient `DATABRICKS_HOST`, `DATABRICKS_TOKEN`, `DATABRICKS_HTTP_PATH`, `FERNET_KEY` |
 | `airflow/walmart_dbt/profiles.yml` | copie de `profiles.example.yml` |
 | `airflow/monitoring/.env.monitoring` | copie de `.env.monitoring.example`, avec un mot de passe Grafana |
+
+Récupérez d'abord le dépôt. Il contient les films et les captures. Sur une connexion lente, ajoutez `--depth 1` après `git clone` pour laisser l'historique de côté.
+
+```powershell
+git clone https://github.com/amine-LabsCraft/Walmart_streaming_Flow.git
+Set-Location Walmart_streaming_Flow
+```
+
+Installez ensuite les dépendances, puis copiez les deux modèles de configuration.
 
 ```powershell
 uv sync
@@ -83,7 +93,7 @@ Dans la page :
 
 1. choisir l'intervalle (5 s, 10 s, 30 s ou une valeur libre) ;
 2. **Démarrer** : une commande de 1 à 7 lignes est créée à chaque intervalle ;
-3. **Générer un sign up** (onglet Nouveau client) : crée un nouveau client actif ;
+3. **Inscrire un client** (onglet Nouveau client) : crée un nouveau client actif ;
 4. **Arrêter** quand le volume voulu est atteint.
 
 Vérification rapide :
@@ -153,7 +163,7 @@ Ouvrez <http://127.0.0.1:3000> et le dossier **Walmart Streaming Flow** (voir [M
 
 ### Power BI
 
-Pour une présentation sur les données figées, ouvrez [le rapport web V2](https://amine-labscraft.github.io/Walmart_streaming_Flow/powerbi/rapport/Walmart_Streaming_Flow_V2.html) ou [la page Alertes](https://amine-labscraft.github.io/Walmart_streaming_Flow/powerbi/rapport/v2/maquette-alertes/Alertes.html). Aucun terminal n’est nécessaire pour cette lecture.
+Pour une présentation sur les données figées, ouvrez [le rapport web](https://amine-labscraft.github.io/Walmart_streaming_Flow/powerbi/rapport/Walmart_Streaming_Flow.html) ou [la page Alertes](https://amine-labscraft.github.io/Walmart_streaming_Flow/powerbi/rapport/Walmart_Streaming_Flow.html#alertes). Aucun terminal n’est nécessaire pour cette lecture.
 
 Pour afficher de nouvelles commandes dans Desktop, vérifiez le mode de publication et le dernier lot réussi. En mode direct, attendez le succès de `gold_facts_tests`. En mode `publish`, attendez le succès de `publish_gold`. Une répétition dans `gold_rehearsal` laisse `gold` inchangé. L’actualisation du modèle Import et la génération d’un nouvel export HTML sont deux étapes distinctes. [Guide Power BI](POWER_BI.md)
 

@@ -67,7 +67,7 @@ export const chapters = [
   ['Le chiffre à l’épreuve', [
     ['controle', 'Avant de comparer deux résultats, alignons les dates, le canal et la province. Un seul filtre oublié pourrait faire croire que le ticket a disparu une seconde fois.'],
     ['temoin', 'Le calcul témoin repart des lignes. Pour notre panier intégralement retourné, les trois réponses attendues sont une commande distincte, 0 $ net et 42 $ retournés.'],
-    ['v2', 'La deuxième version reprend la question du lecteur. Peut-il comprendre ce qui a changé sans devoir survoler chaque graphique ?'],
+    ['mesures', 'Les trois lignes du ticket passent toutes par la même formule. Une définition écrite une seule fois donne le même net sur chaque page, avant comme après le retour.'],
     ['pbip', 'Une définition de vente se vérifie dans le modèle. Une légende se corrige sur la page. Le projet sépare ces deux endroits pour que l’on sache où chercher.'],
     ['decors', 'Le fond libère la place nécessaire à la comparaison. Même sur une capture, le lecteur doit pouvoir distinguer la période choisie de la période précédente.'],
     ['atelier', 'Derrière la vitrine bleue, on retrouve le même dessin du magasin sur plusieurs supports. Mais comment faire voyager les chiffres avec ce dessin ?'],

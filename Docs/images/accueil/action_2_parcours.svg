@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 112" width="880" height="112" role="img" aria-labelledby="t d" font-family="Bahnschrift,'DIN Alternate','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
+<title id="t">02 · Suivre le parcours</title>
+<desc id="d">Ouvre le prologue interactif, puis chaque dossier du projet dans l’ordre du récit.</desc>
+<rect width="880" height="112" rx="20" fill="#134cd2"/>
+<text x="48" y="53" font-size="35" font-weight="700" fill="#ffffff">02 · Suivre le parcours</text>
+<text x="48" y="89" font-size="26" font-weight="500" fill="#dce6ff">Le récit, un dossier après l’autre</text>
+<path d="M560 72C596 72 600 38 636 38S684 72 736 56" fill="none" stroke="#a9c4ff" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/><circle cx="560" cy="72" r="9" fill="#ffffff" stroke="#ffffff" stroke-width="4"/><circle cx="636" cy="38" r="9" fill="#134cd2" stroke="#ffffff" stroke-width="4"/><circle cx="736" cy="56" r="9" fill="#134cd2" stroke="#ffffff" stroke-width="4"/>
+<path d="M794 56h34m-14 -14l14 14l-14 14" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 112" width="880" height="112" role="img" aria-labelledby="t d" font-family="Bahnschrift,'DIN Alternate','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
+<title id="t">03 · Explorer le rapport</title>
+<desc id="d">Ouvre les sept pages du rapport de ventes, avec leurs filtres.</desc>
+<rect width="880" height="112" rx="20" fill="#134cd2"/>
+<text x="48" y="53" font-size="35" font-weight="700" fill="#ffffff">03 · Explorer le rapport</text>
+<text x="48" y="89" font-size="26" font-weight="500" fill="#dce6ff">Sept pages, dans le navigateur</text>
+<rect x="560" y="32" width="20" height="48" rx="3" fill="#ffffff"/><rect x="587" y="38" width="20" height="36" rx="3" fill="#a9c4ff"/><rect x="614" y="38" width="20" height="36" rx="3" fill="#a9c4ff"/><rect x="641" y="38" width="20" height="36" rx="3" fill="#a9c4ff"/><rect x="668" y="38" width="20" height="36" rx="3" fill="#a9c4ff"/><rect x="695" y="38" width="20" height="36" rx="3" fill="#a9c4ff"/><rect x="722" y="38" width="20" height="36" rx="3" fill="#a9c4ff"/>
+<path d="M794 56h34m-14 -14l14 14l-14 14" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

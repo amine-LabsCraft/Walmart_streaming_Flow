@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 380" width="880" height="380" role="img" aria-labelledby="t d" font-family="Bahnschrift,'DIN Alternate','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
+<title id="t">01 · Voir l’enquête — 2 min 26</title>
+<desc id="d">Un ticket de caisse de 42 dollars sort de l’imprimante. À droite, deux lectures des ventes du même lundi : celle du mardi a perdu 42 dollars.</desc>
+<style>
+.ticket{animation:sort 1.4s cubic-bezier(.2,.7,.3,1)}
+.part{opacity:0;animation:part 1.2s ease-in 1.8s backwards}
+@keyframes sort{from{transform:translateY(150px)}}
+@keyframes part{from{opacity:1}to{opacity:0;transform:translateY(-26px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs><clipPath id="cadre"><rect width="880" height="380" rx="20"/></clipPath><clipPath id="haut"><rect width="880" height="282"/></clipPath></defs>
+<g clip-path="url(#cadre)">
+<rect width="880" height="300" fill="#081946"/>
+<g clip-path="url(#haut)"><g class="ticket" fill="#081946">
+<path d="M48 40l10 -10l10 10l10 -10l10 10l10 -10l10 10l10 -10l10 10l10 -10l10 10l10 -10l10 10l10 -10l10 10l10 -10l10 10l10 -10l10 10l10 -10l10 10l10 -10l10 10l10 -10l10 10l10 -10l10 10l10 -10l10 10V290H48z" fill="#ffffff"/>
+<text x="70" y="78" font-size="25" font-weight="700">Lundi, 14 h 05</text>
+<path d="M70 94H306" stroke="#081946" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="70" y="127" font-size="23" font-weight="500">Article 01 × 2</text><text x="306" y="127" font-size="23" font-weight="600" text-anchor="end">12,94</text>
+<text x="70" y="159" font-size="23" font-weight="500">Article 02</text><text x="306" y="159" font-size="23" font-weight="600" text-anchor="end">19,90</text>
+<text x="70" y="191" font-size="23" font-weight="500">Article 03</text><text x="306" y="191" font-size="23" font-weight="600" text-anchor="end">9,16</text>
+<path d="M70 208H306" stroke="#081946" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="70" y="249" font-size="26" font-weight="700">Total</text>
+<text x="306" y="251" font-size="36" font-weight="700" text-anchor="end">42,00 $</text>
+</g></g>
+<g text-anchor="middle" font-weight="700">
+<text x="490" y="55" font-size="25" fill="#ffffff">Ventes du lundi</text>
+<rect x="380" y="130" width="90" height="106" fill="#7fa2ff"/>
+<rect x="380" y="78" width="90" height="48" fill="#ffc522"/>
+<text x="425" y="111" font-size="25" fill="#081946">42 $</text>
+<rect x="510" y="130" width="90" height="106" fill="#7fa2ff"/>
+<rect x="512" y="80" width="86" height="44" fill="none" stroke="#ffc522" stroke-width="3" stroke-dasharray="8 6"/>
+<text x="555" y="113" font-size="29" fill="#ffc522">?</text>
+<g class="part"><rect x="510" y="78" width="90" height="48" fill="#ffc522"/><text x="555" y="111" font-size="25" fill="#081946">42 $</text></g>
+<text x="425" y="266" font-size="23" fill="#dce6ff">vues lundi</text>
+<text x="555" y="266" font-size="23" fill="#dce6ff">vues mardi</text>
+</g>
+<path d="M366 238H614" stroke="#dce6ff" stroke-width="3"/>
+<g font-size="36" font-weight="700" fill="#ffffff"><text x="658" y="124">Où sont</text><text x="658" y="168">passés</text><text x="658" y="212">les 42 $ ?</text></g>
+<rect y="282" width="880" height="98" fill="#ffc522"/>
+<rect x="34" y="276" width="308" height="12" rx="6" fill="#081946"/>
+<text x="48" y="346" font-size="41" font-weight="700" fill="#081946">01 · Voir l’enquête — 2 min 26</text>
+<path d="M794 331h34m-14 -14l14 14l-14 14" fill="none" stroke="#081946" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

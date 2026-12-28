@@ -10,6 +10,7 @@ walmart_dbt/
 ├── profiles.example.yml     modèle de profiles.yml (variables d'environnement)
 ├── macros/
 │   ├── generate_schema_name.sql      écrit dans silver_t / silver_b / gold / snapshots sans préfixe
+│   ├── incremental_cdc_filter.sql    relit une petite marge à chaque lot de Silver technique
 │   ├── drop_dbt_schema.sql           utilitaire : supprime l'ancien schéma walmart.dbt_schema
 │   └── drop_legacy_gold_tables.sql   liste puis supprime (sur demande) les anciennes tables Gold
 ├── models/
@@ -24,6 +25,8 @@ walmart_dbt/
 ├── tests/
 │   ├── generic/                   greater_than, valid_timestamp_order, line_amount_consistency
 │   ├── assert_fact_order_totals.sql
+│   ├── assert_fact_lines_match_silver.sql
+│   ├── assert_fact_amounts_match_silver.sql
 │   ├── assert_order_employee_store.sql
 │   ├── assert_order_handled_by_right_role.sql
 │   └── assert_in_store_orders_within_opening_hours.sql

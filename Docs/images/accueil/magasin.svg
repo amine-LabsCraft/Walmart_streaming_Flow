@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 668" width="1200" height="668" role="img" aria-labelledby="t d" font-family="Bahnschrift,'DIN Alternate','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
 <title id="t">Walmart Streaming Flow</title>
-<desc id="d">Une caisse Order Pulse écrit chaque vente dans PostgreSQL. Chaque heure, Airflow livre les changements à Databricks, où ils passent de Bronze à Silver puis Gold. La vitrine Power BI ouvre six pages de rapport. Au sous-sol, Prometheus, Grafana et Loki surveillent le trajet.</desc>
+<desc id="d">Une caisse Order Pulse écrit chaque vente dans PostgreSQL. Chaque heure, Airflow livre les changements à Databricks, où ils passent de Bronze à Silver puis Gold. La vitrine Power BI ouvre sept pages de rapport. Au sous-sol, Prometheus, Grafana et Loki surveillent le trajet.</desc>
 <style>
 .m{font-family:'Cascadia Mono','SF Mono',Menlo,Consolas,'Roboto Mono','DejaVu Sans Mono',monospace}
 .aiguille{transform-origin:607px 366px;animation:tour 12s linear infinite}
@@ -157,7 +157,7 @@
   <rect x="1124" y="343" width="20" height="76" rx="3"/>
 </g>
 <path d="M1043 424H1157" stroke="#b6d4ff" stroke-width="3"/>
-<text x="1100" y="459" font-size="23" font-weight="600" fill="#fff" text-anchor="middle">6 pages</text>
+<text x="1100" y="459" font-size="23" font-weight="600" fill="#fff" text-anchor="middle">7 pages</text>
 <!-- camion : Airflow -->
 <path d="M488 536H724" fill="none" stroke="#5d7fe0" stroke-width="4" stroke-dasharray="20 14"/>
 <g class="camion"><rect x="486" y="440" width="98" height="66" rx="4" fill="#ffffff"/><rect x="486" y="484" width="98" height="9" fill="#1447d4"/><text x="535" y="474" font-size="25" font-weight="700" fill="#0b1f63" text-anchor="middle">Airflow</text><path d="M588 506V456h20c9 0 14 8 16 17l8 5c4 3 5 6 5 10v18z" fill="#ffc220"/><path d="M596 463h11c6 0 8 6 10 13h-21z" fill="#0b1f63"/><rect x="484" y="504" width="152" height="8" rx="2" fill="#0b1f63"/><circle cx="510" cy="512" r="12" fill="#0b1f63" stroke="#ffffff" stroke-width="2"/><circle cx="510" cy="512" r="4.5" fill="#ffffff"/><circle cx="610" cy="512" r="12" fill="#0b1f63" stroke="#ffffff" stroke-width="2"/><circle cx="610" cy="512" r="4.5" fill="#ffffff"/></g>

@@ -27,18 +27,20 @@ const images = {
   source:['images/accueil/magasin.svg','images/pipeline_anime.svg'],
   page:['images/order_pulse.png'], pulse:['images/accueil/journee.svg','images/order_pulse.png'],
   schema:['images/accueil/numeros.svg'], airflow:['images/accueil/carte_dag.svg'],
-  dag:['images/airflow_dag.svg','images/accueil/carte_dag.svg'],
-  dbt:['images/dbt_lineage.svg'], modeles:['images/dbt_lineage.svg'],
+  dag:['images/airflow_dag.svg','images/accueil/carte_dag.svg',null,'images/essai-airflow.png'],
+  dbt:['images/dbt_lineage.svg'], modeles:['images/dbt_lineage.svg'], metier:['images/essai-databricks.png'],
   tests:['images/accueil/code_barres.svg'], snap:['images/accueil/etiquettes.svg'],
   dim:['images/star_schema.svg'],gold:['images/accueil/ticket_etoile.svg','images/star_schema.svg'],
   fact:['images/accueil/vie_commande.svg','images/dossiers/gold-fact.svg'],
   power:['01-accueil','02-ventes','03-ecarts'], pages:['02-ventes','04-magasins-fiche-trois-rivieres'],
-  rapport:['02-ventes','03-ecarts','04-magasins'],
+  rapport:['02-ventes','03-ecarts','04-magasins'], mesures:['02-ventes','06-clients-horaires'],
   rendus:['04-magasins-fiche-trois-rivieres'], accueil:['images/accueil/magasin.svg'],
-  atelier:['../powerbi/rapport/v2/ressources/fond-accueil.svg','../powerbi/rapport/v2/ressources/fond-ventes.png'],
-  alertes:['../powerbi/rapport/v2/captures/07-alertes.png'],
+  atelier:['../powerbi/rapport/ressources/fond-accueil.svg','../powerbi/rapport/ressources/fond-ventes.png'],
+  alertes:['../powerbi/rapport/captures/07-alertes.png'],
   session:['../airflow/monitoring/alertmanager/exemples/incident.png'],
-  site:['../powerbi/rapport/v2/ressources/fond-magasins.svg'],
+  dash:['images/essai-grafana-1-plateforme.png','images/essai-grafana-2-pipeline.png'],
+  loki:['images/essai-journal-dbt.png'],exporteur:[null,'images/essai-grafana-3-generateur.png','images/essai-grafana-4-fraicheur.png'],
+  site:['../powerbi/rapport/ressources/fond-magasins.svg'],
   images:['images/architecture.svg','images/order_pulse.png'],dessins:['images/dossiers/gold-fact.svg'],
   figures:['images/star_schema.svg'],oral:['images/accueil/vie_commande.svg']
 };
@@ -75,7 +77,7 @@ export function makeFilm(story,captions,original) {
     lessons.forEach(([name,body],n)=>{
       const slide=cue(name,body);
       const ref=images[id]?.[i ? n : n-1];
-      if (ref) slide.image=/^\d\d-/.test(ref) ? '../powerbi/rapport/v2/captures/'+ref+'.png' : ref;
+      if (ref) slide.image=/^\d\d-/.test(ref) ? '../powerbi/rapport/captures/'+ref+'.png' : ref;
       cues.push(slide);
     });
     if (i) {

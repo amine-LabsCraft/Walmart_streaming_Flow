@@ -52,7 +52,7 @@ Le schéma en étoile place le fait au centre des dimensions. Le schéma du doss
 
 **Dans ce dossier** · [Les panneaux de la visite](accueil/README.md) · [Les schémas des dossiers](dossiers/README.md)
 
-Les schémas techniques sont disponibles en SVG et en PNG. Les animations et les bandeaux des guides utilisent directement le SVG. Order Pulse apparaît sous forme de capture.
+Les schémas techniques sont disponibles en SVG et en PNG. Les animations et les bandeaux des guides utilisent directement le SVG. Order Pulse, Airflow, Databricks et Grafana apparaissent sous forme de captures.
 
 [Feuilleter la galerie locale](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/index.html#images) · [Retrouver les vidéos et leur transcription](../films/README.md)
 
@@ -107,15 +107,29 @@ Les schémas techniques sont disponibles en SVG et en PNG. Les animations et les
 
 </details>
 
+## Captures de l’essai du 28 décembre 2026
+
+Une commande de 96,95 $ a traversé toute la plateforme. Chaque capture est expliquée dans le guide de son étape. Les noms et les coordonnées sont masqués.
+
+| Capture | Où la lire |
+|---|---|
+| [Order Pulse, la commande et l’inscription](order_pulse.png) | [Le générateur](../../Walmart%20Data%20Engineering/Walmart%20dataset/README.md) |
+| [Airflow, les dix tâches](essai-airflow.png) | [Le DAG](../../airflow/dags/README.md) |
+| [Databricks, les quatre couches](essai-databricks.png) | [Les modèles dbt](../../airflow/walmart_dbt/models/README.md) |
+| [Loki, les 153 contrôles](essai-journal-dbt.png) | [Les journaux](../../airflow/monitoring/loki/README.md) |
+| Grafana : [services](essai-grafana-1-plateforme.png), [pipeline](essai-grafana-2-pipeline.png), [source](essai-grafana-3-generateur.png), [fraîcheur](essai-grafana-4-fraicheur.png) | [Les quatre tableaux](../../airflow/monitoring/grafana/dashboards/README.md) |
+| [Power BI, avant et après](essai-avant-apres.png) | [Les contrôles du rapport](../../powerbi/rapport/controles.md) |
+
 ## Visuels de la page d'accueil
 
 Ces images illustrent le [README du projet](../../README.md). La plupart sont animées ; elles restent fixes si l'ordinateur est réglé pour réduire les animations.
 
 | Visuel | Ce qu'il montre |
 |---|---|
+| Les trois actions : [enquête](accueil/action_1_enquete.svg), [parcours](accueil/action_2_parcours.svg), [rapport](accueil/action_3_rapport.svg) | Par où commencer, avec la durée de chaque format |
 | [Le magasin](accueil/magasin.svg) | Toute la plateforme, de la caisse à Gold |
 | [Le rayon des outils](accueil/rayon_outils.svg) | Les dix outils du projet |
-| [Le tapis roulant](pipeline_anime.svg) | Le pipeline et ses deux rythmes |
+| [Le tapis roulant](pipeline_anime.svg) | Les ventes en continu, un lot par heure, le rapport actualisé sur demande |
 | [La journée des magasins](accueil/journee.svg) | Les 25 magasins et leurs heures d'ouverture |
 | [Le distributeur de numéros](accueil/numeros.svg) | Le point de reprise de `ingest_cdc` et le `MERGE` |
 | [Le palettier](accueil/palettier.svg) | Les 26 tables, couche par couche |

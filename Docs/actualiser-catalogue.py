@@ -140,15 +140,15 @@ def excerpt(vtt, start, length):
 def build():
     data = re.search(r'id="guides">(.+?)</script>', read(DOCS / 'visite.html'), re.S)
     guides = json.loads(data[1])
-    add('rapports', 'Rapport/Professionnel/a-remettre/rapport.pdf', 'Rapport professionnel', '73 pages · De la caisse aux alertes')
-    add('rapports', '../powerbi/rapport/Walmart_Streaming_Flow_V2.html', 'Power BI · Sept pages', 'Copie web · Les 25 magasins sont visibles')
+    add('rapports', 'Rapport/Professionnel/a-remettre/rapport.pdf', 'Rapport professionnel', '81 pages · De la caisse aux alertes')
+    add('rapports', '../powerbi/rapport/Walmart_Streaming_Flow.html', 'Power BI · Sept pages', 'Copie web · Les 25 magasins sont visibles')
     add('rapports', 'Rapport/Sources_professionnelles.zip', 'Sources du rapport professionnel', 'LuaLaTeX · Guide de compilation inclus')
-    document('../powerbi/rapport/sept-pages/DEMONSTRATION.md', 'rapports', 'Démonstration des trois rôles', 'Sécurité par ligne · Power BI Desktop')
+    document('../powerbi/rapport/alertes/demonstration.md', 'rapports', 'Démonstration des trois rôles', 'Sécurité par ligne · Power BI Desktop')
     for p in sorted((DOCS / 'Rapport').rglob('*')):
         if p.suffix.lower() == '.md':
             document(local(p), 'soutenance' if 'Final' in p.parts else 'rapports')
         elif 'Final' in p.parts and p.suffix == '.pdf':
-            name = 'Soutenance · 27 diapositives' if 'Presentation' in p.parts else 'Mémoire de soutenance · 66 pages'
+            name = 'Soutenance · 27 diapositives' if 'Presentation' in p.parts else 'Mémoire de soutenance · 68 pages'
             add('rapports', url(p), name, local(p))
     document('../README.md', label='Le ticket de 42 $', note='Prologue · README de la racine')
     # Garder le parcours de vérification lisible hors ligne, y compris le ticket témoin.
@@ -163,24 +163,28 @@ def build():
     add('parcours', 'film.html#prologue', 'Le film continu', 'Du prologue à la soutenance · Enchaînement automatique')
     add('parcours', 'visite.html#source', 'Visite libre', f'{len(guides)} dossiers · Schémas, explications et questions')
     add('parcours', 'pipeline_interactif.html', 'Le pipeline interactif', 'Suivre la commande entre les systèmes')
-    for ch in dict.fromkeys(g['chapter'] for g in guides):
+    for ch in sorted({g['chapter'] for g in guides}):
         part = [g for g in guides if g['chapter'] == ch]
         add('parcours', 'film.html#' + part[0]['id'], f"{ch:02} · {part[0]['chapterTitle']}", f"Chapitre {ch} · {len(part)} étapes", tags=' '.join(g['title'] for g in part))
     clips = re.findall(r'^\| (\d\d:\d\d) \| \[(.+?)\]\(#(.+?)\) \| (\d+ s) \|', read(DOCS / 'films/README.md'), re.M)
     add('videos', 'films/presentation.mp4', 'De la caisse aux alertes',
-        '5 min · Architecture, rapport V2 et démarrage', track='films/presentation.vtt',
+        '5 min · Architecture, rapport et démarrage', track='films/presentation.vtt',
         transcript='films/presentation.md', poster='films/presentation.png')
     for group, ext in [('videos', 'mp4'), ('audios', 'mp3')]:
         add(group, 'ticket-42-parcours.' + ext, 'Le ticket de 42 $', '2 min 26 · Les treize scènes', track='ticket-42-parcours.vtt')
         for time, title, key, duration in clips:
             add(group, f'films/{key}.{ext}', title, f'{duration} · À {time} dans le film',
                 guide='film.html#' + key, track=key)
-        add(group, 'ticket-42.' + ext, 'Le premier montage', '1 min 04 · Huit scènes', track='ticket-42.vtt')
-    add('audios', 'ticket-42-instrumental.mp3', 'Version instrumentale', 'Bande sonore du premier montage')
+        add(group, 'ticket-42.' + ext, 'Le ticket en huit scènes', '1 min 04 · Version courte', track='ticket-42.vtt')
+    add('audios', 'ticket-42-instrumental.mp3', 'Version instrumentale', '1 min 04 · Musique et bruitages, sans voix')
     by_image = {g['image']: g for g in guides}
     names = {'star_schema': 'Schéma en étoile', 'airflow_dag': 'Ordre des tâches Airflow', 'dbt_lineage': 'Dépendances des modèles dbt',
              'architecture': 'Architecture du projet', 'order_pulse': 'Caisse Order Pulse', 'overview': 'Vue d’ensemble du pipeline',
              'presentation': 'De la caisse aux alertes · Affiche du film',
+             'essai-avant-apres': 'Une vente réelle, avant et après', 'essai-airflow': 'Les dix tâches d’un lot réel',
+             'essai-databricks': 'Une commande dans quatre couches', 'essai-journal-dbt': 'Les contrôles dbt dans les journaux',
+             'essai-grafana-1-plateforme': 'Grafana · Les services', 'essai-grafana-2-pipeline': 'Grafana · Le pipeline Airflow',
+             'essai-grafana-3-generateur': 'Grafana · Le générateur et la source', 'essai-grafana-4-fraicheur': 'Grafana · La fraîcheur des données',
              'ticket-42': 'Le ticket de Camille', 'pipeline_anime': 'Le pipeline animé', 'signature': 'Signature'}
     figures = [p for p in DOCS.rglob('*') if p.suffix.lower() in ('.svg', '.png')
                and not ('Rapport' in p.parts and p.parent.name == 'figures' and p.name != 'parcours.svg')]

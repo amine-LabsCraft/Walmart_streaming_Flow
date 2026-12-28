@@ -78,12 +78,9 @@ Deux magasins peuvent être ouverts à des heures différentes au même instant.
 
 Le générateur crée des commandes cohérentes dans PostgreSQL, à intervalle régulier.
 
-<details>
-<summary><b>Voir la caisse Order Pulse</b></summary>
+[![Order Pulse après une inscription et une commande de 96,95 $, noms masqués](../../Docs/images/order_pulse.png)](../../Docs/images/order_pulse.png)
 
-![Interface Order Pulse](../../Docs/images/order_pulse.png)
-
-</details>
+La caisse, le 28 décembre 2026. Un client s’inscrit à 10 h 30 min 15 s UTC. Une commande de quatre lignes est payée en magasin à 10 h 30 min 39 s. Les noms et les coordonnées, tous inventés, sont masqués.
 
 ## Fichiers
 

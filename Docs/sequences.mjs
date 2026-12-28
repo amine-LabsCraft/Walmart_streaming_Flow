@@ -172,7 +172,7 @@ export const sequences = {
   ],
   alloy: [
     ["Le trajet des nombres", "Alloy reçoit des mesures émises par Airflow et les achemine vers Prometheus. Une durée d’exécution peut ainsi être comparée aux durées des autres lots."],
-    ["Le trajet du texte", "Alloy lit aussi les messages des conteneurs et leur associe des étiquettes. Le service Loki reçoit ces journaux. Une étiquette de service aide à retrouver la bonne exécution parmi de nombreuses lignes."],
+    ["Le trajet du texte", "Alloy lit aussi les messages des conteneurs et la sortie des tâches Airflow, puis leur associe des étiquettes. Le service Loki reçoit ces journaux. Le nom de la tâche aide à retrouver la bonne exécution parmi de nombreuses lignes."],
   ],
   loki: [
     ["Reconstituer une tentative", "Dans Grafana, sélectionnez Loki, le service concerné et l’intervalle du lot. Lisez les messages avant et après l’erreur. Une nouvelle tentative peut avoir réussi quelques minutes plus tard."],
@@ -247,13 +247,13 @@ export const sequences = {
     ["Un calcul indépendant", "La requête témoin calcule les valeurs attendues à partir des données filtrées. Pour Camille, additionnez les trois lignes nettes et dénombrez les numéros de commande différents."],
     ["Comparer avant d’arrondir", "Un affichage en milliers peut cacher plusieurs dollars de différence. Conservez les valeurs complètes pendant le contrôle. L’arrondi vient après la comparaison."],
   ],
-  v2: [
-    ["Les fichiers du rapport", "Le projet PBIP décrit les visuels et le modèle. Les ressources contiennent les fonds. La galerie permet de vérifier le résultat sans démarrer Power BI."],
-    ["Le bon support", "Pour naviguer hors ligne, ouvrez le HTML. Pour démontrer les droits d’accès, utilisez le modèle dans Power BI Desktop."],
+  mesures: [
+    ["Trois fichiers, trois rôles", "Le premier fichier calcule les ventes, les commandes, le panier et les retours. Le deuxième écrit les comparaisons et les phrases des pages. Le troisième porte les seuils et les statuts des alertes."],
+    ["Une formule par chiffre", "Le montant net de Ventes, d’Écarts et de Magasins vient de la même mesure. Corriger la formule une fois suffit à corriger chaque page qui l’utilise."],
   ],
   pbip: [
     ["Le point d’entrée", "Le fichier PBIP ouvre le projet de travail dans Power BI Desktop. La partie Report décrit les pages, leurs éléments et les signets. La partie SemanticModel porte les tables, les relations et les mesures."],
-    ["Qui voit ce magasin ?", "Dans la copie de démonstration, le modèle filtre la liste des magasins selon le rôle et le compte. Sur un périmètre local, retirer un filtre visible ne doit pas faire apparaître les autres magasins."],
+    ["Qui voit ce magasin ?", "Dans Power BI Desktop, le modèle filtre la liste des magasins selon le rôle et le compte. Sur un périmètre local, retirer un filtre visible ne doit pas faire apparaître les autres magasins."],
     ["Où chercher une erreur ?", "Si le titre indique des ventes brutes alors que la mesure calcule le net, vérifiez le visuel. Si le calcul lui-même déduit deux fois les retours, remontez à la mesure du modèle."],
   ],
   decors: [

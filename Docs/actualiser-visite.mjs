@@ -36,7 +36,7 @@ function publicLinks(file, content) {
     const suffix = link.slice(path.length);
     const target = hrefFrom(root, local(dirname(file),path));
     if (/^Docs\/.+\.mp[34]$/.test(target)) return prefix+site+'Docs/?media='+target.slice(5)+suffix;
-    if (/^Docs\/[^/]+\.html$/.test(target) || /^powerbi\/rapport\/(?:Walmart_Streaming_Flow_V2|sept-pages\/Walmart_Streaming_Flow_sept_pages|v2\/maquette-alertes\/Alertes)\.html$/.test(target))
+    if (/^Docs\/[^/]+\.html$/.test(target) || target==='powerbi/rapport/Walmart_Streaming_Flow.html')
       return prefix+site+target+suffix;
     return match;
   });

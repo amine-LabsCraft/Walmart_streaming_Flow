@@ -44,7 +44,7 @@ erDiagram
 
 Le détail est dans [BUSINESS_RULES.md](BUSINESS_RULES.md). `order_timestamp` est en heure locale du magasin ; `created_timestamp` et `updated_timestamp` sont en UTC technique.
 
-Un verrou consultatif (`pg_advisory_xact_lock`) sérialise l'attribution des identifiants quand plusieurs générateurs tournent en parallèle. Le bouton **Sign up** crée un nouveau client actif, éligible aux commandes suivantes.
+Un verrou consultatif (`pg_advisory_xact_lock`) sérialise l'attribution des identifiants quand plusieurs générateurs tournent en parallèle. Le bouton **Inscrire un client** crée un nouveau client actif, éligible aux commandes suivantes.
 
 ### Curseur `change_version`
 
@@ -93,7 +93,7 @@ Le projet dbt `airflow/walmart_dbt` construit les couches Silver et Gold. Le dé
 
 Le modèle Power BI lit les huit tables de l’étoile Gold après une livraison validée. Le lot Airflow, l’actualisation du modèle et l’export des agrégats web ont trois horloges distinctes. Une commande récente peut donc être présente dans PostgreSQL sans être visible dans la copie web.
 
-Dans la copie de démonstration, la sécurité au niveau des lignes s’applique à `dim_store` et se propage vers `fact_orders`. Les [alertes commerciales](ALERTES_MAGASINS.md) comparent les performances des magasins. Les [alertes de supervision](MONITORING.md) suivent la disponibilité et la qualité du pipeline.
+Dans le rapport Power BI, la sécurité au niveau des lignes s’applique à `dim_store` et se propage vers `fact_orders`. Les [alertes commerciales](ALERTES_MAGASINS.md) comparent les performances des magasins. Les [alertes de supervision](MONITORING.md) suivent la disponibilité et la qualité du pipeline.
 
 ## 4. Orchestration
 
@@ -118,7 +118,7 @@ Services Docker d'Airflow : `airflow-apiserver` (:8080), `airflow-scheduler`, `a
 
 ## 5. Observabilité
 
-Le profil Docker `observability` ajoute Prometheus, Alertmanager, Grafana, Loki, Alloy, Blackbox exporter, postgres-exporter, cAdvisor et `walmart-exporter`. Ces composants lisent sans jamais écrire dans les données. Alertmanager peut envoyer un e-mail par incident et par destinataire ; cet envoi est désactivé par défaut. Le détail est dans [MONITORING.md](MONITORING.md#alertes-et-e-mails).
+Le profil Docker `observability` ajoute Prometheus, Alertmanager, Grafana, Loki, Alloy, Blackbox exporter, postgres-exporter, cAdvisor et `walmart-exporter`. Ces composants lisent sans jamais écrire dans les données. Alertmanager peut écrire à une seule adresse, au début d'un incident puis à sa résolution. Cet envoi est désactivé par défaut. Le détail est dans [MONITORING.md](MONITORING.md#alertes-et-e-mails).
 
 ---
 
@@ -135,7 +135,7 @@ Les secrets restent dans des fichiers `.env` ignorés par Git.
 | `airflow/.env` (optionnel) | `WALMART_GOLD_MODE` | Publication de Gold : `direct` (par défaut), `rehearsal` ou `publish` |
 | `Walmart Data Engineering/.env` (optionnel) | `POSTGRES_CONNECTION` | URL source du générateur, par défaut `postgresql://walmart:walmart@localhost:5433/walmart` |
 | `airflow/monitoring/.env.monitoring` | `GRAFANA_ADMIN_*`, `WALMART_DATABRICKS_METRICS_ENABLED` | Monitoring |
-| `airflow/monitoring/.env.alertes.local` (optionnel) | `WALMART_ALERT_*`, `WALMART_SMTP_*` | Destinataires et compte d'envoi des alertes |
+| `airflow/monitoring/.env.alertes.local` (optionnel) | `WALMART_ALERT_*`, `WALMART_SMTP_*` | Destinataire et compte d'envoi des alertes |
 
 `airflow/walmart_dbt/profiles.yml` est local : il se crée à partir de `profiles.example.yml`, qui lit les mêmes variables d'environnement.
 
