@@ -3,23 +3,23 @@
 
 \section{Le rapport Power BI}
 \subsection{De la spécification au rapport}
-Le rapport a été construit en dernier, une fois l'étoile stabilisée. Le \cref{tab:versions} date chaque étape et indique ce qui l'atteste.
+Le rapport a été construit en dernier, une fois l'étoile stabilisée. Il compte sept pages et 235 mesures. Le \cref{tab:versions} réunit les contrôles passés avant sa remise.
 
 \begin{table}[htbp]
-\centering\caption{Étapes du rapport Power BI}\label{tab:versions}
+\centering\caption{Contrôles du rapport Power BI remis}\label{tab:versions}
 {\tabfont
-\begin{tabularx}{\textwidth}{L{2.1cm}L{5.1cm}Y}
-\toprule \throw\thd{Date} & \thd{État} & \thd{Ce qui l'atteste}\\ \midrule
-16/12/2026 & Relations, mesures et pages spécifiées ; aucun fichier Power BI & Premier audit du projet\\
-25/12/2026 & Version 1 : six pages, 66 mesures & Totaux comparés à des requêtes témoins ; filtres et navigation essayés dans Power BI Desktop\\
-26/12/2026 & Version 2 : six pages redessinées, 162 mesures & Mesures contrôlées sur un magasin inventé ; version web comparée au modèle\\
-26/12/2026 & Page Alertes et trois rôles : 225 mesures & Mêmes montants que la version 2 sur 285 sélections ; accès de chaque rôle simulé dans Desktop\\
-27/12/2026 & Version 2 finale : sept pages, 229 mesures & 11\,554 valeurs identiques après l'allègement du modèle ; fichier enregistré, rouvert et contrôlé\\
+\begin{tabularx}{\textwidth}{L{5.6cm}Y}
+\toprule \throw\thd{Question} & \thd{Ce qui l'atteste}\\ \midrule
+Les montants sont-ils ceux de Gold ? & Indicateurs recalculés dans la source, dans Gold et dans Power BI sur un réseau inventé\\
+L'allègement du modèle a-t-il changé un chiffre ? & 11\,554 valeurs relevées avant, après, puis dans le fichier rouvert : aucune différence\\
+La page Alertes a-t-elle modifié les autres ? & Mêmes montants sur 285 sélections de filtres\\
+Un compte sort-il de son périmètre ? & Dix-huit associations de compte et de rôle, sans écart\\
+Une vraie vente arrive-t-elle jusqu'aux cartes ? & Commande du 28 décembre suivie de la caisse au rapport (\cref{sec:vente-reelle})\\
 \bottomrule
 \end{tabularx}}
 \end{table}
 
-Les pages et les chiffres de ce chapitre viennent de la version finale à sept pages. Elle remplace les étapes précédentes.
+Les pages et les chiffres de ce chapitre viennent du rapport remis, actualisé le 28 décembre 2026.
 
 \subsection{Connexion et relations}
 Le modèle charge uniquement les huit tables du schéma \tech{gold}, en mode \emph{import} : Power BI en garde une copie et ne relit Databricks que lors d'une actualisation \cite{powerbi-import}. Un clic dans une page ne réveille donc pas le SQL Warehouse. En contrepartie, la copie vieillit.
@@ -29,16 +29,16 @@ Les sept relations vont de la dimension, côté un, vers la table de faits, côt
 La création automatique de tables de dates est désactivée et 21 colonnes inutiles ne sont plus chargées, dont les noms, les courriels et les salaires. La durée médiane d'actualisation passe de 8,55 à 5,36~secondes sur six essais, sans changer un seul montant. Déclarer \tech{dim\_date} comme table de dates reste à faire.
 
 \subsection{De quand datent les chiffres ?}
-Trois dates se ressemblent et ne disent pas la même chose (\cref{tab:fraicheur}). Aucune commande n'a été générée après le 18 octobre 2026, ce qui explique l'écart entre la première et les deux autres.
+Trois dates se ressemblent et ne disent pas la même chose (\cref{tab:fraicheur}). Elles se suivent ici de près, car la dernière commande a été créée pour éprouver toute la chaîne. Aucune autre n'avait été générée depuis le 18 octobre : les pages s'ouvrent donc sur une période d'automne, et un bouton de l'accueil mène aux ventes récentes.
 
 \begin{table}[htbp]
-\centering\caption{Trois dates à ne pas confondre, au 27 décembre 2026}\label{tab:fraicheur}
+\centering\caption{Trois dates à ne pas confondre, au 28 décembre 2026}\label{tab:fraicheur}
 {\tabfont
 \begin{tabularx}{\textwidth}{L{4.6cm}YL{4.6cm}}
 \toprule \throw\thd{Date} & \thd{Ce qu'elle indique} & \thd{Valeur}\\ \midrule
-Dernière commande & Jusqu'où vont les ventes & 18/10/2026 à 7~h~27, heure du magasin\\
-Dernière exécution du pipeline & Quand Gold a été reconstruit & 24/12/2026 à 14~h~24 UTC\\
-Dernier import & Quand Power BI a copié Gold & 26/12/2026 à 23~h~26 UTC\\
+Dernière commande & Jusqu'où vont les ventes & 28/12/2026 à 7~h, heure du magasin\\
+Dernière exécution du pipeline & Quand Gold a été reconstruit & 28/12/2026 à 10~h~37 UTC\\
+Dernier import & Quand Power BI a copié Gold & 28/12/2026 à 10~h~43 UTC\\
 \bottomrule
 \end{tabularx}}
 \end{table}
@@ -169,7 +169,7 @@ La pile d'observabilité forme un profil Docker facultatif (\cref{fig:observabil
 
 \subsubsection{Découverte du générateur} Order Pulse s'exécute hors de Docker et son port peut varier. Au démarrage, il écrit son adresse dans un fichier surveillé par Prometheus, ce qui évite toute configuration manuelle.
 
-\subsubsection{Exporteur du projet} Un petit service Python, \tech{walmart-exporter}, interroge en lecture seule la source et les métadonnées d'Airflow. La surveillance de Gold est désactivée par défaut et, une fois activée, son résultat est conservé quinze minutes : sans ce cache, la supervision empêcherait le SQL Warehouse de s'arrêter et générerait elle-même un coût.
+\subsubsection{Exporteur du projet} Un petit service Python, \tech{walmart-exporter}, interroge en lecture seule la source et les métadonnées d'Airflow. La surveillance de Gold est désactivée par défaut et, une fois activée, son résultat est conservé quinze minutes : sans ce cache, la supervision empêcherait le SQL Warehouse de s'arrêter et générerait elle-même un coût. La lecture se fait en arrière-plan. Un entrepôt endormi, qui met plusieurs secondes à répondre, ne retarde donc pas les autres mesures.
 
 \subsection{Tableaux de bord et alertes}
 \begin{table}[htbp]
@@ -184,6 +184,14 @@ Data Freshness \& Quality & 8 & Âge des données, retard source--Gold, anomalie
 \bottomrule
 \end{tabularx}}
 \end{table}
+
+Le 28 décembre, pendant la vente suivie au \cref{ch:validation}, les vingt-huit panneaux ont été comparés un par un à leur source. La \cref{fig:grafana-fraicheur} montre le dernier tableau, une fois la commande arrivée dans Gold.
+
+\begin{figure}[htbp]\centering
+{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{.6pt}%
+\fcolorbox{wsfline}{white}{\includegraphics[width=\dimexpr\textwidth-1.2pt\relax]{grafana-fraicheur}}}
+\caption{Fraîcheur et qualité des données dans Grafana, après la vente du 28 décembre}\label{fig:grafana-fraicheur}
+\end{figure}
 
 Prometheus évalue dix-huit règles d'alerte : quatre pour le générateur, huit pour le pipeline et six pour la plateforme (\cref{an:tests}). Trois exemples montrent l'attention portée aux faux positifs. L'alerte \og génération bloquée\fg{} attend deux intervalles manqués et ne concerne qu'un générateur en marche. L'alerte de retard horaire exige que l'ordonnanceur ait répondu pendant l'essentiel des 90 dernières minutes : une nuit d'arrêt n'est pas une panne. Enfin, l'alerte de retard entre la source et Gold ne retient qu'un changement vieux de plus de 90 minutes et toujours absent de l'entrepôt : une source inactive ne la déclenche pas.
 

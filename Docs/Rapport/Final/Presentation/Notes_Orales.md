@@ -14,7 +14,7 @@ Conseil général : ne pas lire la diapositive. Dire l'idée du titre, montrer u
 4. Déclencher le DAG `orchestrate` environ 20 minutes avant de parler : il dure environ 11 minutes.
 5. Préparer deux requêtes : la commande dans PostgreSQL, la même dans `fact_orders`.
 6. Désactiver la mise en veille du poste.
-7. Plan de repli : si le réseau ou Databricks ne répond pas, commenter la commande 10143 (diapositive 19), dont le parcours est documenté.
+7. Plan de repli : si le réseau ou Databricks ne répond pas, commenter la commande 10150 (diapositive 19), dont le parcours est documenté.
 8. Ouvrir le rapport Power BI à sept pages. Ne pas l'actualiser pendant une exécution du DAG.
 
 ---
@@ -131,7 +131,7 @@ Préciser tout de suite : projet pédagogique, sans lien avec Walmart, données 
 
 - Deux barrières bloquent, la troisième signale. Le dire avant que le jury ne le demande.
 - 153 tests déclarés : 106, puis 6, puis 41. Chacun est lancé une seule fois.
-- La dernière exécution réelle a réussi 152 contrôles. La sélection actuelle de 153 tests a été vérifiée localement. Elle reste à valider sur Databricks.
+- Le 28 décembre, les 153 tests ont réussi sur Databricks, sans avertissement.
 - Pourquoi ces deux tests : en retirant une commande entière d'une copie de Gold, tous les anciens contrôles restaient au vert.
 
 **Transition :** et si la chaîne elle-même s'arrête ?
@@ -141,18 +141,19 @@ Préciser tout de suite : projet pédagogique, sans lien avec Walmart, données 
 - Partir des trois questions, pas des outils.
 - Une plateforme éteinte ou une génération suspendue ne déclenche rien : ce sont des situations normales.
 - Un message à l'ouverture de l'incident, un autre au retour à la normale, pour un seul destinataire.
+- Les 28 panneaux et les 18 règles ont été contrôlés le 28 décembre, pendant une vente réelle.
 - Limite : l'envoi a été essayé avec une boîte aux lettres locale, jamais avec un vrai serveur. Si le poste est éteint, personne n'est prévenu.
 
 **Transition :** et pour celui qui lit les chiffres ?
 
 ## 16. Power BI (1 min)
 
-- Suivre l'ordre des pages : Accueil, Ventes, Écarts, Magasins, Produits, Clients et horaires.
+- Suivre l'ordre des pages : Accueil, Ventes, Écarts, Magasins, Produits, Clients et horaires. La septième, Alertes, occupe la diapositive suivante.
 - Le chiffre d'affaires net recule de 2 242 $ : 1 362 $ viennent du nombre de commandes, 880 $ du panier moyen. La somme est exacte.
 - Expliquer le panier moyen : diviser par les commandes payées, pas par les lignes.
 - Montrer la date de l’import sur la page d’accueil. Le pipeline passe toutes les heures quand il est allumé, le rapport ne change qu'après une actualisation manuelle.
 
-Si le temps le permet, ouvrir le rapport plutôt que de commenter les vignettes. Le scénario détaillé se trouve dans [DEMONSTRATION.md](../../../../powerbi/rapport/sept-pages/DEMONSTRATION.md).
+Si le temps le permet, ouvrir le rapport plutôt que de commenter les vignettes. Le scénario détaillé se trouve dans [la fiche de démonstration](../../../../powerbi/rapport/alertes/demonstration.md).
 
 **À ne pas confondre :** ces montants sont mesurés dans le rapport. Le ticket de 42 $ de la documentation est un exemple inventé, absent de ces pages.
 
@@ -174,18 +175,20 @@ Si le temps le permet, ouvrir le rapport plutôt que de commenter les vignettes.
 2. PostgreSQL : retrouver la commande préparée avant la soutenance.
 3. Airflow : montrer l'exécution terminée, les dix tâches.
 4. Databricks : retrouver la commande dans `fact_orders`, avec le même nombre de lignes et le même total.
-5. Conclure sur le statut : s'il a changé, montrer les deux versions dans `snapshots`.
+5. Power BI : actualiser le rapport, puis ouvrir les ventes récentes. La commande et son montant s'ajoutent aux cartes.
 
 Ne jamais attendre la fin d'un DAG devant le jury.
 
 ## 19. Résultats (1 min)
 
 - 10,9 minutes : médiane de quatorze exécutions sans reprise, de 10,0 à 14,5.
-- « 4 sur 4 » : quatre interruptions après l'ajout des reprises, toutes terminées seules. Une exécution **antérieure** avait échoué.
+- « 153 sur 153 » : contrôles dbt du lot du 28 décembre, sur l'entrepôt réel.
+- « 0,00 $ » : les cartes attendues avaient été calculées dans PostgreSQL avant l'actualisation.
 - 999 lignes : lecture de recouvrement du lot témoin, générateur arrêté. Il n'y avait aucune nouveauté.
-- Commande 10143 : la suivre de gauche à droite.
+- Commande 10150 : la suivre de gauche à droite, 13 min 12 s de la caisse au rapport.
+- Au même moment, un client s'est inscrit sans rien acheter. Il compte parmi les inscrits, pas parmi les acheteurs.
 
-**Si l'on remarque les huit lignes :** l'exemple date de la mise au point ; la limite est aujourd'hui de sept.
+**Si l'on demande un changement de statut :** le même lot a aussi copié la commande 10148, en attente depuis octobre. Son paiement ajoute 71,92 $ quand la période commence au 12 octobre.
 
 ## 20. Limites et perspectives (45 s)
 
@@ -219,10 +222,10 @@ Remercier. Laisser cette diapositive affichée, puis utiliser les diapositives d
 | Pourquoi les tests sont-ils si longs ? | dbt utilise un seul fil ; chaque test est une requête distante. Voir la diapositive 23. |
 | Les tests Gold arrivent trop tard ? | Oui, dans la version active. La publication en deux temps corrige ce point ; elle réussit ses essais locaux, mais n'a pas encore été répétée sur Databricks. |
 | Pourquoi un snapshot si Gold ne s'en sert pas ? | Gold lit sa version courante. L'historique sert aux analyses dédiées, comme la durée en attente ou l'évolution d'un prix. |
-| Comment avez-vous validé ? | Journaux Airflow, requêtes indépendantes de dbt, suivi d'une commande. Des tests locaux rejouent les pannes sur des données inventées, voir la diapositive 27. Pas de test de charge sur Databricks. |
+| Comment avez-vous validé ? | Journaux Airflow, requêtes indépendantes de dbt, puis une vente réelle suivie de la caisse à Power BI. Des tests locaux rejouent les pannes sur des données inventées, voir la diapositive 27. Pas de test de charge sur Databricks. |
 | Comment savez-vous que vos tests servent à quelque chose ? | 84 défauts ont été introduits un par un dans des copies du projet. Deux avaient d'abord échappé aux tests, qui ont été renforcés. Tous sont maintenant détectés. |
 | Un responsable peut-il voir les autres magasins ? | Pas avec son rôle, simulé dans Power BI Desktop. En revanche, l'auteur du fichier voit tout, et les listes de clients et d'employés ne sont pas filtrées. |
-| Le rapport est-il à jour ? | Il montre la dernière copie importée. Les ventes s'arrêtent au 18 octobre 2026, date de la dernière commande générée. |
+| Le rapport est-il à jour ? | Il montre la dernière copie importée, celle du 28 décembre 2026 à 10 h 43 UTC. Entre le 18 octobre et la vente de ce jour-là, aucune commande n'avait été générée. |
 | Les données sont-elles réalistes ? | Elles suivent des règles plausibles que nous avons choisies. Elles valident la chaîne, pas un marché. |
 | Où sont les secrets ? | Dans des fichiers locaux exclus du dépôt. Seuls des exemples sans valeur réelle sont versionnés. |
 | Combien cela coûte-t-il ? | Le coût Databricks n'a pas été mesuré. Il dépend du nombre d'heures actives du SQL Warehouse. |
@@ -230,7 +233,7 @@ Remercier. Laisser cette diapositive affichée, puis utiliser les diapositives d
 ## Diapositives de secours
 
 - **23 Durée des tâches** : les quatre tâches de contrôle totalisent 361 s sur 637 s, soit 57 %.
-- **24 Stabilité** : dix-neuf exécutions, un échec avant l'ajout des reprises, quatre interruptions absorbées.
+- **24 Stabilité** : dix-neuf exécutions, un échec avant l'ajout des reprises, quatre interruptions absorbées. Le 28 décembre, entre 7 h et 14 h UTC, deux exécutions sur neuf ont été coupées par la veille du portable.
 - **25 Réalisme** : pointes de midi et de 18 h, aucune vente en magasin hors horaires.
 - **26 Historisation** : 15 978 lignes sans version client valide à la date de vente.
 - **27 Essais locaux** : six situations reproduites avant et après correction, sur des données inventées.

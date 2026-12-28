@@ -3,7 +3,7 @@
 \subsection{Power BI lit une copie de Gold}\label{sec:modele}
 Le rapport utilise le mode Import. Les tables de Gold sont copiées dans un modèle, puis lues sans nouvelle requête vers Databricks. La lecture est rapide, mais la copie correspond à un instant donné et doit être actualisée \cite{ms-actualisation}.
 
-Le modèle contient \num{30481}~lignes de vente. Il compte douze tables : les huit de Gold et quatre petites tables de réglage pour l'affichage et les seuils. Sept relations relient les dimensions à la table de faits. L'\annref{ann:modele} montre la vue du modèle dans Power BI Desktop.
+Le modèle contient \num{30485}~lignes de vente. Il compte douze tables : les huit de Gold et quatre petites tables de réglage pour l'affichage et les seuils. Sept relations relient les dimensions à la table de faits. L'\annref{ann:modele} montre la vue du modèle dans Power BI Desktop.
 
 Les calculs sont écrits une fois, sous forme de mesures. Le \tabref{tab:mesures} définit celles qui portent toute l'analyse.
 
@@ -67,7 +67,7 @@ CA net & \num{134361.25}~\$ & \num{132118.82}~\$ & $-$\num{2242.43}~\$\\
 Commandes payées & \num{2367} & \num{2343} & $-24$\\
 Panier moyen & \num{56.76}~\$ & \num{56.39}~\$ & $-$\num{0.38}~\$\\ \bottomrule
 \end{tabularx}
-\source{modèle Power BI actualisé le 26 décembre 2026. Calculs faits avant l'arrondi.}
+\source{modèle Power BI actualisé le 28 décembre 2026. Calculs faits avant l'arrondi.}
 \end{table}
 
 L'effet volume valorise les 24~commandes manquantes au panier précédent. L'effet panier applique le changement de panier aux commandes actuelles. La \figref{fig:effets} compare les deux résultats.
@@ -146,7 +146,7 @@ Motif de l'alerte & Baisse des ventes & Retours de \num{396.35}~\$\\
 Premier contrôle & Rayon électronique et panier & Articles retournés et motifs\\
 \bottomrule
 \end{tabularx}
-\source{modèle Power BI actualisé le 26 décembre 2026, mêmes périodes que le \tabref{tab:ca}.}
+\source{modèle Power BI actualisé le 28 décembre 2026, mêmes périodes que le \tabref{tab:ca}.}
 \end{table}
 
 Un tableau de bord limité aux baisses aurait ignoré Montréal, dont les ventes augmentent. Le taux de retour du magasin se calcule sur \num{7092.85}~\$, somme des ventes nettes et des retours. Pour l'ensemble du réseau, il atteint \num{2.40}~\%.
@@ -176,7 +176,7 @@ Ces dix articles réalisent \num{20.2}~\% du CA net, soit \num{26695}~\$. Les de
 Cette concentration explique la sensibilité du panier moyen. Quelques téléviseurs en moins peuvent changer le résultat d'un magasin. C'est l'hypothèse à vérifier à Québec Lebourgneuf.
 
 \subsection{Une clientèle régulière et des heures de pointe marquées}
-La page Clients et horaires (\figref{fig:g-clients}) compte 924~acheteurs. Parmi eux, \num{61.3}~\% ont passé au moins deux commandes. Les clients qui en ont passé six ou plus ne sont que 7~\%, mais ils réalisent 20~\% du CA net.
+La page Clients et horaires (\figref{fig:g-clients}) compte 924~acheteurs. Parmi eux, \num{61.3}~\% ont passé au moins deux commandes. Les clients qui en ont passé six ou plus ne sont que 7~\%, mais ils réalisent 20~\% du CA net. Une carte voisine compte les inscrits : \num{2002} à la fin de la période, dont 91~nouveaux. Un inscrit n'est pas forcément un acheteur.
 
 Les commandes se concentrent entre 17~h et 20~h, avec 28~\% du total. Le samedi à 19~h est le créneau le plus chargé. Ce profil reprend les règles du générateur présentées à la section~\ref{sec:regles}. Il confirme que l'heure locale traverse la chaîne sans être décalée. Il ne décrit pas un comportement réel.
 
@@ -221,7 +221,7 @@ Un lot terminé dans Gold ne modifie pas le rapport. Il faut ensuite actualiser 
 \begin{figure}[htbp]\centering
 \capture[width=.56\linewidth]{pbi-extrait-actualisation.png}
 \caption{Panneau d'actualisation de la page d'accueil}\label{fig:panneau}
-\source{agrandissement de la page Accueil, Power BI Desktop, 27 décembre 2026.}
+\source{agrandissement de la page Accueil, Power BI Desktop, 28 décembre 2026.}
 \end{figure}
 
 Trois dates y sont séparées : la dernière actualisation du modèle, le dernier lot de Gold et la dernière commande. Un modèle actualisé hier peut contenir des ventes d'octobre. Le panneau évite cette confusion.
@@ -238,7 +238,7 @@ Nous avons donc cherché à raccourcir cette opération. Le modèle ne charge pl
 
 La durée médiane passe de \num{8.55} à \num{5.36}~secondes, soit 37~\% de moins. La mémoire du modèle descend de \num{54.3} à \num{38.5}~Mo. Le réseau reste le facteur dominant : un des six essais a demandé \num{28.41}~secondes. Les \num{11554}~valeurs de contrôle sont identiques avant et après.
 
-À l'écran, le premier clic après l'ouverture a pris de \num{18.3} à \num{32.0}~secondes, et les suivants environ 11. Un premier clic sur quatre a échoué avec une erreur de référence cyclique. Le second a réussi. La cause n'est pas établie et le panneau conseille de recommencer.
+À l'écran, le premier clic après l'ouverture a pris de \num{18.3} à \num{32.0}~secondes, et les suivants environ 11. Un premier clic sur quatre a échoué avec une erreur de référence cyclique. Le second a réussi. La cause n'est pas établie et le panneau conseille de recommencer. Le 28~décembre, l'actualisation qui a suivi la vente réelle a réussi du premier coup, en 12~secondes environ.
 
 \subsection{Une version web pour consulter sans modifier}\label{sec:jury}
 Le jury n'a pas besoin de Power BI Desktop. Une version web tient dans un seul fichier, s'ouvre dans un navigateur et ne contient aucun outil de modification. La \figref{fig:web-accueil} montre son accueil.
@@ -246,7 +246,7 @@ Le jury n'a pas besoin de Power BI Desktop. Une version web tient dans un seul f
 \begin{figure}[htbp]\centering
 \capture{web-accueil.png}
 \caption{Accueil de la version web, avec les six analyses à portée de clic}\label{fig:web-accueil}
-\source{vue de la restitution web du jeu de données simulé, navigateur local, 27 décembre 2026.}
+\source{vue de la restitution web du jeu de données simulé, navigateur local, 28 décembre 2026.}
 \end{figure}
 
 Un clic mène à Produits, un autre à Alertes, sans repasser par l'accueil. L'\annref{ann:web} présente ces deux pages. La province, le canal, la catégorie et les seuils restent réglables. La période est fixe, car le fichier contient des totaux déjà calculés.

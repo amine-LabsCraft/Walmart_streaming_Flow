@@ -7,10 +7,10 @@ Une règle écrite n'est pas une règle exécutée. Un essai sur le poste ne pro
 \begin{tabularx}{\linewidth}{@{}P{42mm}L P{50mm}@{}}
 \toprule \tete{Niveau} & \tete{Ce qu'il établit} & \tete{Exemple}\\\midrule
 Règle déclarée & Le contrôle existe dans le code & 153~contrôles dbt, 18~règles d'alerte\\
-Test local & Le code réagit comme prévu à des données inventées & 846~tests du 27~décembre\\
+Test local & Le code réagit comme prévu à des données inventées & 835~tests du 28~décembre\\
 Passage local du code réel & La chaîne fonctionne sans service distant & Ticket de 42~\$ dans chaque couche\\
 Simulation dans Desktop & Le filtre agit pour une identité déclarée & Trois rôles et un refus\\
-Exécution réelle datée & Le service distant a produit ce résultat & Lot du 24~décembre\\
+Exécution réelle datée & Le service distant a produit ce résultat & Vente du 28~décembre, de la caisse au rapport\\
 Essai avec un compte réel & L'accès est correct pour cette personne & Aucun à ce jour\\
 \bottomrule
 \end{tabularx}
@@ -18,38 +18,38 @@ Essai avec un compte réel & L'accès est correct pour cette personne & Aucun à
 \end{table}
 
 \subsection{Une vérification complète en une commande}
-Le projet se contrôle avec un seul script, qui ne démarre et ne modifie aucun service. La \figref{fig:tests} montre son dernier résultat.
+Le projet se contrôle avec un seul script, qui ne démarre et ne modifie aucun service. La \figref{fig:tests} montre son résultat le 28~décembre, pendant que tous les services étaient actifs.
 
 \begin{figure}[htbp]\centering
-\capture[width=.86\linewidth]{verification-locale-846-tests.png}
-\caption{Quatorze contrôles locaux réussis, quatre domaines non sollicités}\label{fig:tests}
-\source{exécution locale du 27 décembre 2026, données inventées, aucun service démarré.}
+\capture[width=.86\linewidth]{verification-session-complete.png}
+\caption{Tests locaux et services de la session, dans un seul bilan}\label{fig:tests}
+\source{exécution du 28 décembre 2026 à 13:26 UTC, modes Session et observabilité. Deux vues de la même fenêtre sont assemblées. Les tests utilisent des données inventées.}
 \end{figure}
 
-Le script distingue trois états : réussi, échoué et non exécuté. Les quatre domaines du bas n'ont pas été contactés, et le bilan l'indique. Le \tabref{tab:tests} regroupe les 846~tests par domaine.
+Le script distingue trois états : réussi, échoué et non exécuté. Databricks et Power BI ne sont jamais contactés par ce script, et le bilan l'indique. Le \tabref{tab:tests} regroupe les 835~tests par domaine.
 
 \begin{table}[htbp]\centering
-\caption{Répartition des 846 tests locaux}\label{tab:tests}
+\caption{Répartition des 835 tests locaux}\label{tab:tests}
 \begin{tabularx}{\linewidth}{@{}P{52mm}N{18mm}L@{}}
 \toprule \tete{Domaine} & \tete{Tests} & \tete{Vérification}\\\midrule
-Fichiers du projet & 492 & Configurations lisibles, liens et illustrations présents\\
+Fichiers du projet & 472 & Configurations lisibles, liens et illustrations présents\\
 Copie depuis PostgreSQL & 30 & Envoi par lots, reprise après une panne\\
 Rapprochement Silver et Gold & 27 & Ticket de 42~\$, statuts et montants\\
 Sélections dbt & 2 & Chaque contrôle lancé une seule fois\\
 Publication de Gold & 44 & Version refusée, copie interrompue, retour arrière\\
 Graphe du DAG & 19 & Ordre des tâches et arrêt sur échec\\
-Supervision et alertes & 91 & Mesures, 49~situations de panne ou d'arrêt\\
+Supervision et alertes & 94 & Mesures, 49~situations de panne ou d'arrêt\\
 Courriels & 44 & Contenu, destinataire unique, envoi désactivé\\
-Mesures Power BI & 39 & Mêmes montants que Gold\\
+Mesures Power BI & 43 & Mêmes montants que Gold\\
 Page Alertes & 20 & Seuils, limites et rôles\\
-Version web & 20 & Totaux, phrases et dates\\
+Version web & 22 & Totaux, phrases et dates\\
 Script de vérification & 18 & États annoncés selon les services présents\\
 \bottomrule
 \end{tabularx}
 \source{bilan de la \figref{fig:tests}.}
 \end{table}
 
-Les contrôles de fichiers représentent 492~cas. Les 354~autres portent sur les données, les calculs et les alertes. Ils utilisent un vrai PostgreSQL, un vrai Prometheus et le moteur de calcul de Power BI, tous lancés sur le poste avec des données inventées.
+Les contrôles de fichiers représentent 472~cas. Les 363~autres portent sur les données, les calculs et les alertes. Ils utilisent un vrai PostgreSQL, un vrai Prometheus et le moteur de calcul de Power BI, tous lancés sur le poste avec des données inventées.
 
 \subsection{Éprouver les contrôles eux-mêmes}
 Un test qui réussit toujours ne protège de rien. Nous avons donc réintroduit 84~défauts dans des copies du code, un par un. Les tests les ont tous détectés. Huit modifications sans conséquence ont servi de témoins et ont été acceptées.
@@ -65,16 +65,42 @@ Sur le modèle réel, \num{11554}~valeurs ont été relevées avant l'allègemen
 \caption{Totaux de référence du modèle Power BI}\label{tab:volumes}
 \begin{tabularx}{\linewidth}{@{}L N{30mm}L N{24mm}@{}}
 \toprule \tete{Table ou mesure} & \tete{Valeur} & \tete{Dimension} & \tete{Lignes}\\\midrule
-Lignes de vente & \num{30481} & Clients & \num{2005}\\
-Commandes passées & \num{10149} & Produits & 500\\
-Commandes payées & \num{9812} & Employés & 250\\
-Unités, tous statuts & \num{45787} & Magasins & 25\\
-CA net de tout l'historique & \num{559632.89}~\$ & Jours du calendrier & \num{1461}\\
+Lignes de vente & \num{30485} & Clients & \num{2006}\\
+Commandes passées & \num{10150} & Produits & 500\\
+Commandes payées & \num{9814} & Employés & 250\\
+Unités, tous statuts & \num{45792} & Magasins & 25\\
+CA net de tout l'historique & \num{559801.76}~\$ & Jours du calendrier & \num{1461}\\
 Montant retourné & \num{12726.60}~\$ & Heures & 24\\
 \bottomrule
 \end{tabularx}
-\source{modèle actualisé le 26 décembre 2026 à 23:26 UTC.}
+\source{modèle actualisé le 28 décembre 2026 à 10:43 UTC.}
 \end{table}
+
+\subsection{Une vente réelle change exactement les chiffres attendus}\label{sec:avant-apres}
+Un rapport peut afficher des totaux justes et rater la prochaine vente. Nous avons donc relevé ses cartes avant et après la vente du 28~décembre, avec les mêmes filtres. Les valeurs attendues ont été calculées dans PostgreSQL avant l'actualisation. La \figref{fig:avant-apres} montre les deux relevés.
+
+\begin{figure}[htbp]\centering
+\capture[width=.94\linewidth]{vente-avant-apres.png}
+\caption{Les cartes du rapport avant et après la vente}\label{fig:avant-apres}
+\source{Power BI Desktop, 28 décembre 2026, mêmes filtres dans les deux états, données simulées.}
+\end{figure}
+
+Du 12~octobre au 31~décembre, le chiffre d'affaires augmente de \num{168.87}~\$, et non de \num{96.95}. Le même cycle d'Order Pulse a aussi honoré une commande en attente depuis octobre, pour \num{71.92}~\$. Les deux montants expliquent la hausse au centime. Le \tabref{tab:avant-apres-vente} isole la vente testée en commençant au 19~octobre.
+
+\begin{table}[htbp]\centering
+\caption{Effet de la vente selon la période affichée}\label{tab:avant-apres-vente}
+\begin{tabularx}{\linewidth}{@{}L N{27mm}N{44mm}N{26mm}N{23mm}@{}}
+\toprule \tete{Période} & \tete{Commandes payées} & \tete{CA net} & \tete{Clients inscrits} & \tete{Clients acheteurs}\\\midrule
+19~octobre au 31~décembre & aucune puis 1 & aucun puis \num{96.95}~\$ & \num{2005} puis \num{2006} & aucun puis 1\\
+12~octobre au 31~décembre & 114 puis 116 & \num{6253.90} puis \num{6422.77}~\$ & \num{2005} puis \num{2006} & 106 puis 108\\
+13~juillet au 11~octobre & \num{2343}, inchangé & \num{132118.82}~\$, inchangé & \num{2002}, inchangé & 924, inchangé\\
+Tout l'historique & \num{9812} puis \num{9814} & \num{559632.89} puis \num{559801.76}~\$ & \num{2005} puis \num{2006} & \num{1475}, inchangé\\
+\bottomrule
+\end{tabularx}
+\source{modèle Power BI avant et après l'actualisation du 28 décembre 2026 à 10:43 UTC. Aucun écart avec les valeurs calculées dans PostgreSQL.}
+\end{table}
+
+La personne inscrite n'est pas celle qui achète. Les inscrits gagnent une unité, même sans achat. L'acheteur était déjà client : il compte dans une période récente, mais ne change pas le total de l'historique. La période de référence du chapitre~6 ne bouge pas. Une vente de décembre ne réécrit pas l'automne.
 
 \subsection{Des améliorations mesurées}
 Le \tabref{tab:avant-apres} compare le projet au début et à la fin de la révision de décembre. Chaque ligne provient du même essai, joué sur les deux versions.
@@ -108,15 +134,15 @@ La \figref{fig:arretee} montre la vérification demandée alors que Docker est v
 Le \tabref{tab:bilan} reprend les objectifs du chapitre~1. Un objectif est atteint lorsqu'une exécution ou une mesure le confirme.
 
 \begin{table}[htbp]\centering
-\caption{État des objectifs au 27 décembre 2026}\label{tab:bilan}
+\caption{État des objectifs au 28 décembre 2026}\label{tab:bilan}
 \begin{tabularx}{\linewidth}{@{}P{46mm}P{26mm}L@{}}
 \toprule \tete{Objectif} & \tete{État} & \tete{Constat et réserve}\\\midrule
 Produire des ventes plausibles & \atteint & Pointes et horaires d'ouverture retrouvés dans le rapport\\
 Écrire une commande entière & \atteint & Aucune commande sans ligne sur le banc d'essai\\
 Copier seulement les changements & \atteint & \num{1672}~lignes relues, aucune réécrite\\
 Rejouer sans doublon & \atteint & Quatre reprises réelles réussies\\
-Contrôler avant d'analyser & \partiel & Trois barrières actives. En mode direct, Gold est lisible avant la dernière.\\
-Tenir dans l'heure & \atteint & Médiane de \num{10.9}~minutes, \num{36.6} au plus avec reprise\\
+Contrôler avant d'analyser & \partiel & 153~contrôles réussis dans Databricks. En mode direct, Gold est lisible avant la dernière barrière.\\
+Tenir dans l'heure & \atteint & Médiane de \num{10.9}~minutes. Une veille prolongée peut encore couper un lot.\\
 Distinguer arrêt et panne & \atteint & Séquence complète observée sur le banc d'essai\\
 Prévenir la bonne personne & \partiel & Messages produits. Aucun envoi réel n'a été essayé.\\
 Orienter la décision & \atteint & Neuf magasins classés, deux enquêtes distinctes\\
@@ -133,11 +159,9 @@ Le \tabref{tab:reste} énumère les essais encore nécessaires. Aucun de ces poi
 \caption{Vérifications restant à faire}\label{tab:reste}
 \begin{tabularx}{\linewidth}{@{}P{50mm}L L@{}}
 \toprule \tete{Sujet} & \tete{État actuel} & \tete{Essai à prévoir}\\\midrule
-Série actuelle des 153~contrôles & 152 exécutés dans Databricks le 24~décembre, avant l'ajout des derniers & Un lot complet\\
 Publication contrôlée de Gold & Tests locaux seulement & Une répétition, puis un retour arrière\\
 Réception d'un courriel & Boîte locale seulement & Un message au destinataire autorisé\\
 Rôles dans Power BI Service & Simulation dans Desktop & Un essai par compte, en lecture\\
-Tableaux Grafana et journaux Loki & Fichiers relus, services non démarrés pour ce rapport & Une session avec supervision\\
 Volume plus élevé & Environ \num{30000}~lignes dans Databricks & Une mesure à \num{300000}~lignes\\
 \bottomrule
 \end{tabularx}

@@ -1,18 +1,35 @@
 # Contrôle du rapport professionnel
 
-Le rapport couvre le parcours du ticket, les traitements horaires, la supervision et les sept pages de la V2. Les chiffres des tests reproduits dans le PDF proviennent de la session de référence à 846 tests. La recette de livraison est consignée séparément.
+Le rapport suit le ticket de Camille, les traitements horaires, la supervision et les sept pages Power BI. Les 835 tests, la vente réelle, les délais et les vues de Grafana viennent de la même journée, le 28 décembre 2026. Les autres essais portent leur propre date.
 
 ## Inspection visuelle du PDF final
 
-Les 73 pages ont été vérifiées sur les rendus de la compilation finale. La couverture présente les trois membres et l’image de la filière. Le sommaire et les listes précèdent les chapitres techniques. Les pages 27 à 35 décrivent la publication et la supervision. Les pages 36 à 45 détaillent les analyses et les périmètres. Les pages 46 à 54 présentent les résultats, les réserves et les références. Les annexes occupent les pages 55 à 73. Les écrans en paysage se lisent en pleine largeur. La figure 55 de la page 70 reprend le schéma vectoriel du projet sur fond blanc. Les dépendances et les noms de modèles restent lisibles au zoom. Le glossaire termine le document.
+Les 81 pages ont été regardées sur les rendus de la compilation finale. La couverture porte les trois auteurs et l'image de la filière. Le sommaire et les listes précèdent les chapitres.
 
-Empreinte SHA-256 du PDF inspecté page par page : cfc36b39cdb9ae451d096f860525d6172d7356be0ba645c03e08e52f1d32d241
+| Pages | Contenu |
+|---|---|
+| 8 à 27 | Contexte, architecture, production, copie et transformation |
+| 28 à 37 | Pilotage, vente suivie de la caisse au rapport, supervision |
+| 38 à 47 | Analyse, périmètres de lecture, actualisation et version web |
+| 48 à 53 | Résultats des tests, comparaison avant et après la vente, points non vérifiés |
+| 54 à 57 | Limites, conclusion et références |
+| 58 à 66 | Sept pages du rapport Power BI et fiche magasin, en grand format |
+| 67 et 68 | Parcours dans la version web |
+| 69 et 70 | Modèle et rôles |
+| 71 | Règles d'alerte |
+| 72 à 76 | Quatre tableaux Grafana et leur lecture |
+| 77 et 78 | Dictionnaire des tables et lignage dbt |
+| 79 à 81 | Calculs, déroulé d'une démonstration, glossaire |
 
-L’archive des sources a été extraite dans un dossier vierge et recompilée avec latexmk, LuaLaTeX et Biber. La comparaison des pages rendues a confirmé la conformité du PDF remis.
+L'archive des sources a été extraite dans un dossier vierge, puis recompilée. Ses 81 pages sont identiques, en image, à celles du PDF remis.
 
-La première vérification a dépassé le délai de 600 secondes et le contrôle de format n’acceptait que l’orientation portrait. Le rejeu a utilisé une copie locale du vérificateur avec un délai maximal de 1 800 secondes et les deux orientations A4, en conservant la même tolérance de dimensions. Les planches en paysage conservent les dimensions du papier. Les avertissements de langue portent notamment sur les libellés répétés des tableaux et graphiques ainsi que le vocabulaire technique.
+Quatorze pages sont en paysage. Leurs écrans se lisent en pleine largeur. Le lignage de la page 78 reste net au zoom, car il est vectoriel. Les captures de la vente ne montrent ni nom, ni adresse, ni coordonnées.
 
-Le [registre des captures](captures.md) distingue les vues réelles, les démonstrations locales et les interfaces indisponibles. Le [registre des preuves](preuves.md) indique la provenance et les limites des résultats.
+Empreinte SHA-256 du PDF inspecté page par page : 869e144aa0af7f79d76bc3bb86a8d1d3c255379ccde8946921deed10ed4ddd57
+
+Le contrôle utilise une copie locale du vérificateur. Elle accepte les deux orientations du format A4, avec la même tolérance. Les avertissements de langue portent sur des titres répétés dans les tableaux et sur le vocabulaire technique.
+
+Le [registre des captures](captures.md) sépare les sessions réelles, les essais locaux et les simulations. Le [registre des preuves](preuves.md) donne la provenance et la limite de chaque résultat.
 
 ## Contrôles automatisés
 
@@ -24,14 +41,14 @@ Exécutés avec `verifier.py`.
 | Structure de la livraison | RÉUSSI | complète |
 | Fichiers superflus dans les sources | RÉUSSI | aucun |
 | Signes % non échappés après un nombre | RÉUSSI | aucun |
-| Figures et tableaux : légende, étiquette, renvoi | RÉUSSI | 97 élément(s) contrôlé(s) |
-| Figures et tableaux : mention de la source | RÉUSSI | 97 élément(s) contrôlé(s) |
-| Nombres de la synthèse présents dans le corps | RÉUSSI | 15 nombre(s) retrouvé(s) |
+| Figures et tableaux : légende, étiquette, renvoi | RÉUSSI | 109 élément(s) contrôlé(s) |
+| Figures et tableaux : mention de la source | RÉUSSI | 109 élément(s) contrôlé(s) |
+| Nombres de la synthèse présents dans le corps | RÉUSSI | 18 nombre(s) retrouvé(s) |
 | Guillemets droits dans le texte | RÉUSSI | aucun |
 | Recompilation des sources dans un dossier propre | RÉUSSI | latexmk + LuaLaTeX |
 | Journal : renvois, citations, glyphes, débordements | RÉUSSI | aucun défaut bloquant |
 | Journal : autres avertissements | RÉUSSI | aucun |
-| PDF lisible et contenant du texte | RÉUSSI | 73 pages, 20101 mots |
+| PDF lisible et contenant du texte | RÉUSSI | 81 pages, 22109 mots |
 | Marqueurs de brouillon et renvois « ?? » | RÉUSSI | aucun |
 | Pages blanches | RÉUSSI | aucune |
 | Pages peu remplies | RÉUSSI | aucune |
@@ -39,7 +56,7 @@ Exécutés avec `verifier.py`.
 | Métadonnées et liens du PDF | RÉUSSI | Walmart Streaming Flow |
 | PDF remis conforme aux dernières sources | RÉUSSI | comparaison des pages en image |
 | Mots répétés | AVERTISSEMENT | Lignes Lignes ; Succès Succès |
-| Mots inconnus du dictionnaire | AVERTISSEMENT | allègement, brand, category, city, clic, country, customers, découplage, démarrés, email, employees, ephemeral, examples, export, exporteur, exports, gold, guarantees, horodatages, https, incremental, incrémental, joignables, jusqu, kimball, lakehouse, level, lignage, lorsqu, macro, medallion, merge, models, métadonnées, orchestrate, orders, overview, price, products, prédictif, quantity, recalculés, refresh, resources, rules, saisonnalité, salary, schema, security, selection, snapshot, snapshots, streaming, supercentres, target, this, walmart, warehouse, with, workspaces, your |
+| Mots inconnus du dictionnaire | AVERTISSEMENT | allègement, brand, category, city, clic, country, customers, découplage, démarrés, email, employees, ephemeral, examples, export, exporteur, exports, gold, guarantees, horodatages, https, incremental, incrémental, joignables, jusqu, kimball, lakehouse, level, lignage, lorsqu, macro, medallion, merge, models, métadonnées, observabilité, orchestrate, orders, overview, price, products, prédictif, quantity, recalculés, refresh, resources, rules, saisonnalité, salary, schema, security, selection, snapshot, snapshots, streaming, supercentres, target, this, walmart, warehouse, with, workspaces, your |
 | Absence de données de l'exemple fictif | RÉUSSI | aucune |
 | Secrets et chemins locaux | RÉUSSI | aucun motif connu détecté |
 | Données personnelles possibles | RÉUSSI | aucun motif connu détecté |

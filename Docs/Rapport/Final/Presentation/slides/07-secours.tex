@@ -5,9 +5,9 @@
 \end{frame}
 
 \setrubrique{Secours : stabilité}
-\begin{frame}{Un échec, puis quatre interruptions absorbées}
-\centering\resizebox{!}{5.5cm}{\input{figures/g-durees-runs}}\\[.2cm]
-{\footnotesize\color{wsfgrey}En octobre, la veille du poste ; le 22 décembre, Databricks puis Airflow indisponibles. Heures UTC.}
+\begin{frame}{Les reprises absorbent une coupure, pas une veille}
+\centering\resizebox{!}{4.95cm}{\input{figures/g-durees-runs}}\\[.15cm]
+{\footnotesize\color{wsfgrey}En octobre, la veille du poste ; le 22 décembre, Databricks puis Airflow indisponibles. Heures UTC.\\ Le 28 décembre, de 7 h à 14 h, 7 exécutions sur 9 ont réussi. La veille du portable a coupé les 2 autres.}
 \end{frame}
 
 \setrubrique{Secours : réalisme des données}
@@ -48,5 +48,5 @@ Situations d'alerte conformes & 22 sur 49 & 49 sur 49 & Prometheus local\\\hline
 Phrases inexactes dans le rapport & 24 sur 285 & 0 sur 285 & Moteur Microsoft\\
 \end{tabularx}
 \vfill
-\retenir{Données inventées, sans Docker ni Databricks. Ces corrections n'ont pas encore été exécutées sur l'entrepôt réel.}
+\retenir{Données inventées, sans Docker ni Databricks. Le code corrigé a ensuite tourné sur l'entrepôt réel, le 28 décembre.}
 \end{frame}

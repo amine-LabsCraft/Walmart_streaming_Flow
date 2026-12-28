@@ -1,25 +1,25 @@
 % 19 - Resultats ---------------------------------------------------------------------------
 \setrubrique{Résultats vérifiables}
-\begin{frame}{Lancé chaque heure, le pipeline dure onze minutes}
+\begin{frame}{Une vente réelle arrive dans Power BI au centime près}
 \vspace{.05cm}
 \begin{columns}[T,onlytextwidth]
 \column{.24\textwidth}\chiffre{10,9 min}{médiane de\\ 14 exécutions}
-\column{.24\textwidth}\chiffre{0}{clé orpheline\\ sur les 7 dimensions}
-\column{.24\textwidth}\chiffre{4 sur 4}{interruptions\\ absorbées}
+\column{.24\textwidth}\chiffre{153}{contrôles réussis\\ sur 153}
+\column{.24\textwidth}\chiffre{0,00 \$}{d'écart entre la\\ source et Power BI}
 \column{.24\textwidth}\chiffre{999}{lignes de vente lues\\ sur plus de 40\,000}
 \end{columns}
 \vspace{.4cm}
-\textbf{\small\color{wsfnavy}Commande 10143, le 16 octobre 2026}\\[.15cm]
+\textbf{\small\color{wsfnavy}Commande 10150, le 28 décembre 2026}\\[.15cm]
 \begin{tikzpicture}[x=1cm,y=1cm,e/.style={wsf box,text width=2.95cm,minimum height=1.45cm,font=\sffamily\footnotesize,align=left,anchor=north,inner sep=4pt}]
   \draw[wsf arrow,line width=1.2pt] (-1.6,0)--(12.55,0);
-  \foreach \x/\h in {0/20 h 09,3.65/20 h 10,7.3/20 h 25,10.95/20 h 34}{\fill[wsfyellow,draw=wsfnavy,line width=.9pt] (\x,0) circle (3.6pt); \node[font=\sffamily\footnotesize\bfseries,text=wsfblue,anchor=south] at (\x,.14) {\h};}
-  \node[e,fill=wsfpale] at (0,-.25) {\textbf{Créée} en ligne, 8~lignes, 56,36~\$,\\ statut Pending};
-  \node[e] at (3.65,-.25) {\textbf{Premier DAG}\\ présente en Gold, revenu net nul};
-  \node[e] at (7.3,-.25) {\textbf{Second DAG}\\ passée à Completed, même clé mise à jour};
-  \node[e,draw=wsfok,fill=wsfok!7] at (10.95,-.25) {\textbf{Contrôle}\\ 8 lignes, 2 versions historisées};
+  \foreach \x/\h in {0/10 h 30,3.65/10 h 32,7.3/10 h 40,10.95/10 h 43}{\fill[wsfyellow,draw=wsfnavy,line width=.9pt] (\x,0) circle (3.6pt); \node[font=\sffamily\footnotesize\bfseries,text=wsfblue,anchor=south] at (\x,.14) {\h};}
+  \node[e,fill=wsfpale] at (0,-.25) {\textbf{Payée} en magasin\\ 4 lignes, 96,95~\$};
+  \node[e] at (3.65,-.25) {\textbf{Bronze}\\ 1 commande et 4 lignes ajoutées};
+  \node[e] at (7.3,-.25) {\textbf{Gold}\\ 4 lignes de plus, puis 41 contrôles};
+  \node[e,draw=wsfok,fill=wsfok!7] at (10.95,-.25) {\textbf{Power BI}\\ +1 commande, +96,95~\$, +1 inscrit};
 \end{tikzpicture}
 \vfill
-{\scriptsize\color{wsfgrey}Heures UTC. Sources : journaux Airflow jusqu'au 24 décembre 2026 ; requêtes Databricks du 16 octobre.}
+{\scriptsize\color{wsfgrey}Heures UTC. Médiane : journaux Airflow, octobre à décembre 2026. Vente : session du 28 décembre.}
 \end{frame}
 
 % 20 - Limites et perspectives ---------------------------------------------------------------

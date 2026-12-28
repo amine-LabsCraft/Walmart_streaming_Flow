@@ -58,14 +58,14 @@ Pour expliquer une vente, partez de la caisse et suivez le trajet jusqu’à la 
 
 </details>
 
-## Quelle version choisir ?
+## Quel document choisir ?
 
 Le rapport suit la commande de la caisse aux sept pages du tableau de bord. Pour l’oral, utilisez le mémoire et les diapositives du dossier Final.
 
 | Usage | Document | Complément |
 |---|---|---|
-| Présenter le projet | [Rapport professionnel · 73 pages](Professionnel/a-remettre/rapport.pdf) | [Sources LaTeX](Sources_professionnelles.zip) · [Recompiler](Professionnel/sources/COMPILER.md) |
-| Justifier les choix techniques | [Mémoire de soutenance · 66 pages](Final/Rapport/Walmart_Streaming_Flow_Rapport_PFE.pdf) | [Sources](Final/Rapport/README.md) |
+| Présenter le projet | [Rapport professionnel · 81 pages](Professionnel/a-remettre/rapport.pdf) | [Sources LaTeX](Sources_professionnelles.zip) · [Recompiler](Professionnel/sources/COMPILER.md) |
+| Justifier les choix techniques | [Mémoire de soutenance · 68 pages](Final/Rapport/Walmart_Streaming_Flow_Rapport_PFE.pdf) | [Sources](Final/Rapport/README.md) |
 | Préparer l’oral | [Diapositives · 22 principales et 5 de secours](Final/Presentation/Walmart_Streaming_Flow_Soutenance.pdf) | [Notes orales](Final/Presentation/Notes_Orales.md) |
 | Vérifier les résultats | [Recette finale](../RECETTE_CORRECTIONS.md) | [Captures](Professionnel/controle-interne/captures.md) · [Preuves](Professionnel/controle-interne/preuves.md) · [Vérification](Professionnel/controle-interne/verification.md) |
 

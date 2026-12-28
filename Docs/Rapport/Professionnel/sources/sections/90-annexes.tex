@@ -1,5 +1,5 @@
 \section{Les sept pages du rapport en grand format}\label{ann:galerie}
-Ces vues proviennent de la version finale dans Power BI Desktop, actualisée le 26~décembre 2026 à 23:26 UTC. Elles partagent la même sélection : du 13~juillet au 11~octobre 2026, sans filtre de province, de canal ni de catégorie. Les données sont simulées. Le \tabref{tab:lecture-pages} indique ce qu'il faut regarder en premier.
+Ces vues proviennent de la version finale dans Power BI Desktop, actualisée le 28~décembre 2026 à 10:43 UTC. Elles partagent la même sélection : du 13~juillet au 11~octobre 2026, sans filtre de province, de canal ni de catégorie. Les données sont simulées. Le \tabref{tab:lecture-pages} indique ce qu'il faut regarder en premier.
 
 \begin{table}[htbp]\centering
 \caption{Point de lecture de chaque page}\label{tab:lecture-pages}
@@ -22,49 +22,49 @@ Fiche magasin & Les deux pointes de la période précédente et l'absence d'éle
 \begin{figure}[p]\centering
 \capture[width=.985\linewidth]{power-bi-accueil.png}
 \caption{Accueil : date des données et accès aux six analyses}\label{fig:g-accueil}
-\source{Power BI Desktop, version finale, 27 décembre 2026.}
+\source{Power BI Desktop, version finale, 28 décembre 2026.}
 \end{figure}
 \end{paysage}
 \begin{paysage}
 \begin{figure}[p]\centering
 \capture[width=.985\linewidth]{power-bi-ventes.png}
 \caption{Ventes : résultat du réseau, semaines, provinces et plus fortes baisses}\label{fig:g-ventes}
-\source{Power BI Desktop, version finale, 27 décembre 2026.}
+\source{Power BI Desktop, version finale, 28 décembre 2026.}
 \end{figure}
 \end{paysage}
 \begin{paysage}
 \begin{figure}[p]\centering
 \capture[width=.985\linewidth]{power-bi-ecarts.png}
 \caption{Écarts : effet du nombre de commandes et effet du panier}\label{fig:g-ecarts}
-\source{Power BI Desktop, version finale, 27 décembre 2026.}
+\source{Power BI Desktop, version finale, 28 décembre 2026.}
 \end{figure}
 \end{paysage}
 \begin{paysage}
 \begin{figure}[p]\centering
 \capture[width=.985\linewidth]{power-bi-magasins.png}
 \caption{Magasins : commandes, panier et évolution des 25 établissements}\label{fig:g-magasins}
-\source{Power BI Desktop, version finale, 27 décembre 2026.}
+\source{Power BI Desktop, version finale, 28 décembre 2026.}
 \end{figure}
 \end{paysage}
 \begin{paysage}
 \begin{figure}[p]\centering
 \capture[width=.985\linewidth]{power-bi-produits.png}
 \caption{Produits : dix premiers articles, marques et rang des catégories}\label{fig:g-produits}
-\source{Power BI Desktop, version finale, 27 décembre 2026.}
+\source{Power BI Desktop, version finale, 28 décembre 2026.}
 \end{figure}
 \end{paysage}
 \begin{paysage}
 \begin{figure}[p]\centering
 \capture[width=.985\linewidth]{power-bi-clients-et-horaires.png}
 \caption{Clients et horaires : commandes par jour et par heure locale}\label{fig:g-clients}
-\source{Power BI Desktop, version finale, 27 décembre 2026.}
+\source{Power BI Desktop, version finale, 28 décembre 2026.}
 \end{figure}
 \end{paysage}
 \begin{paysage}
 \begin{figure}[p]\centering
 \capture[width=.985\linewidth]{power-bi-alertes.png}
 \caption{Alertes : magasins à examiner et détail de la sélection}\label{fig:g-alertes}
-\source{Power BI Desktop, version finale, 27 décembre 2026.}
+\source{Power BI Desktop, version finale, 28 décembre 2026.}
 \end{figure}
 \end{paysage}
 
@@ -82,7 +82,7 @@ Depuis l'accueil de la \figref{fig:web-accueil}, un clic ouvre Produits, puis un
 \begin{figure}[htbp]\centering
 \capture[width=.92\linewidth]{web-produits.png}
 \caption{Page Produits de la version web}\label{fig:web-produits}
-\source{vue de la restitution web du jeu de données simulé, navigateur local, 27 décembre 2026.}
+\source{vue de la restitution web du jeu de données simulé, navigateur local, 28 décembre 2026.}
 \end{figure}
 
 Les valeurs sont celles du rapport Power BI : \num{20.2}~\% du CA net pour les dix premiers produits et \num{460}~références vendues. La période n'a pas de sélecteur, car elle est fixée à l'export.
@@ -106,7 +106,7 @@ Rétablir & Neuf magasins de nouveau signalés & Retour à 30, 20 et 5~\%\\
 \begin{figure}[htbp]\centering
 \capture[width=.92\linewidth]{web-alertes.png}
 \caption{Page Alertes de la version web}\label{fig:web-alertes}
-\source{vue de la restitution web du jeu de données simulé, navigateur local, 27 décembre 2026.}
+\source{vue de la restitution web du jeu de données simulé, navigateur local, 28 décembre 2026.}
 \end{figure}
 
 \begin{figure}[htbp]\centering
@@ -172,6 +172,51 @@ Plateforme & Envoi de courriel en échec & Affichée, jamais envoyée\\
 \source{trois fichiers de règles Prometheus du projet, décembre 2026.}
 \end{table}
 
+\section{Grafana pendant une vente réelle}\label{ann:grafana}
+Ces vues montrent la session du 28~décembre 2026, en heures UTC. Les trois premières couvrent la plage de 10:12 à 10:57. La vente suivie dans la section~\ref{sec:vente-reelle} a lieu à 10:30:39. Les libellés des panneaux restent en anglais, comme dans l'outil. Le \tabref{tab:lecture-grafana} donne un point de lecture pour chaque tableau.
+
+\begin{table}[htbp]\centering
+\caption{Ce que montre chaque tableau pendant la vente}\label{tab:lecture-grafana}
+\begin{tabularx}{\linewidth}{@{}P{34mm}L N{18mm}@{}}
+\toprule \tete{Tableau} & \tete{À regarder en premier} & \tete{Figure}\\\midrule
+Vue de la plateforme & Quatre services actifs et la mémoire des conteneurs, plus élevée pendant le lot & \ref{fig:g-plateforme}\\
+Pipeline Airflow & Deux groupes de barres : le lot de 10~h, puis celui de la vente & \ref{fig:g-pipeline}\\
+Générateur et source & Une commande, une inscription et quatre lignes à 10:31 & \ref{fig:g-generateur}\\
+Fraîcheur et qualité & Les mêmes \num{30485}~lignes dans la source et dans Gold & \ref{fig:g-fraicheur}\\
+\bottomrule
+\end{tabularx}
+\source{Grafana du projet, session du 28 décembre 2026.}
+\end{table}
+
+\begin{paysage}
+\begin{figure}[p]\centering
+\capture[width=.985\linewidth]{grafana-1-plateforme.png}
+\caption{Vue de la plateforme : quatre services actifs}\label{fig:g-plateforme}
+\source{Grafana, 28 décembre 2026, 10:12 à 10:57 UTC. Une adresse interne est masquée dans le journal.}
+\end{figure}
+\end{paysage}
+\begin{paysage}
+\begin{figure}[p]\centering
+\capture[width=.985\linewidth]{grafana-2-pipeline.png}
+\caption{Pipeline Airflow : dernier succès, échec du matin et durée des tâches}\label{fig:g-pipeline}
+\source{Grafana, 28 décembre 2026, 10:12 à 10:57 UTC.}
+\end{figure}
+\end{paysage}
+\begin{paysage}
+\begin{figure}[p]\centering
+\capture[width=.985\linewidth]{grafana-3-generateur.png}
+\caption{Générateur et source : la vente et l'inscription de 10:30}\label{fig:g-generateur}
+\source{Grafana, 28 décembre 2026, 10:12 à 10:57 UTC.}
+\end{figure}
+\end{paysage}
+\begin{paysage}
+\begin{figure}[p]\centering
+\capture[width=.985\linewidth]{grafana-4-fraicheur.png}
+\caption{Fraîcheur et qualité : Gold a rejoint la source}\label{fig:g-fraicheur}
+\source{Grafana, 28 décembre 2026, relevé à 10:56 UTC, dernière heure affichée.}
+\end{figure}
+\end{paysage}
+
 \section{Dictionnaire de Gold et lignage dbt}\label{ann:dictionnaire}
 Le \tabref{tab:dictionnaire} décrit les colonnes de la table de faits. Le \tabref{tab:dimensions} résume les sept dimensions et leur nombre de lignes dans le modèle. La \figref{fig:lignage} montre comment dbt construit ces tables. Les flèches bleues relient les six modèles Silver à \texttt{obt\_b}. En violet, les instantanés conservent les versions successives.
 
@@ -204,12 +249,12 @@ Le \tabref{tab:dictionnaire} décrit les colonnes de la table de faits. Le \tabr
 \texttt{dim\_time} & 24 & Heure locale et moment de la journée\\
 \texttt{dim\_store} & 25 & Magasin, ville, province et fuseau horaire\\
 \texttt{dim\_product} & 500 & Produit, marque, catégorie et prix actuel\\
-\texttt{dim\_customer} & \num{2005} & Ville et province actuelles du client\\
+\texttt{dim\_customer} & \num{2006} & Ville et province actuelles du client\\
 \texttt{dim\_employee} & 250 & Poste et groupe de rôle\\
 \texttt{dim\_order\_profile} & 20 & Combinaisons de paiement et de statut\\
 \bottomrule
 \end{tabularx}
-\source{modèle Power BI actualisé le 26 décembre 2026.}
+\source{modèle Power BI actualisé le 28 décembre 2026.}
 \end{table}
 
 \begin{paysage}
@@ -238,7 +283,7 @@ Effet panier & $-$\num{880.09}~\$ & $-$\num{3519.24}~\$\\
 Variation totale & $-$\num{2242.43}~\$ & $-$\num{4748.10}~\$\\
 \bottomrule
 \end{tabularx}
-\source{calcul sur les totaux du modèle Power BI, 26 décembre 2026.}
+\source{calcul sur les totaux du modèle Power BI, 28 décembre 2026.}
 \end{table}
 
 La même formule donne deux diagnostics opposés. Dans le réseau, le nombre de commandes domine. Dans le magasin, le panier l'emporte.

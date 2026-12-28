@@ -2,8 +2,8 @@
 \textbf{Une vente enregistrée en caisse se retrouve, ligne par ligne, dans le rapport de la direction.} Walmart Streaming Flow simule un réseau de 25~supercentres canadiens. La plateforme enregistre les commandes dans PostgreSQL, les contrôle dans Databricks, puis les présente dans Power BI. Les données sont simulées et les montants sont en dollars canadiens.
 
 \begin{chiffrescles}
-\chiffre{\num{10.9}~min}{Durée médiane d'un lot}
-\chiffre{846}{Tests locaux réussis}
+\chiffre{13~min}{De la caisse au rapport, vente du 28~décembre}
+\chiffre{835}{Tests locaux réussis}
 \chiffre{9 sur 25}{Magasins à examiner}
 \end{chiffrescles}
 
@@ -12,6 +12,8 @@ Un responsable doit savoir si une baisse vient des ventes, d'un retour ou d'une 
 
 \subsection*{La solution réalisée}
 L'application Order Pulse produit les ventes. Airflow enchaîne dix tâches à chaque lot. L'outil dbt construit les couches de données et les soumet à 153~contrôles. Power BI lit le résultat dans sept pages, dont une page Alertes. Un ticket fictif de 42~\$, suivi de sa création à son retour, garde le même montant dans chaque couche.
+
+Le 28~décembre, une commande de \num{96.95}~\$ créée dans Order Pulse a suivi le même chemin dans les services réels. Elle est entrée dans le rapport 13~minutes et 12~secondes plus tard, au centime près. Un lot sans incident dure \num{10.9}~minutes en médiane.
 
 \subsection*{Ce que montrent les ventes}
 Du 13~juillet au 11~octobre 2026, le réseau réalise \num{132118.82}~\$ de ventes nettes. Il recule de \num{2242.43}~\$ face aux 91~jours précédents. Les 24~commandes payées en moins expliquent environ 61~\% de cette baisse. Québec Lebourgneuf suit une autre logique : son panier moyen y explique 74~\% du recul.

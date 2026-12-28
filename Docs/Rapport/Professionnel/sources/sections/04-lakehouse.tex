@@ -39,6 +39,16 @@ Gold, montant retourné & \num{0.00}~\$ & \num{0.00}~\$ & \num{42.00}~\$\\
 
 Les trois lignes de Gold gardent la date du 12~octobre et leur montant d'origine : \num{12.94}, \num{19.90} et \num{9.16}~\$. Seules leurs contributions aux ventes nettes et aux retours changent. Les dix tâches ont réussi à chaque passage, sans contrôle en échec.
 
+Ce passage utilise un moteur local. Le 28~décembre, une commande créée dans Order Pulse a traversé les mêmes couches dans Databricks. La \figref{fig:quatre-couches} l'interroge à chaque étape.
+
+\begin{figure}[htbp]\centering
+\capture[width=.66\linewidth]{vente-quatre-couches.png}
+\caption{La commande 10150 dans les quatre couches de Databricks}\label{fig:quatre-couches}
+\source{requête exécutée dans Databricks le 28 décembre 2026 à 10:40 UTC, données simulées.}
+\end{figure}
+
+Elle garde quatre lignes et \num{96.95}~\$ de Bronze à Gold. La section~\ref{sec:vente-reelle} donne l'heure de chaque passage.
+
 \subsection{Vingt modèles dont dbt déduit l'ordre}
 Un modèle dbt est une requête SQL enregistrée dans un fichier. Chaque modèle nomme ceux dont il dépend. L'outil en déduit l'ordre de construction et le lignage. La \figref{fig:lignage}, en annexe, reproduit celui du projet.
 
@@ -157,15 +167,7 @@ Gold & 41 & Les montants et les liens sont-ils exacts ? & Le lot échoue et l'é
 
 Trois contrôles de Gold méritent une mention. Le premier compare les lignes de Gold à celles de Silver. Le deuxième compare leurs montants. Le troisième vérifie que la somme des lignes retrouve le total de chaque ticket. Une ligne perdue ou comptée deux fois est donc détectée.
 
-La \figref{fig:resultats-gold} donne un résultat réel, obtenu dans Databricks le 24~décembre.
-
-\begin{figure}[htbp]\centering
-\capture{dbt-resultats-gold-temoin.png}
-\caption{Contrôles de Gold réussis lors du lot du 24 décembre}\label{fig:resultats-gold}
-\source{fichier de résultats dbt enregistré par le projet le 24 décembre 2026 à 14:24:51 UTC.}
-\end{figure}
-
-Ce jour-là, 39~contrôles protégeaient Gold. Deux autres ont été ajoutés ensuite, pour comparer les montants et les lignes à ceux de Silver. Ils ont été exécutés sur le poste, pas encore dans Databricks.
+Le 28~décembre, les 41~contrôles de Gold ont été exécutés dans Databricks. Tous ont réussi, sans avertissement. La \figref{fig:vente-dbt} reproduit leur bilan.
 
 \subsection{Trois façons de rendre Gold disponible}\label{sec:publication}
 Un contrôle placé après l'écriture signale une erreur sans l'effacer. Le projet propose donc trois modes, comparés par la \figref{fig:publication}.

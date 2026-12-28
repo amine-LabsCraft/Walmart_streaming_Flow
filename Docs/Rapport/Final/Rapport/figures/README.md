@@ -58,6 +58,7 @@ Le schéma watermark.tex représente le point de reprise. Le dessin du DAG situe
 - [g-heures.tex](g-heures.tex)
 - [g-mois.tex](g-mois.tex)
 - [g-tests.tex](g-tests.tex)
+- [grafana-fraicheur.png](grafana-fraicheur.png)
 - [horloges.tex](horloges.tex)
 - [lignage.tex](lignage.tex)
 - [mail-incident.png](mail-incident.png)
@@ -74,6 +75,7 @@ Le schéma watermark.tex représente le point de reprise. Le dessin du DAG situe
 - [pbi-produits.png](pbi-produits.png)
 - [pbi-ventes.png](pbi-ventes.png)
 - [transaction.tex](transaction.tex)
+- [vente-avant-apres.png](vente-avant-apres.png)
 - [watermark.tex](watermark.tex)
 
 </details>

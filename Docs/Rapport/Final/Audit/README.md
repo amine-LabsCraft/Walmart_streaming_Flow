@@ -45,7 +45,7 @@ Les tests locaux vérifient les calculs et les refus d’accès avec des donnée
 | Question du jury | Document |
 |---|---|
 | Le retour de 42 $ est-il compté deux fois ? | [Contrôles du ticket](../../../RECETTE_CORRECTIONS.md) |
-| Qui voit les magasins en alerte ? | [Démonstration des rôles](../../../../powerbi/rapport/sept-pages/DEMONSTRATION.md) |
+| Qui voit les magasins en alerte ? | [Démonstration des rôles](../../../../powerbi/rapport/alertes/demonstration.md) |
 | Quelle est la source de ce chiffre ? | [Registre des preuves](../../Professionnel/controle-interne/preuves.md) |
 | Où retrouver l’écran correspondant ? | [Registre des figures](../../Professionnel/controle-interne/captures.md) |
 | Comment reproduire le PDF ? | [Contrôle du rapport](../../Professionnel/controle-interne/verification.md) |

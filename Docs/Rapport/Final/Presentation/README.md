@@ -79,7 +79,7 @@ Commencez par les notes orales. Pour déplacer un bloc entier, vérifiez ensuite
 
 En 90 secondes, montrer la vue nationale, le Québec puis un magasin. Comparer la baisse cumulée des établissements signalés et l’écart net du réseau. Dans Desktop, retirer un filtre visible pour tester la limite du rôle. [Chiffres de référence et points à vérifier](../../../ALERTES_MAGASINS.md)
 
-Si le modèle local est indisponible, utiliser [la page Alertes](../../../../powerbi/rapport/v2/maquette-alertes/README.md) pour les seuils. Préciser que la sécurité n’est pas démontrée dans le navigateur.
+Si le modèle local est indisponible, utiliser [la page Alertes](../../../../powerbi/rapport/alertes/README.md) pour les seuils. Préciser que la sécurité n’est pas démontrée dans le navigateur.
 
 <!-- histoire -->
 

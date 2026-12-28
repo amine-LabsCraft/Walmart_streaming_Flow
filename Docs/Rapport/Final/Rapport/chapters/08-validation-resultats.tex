@@ -3,7 +3,7 @@
 \chapintro{Ce chapitre confronte la plateforme aux objectifs fixés. Il suit une commande réelle, présente les mesures issues des journaux, examine les données obtenues, puis revient sur les incidents rencontrés et les limites de la solution.}
 
 \section{Méthode de validation}
-Quatre sources de preuve ont été utilisées. La première est le code, qui définit le comportement attendu. La deuxième est constituée des journaux Airflow conservés localement, dont nous avons extrait les durées, les volumes lus et les résultats des tests. La troisième regroupe des requêtes exécutées sur la source et sur Databricks le 16 octobre 2026, pendant la mise au point. Les exécutions des 10, 22 et 24 décembre 2026 confirment que le pipeline fonctionnait toujours plus de deux mois plus tard. La quatrième source réunit des vérifications locales, faites le 26 décembre 2026 sur des données inventées (\cref{sec:locales}).
+Cinq sources de preuve ont été utilisées. La première est le code, qui définit le comportement attendu. La deuxième est constituée des journaux Airflow conservés localement, dont nous avons extrait les durées, les volumes lus et les résultats des tests. La troisième regroupe des requêtes exécutées sur la source et sur Databricks le 16 octobre 2026, pendant la mise au point. Les exécutions des 10, 22 et 24 décembre 2026 confirment que le pipeline fonctionnait toujours plus de deux mois plus tard. La quatrième source réunit des vérifications locales, faites le 26 décembre 2026 sur des données inventées (\cref{sec:locales}). La cinquième est une session réelle, menée le 28 décembre 2026 : une vente a été suivie de la caisse jusqu'aux cartes de Power BI (\cref{sec:vente-reelle}).
 
 Cette validation a un périmètre précis. Elle porte sur le fonctionnement de bout en bout, sur l'intégrité des données et sur la durée du traitement. Elle ne comprend pas de test de montée en charge sur Databricks, et les règles du générateur ne disposent pas encore de leurs propres tests.
 
@@ -63,7 +63,7 @@ Un résultat attire l'attention : les tests occupent plus de la moitié du temps
 L'ingestion, elle, varie peu avec l'activité : 40 secondes en médiane. Lors du chargement initial de 10\,023 commandes et 30\,094 lignes, l'exécution complète avait duré 12,7 minutes. La différence modeste entre un chargement complet et un chargement incrémental rappelle qu'à ce volume, les coûts fixes dominent. Le gain de l'approche incrémentale se mesure surtout en volume lu : 999 lignes au lieu de plus de 40\,000.
 
 \section{Stabilité des exécutions}
-La \cref{fig:runs} montre toutes les exécutions automatiques ou manuelles du modèle actuel, incidents compris.
+La \cref{fig:runs} montre les dix-neuf premières exécutions du modèle actuel, automatiques ou manuelles, incidents compris.
 
 \begin{figure}[htbp]\centering
 \resizebox{\textwidth}{!}{\input{figures/g-durees-runs}}
@@ -73,6 +73,8 @@ La \cref{fig:runs} montre toutes les exécutions automatiques ou manuelles du mo
 L'exécution de 23~h, le 16 octobre, a échoué après la mise en veille du poste. Après l'ajout des reprises automatiques, quatre autres exécutions ont été interrompues et se sont terminées correctement sans intervention. Les deux premières, le 17 octobre, l'ont été pendant une tâche de tests.
 
 Les deux suivantes datent du 22 décembre et concernent l'ingestion. Databricks a d'abord refusé temporairement une ressource. Une heure et demie plus tard, le serveur d'Airflow est devenu injoignable alors que la copie venait de se terminer : les mêmes 1\,775 lignes ont été copiées une seconde fois. Ces quatre exécutions ont duré de 14 à 37 minutes, sous la limite de 55 minutes. Aucun doublon n'a été constaté ensuite, ce que confirme la réussite des tests d'unicité.
+
+Ces reprises ne couvrent pas une veille prolongée. Le 28 décembre, sept des neuf exécutions lancées entre 7~h et 14~h UTC ont réussi. Les deux autres ont été coupées par la mise en veille du portable et ont atteint la limite de 55 minutes. Chaque fois, l'exécution suivante a repris tout le retard.
 
 \section{Les données obtenues}
 Les données étant synthétiques, les graphiques suivants ne décrivent aucun marché réel. Ils montrent que les règles métier traversent tout le pipeline et restent lisibles dans Gold. Au 16 octobre 2026, la base contient 10\,144 commandes pour un revenu net d'environ 559\,400~\$ et un panier moyen de 57,04~\$.
@@ -84,14 +86,14 @@ Les données étant synthétiques, les graphiques suivants ne décrivent aucun m
 
 Les deux pointes de la \cref{fig:heures}, à midi et à 18~h, reproduisent les poids de la \cref{fig:affluence}. Toutes les ventes en magasin tombent dans les heures d'ouverture, ce qui n'était pas le cas des données d'origine.
 
-\begin{figure}[htbp]\centering
+\begin{figure}[!htb]\centering
 \resizebox{\textwidth}{!}{\input{figures/g-mois}}
 \caption{Revenu net mensuel, d'octobre 2025 à octobre 2026. Les deux mois d'octobre, en gris, sont partiels}\label{fig:mois}
 \end{figure}
 
 La \cref{fig:mois} fait ressortir novembre et décembre, conformément aux coefficients saisonniers. Les mois d'octobre sont grisés parce qu'ils sont incomplets : les comparer directement aux autres serait une erreur d'interprétation.
 
-\begin{figure}[htbp]\centering
+\begin{figure}[!htb]\centering
 \input{figures/g-categories}
 \caption{Part de chaque catégorie dans le revenu net et dans les quantités vendues}\label{fig:categories}
 \end{figure}
@@ -120,8 +122,43 @@ Sélections du rapport avec une phrase inexacte & 24 sur 285 & 0 sur 285 & Moteu
 Ces essais sont devenus des tests automatiques. Un script PowerShell les relance à la demande, sans démarrer la plateforme, puis affiche un bilan. Encore faut-il qu'un test sache échouer. Quatre-vingt-quatre défauts ont donc été introduits un par un dans des copies du projet : un lot copié sans ordre, un seuil d'alerte décalé, une mesure mal filtrée. Deux avaient échappé aux premiers essais, ce qui a conduit à renforcer les tests concernés ; tous sont désormais détectés.
 
 \begin{vigilance}[La portée de ces essais]
-Un essai local démontre une logique. Il ne valide ni le comportement de Databricks, ni celui du service Power BI, ni la réception d'un e-mail. Les corrections du 26 décembre n'ont pas encore été exécutées sur l'entrepôt réel.
+Un essai local démontre une logique. Il ne valide ni le comportement de Databricks, ni celui du service Power BI, ni la réception d'un e-mail. Le code corrigé a ensuite été exécuté sur l'entrepôt réel, comme le montre la section suivante. Seule la publication en deux temps reste à y répéter.
 \end{vigilance}
+
+\section{Une vente réelle jusqu'à Power BI, le 28 décembre 2026}\label{sec:vente-reelle}
+Le parcours de la commande 10143 s'arrêtait à Gold. Le 28 décembre, la chaîne entière a été éprouvée. Un client, puis une commande ont été créés depuis l'écran d'Order Pulse. Le DAG a été lancé dans Airflow et le rapport actualisé après sa réussite.
+
+La commande 10150 réunit quatre lignes et cinq articles, pour 96,95~\$. Elle est payée dès sa création, au magasin de St.~John's. Le \cref{tab:vente-delais} indique quand chaque étape la connaît.
+
+\begin{table}[!htb]
+\centering\caption{Délai d'arrivée de la commande 10150 à chaque étape, heures UTC}\label{tab:vente-delais}
+{\tabfont\NoAutoSpacing
+\begin{tabularx}{\textwidth}{YR{3cm}R{4.2cm}}
+\toprule \throw\thd{Étape} & \thd{Heure} & \thd{Délai depuis la vente}\\ \midrule
+PostgreSQL, vente validée & 10:30:39 & --\\
+Grafana, tableau du générateur & 10:31:09 & 30~s\\
+Bronze & 10:32:21 & 1~min~42~s\\
+Silver métier & 10:37:41 & 7~min~02~s\\
+Gold, table de faits & 10:40:06 & 9~min~27~s\\
+Fin du DAG, contrôles compris & 10:41:38 & 10~min~59~s\\
+Power BI, après l'actualisation & 10:43:52 & 13~min~12~s\\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+Le DAG a duré 9~min~42~s. Ses dix tâches ont réussi au premier essai, et les 153 contrôles dbt sont passés sans avertissement.
+
+Les cartes du rapport ont été relevées avant et après l'actualisation, avec les mêmes filtres (\cref{fig:avant-apres}). Les valeurs attendues avaient été calculées dans PostgreSQL. L'écart est nul.
+
+\begin{figure}[!htb]\centering
+{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{.6pt}%
+\fcolorbox{wsfline}{white}{\includegraphics[width=.86\textwidth]{vente-avant-apres}}}
+\caption{Les cartes du rapport avant et après la vente du 28 décembre 2026}\label{fig:avant-apres}
+\end{figure}
+
+Du 19 octobre au 31 décembre, le rapport passe d'aucune commande payée à une seule, pour 96,95~\$. Les clients inscrits passent de 2\,005 à 2\,006 et les acheteurs d'aucun à un. Ce ne sont pas les mêmes personnes : le nouvel inscrit n'a rien acheté, et l'acheteur était déjà client.
+
+En commençant au 12 octobre, le CA net gagne 168,87~\$ et non 96,95. Le même cycle d'Order Pulse a aussi honoré une commande en attente depuis octobre, pour 71,92~\$. Les deux montants expliquent la hausse au centime.
 
 \section{Bilan par rapport aux objectifs}
 Le \cref{tab:bilan} reprend les objectifs du \cref{ch:contexte}. Deux d'entre eux ne sont que partiellement atteints, et la réserve est indiquée pour chacun.
@@ -133,14 +170,14 @@ Le \cref{tab:bilan} reprend les objectifs du \cref{ch:contexte}. Deux d'entre eu
 F1 & Commandes vraisemblables & Atteint & \Cref{fig:heures,fig:mois,fig:categories}\\
 F2 & Pilotage sans SQL & Atteint & Order Pulse, \cref{fig:orderpulse}\\
 F3 & Propagation des changements & Atteint & Commande 10143, \cref{sec:parcours}\\
-F4 & Modèle prêt pour Power BI & Atteint & Étoile validée ; rapport de sept pages, non publié en ligne\\
+F4 & Modèle prêt pour Power BI & Atteint & Vente retrouvée au centime, \cref{sec:vente-reelle} ; rapport non publié en ligne\\
 F5 & Historique des référentiels & Atteint & Cinq snapshots\\
 T1 & Écriture atomique & Atteint & Transaction unique\\
 T2 & Copie des seuls changements & Atteint & 999 lignes de vente lues sur plus de 40\,000, recouvrement compris\\
 T3 & Relance sans doublon & Atteint & Quatre reprises réussies, tests d'unicité\\
 T4 & Blocage des données invalides & Partiel & Effectif en Silver ; publication de Gold en deux temps prête, à répéter sur Databricks\\
-T5 & Respect de la fenêtre horaire & Atteint & Médiane de 10,9~min\\
-T6 & Supervision & Partiel & Tableaux, règles et e-mails essayés localement ; envoi réel à activer\\
+T5 & Respect de la fenêtre horaire & Atteint & Médiane de 10,9~min, tant que le poste reste éveillé\\
+T6 & Supervision & Partiel & 28 panneaux et 18 règles contrôlés pendant une vente réelle ; envoi des e-mails à activer\\
 \bottomrule
 \end{tabularx}}
 \end{table}
@@ -149,7 +186,7 @@ T6 & Supervision & Partiel & Tableaux, règles et e-mails essayés localement ; 
 \subsection{La veille du poste interrompait le pipeline}
 Le 16 octobre, la tâche des tests Silver est restée bloquée, puis a été arrêtée avec le code $-15$. Les journaux du système ont montré que Windows était entré en veille moderne, un mode qui peut suspendre l'activité et le réseau \cite{modern-standby}. La requête s'était terminée dans Databricks, mais la réponse n'est jamais parvenue au conteneur.
 
-Trois mesures ont été prises : des délais réseau plus courts, deux reprises automatiques par tâche et une demande de maintien en éveil pendant la génération. Les deux incidents suivants se sont résolus seuls. La leçon dépasse ce cas : une tâche distante peut avoir réussi alors que son client la croit échouée, et seule l'idempotence permet de la relancer sans risque.
+Trois mesures ont été prises : des délais réseau plus courts, deux reprises automatiques par tâche et une demande de maintien en éveil pendant la génération. Les deux incidents suivants se sont résolus seuls. Une veille de plusieurs dizaines de minutes épuise encore la fenêtre horaire, comme le 28 décembre. La leçon dépasse ce cas : une tâche distante peut avoir réussi alors que son client la croit échouée, et seule l'idempotence permet de la relancer sans risque.
 
 \subsection{Le curseur pouvait laisser passer une ligne}
 Le risque de validation tardive n'a pas été observé, mais déduit du fonctionnement des transactions lors d'une relecture du code. Le recouvrement a été ajouté à titre préventif, dans l'ingestion et dans dbt. C'est le type d'erreur le plus dangereux, car aucun test sur la destination ne signale une ligne qui n'est jamais arrivée.
@@ -180,4 +217,4 @@ Deux tests comparent désormais Gold à Silver dans les deux sens, et les seize 
 
 \FloatBarrier
 \section*{Conclusion}
-Une commande et ses changements atteignent Gold sans doublon, en une dizaine de minutes, et les quatre interruptions survenues après l'ajout des reprises ont été absorbées. Les deux objectifs partiellement atteints orientent la suite du projet.
+Une vente et ses changements atteignent Gold en une dizaine de minutes, sans doublon, puis le rapport après son actualisation. Les coupures brèves sont absorbées ; une veille prolongée du poste ne l'est pas. Les deux objectifs partiellement atteints orientent la suite du projet.

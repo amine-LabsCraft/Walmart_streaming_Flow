@@ -48,7 +48,7 @@
   \begin{tikzpicture}[baseline=(n.north)]\node[draw=wsfline,line width=.7pt,fill=white,rounded corners=4pt,text width=#4,minimum height=#5,align=left,inner sep=.26cm] (n)
   {{\color{wsfblue}\large #1}\hspace{.18cm}{\bfseries\color{wsfnavy}#2}\\[.12cm]{\small\color{wsfink}#3}};\end{tikzpicture}}
 % Chiffre cle : \chiffre{valeur}{legende}
-\newcommand{\chiffre}[2]{{\fontsize{21}{24}\selectfont\wsfbold\color{wsfblue}#1}\\[.02cm]{\footnotesize\color{wsfgrey}#2}}
+\newcommand{\chiffre}[2]{{\fontsize{21}{24}\selectfont\wsfbold\color{wsfblue}\vphantom{\$,}#1}\\[.02cm]{\footnotesize\color{wsfgrey}#2}}
 % Etape numerotee : \pas{numero}{texte}
 \newcommand{\pas}[2]{\begin{tikzpicture}[baseline=-.1cm]\node[circle,fill=wsfblue,text=white,font=\sffamily\scriptsize\bfseries,inner sep=2.2pt]{#1};\end{tikzpicture}\hspace{.15cm}\parbox[t]{5cm}{\raggedright #2}\\[.22cm]}
 \endinput

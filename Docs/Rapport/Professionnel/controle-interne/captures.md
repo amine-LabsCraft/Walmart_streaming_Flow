@@ -1,66 +1,68 @@
 # Registre des captures
 
-Les numéros de figure et de page sont lus dans le PDF remis. La colonne Source indique le contexte de chaque vue.
+Les numéros de figure et de page sont lus dans le PDF remis. La colonne Contexte sépare les sessions réelles, les essais locaux avec des données jetables, les simulations dans Power BI Desktop et les vues des fichiers remis.
 
-| Partie | Ce que la vue montre | Statut | Source | Fichier dans sources/figures | Figure | Page |
+| Partie | Ce que la vue montre | Contexte | Source | Fichier dans sources/figures | Figure | Page |
 |---|---|---|---|---|---:|---:|
-| Démarrage | Terminal 2, démarrage d’Order Pulse | nouvelle | banc local, base PostgreSQL jetable | terminal2-demarrage-order-pulse.png | 3 | 13 |
-| Démarrage | Terminal 1 et état des services Docker | inaccessible | Docker Desktop gardé fermé : son ouverture relancerait un lot | — | — | — |
-| Démarrage | Services volontairement arrêtés | nouvelle | scripts/verifier-projet.ps1, mode Plateforme | verification-plateforme-arretee.png | 40 | 49 |
-| Order Pulse | Génération et journal d’activité | nouvelle | banc local, base PostgreSQL jetable | order-pulse-commandes.png | 5 | 15 |
-| Order Pulse | Inscription d’un client | nouvelle | banc local, base PostgreSQL jetable, coordonnées masquées | order-pulse-inscription.png | 6 | 16 |
-| PostgreSQL et copie | Commande avant et après changement d’état | nouvelle | banc local, base PostgreSQL jetable | postgresql-commande-avant-apres.png | 11 | 19 |
-| PostgreSQL et copie | Lignes lues, ajoutées et modifiées | nouvelle | programme de copie du projet, DuckDB à la place de Databricks | ingestion-cinq-passages.png | 13 | 21 |
-| Airflow | Graphe du DAG | nouvelle | interface Airflow 3.2.2, environnement temporaire, aucun lot lancé | airflow-graphe-dag.png | 18 | 29 |
-| Airflow | Détail d’une exécution réelle | nouvelle | journaux locaux du projet | airflow-journal-lot-temoin.png | 20 | 30 |
-| Airflow | Exécution du projet dans son interface | inaccessible | base d’Airflow dans Docker, gardé fermé | — | — | — |
-| Databricks | Job et tables Bronze, Silver, Gold | inaccessible | aucune connexion pendant cette mission | — | — | — |
-| dbt et qualité | Lignage des modèles | schéma vectoriel | Docs/images/dbt_lineage.svg, vérifié avec les modèles dbt | dbt-lignage.pdf | 55 | 70 |
-| dbt et qualité | Résultats de contrôles sur Gold | nouvelle | fichier de résultats dbt du projet | dbt-resultats-gold-temoin.png | 16 | 26 |
-| Supervision | Règles Prometheus et cibles | nouvelle | Prometheus et Alertmanager locaux | supervision-regles-et-cibles.png | 23 | 33 |
-| Supervision | Arrêt voulu puis panne simulée | nouvelle | Prometheus et Alertmanager locaux | supervision-arret-voulu-ou-panne.png | 25 | 34 |
-| Supervision | Incident et résolution anonymisés | réutilisée | boîte de messagerie locale, incident simulé | courriel-incident-exemple.png | 26 | 35 |
-| Supervision | Tableaux Grafana et journaux Loki | inaccessible | services dans Docker, gardé fermé | — | — | — |
-| Power BI | Page Accueil, version finale | reprise | Power BI Desktop | power-bi-accueil.png | 41 | 56 |
-| Power BI | Page Ventes, version finale | reprise | Power BI Desktop | power-bi-ventes.png | 42 | 57 |
-| Power BI | Page Écarts, version finale | reprise | Power BI Desktop | power-bi-ecarts.png | 43 | 58 |
-| Power BI | Page Magasins, version finale | reprise | Power BI Desktop | power-bi-magasins.png | 44 | 59 |
-| Power BI | Page Produits, version finale | reprise | Power BI Desktop | power-bi-produits.png | 45 | 60 |
-| Power BI | Page Clients et horaires, version finale | reprise | Power BI Desktop | power-bi-clients-et-horaires.png | 46 | 61 |
-| Power BI | Page Alertes, version finale | reprise | Power BI Desktop | power-bi-alertes.png | 47 | 62 |
-| Power BI | Fiche magasin | reprise | Power BI Desktop | power-bi-fiche-magasin.png | 48 | 63 |
-| Power BI | Relations du modèle | nouvelle | Power BI Desktop, vue Modèle | power-bi-modele.png | 52 | 66 |
-| Power BI | Mécanisme d’actualisation | nouvelle | Power BI Desktop, page Accueil | pbi-extrait-actualisation.png | 36 | 44 |
-| Power BI | Périmètres des trois rôles et refus | reprise | « Afficher en tant que », identités fictives | pbi-roles-comparaison.png | 35 | 43 |
-| Power BI | Page complète sous le rôle du Québec | reprise | « Afficher en tant que », identité fictive | power-bi-role-quebec.png | 54 | 67 |
-| Power BI | Règle d’un rôle | nouvelle | Power BI Desktop, gestion des rôles | power-bi-regle-role.jpg | 53 | 66 |
-| Power BI | Accès administrateur d’un espace de travail | sans interface | rapport non publié dans Power BI Service | — | — | — |
-| Recette | Tests et rapprochement | nouvelle | scripts/verifier-projet.ps1, mode Local | verification-locale-846-tests.png | 39 | 47 |
-| Remise au jury | Accueil du fichier web | reprise | navigateur local | web-accueil.png | 38 | 45 |
-| Remise au jury | Arrivée sur Produits | reprise | navigateur local | web-produits.png | 49 | 64 |
-| Remise au jury | Arrivée sur Alertes | reprise | navigateur local | web-alertes.png | 50 | 65 |
+| Démarrage | Terminal 2, démarrage d’Order Pulse | essai local | banc local, base PostgreSQL jetable | terminal2-demarrage-order-pulse.png | 3 | 13 |
+| Démarrage | Services Docker et Order Pulse en marche | session réelle | scripts/verifier-projet.ps1, mode Session avec observabilité | verification-session-complete.png | 43 | 49 |
+| Démarrage | Services volontairement arrêtés | essai local | scripts/verifier-projet.ps1, mode Plateforme | verification-plateforme-arretee.png | 45 | 52 |
+| Order Pulse | Génération et journal d’activité | essai local | banc local, base PostgreSQL jetable | order-pulse-commandes.png | 5 | 15 |
+| Order Pulse | Inscription d’un client | essai local | banc local, base PostgreSQL jetable, coordonnées masquées | order-pulse-inscription.png | 6 | 16 |
+| Order Pulse | Inscription et vente confirmées | session réelle | vente réelle du 28/12/2026, noms et coordonnées retirés | vente-order-pulse.png | 22 | 32 |
+| PostgreSQL et copie | Commande avant et après changement d’état | essai local | banc local, base PostgreSQL jetable | postgresql-commande-avant-apres.png | 11 | 19 |
+| PostgreSQL et copie | Lignes lues, ajoutées et modifiées | essai local | programme de copie du projet, DuckDB à la place de Databricks | ingestion-cinq-passages.png | 13 | 21 |
+| Airflow | Graphe du DAG | essai local | interface Airflow 3.2.2, environnement temporaire, aucun lot lancé | airflow-graphe-dag.png | 18 | 29 |
+| Airflow | Détail du lot témoin | exécution réelle | journaux du projet, lot du 24/12/2026 | airflow-journal-lot-temoin.png | 20 | 30 |
+| Airflow | Dix tâches réussies du lot de la vente | session réelle | vente réelle du 28/12/2026, interface du projet | vente-airflow.png | 23 | 33 |
+| Databricks | La commande dans Bronze, Silver et Gold | session réelle | vente réelle du 28/12/2026, requête en lecture, adresse masquée | vente-quatre-couches.png | 14 | 23 |
+| dbt et qualité | Lignage des modèles | schéma vectoriel | Docs/images/dbt_lineage.svg, vérifié avec les modèles dbt | dbt-lignage.pdf | 64 | 78 |
+| dbt et qualité | Contrôles de Gold du lot de la vente | session réelle | vente réelle du 28/12/2026, journaux Loki dans Grafana | vente-journal-dbt.png | 24 | 33 |
+| Supervision | Grafana, disponibilité des services | session réelle | vente réelle du 28/12/2026 | grafana-1-plateforme.png | 60 | 73 |
+| Supervision | Grafana, pipeline Airflow | session réelle | vente réelle du 28/12/2026 | grafana-2-pipeline.png | 61 | 74 |
+| Supervision | Grafana, générateur et source | session réelle | vente réelle du 28/12/2026 | grafana-3-generateur.png | 62 | 75 |
+| Supervision | Grafana, fraîcheur et qualité | session réelle | vente réelle du 28/12/2026 | grafana-4-fraicheur.png | 63 | 76 |
+| Supervision | Retard affiché avant la relecture de Gold | session réelle | vente réelle du 28/12/2026 | grafana-cache-avant.png | 27 | 35 |
+| Supervision | Retard affiché après la relecture de Gold | session réelle | vente réelle du 28/12/2026 | grafana-cache-apres.png | 27 | 35 |
+| Supervision | Règles Prometheus et cibles | essai local | Prometheus et Alertmanager locaux | supervision-regles-et-cibles.png | 26 | 35 |
+| Supervision | Arrêt voulu puis panne simulée | essai local | Prometheus et Alertmanager locaux | supervision-arret-voulu-ou-panne.png | 29 | 36 |
+| Supervision | Incident simulé | essai local | boîte de messagerie locale | courriel-incident-exemple.png | 30 | 37 |
+| Supervision | Fin de l’incident simulé | essai local | boîte de messagerie locale | courriel-resolution-exemple.png | 30 | 37 |
+| Power BI | Mêmes cartes avant et après la vente | session réelle | vente réelle du 28/12/2026, filtres identiques | vente-avant-apres.png | 44 | 51 |
+| Power BI | Page Accueil | rapport remis | Power BI Desktop, modèle du 28/12/2026 | power-bi-accueil.png | 46 | 59 |
+| Power BI | Page Ventes | rapport remis | Power BI Desktop, modèle du 28/12/2026 | power-bi-ventes.png | 47 | 60 |
+| Power BI | Page Écarts | rapport remis | Power BI Desktop, modèle du 28/12/2026 | power-bi-ecarts.png | 48 | 61 |
+| Power BI | Page Magasins | rapport remis | Power BI Desktop, modèle du 28/12/2026 | power-bi-magasins.png | 49 | 62 |
+| Power BI | Page Produits | rapport remis | Power BI Desktop, modèle du 28/12/2026 | power-bi-produits.png | 50 | 63 |
+| Power BI | Page Clients et horaires | rapport remis | Power BI Desktop, modèle du 28/12/2026 | power-bi-clients-et-horaires.png | 51 | 64 |
+| Power BI | Page Alertes | rapport remis | Power BI Desktop, modèle du 28/12/2026 | power-bi-alertes.png | 52 | 65 |
+| Power BI | Fiche magasin | rapport remis | Power BI Desktop | power-bi-fiche-magasin.png | 53 | 66 |
+| Power BI | Relations du modèle | rapport remis | Power BI Desktop, vue Modèle | power-bi-modele.png | 57 | 69 |
+| Power BI | Dates de l’export et étapes d’actualisation | rapport remis | Power BI Desktop, page Accueil | pbi-extrait-actualisation.png | 40 | 46 |
+| Power BI | Périmètres des trois rôles et refus | simulation | « Afficher en tant que », identités fictives | pbi-roles-comparaison.png | 39 | 45 |
+| Power BI | Page complète sous le rôle du Québec | simulation | « Afficher en tant que », identité fictive | power-bi-role-quebec.png | 59 | 70 |
+| Power BI | Règle d’un rôle | rapport remis | Power BI Desktop, gestion des rôles | power-bi-regle-role.jpg | 58 | 69 |
+| Version web | Accueil du fichier web | fichier remis | navigateur local | web-accueil.png | 42 | 47 |
+| Version web | Arrivée sur Produits | fichier remis | navigateur local | web-produits.png | 54 | 67 |
+| Version web | Arrivée sur Alertes | fichier remis | navigateur local | web-alertes.png | 55 | 68 |
 
 ## Agrandissements
 
-Ces images sont découpées dans les vues natives ci-dessus, sans retouche.
+Ces images sont découpées dans les vues du rapport Power BI, sans retouche.
 
 | Fichier | Figure | Page |
 |---|---:|---:|
-| pbi-extrait-ventes-semaines.png | 27 | 37 |
-| pbi-extrait-ecarts-origine.png | 29 | 38 |
-| pbi-extrait-alertes-liste.png | 30 | 39 |
-| pbi-extrait-alertes-detail.png | 31 | 40 |
-| pbi-extrait-fiche-categories.png | 31 | 40 |
-| pbi-extrait-magasins-panier.png | 32 | 41 |
-| pbi-extrait-produits-dix-premiers.png | 33 | 41 |
-| pbi-extrait-seuils.png | 51 | 65 |
+| pbi-extrait-ventes-semaines.png | 31 | 39 |
+| pbi-extrait-ecarts-origine.png | 33 | 40 |
+| pbi-extrait-alertes-liste.png | 34 | 41 |
+| pbi-extrait-alertes-detail.png | 35 | 42 |
+| pbi-extrait-fiche-categories.png | 35 | 42 |
+| pbi-extrait-magasins-panier.png | 36 | 43 |
+| pbi-extrait-produits-dix-premiers.png | 37 | 43 |
+| pbi-extrait-seuils.png | 56 | 68 |
 
-## Vues à capturer pendant une prochaine session réelle
+## Vues absentes du rapport
 
-Ces vues demandent les services du projet. Aucun lot n’a été lancé pour obtenir une image.
-
-1. Terminal 1 : `docker compose -f airflow/docker-compose.yaml ps`, tous les services « healthy ».
-2. Airflow : grille du DAG `orchestrate`, puis détail d’un lot réussi.
-3. Databricks : exécution du SQL Warehouse et tables des schémas Bronze, Silver et Gold, sans l’adresse du serveur.
-4. Grafana : « Pipeline Airflow » et « Fraîcheur et qualité ».
-5. Loki : journal filtré sur `gold_facts_tests`.
+1. **Compte réel dans Power BI Service.** Le rapport n’est pas publié. Les rôles sont vérifiés dans Desktop, avec des identités fictives.
+2. **Réception réelle d’un courriel d’alerte.** L’envoi est désactivé. Les messages reproduits viennent d’un incident simulé et d’une boîte locale.
+3. **Page du SQL Warehouse Databricks.** Elle affiche l’adresse du service. La requête de contrôle et les journaux dbt la remplacent.
