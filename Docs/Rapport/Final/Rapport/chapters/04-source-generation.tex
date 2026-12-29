@@ -4,7 +4,9 @@
 \section{La base source locale}
 La base \tech{walmart-source-db} est un service PostgreSQL 16 défini dans le fichier Docker Compose. Elle est publiée sur l'adresse locale, port 5433, afin de ne pas entrer en conflit avec une installation PostgreSQL existante ni être visible du réseau. Son volume conserve les données entre deux démarrages.
 
-Lorsque ce volume est vide, un script d'initialisation prépare l'ensemble : création du schéma \tech{raw} et des six tables, chargement des fichiers CSV, application de la migration qui ajoute le curseur de changement, puis création de trois index. Le \cref{tab:volumes} indique les volumes de départ.
+Lorsque ce volume est vide, un script d'initialisation prépare l'ensemble : création du schéma \tech{raw} et des six tables, chargement des fichiers CSV, application de la migration qui ajoute le curseur de changement, puis création de trois index.
+
+Ces fichiers CSV forment un jeu de données (\emph{dataset}) local : ils sont conservés dans le dossier du projet et lus sur le poste, sans service externe. Ils ont fourni les premières données de la base ; le générateur ajoute ensuite les nouvelles ventes. Le \cref{tab:volumes} indique les volumes de départ.
 
 \begin{table}[htbp]
 \centering\caption{Volumes de la base source}\label{tab:volumes}

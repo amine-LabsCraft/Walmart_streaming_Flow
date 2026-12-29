@@ -36,6 +36,7 @@ Les chemins partent de la racine du projet. « Preuves privées » désigne le d
 | P30 | 28 panneaux Grafana sur 28 comparés à leur source, 12 cibles sur 12 joignables | Relevé panneau par panneau, preuves privées ; annexe E | Observé | Une session ; seuils d'âge rouges parce que la génération était arrêtée | 5, E |
 | P31 | Relevé perdu quand l'entrepôt se réveille, puis corrigé | airflow/monitoring/exporter ; tests/test_exporter.py ; 164 relevés complets de 11:00 à 11:41 UTC | Observé | Relecture de Gold toutes les 15 minutes, inchangée | 5 |
 | P32 | Deux lots en échec le 28/12/2026, à 9 h et à midi | Métadonnées d'Airflow et journal de veille de Windows | Observé | Portable refermé pendant le lot ; limite de 55 minutes dépassée | 5 |
+| P33 | Données de départ issues d'un jeu de données local : six fichiers CSV, 10 000 commandes et 30 021 lignes | Walmart Data Engineering/Walmart dataset, dossiers data et docker-init ; lignes comptées le 29/12/2026 | Observé | Données fictives, dont les valeurs ont ensuite été réalignées sur les règles du magasin | 1, 3 |
 
 ## Contradictions et traitement
 

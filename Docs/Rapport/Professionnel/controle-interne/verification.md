@@ -4,7 +4,7 @@ Le rapport suit le ticket de Camille, les traitements horaires, la supervision e
 
 ## Inspection visuelle du PDF final
 
-Les 81 pages ont été regardées sur les rendus de la compilation finale. La couverture porte les trois auteurs et l'image de la filière. Le sommaire et les listes précèdent les chapitres.
+Les 81 pages ont été regardées le 28 décembre 2026. Le 29 décembre, le nom de Hafsa CHAFFII a été corrigé et l'origine locale des données de départ a été précisée. Les pages 1, 9 et 20 ont été relues. Les 78 autres sont identiques en image. La couverture porte les trois auteurs et l'image de la filière. Le sommaire et les listes précèdent les chapitres.
 
 | Pages | Contenu |
 |---|---|
@@ -25,7 +25,7 @@ L'archive des sources a été extraite dans un dossier vierge, puis recompilée.
 
 Quatorze pages sont en paysage. Leurs écrans se lisent en pleine largeur. Le lignage de la page 78 reste net au zoom, car il est vectoriel. Les captures de la vente ne montrent ni nom, ni adresse, ni coordonnées.
 
-Empreinte SHA-256 du PDF inspecté page par page : 869e144aa0af7f79d76bc3bb86a8d1d3c255379ccde8946921deed10ed4ddd57
+Empreinte SHA-256 du PDF inspecté page par page : 431755e14c8854e4c97de7d304fa051ec3c170b924002412598ed5ac4e262b6f
 
 Le contrôle utilise une copie locale du vérificateur. Elle accepte les deux orientations du format A4, avec la même tolérance. Les avertissements de langue portent sur des titres répétés dans les tableaux et sur le vocabulaire technique.
 
@@ -48,7 +48,7 @@ Exécutés avec `verifier.py`.
 | Recompilation des sources dans un dossier propre | RÉUSSI | latexmk + LuaLaTeX |
 | Journal : renvois, citations, glyphes, débordements | RÉUSSI | aucun défaut bloquant |
 | Journal : autres avertissements | RÉUSSI | aucun |
-| PDF lisible et contenant du texte | RÉUSSI | 81 pages, 22109 mots |
+| PDF lisible et contenant du texte | RÉUSSI | 81 pages, 22163 mots |
 | Marqueurs de brouillon et renvois « ?? » | RÉUSSI | aucun |
 | Pages blanches | RÉUSSI | aucune |
 | Pages peu remplies | RÉUSSI | aucune |

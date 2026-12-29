@@ -61,7 +61,7 @@ Une ligne décrit un produit dans un panier. Un panier de trois produits différ
 
 </details>
 
-Ces six fichiers CSV remplissent la base source à sa création. Toutes les données sont synthétiques.
+Ces six fichiers CSV forment un jeu de données local. Ils sont conservés dans ce dossier et remplissent la base source à sa création, sans service externe. Toutes les données sont synthétiques.
 
 ## Reconstituer le premier ticket
 

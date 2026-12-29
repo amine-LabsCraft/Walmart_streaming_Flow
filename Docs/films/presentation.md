@@ -128,4 +128,4 @@ La capture du film montre le compteur après une première commande. Le parcours
 
 [Proposer un test](../../tests/README.md) · [Retrouver le projet sur GitHub](https://github.com/amine-LabsCraft/Walmart_streaming_Flow)
 
-*Projet réalisé par Amine AIT ALI, Ikram EL-MOUHTARIF et Hafsa CHAFII. Captures et schémas issus du dépôt. Voix française de synthèse, Sarah d’ElevenLabs. Musique instrumentale originale créée avec Sound.*
+*Projet réalisé par Amine AIT ALI, Ikram EL-MOUHTARIF et Hafsa CHAFFII. Captures et schémas issus du dépôt. Voix française de synthèse, Sarah d’ElevenLabs. Musique instrumentale originale créée avec Sound.*

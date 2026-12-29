@@ -500,7 +500,7 @@ Walmart Streaming Flow/
 │   ├── business_rules.py                 règles métier
 │   ├── realign_business_data.py          mise en cohérence de l'historique
 │   ├── ddl/, docker-init/                schéma et initialisation de la base source
-│   ├── data/                             fichiers CSV de départ
+│   ├── data/                             jeu de données local, six CSV de départ
 │   └── templates/, static/               pages et styles de l'interface
 ├── airflow/
 │   ├── docker-compose.yaml, Dockerfile   Airflow et base source

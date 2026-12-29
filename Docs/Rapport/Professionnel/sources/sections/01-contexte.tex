@@ -56,6 +56,8 @@ Direction du réseau & Quel magasin examiner en premier ? & Pages Ventes et Aler
 \subsection{Un périmètre pédagogique, fixé dès le départ}
 Le réseau compte 25~supercentres dans neuf provinces, 500~produits, 250~employés et environ \num{2000}~clients. Un générateur crée les ventes. Elles ne décrivent ni l'activité de l'enseigne ni les habitudes d'une population observée.
 
+\textbf{Les données de départ forment un jeu de données local.} Ce sont six fichiers CSV conservés dans le dossier du projet, avec \num{10000}~commandes et \num{30021}~lignes d'articles. PostgreSQL les charge à la création de la base, sans service externe. Order Pulse ajoute ensuite les nouvelles ventes.
+
 Trois sujets sont exclus. Aucun besoin simulé ne justifie une analyse à la seconde. La plateforme s'exécute sur un seul poste, sans haute disponibilité. Enfin, un modèle prédictif demanderait d'abord des données réelles.
 
 \begin{encadre}{Critère de réussite}

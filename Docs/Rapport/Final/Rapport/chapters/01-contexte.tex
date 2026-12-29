@@ -13,23 +13,9 @@ Le projet modélise un réseau de vingt-cinq supercentres répartis dans neuf pr
 Ces propriétés donnent un contenu concret à des notions souvent présentées de manière abstraite : atomicité, idempotence, historisation, grain d'une table de faits.
 
 \section{Cadre du projet}
-Walmart Streaming Flow est un projet pédagogique et de portfolio réalisé par Amine AIT ALI, Ikram EL-MOUHTARIF et Hafsa CHAFII. Il n'a aucun lien avec Walmart Inc. et n'utilise aucune donnée de l'entreprise : les clients, les employés et les ventes sont synthétiques. L'enseigne sert de cadre métier, reconnaissable par tous, à un exercice d'ingénierie.
+Walmart Streaming Flow est un projet pédagogique et de portfolio réalisé par Amine AIT ALI, Ikram EL-MOUHTARIF et Hafsa CHAFFII. Il n'a aucun lien avec Walmart Inc. et n'utilise aucune donnée de l'entreprise : les clients, les employés et les ventes sont synthétiques. Les données de départ proviennent d'un jeu de données local, au format CSV. L'enseigne sert de cadre métier, reconnaissable par tous, à un exercice d'ingénierie.
 
-Le travail a progressé par étapes successives, visibles dans l'historique Git du dépôt et résumées dans le \cref{tab:demarche}. Cette progression compte autant que l'état final : plusieurs mécanismes décrits plus loin, comme la fenêtre de recouvrement ou les reprises automatiques, sont des réponses à des problèmes rencontrés en cours de route.
-
-\begin{table}[htbp]
-\centering\caption{Principales étapes du projet d'après l'historique Git}\label{tab:demarche}
-{\tabfont
-\begin{tabularx}{\textwidth}{L{3.1cm}Y}
-\toprule \throw\thd{Période (2026)} & \thd{Travaux}\\ \midrule
-25 au 31 juillet & Mise en place du dépôt, première chaîne de bout en bout et documentation de l'architecture\\
-1\textsuperscript{er} au 4 août & Inscription de clients, corrections du modèle Gold, guide Power BI, observabilité Grafana\\
-16 octobre & Remplacement de la base PostgreSQL hébergée par une base locale sous Docker, puis refonte de l'interface Order Pulse\\
-17 octobre & Règles métier de supermarché, modèle Gold en étoile, durcissement du pipeline\\
-18 octobre & Compte à rebours animé dans Order Pulse\\
-\bottomrule
-\end{tabularx}}
-\end{table}
+Le travail a progressé par étapes successives. Cette progression compte autant que l'état final : plusieurs mécanismes décrits plus loin, comme la fenêtre de recouvrement ou les reprises automatiques, sont des réponses à des problèmes rencontrés en cours de route.
 
 \section{Problématique}
 Dans une première version, la source était essentiellement un jeu de données chargé une fois, enrichi de commandes tirées au hasard. Un tel pipeline peut être correct sans que l'on sache s'il résisterait à une activité réelle. Dès que la source évolue en permanence, quatre questions se posent :

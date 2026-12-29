@@ -174,7 +174,7 @@ Nous avons exécuté cinq passages du programme réel sur la base jetable. La \f
 Le deuxième passage est la preuve attendue : \num{1672}~lignes relues et aucune écriture. Les magasins, les produits et les employés partagent la même date de mise à jour. Ils sont donc relus à chaque fois, sans effet sur la cible.
 
 \subsection{Refuser une source réinitialisée}
-Si la base des ventes est recréée, sa numérotation repart de zéro. Les nouvelles commandes sembleraient plus anciennes que celles de Bronze et seraient ignorées. Le programme compare donc les deux numéros avant la première écriture. Il s'arrête avec un message explicite et indique la procédure de restauration. Aucune nouvelle tentative n'est lancée, car elle ne corrigerait rien.
+Si la base des ventes est recréée à partir des CSV locaux, sa numérotation repart de zéro. Les nouvelles commandes sembleraient plus anciennes que celles de Bronze et seraient ignorées. Le programme compare donc les deux numéros avant la première écriture. Il s'arrête avec un message explicite et indique la procédure de restauration. Aucune nouvelle tentative n'est lancée, car elle ne corrigerait rien.
 
 \begin{encadre}{Deux limites connues de la copie}
 Une ligne effacée physiquement de la source reste dans Bronze, car son absence d'un lot ne prouve rien. Le générateur n'efface jamais de ligne : il change un état. Par ailleurs, une transaction restée ouverte pendant plus de \num{1000}~versions échapperait à la marge.
