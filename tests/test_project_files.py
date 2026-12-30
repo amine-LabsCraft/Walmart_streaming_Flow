@@ -87,6 +87,7 @@ def test_picture_opens(name):
 # -- Links of the guides ----------------------------------------------------
 
 PUBLIC = "https://amine-labscraft.github.io/Walmart_streaming_Flow/"
+DIRECT = "https://github.com/amine-LabsCraft/Walmart_streaming_Flow/raw/main/"
 LINK = re.compile(r"\]\(\s*<?([^)\s>]+)>?(?:\s+\"[^\"]*\")?\s*\)|(?:src|href|srcset)=\"([^\"]+)\"")
 CODE = re.compile(r"^(```|~~~).*?^\1", re.MULTILINE | re.DOTALL)
 
@@ -122,6 +123,8 @@ def test_links_lead_somewhere(name):
         target, folder = first or second, (ROOT / name).parent
         if target.startswith(PUBLIC):
             target, folder = target.removeprefix(PUBLIC), ROOT
+        elif target.startswith(DIRECT):
+            target, folder = target.removeprefix(DIRECT), ROOT
         elif re.match(r"[a-z][a-z0-9+.-]*:|//", target, re.IGNORECASE):
             continue
         path, _, anchor = unquote(target).partition("#")

@@ -66,8 +66,8 @@ Commencez par les notes orales. Pour déplacer un bloc entier, vérifiez ensuite
 - [main.tex](main.tex)
 - [metadata.tex](metadata.tex)
 - [Notes_Orales.md](Notes_Orales.md)
-- [PDF de soutenance](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/Rapport/Final/Presentation/Walmart_Streaming_Flow_Soutenance.pdf) et [notes orales](Notes_Orales.md).
-- [Walmart_Streaming_Flow_Soutenance.pdf](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/Rapport/Final/Presentation/Walmart_Streaming_Flow_Soutenance.pdf)
+- [PDF de soutenance](https://github.com/amine-LabsCraft/Walmart_streaming_Flow/raw/main/Docs/Rapport/Final/Presentation/Walmart_Streaming_Flow_Soutenance.pdf) et [notes orales](Notes_Orales.md).
+- [Walmart_Streaming_Flow_Soutenance.pdf](https://github.com/amine-LabsCraft/Walmart_streaming_Flow/raw/main/Docs/Rapport/Final/Presentation/Walmart_Streaming_Flow_Soutenance.pdf)
 
 </details>
 

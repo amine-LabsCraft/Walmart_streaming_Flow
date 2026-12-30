@@ -10,8 +10,8 @@ Suivez une commande depuis la caisse jusqu’aux alertes. Pour la soutenance, ou
 
 | Besoin | Document principal | Pour aller plus loin |
 |---|---|---|
-| Remettre le projet | [Rapport illustré · 96 pages](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/Rapport/Professionnel/a-remettre/rapport.pdf) | [Mémoire · 75 pages](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/Rapport/Final/Rapport/Walmart_Streaming_Flow_Rapport_PFE.pdf) |
-| Présenter au jury | [Diapositives](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/Rapport/Final/Presentation/Walmart_Streaming_Flow_Soutenance.pdf) | [Notes orales](Rapport/Final/Presentation/Notes_Orales.md) |
+| Remettre le projet | [Rapport illustré · 96 pages](https://github.com/amine-LabsCraft/Walmart_streaming_Flow/raw/main/Docs/Rapport/Professionnel/a-remettre/rapport.pdf) | [Mémoire · 75 pages](https://github.com/amine-LabsCraft/Walmart_streaming_Flow/raw/main/Docs/Rapport/Final/Rapport/Walmart_Streaming_Flow_Rapport_PFE.pdf) |
+| Présenter au jury | [Diapositives](https://github.com/amine-LabsCraft/Walmart_streaming_Flow/raw/main/Docs/Rapport/Final/Presentation/Walmart_Streaming_Flow_Soutenance.pdf) | [Notes orales](Rapport/Final/Presentation/Notes_Orales.md) |
 | Montrer les sept pages | [Télécharger la démonstration](../powerbi/rapport/partage/Walmart_Streaming_Flow.zip?raw=true) | [Droits et alertes](ALERTES_MAGASINS.md) |
 | Reproduire les résultats | [Recette](RECETTE_CORRECTIONS.md) | [Preuves](Rapport/Final/Audit/README.md) |
 | Comprendre le pipeline | [Film de cinq minutes](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/?media=films/presentation.mp4) | [Architecture](ARCHITECTURE.md) et [démarrage](RUNBOOK.md) |
@@ -73,7 +73,7 @@ Ouvrez la **[médiathèque](https://amine-labscraft.github.io/Walmart_streaming_
 
 | Votre objectif | Point de départ | Pour approfondir |
 |---|---|---|
-| Présenter le projet | [Rapport professionnel · 96 pages](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/Rapport/Professionnel/a-remettre/rapport.pdf) · [Mémoire · 75 pages](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/Rapport/Final/Rapport/Walmart_Streaming_Flow_Rapport_PFE.pdf) · [Soutenance · 27 diapositives](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/Rapport/Final/Presentation/Walmart_Streaming_Flow_Soutenance.pdf) · [Recette finale](RECETTE_CORRECTIONS.md) |
+| Présenter le projet | [Rapport professionnel · 96 pages](https://github.com/amine-LabsCraft/Walmart_streaming_Flow/raw/main/Docs/Rapport/Professionnel/a-remettre/rapport.pdf) · [Mémoire · 75 pages](https://github.com/amine-LabsCraft/Walmart_streaming_Flow/raw/main/Docs/Rapport/Final/Rapport/Walmart_Streaming_Flow_Rapport_PFE.pdf) · [Soutenance · 27 diapositives](https://github.com/amine-LabsCraft/Walmart_streaming_Flow/raw/main/Docs/Rapport/Final/Presentation/Walmart_Streaming_Flow_Soutenance.pdf) · [Recette finale](RECETTE_CORRECTIONS.md) |
 | Expliquer un résultat | [Rapport à sept pages](../powerbi/rapport/README.md) | [Démonstration des rôles](../powerbi/rapport/alertes/demonstration.md) |
 | Illustrer une étape | [Schémas SVG et captures PNG](images/README.md) | [Vidéos, audio et transcription](films/README.md) |
 | Reproduire une vérification | [Sources et contrôles des rapports](Rapport/README.md) | [Organisation et mise à jour de Docs](ORGANISATION.md) |

@@ -61,7 +61,7 @@ Suivez les inclusions depuis main.tex jusqu’au chapitre concerné. Une illustr
 - [main.tex](main.tex)
 - [metadata.tex](metadata.tex)
 - [references.bib](references.bib)
-- [Walmart_Streaming_Flow_Rapport_PFE.pdf](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/Rapport/Final/Rapport/Walmart_Streaming_Flow_Rapport_PFE.pdf)
+- [Walmart_Streaming_Flow_Rapport_PFE.pdf](https://github.com/amine-LabsCraft/Walmart_streaming_Flow/raw/main/Docs/Rapport/Final/Rapport/Walmart_Streaming_Flow_Rapport_PFE.pdf)
 
 </details>
 

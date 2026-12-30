@@ -1,6 +1,6 @@
 # Recette finale du projet
 
-[Accueil](../README.md) · [Rapport illustré](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/Rapport/Professionnel/a-remettre/rapport.pdf) · [Sources](Rapport/Sources_professionnelles.zip?raw=true) · [Soutenance](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/Rapport/Final/Presentation/Walmart_Streaming_Flow_Soutenance.pdf)
+[Accueil](../README.md) · [Rapport illustré](https://github.com/amine-LabsCraft/Walmart_streaming_Flow/raw/main/Docs/Rapport/Professionnel/a-remettre/rapport.pdf) · [Sources](Rapport/Sources_professionnelles.zip?raw=true) · [Soutenance](https://github.com/amine-LabsCraft/Walmart_streaming_Flow/raw/main/Docs/Rapport/Final/Presentation/Walmart_Streaming_Flow_Soutenance.pdf)
 
 **Périmètre.** Une vente réelle a traversé la plateforme le 28 décembre 2026, d'Order Pulse à Power BI. La démonstration utilise les données simulées du 13 juillet au 11 octobre 2026. Les essais locaux emploient des données inventées. Aucun accès à Power BI Service et aucun envoi de courriel ne font partie de cette recette.
 
@@ -23,7 +23,7 @@ La session du 28 décembre 2026 a créé une inscription et une commande dans Or
 
 | Contrôle | Résultat attendu | Résultat observé | Preuve | Statut |
 |---|---|---|---|---|
-| Création | Un client et une commande enregistrés depuis l'interface | Inscription à 10:30:15, commande de 96,95 $ à 10:30:39 | [Rapport](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/Rapport/Professionnel/a-remettre/rapport.pdf), figure 24 | Validé |
+| Création | Un client et une commande enregistrés depuis l'interface | Inscription à 10:30:15, commande de 96,95 $ à 10:30:39 | [Rapport](https://github.com/amine-LabsCraft/Walmart_streaming_Flow/raw/main/Docs/Rapport/Professionnel/a-remettre/rapport.pdf), figure 24 | Validé |
 | Passage du lot | Dix tâches réussies, sans reprise | 9 min 42 s, 153 contrôles dbt réussis : 106, 6 et 41 | Rapport, figures 25 et 26 | Validé |
 | Conservation | Quatre lignes et le même montant dans chaque couche | 96,95 $ dans Bronze, Silver technique, Silver métier et Gold | Rapport, figure 16 | Validé |
 | Effet dans Power BI | Les cartes varient des montants calculés dans PostgreSQL | +1 commande payée, +96,95 $ et +1 inscrit sur la période isolée, sans écart | Rapport, figure 48 et tableau 46 | Validé |

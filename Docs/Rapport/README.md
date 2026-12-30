@@ -64,9 +64,9 @@ Le rapport suit la commande de la caisse aux sept pages du tableau de bord. Pour
 
 | Usage | Document | Complément |
 |---|---|---|
-| Présenter le projet | [Rapport professionnel · 96 pages](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/Rapport/Professionnel/a-remettre/rapport.pdf) | [Sources LaTeX](Sources_professionnelles.zip?raw=true) · [Recompiler](Professionnel/sources/COMPILER.md) |
-| Justifier les choix techniques | [Mémoire de soutenance · 75 pages](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/Rapport/Final/Rapport/Walmart_Streaming_Flow_Rapport_PFE.pdf) | [Sources](Final/Rapport/README.md) |
-| Préparer l’oral | [Diapositives · 22 principales et 5 de secours](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/Rapport/Final/Presentation/Walmart_Streaming_Flow_Soutenance.pdf) | [Notes orales](Final/Presentation/Notes_Orales.md) |
+| Présenter le projet | [Rapport professionnel · 96 pages](https://github.com/amine-LabsCraft/Walmart_streaming_Flow/raw/main/Docs/Rapport/Professionnel/a-remettre/rapport.pdf) | [Sources LaTeX](Sources_professionnelles.zip?raw=true) · [Recompiler](Professionnel/sources/COMPILER.md) |
+| Justifier les choix techniques | [Mémoire de soutenance · 75 pages](https://github.com/amine-LabsCraft/Walmart_streaming_Flow/raw/main/Docs/Rapport/Final/Rapport/Walmart_Streaming_Flow_Rapport_PFE.pdf) | [Sources](Final/Rapport/README.md) |
+| Préparer l’oral | [Diapositives · 22 principales et 5 de secours](https://github.com/amine-LabsCraft/Walmart_streaming_Flow/raw/main/Docs/Rapport/Final/Presentation/Walmart_Streaming_Flow_Soutenance.pdf) | [Notes orales](Final/Presentation/Notes_Orales.md) |
 | Vérifier les résultats | [Recette finale](../RECETTE_CORRECTIONS.md) | [Captures](Professionnel/controle-interne/captures.md) · [Preuves](Professionnel/controle-interne/preuves.md) · [Vérification](Professionnel/controle-interne/verification.md) |
 
 Les trois supports utilisent les mêmes chiffres de référence.
@@ -87,9 +87,9 @@ Les fichiers de remise conservent leur état à la date de compilation. Pour les
 
 | Si vous avez… | Ouvrez… | À regarder |
 |---|---|---|
-| Une minute | [Soutenance en PDF](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/Rapport/Final/Presentation/Walmart_Streaming_Flow_Soutenance.pdf) | Le parcours d’une vente |
+| Une minute | [Soutenance en PDF](https://github.com/amine-LabsCraft/Walmart_streaming_Flow/raw/main/Docs/Rapport/Final/Presentation/Walmart_Streaming_Flow_Soutenance.pdf) | Le parcours d’une vente |
 | Une question sur les résultats | [Vérification technique](Final/Audit/README.md) | La source et la date de chaque observation |
-| Le temps de lire le projet | [Mémoire de soutenance](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/Rapport/Final/Rapport/Walmart_Streaming_Flow_Rapport_PFE.pdf) | Les choix techniques, les résultats et leurs limites |
+| Le temps de lire le projet | [Mémoire de soutenance](https://github.com/amine-LabsCraft/Walmart_streaming_Flow/raw/main/Docs/Rapport/Final/Rapport/Walmart_Streaming_Flow_Rapport_PFE.pdf) | Les choix techniques, les résultats et leurs limites |
 
 Pour recompiler le [rapport professionnel](Professionnel/sources/COMPILER.md), utilisez LuaLaTeX. Les [instructions pour le mémoire et les diapositives](Final/README.md#recompiler) utilisent Tectonic. [Revenir à la médiathèque](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/index.html#rapports)
 

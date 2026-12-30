@@ -55,8 +55,8 @@ Les métadonnées académiques et la charte commune sont conservées en deux exe
 
 | Livrable | Fichier |
 |---|---|
-| Rapport de PFE | [Rapport/Walmart_Streaming_Flow_Rapport_PFE.pdf](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/Rapport/Final/Rapport/Walmart_Streaming_Flow_Rapport_PFE.pdf) |
-| Présentation | [Presentation/Walmart_Streaming_Flow_Soutenance.pdf](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/Rapport/Final/Presentation/Walmart_Streaming_Flow_Soutenance.pdf) |
+| Rapport de PFE | [Rapport/Walmart_Streaming_Flow_Rapport_PFE.pdf](https://github.com/amine-LabsCraft/Walmart_streaming_Flow/raw/main/Docs/Rapport/Final/Rapport/Walmart_Streaming_Flow_Rapport_PFE.pdf) |
+| Présentation | [Presentation/Walmart_Streaming_Flow_Soutenance.pdf](https://github.com/amine-LabsCraft/Walmart_streaming_Flow/raw/main/Docs/Rapport/Final/Presentation/Walmart_Streaming_Flow_Soutenance.pdf) |
 | Notes orales | [Presentation/Notes_Orales.md](Presentation/Notes_Orales.md) |
 | Contrôle qualité | [Vérification des résultats](Audit/README.md) |
 
