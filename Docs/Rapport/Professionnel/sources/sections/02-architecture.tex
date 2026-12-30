@@ -1,21 +1,8 @@
 \section{Démarche et architecture}
 \subsection{Une construction par étapes vérifiées}
-Le projet a progressé par versions complètes, chacune capable de conduire une vente jusqu'à l'analyse. Le \tabref{tab:etapes} résume ce que chaque étape a apporté.
+Le projet a progressé par versions complètes, chacune capable de conduire une vente jusqu'à l'analyse. La première a relié la caisse au rapport. Les suivantes ont installé la base sur le poste, écrit les règles de vente, puis ajouté les rôles, les alertes et les tests.
 
-\begin{table}[htbp]\centering
-\caption{Étapes du projet en 2026}\label{tab:etapes}
-\begin{tabularx}{\linewidth}{@{}P{36mm}L L@{}}
-\toprule \tete{Période} & \tete{Travaux} & \tete{Problème résolu}\\\midrule
-25 juillet au 4 août & Première chaîne complète, inscription des clients, supervision & Valider le trajet d'une vente\\
-16 au 18 octobre & Base locale, règles de vente, étoile, nouvelle interface Order Pulse & Dépendance à un service distant et ventes tirées au hasard\\
-Première moitié de décembre & Nouveaux lots, mémoire et mesures de durée & Connaître le comportement réel de la chaîne\\
-Seconde moitié de décembre & Rapport à sept pages, rôles, publication contrôlée, tests locaux et alertes & Rendre les résultats lisibles et vérifiables\\
-\bottomrule
-\end{tabularx}
-\source{historique Git du projet et journaux d'exécution d'Airflow.}
-\end{table}
-
-La première version avait une faiblesse instructive. Les ventes y étaient réparties de façon presque uniforme sur vingt-quatre heures. Un tableau de bord exact n'aurait montré que du bruit. La qualité de l'analyse commence donc à la source, avant la première transformation.
+La première version avait une faiblesse instructive. Les ventes y étaient réparties de façon presque uniforme sur vingt-quatre heures. Un tableau de bord exact n'aurait montré que du bruit. La qualité de l'analyse commence donc à la source, avant la première transformation. Le chapitre~\ref{sec:jeu-local} montre ces données de départ et leur correction.
 
 \subsection{Un outil retenu pour chaque besoin}
 Le \tabref{tab:choix} donne la raison de chaque choix et ce qu'il coûte. Aucun outil n'a été ajouté sans besoin identifié.
@@ -99,7 +86,7 @@ La plateforme fonctionne par sessions, au moment où l'équipe en a besoin. Deux
 
 \begin{table}[htbp]\centering
 \caption{Les deux terminaux d'une session}\label{tab:terminaux}
-\begin{tabularx}{\linewidth}{@{}P{22mm}P{50mm}L@{}}
+\begin{tabularx}{\linewidth}{@{}P{22mm}P{64mm}L@{}}
 \toprule \tete{Terminal} & \tete{Services démarrés} & \tete{Effet d'une fermeture}\\\midrule
 1, Docker & Base des ventes, six services Airflow et, avec le profil de supervision, neuf services d'observation & Aucun lot n'est lancé. Les volumes conservent les données.\\
 2, Order Pulse & Application locale de caisse, port 5050 par défaut & Aucune nouvelle vente. Le traitement peut continuer.\\
@@ -131,4 +118,4 @@ Le ticket de Camille contient trois articles différents, dont un en double. La 
 \source{exemple fictif, identifiants obtenus lors du passage sur la base jetable du 27 décembre 2026.}
 \end{figure}
 
-Une commande occupe une ligne dans la table \texttt{orders} et trois lignes dans \texttt{order\_items}. Compter les lignes donnerait trois ventes. Additionner les quantités donne quatre unités. Le nombre de commandes se calcule donc toujours sur les identifiants distincts.
+Compter les lignes donnerait trois ventes, et additionner les quantités en donnerait quatre. Le nombre de commandes se calcule donc toujours sur les identifiants distincts.

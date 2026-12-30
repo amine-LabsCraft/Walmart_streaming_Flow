@@ -1,4 +1,4 @@
-\section{Validation des résultats}
+\section{Validation des résultats}\label{sec:validation}
 \subsection{Six niveaux de preuve à ne pas confondre}
 Une règle écrite n'est pas une règle exécutée. Un essai sur le poste ne prouve pas le comportement d'un service distant. Le \tabref{tab:preuves} classe les preuves utilisées dans ce rapport, de la plus faible à la plus forte.
 
@@ -100,7 +100,7 @@ Tout l'historique & \num{9812} puis \num{9814} & \num{559632.89} puis \num{55980
 \source{modèle Power BI avant et après l'actualisation du 28 décembre 2026 à 10:43 UTC. Aucun écart avec les valeurs calculées dans PostgreSQL.}
 \end{table}
 
-La personne inscrite n'est pas celle qui achète. Les inscrits gagnent une unité, même sans achat. L'acheteur était déjà client : il compte dans une période récente, mais ne change pas le total de l'historique. La période de référence du chapitre~6 ne bouge pas. Une vente de décembre ne réécrit pas l'automne.
+La personne inscrite n'est pas celle qui achète. Les inscrits gagnent une unité, même sans achat. L'acheteur était déjà client : il compte dans une période récente, mais ne change pas le total de l'historique. La période de référence du chapitre~\ref{sec:analyse} ne bouge pas. Une vente de décembre ne réécrit pas l'automne.
 
 \subsection{Des améliorations mesurées}
 Le \tabref{tab:avant-apres} compare le projet au début et à la fin de la révision de décembre. Chaque ligne provient du même essai, joué sur les deux versions.
@@ -131,7 +131,7 @@ La \figref{fig:arretee} montre la vérification demandée alors que Docker est v
 \end{figure}
 
 \subsection{État des objectifs}
-Le \tabref{tab:bilan} reprend les objectifs du chapitre~1. Un objectif est atteint lorsqu'une exécution ou une mesure le confirme.
+Le \tabref{tab:bilan} reprend les objectifs du chapitre~\ref{sec:contexte-projet}. Un objectif est atteint lorsqu'une exécution ou une mesure le confirme.
 
 \begin{table}[htbp]\centering
 \caption{État des objectifs au 28 décembre 2026}\label{tab:bilan}
@@ -149,7 +149,7 @@ Orienter la décision & \atteint & Neuf magasins classés, deux enquêtes distin
 Limiter chaque lecteur & \partiel & Trois rôles vérifiés dans Desktop. Aucun compte réel essayé en ligne.\\
 \bottomrule
 \end{tabularx}
-\source{résultats des chapitres 3 à 7.}
+\source{résultats des chapitres~\ref{sec:production} à~\ref{sec:validation}.}
 \end{table}
 
 \subsection{Ce qui n'a pas été vérifié}\label{sec:non-verifie}

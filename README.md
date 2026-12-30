@@ -579,8 +579,8 @@ Walmart Streaming Flow/
 | Installer, lancer ou dépanner | [RUNBOOK.md](Docs/RUNBOOK.md) |
 | Suivre l'état de la plateforme | [MONITORING.md](Docs/MONITORING.md) |
 | Explorer le rapport et ses calculs | [Power BI](powerbi/rapport/README.md) |
-| Lire le rapport professionnel | [Rapport, 81 pages](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/Rapport/Professionnel/a-remettre/rapport.pdf) |
-| Lire le mémoire de soutenance | [Mémoire, 68 pages](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/Rapport/Final/Rapport/Walmart_Streaming_Flow_Rapport_PFE.pdf) |
+| Lire le rapport professionnel | [Rapport, 96 pages](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/Rapport/Professionnel/a-remettre/rapport.pdf) |
+| Lire le mémoire de soutenance | [Mémoire, 75 pages](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/Rapport/Final/Rapport/Walmart_Streaming_Flow_Rapport_PFE.pdf) |
 | Revoir la soutenance | [Présentation, 27 diapositives](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/Rapport/Final/Presentation/Walmart_Streaming_Flow_Soutenance.pdf) |
 
 ## L'auteur

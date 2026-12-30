@@ -1,4 +1,4 @@
-\section{Production et ingestion}
+\section{Production et ingestion}\label{sec:production}
 \subsection{Order Pulse tient le rôle des caisses}
 Une plateforme de données ne vaut que par les événements qu'elle reçoit. Order Pulse les produit depuis une page web locale. L'opérateur démarre la génération, règle l'intervalle de 2~secondes à 1~heure, puis l'arrête quand il le souhaite. La \figref{fig:op-commandes} montre une session en cours.
 
@@ -173,7 +173,7 @@ Nous avons exécuté cinq passages du programme réel sur la base jetable. La \f
 
 Le deuxième passage est la preuve attendue : \num{1672}~lignes relues et aucune écriture. Les magasins, les produits et les employés partagent la même date de mise à jour. Ils sont donc relus à chaque fois, sans effet sur la cible.
 
-\subsection{Refuser une source réinitialisée}
+\subsection{Refuser une source réinitialisée}\label{sec:reinitialisation}
 Si la base des ventes est recréée à partir des CSV locaux, sa numérotation repart de zéro. Les nouvelles commandes sembleraient plus anciennes que celles de Bronze et seraient ignorées. Le programme compare donc les deux numéros avant la première écriture. Il s'arrête avec un message explicite et indique la procédure de restauration. Aucune nouvelle tentative n'est lancée, car elle ne corrigerait rien.
 
 \begin{encadre}{Deux limites connues de la copie}

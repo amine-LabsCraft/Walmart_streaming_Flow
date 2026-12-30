@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=1cm,y=1cm,
+  t/.style={wsf blue,text width=2.46cm,minimum height=1.0cm,font=\sffamily\footnotesize\bfseries,inner sep=3pt},
+  e/.style={wsf box,draw=wsfline,text width=2.46cm,minimum height=2.05cm,font=\sffamily\scriptsize,inner sep=3pt}]
+  \node[t,wsf cream,font=\sffamily\footnotesize\bfseries,inner sep=3pt] (a) at (1.35,2.2) {Colonnes\\de Gold};
+  \node[t] (b) at (4.65,2.2) {Mesures\\de base};
+  \node[t] (c) at (7.95,2.2) {Comparaisons};
+  \node[t] (d) at (11.25,2.2) {Statuts};
+  \node[t,wsf solid,font=\sffamily\footnotesize\bfseries,inner sep=3pt] (f) at (14.55,2.2) {Phrases\\et images};
+  \node[e] at (1.35,.5) {\texttt{net\_sales\_amount}\\[2pt]\texttt{returned\_amount}\\[2pt]\texttt{order\_id}\\[2pt]\texttt{date}};
+  \node[e] at (4.65,.5) {CA net\\[2pt]Montant retourné\\[2pt]Commandes payées\\[2pt]Panier moyen};
+  \node[e] at (7.95,.5) {CA net de la période précédente\\[2pt]Écart CA\\[2pt]Effet volume\\[2pt]Effet panier};
+  \node[e] at (11.25,.5) {Alerte niveau\\[2pt]Magasins en alerte\\[2pt]Baisses de CA cumulées};
+  \node[e] at (14.55,.5) {Message magasins\\[2pt]Motif de l'alerte\\[2pt]Barre de répartition};
+  \foreach \x/\y in {a/b,b/c,c/d,d/f} \draw[wsf arrow] (\x)--(\y);
+\end{tikzpicture}

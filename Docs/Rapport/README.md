@@ -64,12 +64,18 @@ Le rapport suit la commande de la caisse aux sept pages du tableau de bord. Pour
 
 | Usage | Document | Complément |
 |---|---|---|
-| Présenter le projet | [Rapport professionnel · 81 pages](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/Rapport/Professionnel/a-remettre/rapport.pdf) | [Sources LaTeX](Sources_professionnelles.zip?raw=true) · [Recompiler](Professionnel/sources/COMPILER.md) |
-| Justifier les choix techniques | [Mémoire de soutenance · 68 pages](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/Rapport/Final/Rapport/Walmart_Streaming_Flow_Rapport_PFE.pdf) | [Sources](Final/Rapport/README.md) |
+| Présenter le projet | [Rapport professionnel · 96 pages](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/Rapport/Professionnel/a-remettre/rapport.pdf) | [Sources LaTeX](Sources_professionnelles.zip?raw=true) · [Recompiler](Professionnel/sources/COMPILER.md) |
+| Justifier les choix techniques | [Mémoire de soutenance · 75 pages](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/Rapport/Final/Rapport/Walmart_Streaming_Flow_Rapport_PFE.pdf) | [Sources](Final/Rapport/README.md) |
 | Préparer l’oral | [Diapositives · 22 principales et 5 de secours](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/Rapport/Final/Presentation/Walmart_Streaming_Flow_Soutenance.pdf) | [Notes orales](Final/Presentation/Notes_Orales.md) |
 | Vérifier les résultats | [Recette finale](../RECETTE_CORRECTIONS.md) | [Captures](Professionnel/controle-interne/captures.md) · [Preuves](Professionnel/controle-interne/preuves.md) · [Vérification](Professionnel/controle-interne/verification.md) |
 
 Les trois supports utilisent les mêmes chiffres de référence.
+
+| Sujet | Rapport professionnel | Mémoire de soutenance |
+|---|---|---|
+| Jeu de données local : contenu des six fichiers CSV, chargement, défauts et correction | Chapitre 3, pages 15 à 19 | Sections 4.2 et 4.8, pages 15 à 17, puis 21 à 23 |
+| Formules DAX : mesures, contexte de filtre, périodes et alertes | Sections 8.1 à 8.8, pages 52 à 57 | Section 7.2, pages 39 à 43 |
+| Rôles : règles, identités d'essai et accès réels | Sections 8.9 à 8.12, pages 58 à 61 | Section 7.3, pages 44 à 46 |
 
 ## Le cas à présenter au jury
 

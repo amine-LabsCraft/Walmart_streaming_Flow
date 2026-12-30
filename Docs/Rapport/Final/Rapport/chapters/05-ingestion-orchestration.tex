@@ -56,7 +56,7 @@ Les tables suivies par date montrent la contrepartie. Le réalignement a donné 
 
 Cette protection a ses limites. Elle couvre un retard inférieur à 1\,000 versions, ce qui est largement suffisant pour des transactions de quelques millisecondes, mais resterait à revoir avec un débit très supérieur. Elle ne détecte pas non plus les suppressions physiques ; le projet utilise pour cela un indicateur logique, \tech{is\_active}.
 
-\subsection{La protection contre une source réinitialisée}
+\subsection{La protection contre une source réinitialisée}\label{sec:source-reinitialisee}
 Si le volume Docker de la source est supprimé, la base est recréée à partir des CSV et ses numéros repartent de plus bas. Sans protection, deux erreurs graves surviendraient : les nouvelles commandes seraient ignorées car situées sous le repère, et leurs identifiants réutilisés écraseraient d'anciennes commandes.
 
 La fonction \tech{check\_source\_not\_reset()} compare donc, avant toute écriture, le maximum de la source à celui de Bronze. Si la source est en retard, elle lève une erreur \tech{SourceResetError}. Airflow la traduit en échec définitif, sans nouvelle tentative, puisque attendre ne corrigerait rien. Le message indique l'outil de restauration, qui reconstruit la source à partir de Bronze et repositionne la séquence.

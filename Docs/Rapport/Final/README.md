@@ -64,14 +64,14 @@ Les métadonnées académiques et la charte commune sont conservées en deux exe
 
 Pour vérifier le contenu après compilation, consulter [le guide Power BI](../../POWER_BI.md), [le cas de Québec Lebourgneuf](../../ALERTES_MAGASINS.md) et [les tests hors ligne](../../../tests/README.md). Vérifier les chiffres sur le même périmètre avant de modifier le mémoire ou les diapositives. Les documents datés restent des traces de leur propre version.
 
-## À compléter avant le dépôt
+## Informations de la couverture
 
-Les informations académiques n'existent pas dans le projet. Elles se saisissent dans **deux fichiers de même contenu** :
+L'établissement, la filière et les trois auteurs sont écrits dans **deux fichiers de même contenu** :
 
 - [Rapport/metadata.tex](Rapport/metadata.tex)
 - [Presentation/metadata.tex](Presentation/metadata.tex)
 
-Remplacer chaque `\acompleter{...}` par la valeur définitive. Personnaliser aussi [Rapport/frontmatter/remerciements.tex](Rapport/frontmatter/remerciements.tex).
+Les couvertures ne contiennent aucun champ à remplir. Pour changer une information, modifiez les deux fichiers, puis recompilez. Les remerciements se modifient dans [Rapport/frontmatter/remerciements.tex](Rapport/frontmatter/remerciements.tex).
 
 ## Recompiler
 

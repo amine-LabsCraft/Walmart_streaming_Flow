@@ -1,0 +1,174 @@
+\section{Jeu de données local}\label{sec:jeu-local}
+\subsection{Six fichiers décrivent le réseau avant la première vente}
+Order Pulse ne démarre pas dans un réseau vide. Avant sa première vente, la base contient déjà des magasins, des employés, des produits, des clients et \num{10000}~commandes. Cet historique vient d'un \textbf{jeu de données local} : six fichiers CSV rangés dans le dossier du projet, à côté du code. Le \tabref{tab:fichiers} les présente.
+
+\begin{table}[htbp]\centering
+\caption{Les six fichiers du jeu de données local}\label{tab:fichiers}
+\begin{tabularx}{\linewidth}{@{}P{37mm}N{19mm}N{20mm}L@{}}
+\toprule \tete{Fichier} & \tete{Lignes} & \tete{Colonnes} & \tete{Ce que décrit une ligne}\\\midrule
+\texttt{stores.csv} & 25 & 8 & Un magasin, sa ville et sa région\\
+\texttt{employees.csv} & 250 & 10 & Un employé, son poste et son magasin\\
+\texttt{products.csv} & 500 & 8 & Un article, sa marque et son prix\\
+\texttt{customers.csv} & \num{2000} & 11 & Un client et ses coordonnées inventées\\
+\texttt{orders.csv} & \num{10000} & 10 & Une commande, son statut et son montant\\
+\texttt{order\_items.csv} & \num{30021} & 9 & Un article d'une commande\\\midrule
+\textbf{Ensemble} & \num{42796} & 56 & Environ \num{3.5}~Mo\\
+\bottomrule
+\end{tabularx}
+\source{lecture des six fichiers du projet, 30 décembre 2026.}
+\end{table}
+
+Le mot « local » a un sens précis. Les fichiers se lisent sur le poste, sans téléchargement, sans compte et sans service distant. Ils sont conservés avec le code et n'ont pas changé depuis la première version du projet. Deux personnes qui copient le dossier partent donc des mêmes lignes. Leurs essais restent comparables. Une commande contient de une à cinq lignes, trois en moyenne. Quatre commandes sur cinq ont lieu en magasin, les autres en ligne.
+
+\subsection{Des identifiants relient les fichiers entre eux}
+Chaque fichier commence par un identifiant et se termine par trois colonnes communes : la date de création, la date de mise à jour et un indicateur d'activité. Les autres colonnes portent l'information utile. Le \tabref{tab:colonnes} en donne la liste.
+
+\begin{table}[htbp]\centering
+\caption{Identifiants, liens et informations de chaque fichier}\label{tab:colonnes}
+\begin{tabularx}{\linewidth}{@{}P{24mm}P{31mm}P{27mm}L@{}}
+\toprule \tete{Fichier} & \tete{Identifiant} & \tete{Liens} & \tete{Informations portées}\\\midrule
+\texttt{stores} & \texttt{store\_id} & Aucun & Nom, ville, région, pays\\
+\texttt{employees} & \texttt{employee\_id} & \texttt{store\_id} & Prénom, nom, courriel, poste, salaire\\
+\texttt{products} & \texttt{product\_id} & Aucun & Nom, catégorie, marque, prix\\
+\texttt{customers} & \texttt{customer\_id} & Aucun & Prénom, nom, courriel, téléphone, ville, région, pays\\
+\texttt{orders} & \texttt{order\_id} & \texttt{customer\_id}, \texttt{store\_id} & Date de vente, mode de paiement, statut, montant total\\
+\texttt{order\_items} & \texttt{order\_item\_id} & \texttt{order\_id}, \texttt{product\_id} & Quantité, prix unitaire, montant de la ligne\\
+\bottomrule
+\end{tabularx}
+\source{première ligne de chaque fichier CSV et script de création des tables.}
+\end{table}
+
+Un lien manque : la commande ne dit pas quel employé l'a traitée. Cette colonne est ajoutée juste après le chargement. Les noms, les courriels et les téléphones sont inventés. Le rapport Power BI ne les charge pas.
+
+\subsection{Une commande de départ, lue ligne par ligne}
+La commande n°~1 montre ce que contiennent vraiment ces fichiers. Elle occupe une ligne dans \texttt{orders.csv} et cinq lignes dans \texttt{order\_items.csv} (\tabref{tab:commande-un}).
+
+\begin{table}[htbp]\centering
+\caption{Les cinq lignes de la commande n° 1, en dollars}\label{tab:commande-un}
+\begin{tabularx}{\linewidth}{@{}N{14mm}L N{17mm}N{25mm}N{25mm}N{28mm}@{}}
+\toprule \tete{Article} & \tete{Nom dans le fichier} & \tete{Quantité} & \tete{Prix payé} & \tete{Montant} & \tete{Prix catalogue}\\\midrule
+214 & Population Product & 3 & \num{9.23} & \num{27.69} & \num{458.34}\\
+69 & Politics Product & 4 & \num{441.62} & \num{1766.48} & \num{349.34}\\
+471 & Court Product & 3 & \num{470.71} & \num{1412.13} & \num{12.34}\\
+263 & Store Product & 1 & \num{269.23} & \num{269.23} & \num{112.87}\\
+328 & Hear Product & 2 & \num{363.56} & \num{727.12} & \num{468.87}\\\midrule
+& \textbf{Commande entière} & 13 & & \num{4202.65} & \\
+\bottomrule
+\end{tabularx}
+\source{fichiers \texttt{orders.csv}, \texttt{order\_items.csv} et \texttt{products.csv} du projet.}
+\end{table}
+
+L'arithmétique est juste. Chaque montant vaut la quantité multipliée par le prix. Les cinq lignes donnent bien les \num{4202.65}~\$ inscrits sur la commande. Le sens, lui, est absent. Les noms sont des mots anglais tirés au hasard. L'article 214 coûte \num{9.23}~\$ dans la commande et \num{458.34}~\$ au catalogue. La vente est datée du 2~décembre 2026 à 1~h~28 du matin, alors que la ligne a été créée en avril.
+
+\subsection{PostgreSQL lit les fichiers une seule fois}\label{sec:chargement-initial}
+Au premier démarrage, le conteneur de la base trouve un volume vide. Il exécute alors un script d'initialisation, dont l'\extref{ext:chargement} donne l'essentiel. Le dossier du projet lui est transmis en lecture seule, sous le nom \texttt{/seed}. La base ne peut donc pas modifier les fichiers.
+
+\begin{extrait}[htbp]
+\caption{Chargement des fichiers au premier démarrage, forme abrégée}\label{ext:chargement}
+\begin{code}
+CREATE SCHEMA IF NOT EXISTS raw;
+\i /seed/ddl/walmart_schema.sql
+
+\copy raw.orders FROM '/seed/data/orders.csv' WITH (FORMAT csv, HEADER true)
+-- même instruction pour les cinq autres fichiers
+
+\i /seed/ddl/001_streaming_source_upgrade.sql
+\end{code}
+\source{script d'initialisation de la base des ventes.}
+\end{extrait}
+
+La première partie crée six tables vides, avec leurs types et leurs clés. La deuxième copie les fichiers. La troisième prépare la suite : elle ajoute l'employé et le numéro de changement, puis les déclencheurs qui l'attribuent.
+
+Au démarrage suivant, le volume n'est plus vide et le script n'est pas relancé. \textbf{Modifier un fichier CSV après coup n'a donc aucun effet sur la base.} La \figref{fig:parcours-jeu} situe ces fichiers dans la vie des données.
+
+\begin{figure}[htbp]\centering
+\input{figures/parcours-jeu}
+\caption{Des six fichiers aux ventes lues dans le rapport}\label{fig:parcours-jeu}
+\source{schéma reconstitué à partir des scripts de chargement et de correction. Volumes de la base au 28 décembre 2026.}
+\end{figure}
+
+\subsection{La structure est exacte, le contenu est tiré au hasard}\label{sec:defauts-depart}
+Nous avons mesuré les six fichiers pour séparer ce qui est juste de ce qui ne l'est pas. Le \tabref{tab:defauts} réunit les résultats.
+
+\begin{table}[htbp]\centering
+\caption{Mesures faites sur les fichiers de départ}\label{tab:defauts}
+\begin{tabularx}{\linewidth}{@{}P{62mm}L@{}}
+\toprule \tete{Contrôle} & \tete{Résultat}\\\midrule
+\multicolumn{2}{@{}l}{\textbf{Structure}}\\
+Identifiants en double et cellules vides & Aucun\\
+Liens vers une ligne absente & Aucun\\
+Montant de ligne différent du calcul & 0 sur \num{30021}\\
+Total différent de la somme des lignes & 0 sur \num{10000}\\\midrule
+\multicolumn{2}{@{}l}{\textbf{Contenu}}\\
+Adresse des 25 magasins & 22~États américains, avec le Canada comme pays\\
+Ventes en magasin entre 23 h et 7 h & \num{2691} sur \num{8000}\\
+Commandes datées dans le futur & \num{2062} sur \num{10000}, vues du 16~octobre 2026\\
+Commandes annulées ou retournées & \num{5117} sur \num{10000}\\
+Commandes antérieures à l'inscription du client & \num{2515} sur \num{10000}\\
+Prix moyen au catalogue & \num{276.40}~\$ en épicerie, \num{259.06}~\$ en électronique\\
+Prix payé égal au prix catalogue & 0 sur \num{30021}\\
+Postes des 250 employés & 209~intitulés, dont pilote de ligne et acupuncteur\\
+\bottomrule
+\end{tabularx}
+\source{calculs sur les six fichiers CSV, 30 décembre 2026.}
+\end{table}
+
+Un contrôle des clés et des totaux aurait tout accepté. Il ne voit pas qu'un magasin vend la nuit, ni qu'un article d'épicerie coûte plus cher qu'un appareil électronique. Il faut donc deux sortes de vérifications. La cohérence des liens relève des contrôles dbt de la section~\ref{sec:controles}. La vraisemblance des valeurs relève des règles de vente de la section~\ref{sec:regles}.
+
+\subsection{La correction réécrit les valeurs et garde chaque ligne}\label{sec:realignement}
+Charger d'autres fichiers aurait été simple. Mais Databricks contenait déjà une copie des premières lignes, et la continuité aurait été perdue. Le 16~octobre 2026, un programme a donc réécrit les valeurs dans la base, sans supprimer ni renuméroter une ligne. Les fichiers CSV n'ont pas été touchés.
+
+Ce programme applique les mêmes règles qu'Order Pulse. Trois précautions l'encadrent :
+\begin{itemize}
+\item une valeur de départ fixe rend le tirage reproductible ;
+\item sans l'option d'écriture, il affiche un résumé et ne modifie rien ;
+\item il refuse de corriger deux fois la même base.
+\end{itemize}
+
+Il a repris \num{10142}~commandes, \num{30452}~lignes et \num{2004}~clients. Ces nombres dépassent ceux des fichiers, car quelques ventes avaient déjà été générées. Chaque ligne modifiée a reçu un nouveau numéro de changement. Un seul lot a ensuite transmis l'ensemble jusqu'à Gold. Le \tabref{tab:avant-apres-jeu} compare les deux états.
+
+\begin{table}[htbp]\centering
+\caption{Les mêmes lignes avant et après la correction}\label{tab:avant-apres-jeu}
+\begin{tabularx}{\linewidth}{@{}L N{42mm}N{42mm}@{}}
+\toprule \tete{Caractéristique} & \tete{Fichiers de départ} & \tete{Base corrigée}\\\midrule
+Adresse des 25 magasins & 22~États américains & 9~provinces canadiennes\\
+Ventes en magasin entre 23 h et 7 h & \num{2691} sur \num{8000} & 0 sur \num{9105}\\
+Commandes honorées & \num{2447} sur \num{10000} & \num{9814} sur \num{10150}\\
+Panier moyen d'une commande honorée & \num{1898.61}~\$ & \num{57.04}~\$\\
+Prix moyen au catalogue, épicerie & \num{276.40}~\$ & \num{6.51}~\$\\
+Prix moyen au catalogue, électronique & \num{259.06}~\$ & \num{253.23}~\$\\
+\bottomrule
+\end{tabularx}
+\source{fichiers CSV, module de règles métier et base des ventes. Heures relevées le 16 octobre 2026, commandes et panier le 28 décembre.}
+\end{table}
+
+La \figref{fig:heures-jeu} montre l'effet le plus visible. Dans les fichiers, chaque heure reçoit environ 4~\% des ventes en magasin, même la nuit. Après la correction, les pointes de midi et de 18~h apparaissent. Les heures de fermeture sont vides.
+
+\begin{figure}[htbp]\centering
+\input{figures/heures-jeu}
+\caption{Part des ventes en magasin à chaque heure, avant et après la correction}\label{fig:heures-jeu}
+\source{fichier \texttt{orders.csv}, puis table de faits au 16 octobre 2026. Heures de fermeture sur fond gris.}
+\end{figure}
+
+\subsection{Presque toutes les ventes analysées viennent de ces fichiers}
+Order Pulse a ajouté 150~commandes et 464~lignes depuis le début du projet. La base en compte \num{10150} et \num{30485} au 28~décembre 2026. Les fichiers de départ fournissent donc \num{98.5}~\% des commandes et des lignes. Leurs identifiants sont restés les mêmes. Leurs valeurs ont été corrigées.
+
+Le rapport doit ainsi sa profondeur au jeu de données local. Sans lui, il n'y aurait ni année d'historique, ni comparaison entre deux périodes de 91~jours. Order Pulse apporte ce que des fichiers ne peuvent pas montrer : une commande qui arrive, change d'état et traverse la chaîne.
+
+Repartir des fichiers reste possible, mais la bonne méthode dépend de la situation. Le \tabref{tab:repartir} évite les deux erreurs les plus probables : analyser les valeurs brutes, ou renvoyer vers Databricks une numérotation revenue en arrière.
+
+\begin{table}[htbp]\centering
+\caption{Que faire quand la base repart des fichiers ?}\label{tab:repartir}
+\begin{tabularx}{\linewidth}{@{}P{62mm}L@{}}
+\toprule \tete{Situation} & \tete{Conduite à tenir}\\\midrule
+Nouveau poste, Databricks encore vide & Démarrer la base, puis corriger les valeurs avant de générer des ventes\\
+Base recréée, Bronze déjà rempli & Recopier Bronze vers la base, sans passer par les CSV\\
+Fichier CSV modifié après le chargement & Rien ne change : la base ne le relit pas\\
+\bottomrule
+\end{tabularx}
+\source{guide d'exploitation du projet. La section~\ref{sec:reinitialisation} explique l'arrêt automatique de la copie dans le deuxième cas.}
+\end{table}
+
+\begin{encadre}{Ce que ce jeu de données prouve, et ce qu'il ne prouve pas}
+Il prouve qu'une ligne connue au départ se retrouve à l'arrivée, avec son identifiant et son montant. Il ne dit rien des clients ni des prix d'un vrai distributeur. Les conclusions commerciales du rapport restent des exercices de lecture.
+\end{encadre}

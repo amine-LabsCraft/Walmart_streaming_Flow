@@ -23,11 +23,11 @@ La session du 28 décembre 2026 a créé une inscription et une commande dans Or
 
 | Contrôle | Résultat attendu | Résultat observé | Preuve | Statut |
 |---|---|---|---|---|
-| Création | Un client et une commande enregistrés depuis l'interface | Inscription à 10:30:15, commande de 96,95 $ à 10:30:39 | [Rapport](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/Rapport/Professionnel/a-remettre/rapport.pdf), figure 22 | Validé |
-| Passage du lot | Dix tâches réussies, sans reprise | 9 min 42 s, 153 contrôles dbt réussis : 106, 6 et 41 | Rapport, figures 23 et 24 | Validé |
-| Conservation | Quatre lignes et le même montant dans chaque couche | 96,95 $ dans Bronze, Silver technique, Silver métier et Gold | Rapport, figure 14 | Validé |
-| Effet dans Power BI | Les cartes varient des montants calculés dans PostgreSQL | +1 commande payée, +96,95 $ et +1 inscrit sur la période isolée, sans écart | Rapport, figure 44 et tableau 31 | Validé |
-| Délai | Une durée mesurée à chaque étape | 13 min 12 s de l'enregistrement au rapport | Rapport, tableau 20 | Validé |
+| Création | Un client et une commande enregistrés depuis l'interface | Inscription à 10:30:15, commande de 96,95 $ à 10:30:39 | [Rapport](https://amine-labscraft.github.io/Walmart_streaming_Flow/Docs/Rapport/Professionnel/a-remettre/rapport.pdf), figure 24 | Validé |
+| Passage du lot | Dix tâches réussies, sans reprise | 9 min 42 s, 153 contrôles dbt réussis : 106, 6 et 41 | Rapport, figures 25 et 26 | Validé |
+| Conservation | Quatre lignes et le même montant dans chaque couche | 96,95 $ dans Bronze, Silver technique, Silver métier et Gold | Rapport, figure 16 | Validé |
+| Effet dans Power BI | Les cartes varient des montants calculés dans PostgreSQL | +1 commande payée, +96,95 $ et +1 inscrit sur la période isolée, sans écart | Rapport, figure 48 et tableau 46 | Validé |
+| Délai | Une durée mesurée à chaque étape | 13 min 12 s de l'enregistrement au rapport | Rapport, tableau 25 | Validé |
 | Supervision | Chaque panneau comparé à sa source | 28 panneaux sur 28, 12 cibles sur 12, aucune alerte active | [Guide de la supervision](MONITORING.md) et rapport, annexe E | Validé |
 
 Une deuxième commande, en attente depuis octobre, est devenue payée pendant le même cycle. Elle ajoute 71,92 $ sur une période plus longue. Le rapport sépare les deux effets.
@@ -37,19 +37,19 @@ Une deuxième commande, en attente depuis octobre, est devenue payée pendant le
 | Contrôle | Résultat attendu | Résultat observé | Preuve | Statut |
 |---|---|---|---|---|
 | Ticket et reprise | Trois lignes, quatre articles, un seul ticket de 42 $. Une relecture ne double pas la vente. | Les essais couvrent la relecture, la reprise après interruption, la commande absente et les montants incorrects. | [Tests de copie](../tests/test_ingestion.py) et [rapprochement](../tests/test_gold_reconciliation.py) | Validé en local |
-| Retour intégral | La date d'achat reste le lundi. Le net revient à zéro. | Le retour conserve les trois lignes. La commande retournée sort du nombre de commandes payées. | Rapport, tableau 13 et [mesures DAX](../tests/test_power_bi_measures.py) | Validé en local |
+| Retour intégral | La date d'achat reste le lundi. Le net revient à zéro. | Le retour conserve les trois lignes. La commande retournée sort du nombre de commandes payées. | Rapport, tableau 18 et [mesures DAX](../tests/test_power_bi_measures.py) | Validé en local |
 | Publication de Gold | Une version refusée ne remplace pas la version lisible | Des pannes et des reprises sont simulées sur des tables de test. Le mode contrôlé n'a pas été activé dans Databricks. | [Tests de publication](../tests/test_gold_publication.py) et [procédure](RUNBOOK.md) | Partiel |
-| Sélections dbt | Chaque contrôle est lancé à une seule étape | 106 tests techniques, 6 métier et 41 sur Gold, sans doublon | [Sélecteurs](../tests/test_dbt_selection.py) et rapport, tableau 17 | Validé |
-| Rôles Power BI | La direction voit 25 magasins, le Québec 7, Lebourgneuf 1 et un inconnu 0 | Les identités d'essai voient 9, 2 et 1 alertes, puis aucune | [Démonstration](../powerbi/rapport/alertes/demonstration.md) et rapport, tableau 27 et figure 39 | Validé dans Desktop |
-| Comptes réels | Vérifier chaque compte en lecture dans le service | Le rapport n'est pas publié. Les dimensions client et employé demandent une vérification distincte. | [Limites des rôles](ALERTES_MAGASINS.md) et rapport, section 8.3 | Non testé |
+| Sélections dbt | Chaque contrôle est lancé à une seule étape | 106 tests techniques, 6 métier et 41 sur Gold, sans doublon | [Sélecteurs](../tests/test_dbt_selection.py) et rapport, tableau 22 | Validé |
+| Rôles Power BI | La direction voit 25 magasins, le Québec 7, Lebourgneuf 1 et un inconnu 0 | Les identités d'essai voient 9, 2 et 1 alertes, puis aucune | [Démonstration](../powerbi/rapport/alertes/demonstration.md) et rapport, tableaux 40 et 41, figure 46 | Validé dans Desktop |
+| Comptes réels | Vérifier chaque compte en lecture dans le service | Le rapport n'est pas publié. Les dimensions client et employé demandent une vérification distincte. | [Limites des rôles](ALERTES_MAGASINS.md) et rapport, section 10.3 | Non testé |
 | Actualisation | Séparer Gold, le modèle importé et l'export web | Médiane de 8,55 s puis 5,36 s, sur six essais par version. Le panneau d'accueil guide l'utilisateur. | Rapport, figures 40 et 41, et [guide Power BI](POWER_BI.md) | Validé |
 | Remise hors ligne | Sept pages en lecture seule, avec un accès direct à Produits et Alertes | Archive extraite dans un dossier vide, trois fichiers identiques. Edge à 100 % et 125 % réussit 42 puis 41 vérifications, sans requête externe. | [Version web](https://amine-labscraft.github.io/Walmart_streaming_Flow/powerbi/rapport/Walmart_Streaming_Flow.html) et [mode d'emploi](../powerbi/rapport/partage/LISEZ-MOI.txt) | Validé |
 | PDF des tableaux de bord | Chaque lien mène à la bonne page | 35 pages, 171 signets et 526 liens internes | [PDF](https://amine-labscraft.github.io/Walmart_streaming_Flow/powerbi/rapport/partage/Walmart_Streaming_Flow.pdf) | Validé |
 | Alertes et courriels | Signaler une panne, ignorer un arrêt voulu, écrire à un seul destinataire | 67 essais d'alerte et 44 essais de messagerie. Les messages restent dans une boîte de ce poste. | [Supervision](MONITORING.md) et [tests](../tests/README.md) | Validé en simulation |
 | Films | Image, voix et sous-titres accordés | Le film principal dure 300 secondes et porte 75 sous-titres. Les 16 médias se lancent, avancent et s'arrêtent sur ordinateur, et 9 sur un écran de téléphone simulé. Si le navigateur bloque le son, le film commence en silence, avec un bouton pour l'activer. | [Chapitres et commandes](films/presentation.md) | Validé en local |
-| Rapport et oral | Les trois auteurs et les sept pages figurent dans la remise | Rapport de 81 pages, mémoire de 68 pages et 27 diapositives, dont 5 de secours. Les informations académiques non communiquées restent à compléter. | [Vérification](Rapport/Professionnel/controle-interne/verification.md) et [notes orales](Rapport/Final/Presentation/Notes_Orales.md) | Partiel |
+| Rapport et oral | Les trois auteurs et les sept pages figurent dans la remise | Rapport de 96 pages, mémoire de 75 pages et 27 diapositives, dont 5 de secours. Les couvertures portent l'établissement, la filière et les trois auteurs, sans champ à remplir. | [Vérification](Rapport/Professionnel/controle-interne/verification.md) et [notes orales](Rapport/Final/Presentation/Notes_Orales.md) | Validé |
 
-Le [registre des captures](Rapport/Professionnel/controle-interne/captures.md) associe chaque vue à son fichier, sa figure et sa page. Il sépare les sessions réelles, les essais locaux et les simulations. Dans le rapport, les sept pages Power BI occupent les pages 59 à 65. Les tableaux Grafana se trouvent aux pages 73 à 76.
+Le [registre des captures](Rapport/Professionnel/controle-interne/captures.md) associe chaque vue à son fichier, sa figure et sa page. Il sépare les sessions réelles, les essais locaux et les simulations. Dans le rapport, les sept pages Power BI occupent les pages 73 à 79. Les tableaux Grafana se trouvent aux pages 87 à 90. Le jeu de données local est décrit aux pages 15 à 19, les formules DAX et les rôles aux pages 52 à 61.
 
 ## Rejouer les contrôles
 
@@ -74,7 +74,7 @@ Le nombre de tests varie avec les documents présents, car chaque fichier YAML, 
 
 ## Décision et retour arrière
 
-**Soutenance hors ligne.** La version web permet une présentation autonome. Les [supports de soutenance](Rapport/Final/README.md) indiquent où renseigner les informations académiques officielles.
+**Soutenance hors ligne.** La version web permet une présentation autonome. Les [supports de soutenance](Rapport/Final/README.md) indiquent comment modifier la couverture et recompiler.
 
 **Production.** L’ouverture à de vrais utilisateurs reste conditionnée à une répétition de la publication de Gold et de sa restauration, à une vérification des accès réels dans Power BI Service et à la confirmation d’une notification réelle autorisée. La supervision locale s’arrête avec le poste.
 

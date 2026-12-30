@@ -1,12 +1,12 @@
 \chapter{Réalisation : base source et génération des ventes}\label{ch:source}
-\chapintro{La réalisation commence là où naissent les données. Ce chapitre décrit la base PostgreSQL locale, le curseur de changement, les règles métier, la transaction qui crée une commande, le cycle de vie des ventes et l'interface Order Pulse.}
+\chapintro{La réalisation commence là où naissent les données. Ce chapitre décrit la base PostgreSQL locale, le jeu de données qui l'a remplie la première fois, le curseur de changement, les règles métier, la transaction qui crée une commande, le cycle de vie des ventes et l'interface Order Pulse. Il se termine par la correction de l'historique.}
 
 \section{La base source locale}
 La base \tech{walmart-source-db} est un service PostgreSQL 16 défini dans le fichier Docker Compose. Elle est publiée sur l'adresse locale, port 5433, afin de ne pas entrer en conflit avec une installation PostgreSQL existante ni être visible du réseau. Son volume conserve les données entre deux démarrages.
 
 Lorsque ce volume est vide, un script d'initialisation prépare l'ensemble : création du schéma \tech{raw} et des six tables, chargement des fichiers CSV, application de la migration qui ajoute le curseur de changement, puis création de trois index.
 
-Ces fichiers CSV forment un jeu de données (\emph{dataset}) local : ils sont conservés dans le dossier du projet et lus sur le poste, sans service externe. Ils ont fourni les premières données de la base ; le générateur ajoute ensuite les nouvelles ventes. Le \cref{tab:volumes} indique les volumes de départ.
+Le \cref{tab:volumes} compare les volumes de ces fichiers à ceux de la base après les premières ventes générées.
 
 \begin{table}[htbp]
 \centering\caption{Volumes de la base source}\label{tab:volumes}
@@ -22,6 +22,75 @@ Ces fichiers CSV forment un jeu de données (\emph{dataset}) local : ils sont co
 \bottomrule
 \end{tabular}}
 \end{table}
+
+\section{Le jeu de données local}\label{sec:jeu}
+Order Pulse ne démarre pas dans un réseau vide. Avant sa première vente, la base contient déjà des magasins, des employés, un catalogue, des clients et 10\,000 commandes. Cet historique vient d'un jeu de données (\emph{dataset}) \textbf{local} : six fichiers CSV conservés dans le dossier du projet et lus sur le poste, sans téléchargement, sans compte et sans service externe.
+
+Une bibliothèque de données fictives les a produits. Ils n'ont pas changé depuis la première version du projet. Deux personnes qui copient le dossier partent donc des mêmes lignes, et leurs essais restent comparables.
+
+\subsection{Six fichiers liés par leurs clés}
+L'ensemble compte 42\,796 lignes, 56 colonnes et environ 3,5~Mo. Chaque fichier commence par une clé et se termine par trois colonnes communes : date de création, date de mise à jour et indicateur d'activité. Le \cref{tab:dataset} donne le reste.
+
+\begin{table}[htbp]
+\centering\caption{Clés, liens et contenu des six fichiers CSV}\label{tab:dataset}
+{\tabfont
+\begin{tabularx}{\textwidth}{L{2.35cm}L{2.75cm}L{2.6cm}Y}
+\toprule \throw\thd{Fichier} & \thd{Clé} & \thd{Liens} & \thd{Informations portées}\\ \midrule
+\tech{stores} & \tech{store\_id} & Aucun & Nom, ville, région, pays\\
+\tech{employees} & \tech{employee\_id} & \tech{store\_id} & Prénom, nom, courriel, poste, salaire\\
+\tech{products} & \tech{product\_id} & Aucun & Nom, catégorie, marque, prix\\
+\tech{customers} & \tech{customer\_id} & Aucun & Prénom, nom, courriel, téléphone, ville, région, pays\\
+\tech{orders} & \tech{order\_id} & \tech{customer\_id}, \tech{store\_id} & Date de vente, mode de paiement, statut, total\\
+\tech{order\_items} & \tech{order\_item\_id} & \tech{order\_id}, \tech{product\_id} & Quantité, prix unitaire, montant de la ligne\\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+Une commande comprend de une à cinq lignes, trois en moyenne. Quatre commandes sur cinq ont lieu en magasin. Un lien manque : la commande connaît son client et son magasin, mais pas l'employé qui l'a traitée. La migration ajoute cette colonne juste après le chargement.
+
+\subsection{Un chargement unique}
+Le script d'initialisation (extrait~\ref{lst:chargement}) ne s'exécute que si le volume de la base est vide. Le dossier du projet lui est transmis en lecture seule, sous le nom \tech{/seed} : la base lit les fichiers et ne peut pas les modifier.
+
+\needspace{11\baselineskip}
+\begin{lstlisting}[style=sql,caption={Chargement initial des fichiers, forme abrégée (\texttt{01\_init\_raw\_source.sql})},label={lst:chargement}]
+CREATE SCHEMA IF NOT EXISTS raw;
+\i /seed/ddl/walmart_schema.sql
+
+\copy raw.orders FROM '/seed/data/orders.csv' WITH (FORMAT csv, HEADER true)
+-- même instruction pour les cinq autres fichiers
+
+\i /seed/ddl/001_streaming_source_upgrade.sql
+\end{lstlisting}
+
+Au démarrage suivant, le volume contient des données et rien n'est rechargé. Modifier un fichier CSV après coup n'a donc aucun effet sur la base.
+
+\subsection{Une structure exacte, un contenu tiré au hasard}
+Les six fichiers ont été mesurés ligne par ligne. Leur structure est irréprochable, leur contenu ne résiste pas à la lecture (\cref{tab:profil}).
+
+\begin{table}[htbp]
+\centering\caption{Profil mesuré des fichiers de départ}\label{tab:profil}
+{\tabfont
+\begin{tabularx}{\textwidth}{L{7cm}Y}
+\toprule \throw\thd{Contrôle} & \thd{Résultat}\\ \midrule
+Clés en double, cellules vides, liens rompus & Aucun\\
+Montant de ligne différent de quantité $\times$ prix & 0 sur 30\,021\\
+Total différent de la somme des lignes & 0 sur 10\,000\\ \midrule
+Adresse des 25 magasins & 22 États américains, avec le Canada comme pays\\
+Ventes en magasin entre 23~h et 7~h & 2\,691 sur 8\,000\\
+Commandes datées après le 16 octobre 2026 & 2\,062 sur 10\,000\\
+Commandes antérieures à l'inscription du client & 2\,515 sur 10\,000\\
+Commandes annulées ou retournées & 5\,117 sur 10\,000\\
+Prix payé égal au prix du catalogue & 0 sur 30\,021\\
+Postes des 250 employés & 209 intitulés, dont pilote de ligne et acupuncteur\\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\begin{exemple}[La commande n° 1 de ces fichiers]
+Elle comprend cinq lignes, treize unités et un total de 4\,202,65~\$. L'arithmétique est juste. Pourtant, l'article 214 y est vendu 9,23~\$ alors que le catalogue l'annonce à 458,34~\$. La vente est datée du 2~décembre 2026 à 1~h~28 du matin, pour une ligne créée en avril.
+\end{exemple}
+
+Un contrôle des clés et des totaux aurait donc tout accepté. Il en faut deux sortes. Les tests dbt du \cref{ch:dbt} protègent l'intégrité. Les règles de la \cref{sec:regles-metier} apportent la vraisemblance, et la \cref{sec:realignement} montre comment elles ont corrigé cet historique.
 
 \section{Le curseur \texorpdfstring{\texttt{change\_version}}{change\_version}}\label{sec:changeversion}
 \subsubsection{Besoin} Pour ne copier que les changements, il faut pouvoir les ordonner. Une date de modification paraît suffire, mais deux lignes peuvent porter la même valeur et l'horloge peut reculer. Les tables les plus actives, \tech{orders} et \tech{order\_items}, utilisent donc un numéro de version.
@@ -45,7 +114,7 @@ FOR EACH ROW EXECUTE FUNCTION raw.assign_walmart_change_version();
 
 \subsubsection{Limite} Une séquence PostgreSQL ne revient pas en arrière lorsqu'une transaction est annulée \cite{postgres-sequences} ; des trous apparaissent donc, sans conséquence. Plus important, le numéro est attribué \emph{avant} la validation. Une transaction lente peut ainsi devenir visible après une transaction plus récente. La \cref{sec:overlap} montre comment l'ingestion traite ce cas. Enfin, une suppression ne produit aucune version : elle n'est pas détectée.
 
-\section{Les règles métier}
+\section{Les règles métier}\label{sec:regles-metier}
 Toutes les règles sont réunies dans le module \tech{business\_rules.py}. Il ne contient aucun accès à la base, ce qui le rend lisible, déterministe lorsqu'on le souhaite, et utilisable par deux programmes : le générateur continu et le script qui a réaligné l'historique.
 
 \subsection{Magasins, horaires et affluence}
@@ -128,11 +197,46 @@ Derrière l'interface, la classe \tech{GeneratorController} exécute la boucle d
 
 Les routes sont peu nombreuses : lecture de l'état, démarrage, arrêt, inscription d'un client et exposition des métriques. Pendant la génération sous Windows, l'application demande aussi au système de ne pas se mettre en veille, précaution dont l'origine est expliquée à la \cref{sec:difficultes}.
 
-\section{Le réalignement de l'historique}
-Les données initiales avaient été produites par une bibliothèque de données fictives : magasins imaginaires, ventes à toute heure, clients sans lien avec leur magasin. Recharger la source aurait été simple, mais aurait détruit la continuité avec l'entrepôt. Le script \tech{realign\_business\_data.py} corrige donc l'existant par des \tech{UPDATE}.
+\section{Le réalignement de l'historique}\label{sec:realignement}
+\subsection{Corriger les valeurs, garder les lignes}
+Avec les valeurs du jeu de données local, aucune analyse commerciale n'avait de sens. Charger d'autres fichiers aurait été simple. Mais l'entrepôt contenait déjà une copie des premières lignes, et la continuité aurait été perdue. Le script \tech{realign\_business\_data.py} corrige donc l'existant par des \tech{UPDATE}. Aucune ligne n'est supprimée, aucune clé ne change, et les fichiers CSV restent intacts.
 
-Trois garde-fous l'encadrent. Il est déterministe grâce à une graine fixe ; il se contente d'une simulation tant que l'option d'écriture n'est pas donnée ; il refuse une seconde exécution sauf demande explicite. Le 16 octobre 2026, il a réaligné 10\,142 commandes, 30\,452 lignes et 2\,004 clients sur une période d'un an. Les déclencheurs ont attribué de nouvelles versions, et une seule exécution du pipeline a propagé l'ensemble jusqu'à Gold, sans vider aucune table. C'est le test de mise à jour le plus important mené sur la plateforme.
+Le script applique les règles d'Order Pulse, importées du même module. Trois garde-fous l'encadrent : une graine fixe le rend déterministe ; il se contente d'une simulation tant que l'option d'écriture n'est pas donnée ; il refuse une seconde exécution, sauf demande explicite.
+
+Le 16 octobre 2026, il a réaligné 10\,142 commandes, 30\,452 lignes et 2\,004 clients sur une période d'un an. Les déclencheurs ont attribué de nouvelles versions. Une seule exécution du pipeline a propagé l'ensemble jusqu'à Gold, sans vider aucune table. C'est le test de mise à jour le plus important mené sur la plateforme.
+
+\subsection{Avant et après}
+Le \cref{tab:realignement} compare les deux états. Les commandes et le panier de la base corrigée sont ceux du 28 décembre 2026.
+
+\begin{table}[htbp]
+\centering\caption{Le même historique avant et après la correction}\label{tab:realignement}
+{\tabfont
+\begin{tabularx}{\textwidth}{YR{4.2cm}R{4.2cm}}
+\toprule \throw\thd{Caractéristique} & \thd{Fichiers de départ} & \thd{Base corrigée}\\ \midrule
+Adresse des 25 magasins & 22 États américains & 9 provinces canadiennes\\
+Ventes en magasin entre 23~h et 7~h & 2\,691 sur 8\,000 & 0 sur 9\,105\\
+Commandes honorées & 2\,447 sur 10\,000 & 9\,814 sur 10\,150\\
+Panier moyen d'une commande honorée & 1\,898,61~\$ & 57,04~\$\\
+Prix moyen au catalogue, épicerie & 276,40~\$ & 6,51~\$\\
+Prix moyen au catalogue, électronique & 259,06~\$ & 253,23~\$\\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+L'effet le plus visible concerne les heures (\cref{fig:jeu-heures}). Dans les fichiers, chaque heure du jour ou de la nuit reçoit environ 4~\% des ventes en magasin. Après la correction, les heures de fermeture sont vides et deux pointes apparaissent, à midi et en fin de journée.
+
+\begin{figure}[htbp]\centering
+\resizebox{\textwidth}{!}{\input{figures/g-jeu-heures}}
+\caption{Répartition des ventes en magasin selon l'heure locale, avant et après la correction. Les heures de fermeture sont sur fond gris}\label{fig:jeu-heures}
+\end{figure}
+
+\subsection{La place de ces fichiers dans les résultats}
+Au 28 décembre 2026, la base compte 10\,150 commandes et 30\,485 lignes. Order Pulse en a ajouté 150 et 464. Les fichiers de départ fournissent donc 98,5~\% des commandes et des lignes, avec leurs clés d'origine et des valeurs corrigées. Ils donnent au rapport une année d'historique. Order Pulse apporte ce qu'un fichier ne peut pas montrer : une vente qui arrive, change d'état et traverse la chaîne.
+
+\begin{vigilance}[Repartir des fichiers]
+Sur un poste neuf, dont l'entrepôt est vide, il faut démarrer la base, puis lancer le réalignement avant de générer des ventes. Si Bronze est déjà rempli, recharger les CSV ferait repartir les numéros de version de plus bas. La source se reconstitue alors à partir de Bronze ; l'ingestion s'arrête d'elle-même en attendant (\cref{sec:source-reinitialisee}).
+\end{vigilance}
 
 \FloatBarrier
 \section*{Conclusion}
-La source n'est pas un simple décor : elle produit des ventes complètes, plausibles et évolutives, et marque elle-même chaque changement. Le chapitre suivant suit ces changements hors du poste local, jusqu'à la couche Bronze.
+La source n'est pas un simple décor. Partie d'un jeu de données local dont seule la structure était juste, elle produit désormais des ventes complètes, plausibles et évolutives, et marque elle-même chaque changement. Le chapitre suivant suit ces changements hors du poste local, jusqu'à la couche Bronze.

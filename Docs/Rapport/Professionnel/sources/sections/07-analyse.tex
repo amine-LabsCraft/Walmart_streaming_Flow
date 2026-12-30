@@ -1,11 +1,11 @@
 \renewcommand{\floatpagefraction}{0.8}
-\section{Analyse décisionnelle}
+\section{Analyse décisionnelle}\label{sec:analyse}
 \subsection{Power BI lit une copie de Gold}\label{sec:modele}
 Le rapport utilise le mode Import. Les tables de Gold sont copiées dans un modèle, puis lues sans nouvelle requête vers Databricks. La lecture est rapide, mais la copie correspond à un instant donné et doit être actualisée \cite{ms-actualisation}.
 
 Le modèle contient \num{30485}~lignes de vente. Il compte douze tables : les huit de Gold et quatre petites tables de réglage pour l'affichage et les seuils. Sept relations relient les dimensions à la table de faits. L'\annref{ann:modele} montre la vue du modèle dans Power BI Desktop.
 
-Les calculs sont écrits une fois, sous forme de mesures. Le \tabref{tab:mesures} définit celles qui portent toute l'analyse.
+Les calculs sont écrits une fois, sous forme de mesures. Le \tabref{tab:mesures} définit celles qui portent toute l'analyse. Le chapitre~\ref{sec:formules-roles} en détaille les formules, puis les rôles qui limitent chaque lecteur.
 
 \begin{table}[htbp]\centering
 \caption{Définition des mesures principales}\label{tab:mesures}
@@ -179,41 +179,6 @@ Cette concentration explique la sensibilité du panier moyen. Quelques télévis
 La page Clients et horaires (\figref{fig:g-clients}) compte 924~acheteurs. Parmi eux, \num{61.3}~\% ont passé au moins deux commandes. Les clients qui en ont passé six ou plus ne sont que 7~\%, mais ils réalisent 20~\% du CA net. Une carte voisine compte les inscrits : \num{2002} à la fin de la période, dont 91~nouveaux. Un inscrit n'est pas forcément un acheteur.
 
 Les commandes se concentrent entre 17~h et 20~h, avec 28~\% du total. Le samedi à 19~h est le créneau le plus chargé. Ce profil reprend les règles du générateur présentées à la section~\ref{sec:regles}. Il confirme que l'heure locale traverse la chaîne sans être décalée. Il ne décrit pas un comportement réel.
-
-\subsection{Chaque lecteur voit son périmètre}\label{sec:roles}
-La sécurité au niveau des lignes filtre les données selon l'identité du lecteur \cite{ms-rls}. Le rapport définit trois rôles : la direction, le responsable du Québec et le responsable de Québec Lebourgneuf. La \figref{fig:roles} montre comment le filtre agit.
-
-\begin{figure}[htbp]\centering
-\input{figures/roles}
-\caption{De l'identité du lecteur aux lignes visibles}\label{fig:roles}
-\source{schéma reconstitué à partir des rôles du modèle et de ses relations.}
-\end{figure}
-
-Un rôle n'agit que si le compte correspond au titulaire prévu. Cette double condition évite qu'une personne ajoutée par erreur à un rôle voie des données. La \figref{fig:comparaison-roles} compare quatre lectures de la même page.
-
-\begin{figure}[htbp]\centering
-\capture[width=.88\linewidth]{pbi-roles-comparaison.png}
-\caption{La même page vue par trois rôles et par une identité inconnue}\label{fig:comparaison-roles}
-\source{bandeaux et indicateurs extraits de quatre captures de la page Alertes, fonction « Afficher en tant que » de Power BI Desktop, 27 décembre 2026. Identités fictives.}
-\end{figure}
-
-Le \tabref{tab:roles} complète ces écrans avec les totaux de chaque rôle.
-
-\begin{table}[htbp]\centering
-\caption{Totaux visibles selon le rôle}\label{tab:roles}
-\begin{tabularx}{\linewidth}{@{}L N{24mm}N{27mm}N{34mm}N{22mm}@{}}
-\toprule \tete{Lecteur simulé} & \tete{Magasins} & \tete{Commandes} & \tete{CA net} & \tete{Alertes}\\\midrule
-Direction du réseau & 25 & \num{2343} & \num{132118.82}~\$ & 9\\
-Responsable du Québec & 7 & 683 & \num{40586.15}~\$ & 2\\
-Québec Lebourgneuf & 1 & 78 & \num{3327.24}~\$ & 1\\
-Identité inconnue & 0 & Aucune & Aucun & Aucune\\\bottomrule
-\end{tabularx}
-\source{interrogation du modèle sous chaque rôle, 26 décembre 2026.}
-\end{table}
-
-Les 18~associations possibles entre rôles et comptes d'essai ont été interrogées. Trois seulement donnent accès aux ventes, celles qui étaient prévues.
-
-Le rôle de direction donne une lecture complète des 25~magasins. Il ne donne aucun droit d'administration : ni publication, ni gestion des membres, ni modification du modèle. Dans Power BI Service, la sécurité des lignes ne s'applique d'ailleurs qu'aux membres ayant un accès en lecture \cite{ms-rls}. Un responsable de magasin doit donc recevoir le rôle de lecteur de l'espace de travail, et jamais celui d'administrateur \cite{ms-espaces}.
 
 \subsection{Actualiser le rapport après la réussite du lot}\label{sec:actualisation}
 Un lot terminé dans Gold ne modifie pas le rapport. Il faut ensuite actualiser le modèle. La page d'accueil ouvre un panneau qui indique l'âge des données et la marche à suivre (\figref{fig:panneau}).

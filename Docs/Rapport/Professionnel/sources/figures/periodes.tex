@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \fill[wsfpale] (0,0) rectangle (7.02,1.05);
+  \fill[wsfblue] (7.16,0) rectangle (14.18,1.05);
+  \foreach \i in {1,...,12}{
+    \draw[wsfsky,line width=.7pt] ({.54*\i},0)--++(0,.2);
+    \draw[white,line width=.7pt] ({7.16+.54*\i},0)--++(0,.2);}
+  \node[font=\sffamily\small\bfseries,text=wsfnavy] at (3.51,.62) {13 avril au 12 juillet};
+  \node[font=\sffamily\small\bfseries,text=white] at (10.67,.62) {13 juillet au 11 octobre};
+  \draw[wsfgrey,dashed,line width=.7pt] (14.32,0) rectangle (15.9,1.05);
+  \node[wsf note] at (15.11,.53) {Ventes\\[-2pt]suivantes};
+  \node[font=\sffamily\footnotesize,text=wsfink] at (3.51,-.33) {Période précédente : \num{134361.25}~\$};
+  \node[font=\sffamily\footnotesize,text=wsfink] at (10.67,-.33) {Période choisie : \num{132118.82}~\$};
+  \draw[wsf arrow] (10.67,1.12)--(10.67,1.72)--node[above=1pt,font=\sffamily\footnotesize,text=wsfink]{chaque date recule de 91 jours}(3.51,1.72)--(3.51,1.12);
+\end{tikzpicture}

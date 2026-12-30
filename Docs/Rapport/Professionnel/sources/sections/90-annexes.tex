@@ -288,6 +288,54 @@ Variation totale & $-$\num{2242.43}~\$ & $-$\num{4748.10}~\$\\
 
 La même formule donne deux diagnostics opposés. Dans le réseau, le nombre de commandes domine. Dans le magasin, le panier l'emporte.
 
+L'\extref{ext:complements} complète les formules du chapitre~\ref{sec:formules-roles}. Il donne le code des autres mesures citées dans ce rapport.
+
+\begin{extrait}[htbp]
+\caption{Retours, écart, jours comparables et baisses cumulées}\label{ext:complements}
+\begin{code}
+Montant retourné = SUM ( fact_orders[returned_amount] )
+
+Taux de retour en valeur = DIVIDE ( [Montant retourné], [CA net] + [Montant retourné] )
+
+Écart CA =
+VAR CurrentCA = [CA net]
+VAR PriorCA = [CA net période précédente]
+RETURN
+    IF (
+        NOT ISBLANK ( [Jours de comparaison] )
+            && ( NOT ISBLANK ( CurrentCA ) || NOT ISBLANK ( PriorCA ) ),
+        COALESCE ( CurrentCA, 0 ) - COALESCE ( PriorCA, 0 )
+    )
+
+Jours de comparaison =
+VAR WindowDates = ALLSELECTED ( dim_date )
+VAR FirstDay = MINX ( WindowDates, dim_date[date] )
+VAR LastDay = MAXX ( WindowDates, dim_date[date] )
+VAR DayCount = COUNTROWS ( WindowDates )
+VAR FirstOrder = CALCULATE ( MIN ( fact_orders[order_timestamp] ), REMOVEFILTERS () )
+VAR LastOrder = [Dernière commande]
+VAR FirstCalendarDay = CALCULATE ( MIN ( dim_date[date] ), REMOVEFILTERS () )
+RETURN
+    IF (
+        DayCount > 0
+            && NOT ISBLANK ( FirstOrder )
+            && DayCount = DATEDIFF ( FirstDay, LastDay, DAY ) + 1
+            && FirstDay - DayCount >= MAX ( INT ( FirstOrder ), FirstCalendarDay )
+            && LastDay < INT ( LastOrder ),
+        DayCount
+    )
+
+Baisses de CA cumulées =
+VAR Suivis = VALUES ( dim_store[store_id] )
+RETURN
+    IF (
+        NOT ISEMPTY ( Suivis ) && [Seuils valides] = 1,
+        SUMX ( FILTER ( Suivis, [Alerte niveau] IN { 1, 2 } ), MAX ( 0, - [Écart CA] ) ) + 0
+    )
+\end{code}
+\source{fichiers des mesures de base et d'alerte. Les 235 formules complètes accompagnent le projet.}
+\end{extrait}
+
 \section{Rejouer la démonstration}\label{ann:demo}
 La démonstration ne demande ni Docker ni Databricks. Elle utilise le fichier web ou la copie locale du rapport.
 
@@ -323,14 +371,18 @@ L'ouverture de Docker Desktop redémarre les services déjà créés. Un lot peu
 \begin{description}[style=nextline,leftmargin=38mm,labelwidth=36mm,itemsep=.2\baselineskip]
 \item[Actualisation] Copie des tables de Gold dans le modèle Power BI. Elle est distincte de l'exécution d'un lot.
 \item[Banc d'essai] Environnement local temporaire, avec une base jetable, séparé des données du projet.
+\item[Contexte de filtre] Ensemble des filtres actifs au moment où Power BI calcule un chiffre.
 \item[Effet panier] Part de la variation des ventes liée au montant moyen d'un achat.
 \item[Effet volume] Part de la variation des ventes liée au nombre d'achats.
 \item[Grain] Signification exacte d'une ligne dans une table de faits.
 \item[Instantané] Copie datée des versions successives d'une ligne.
+\item[Jeu de données local] Les six fichiers CSV conservés avec le projet, qui remplissent la base au premier démarrage.
 \item[Lakehouse] Stockage de fichiers complété par des tables transactionnelles. Databricks en est l'implémentation utilisée ici.
 \item[Lot] Une exécution complète des dix tâches du DAG.
 \item[Médaillon] Organisation des données en couches Bronze, Silver et Gold.
+\item[Mesure] Formule DAX que Power BI calcule au moment de l'affichage.
 \item[Recouvrement] Marge de lignes relues volontairement pour ne pas en oublier.
+\item[Rôle] Règle du modèle Power BI qui fixe les magasins visibles pour un lecteur.
 \item[Table de faits] Table qui contient les événements mesurés, ici les lignes de vente.
 \item[Ventes nettes] Montant des commandes honorées, sans les annulations ni les retours.
 \end{description}

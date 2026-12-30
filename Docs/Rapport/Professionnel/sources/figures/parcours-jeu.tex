@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=1cm,y=1cm,
+  n/.style={wsf box,minimum height=1.75cm,font=\sffamily\footnotesize,inner sep=3pt},
+  g/.style={n,minimum height=1.25cm,text width=4.5cm}]
+  \node[n,wsf cream,minimum height=1.75cm,text width=3.0cm,font=\sffamily\footnotesize] (csv) at (1.85,2.75)
+    {\textbf{Six fichiers CSV}\\[1pt]\scriptsize \num{10000} commandes\\[-1pt]\scriptsize \num{30021} lignes};
+  \node[n,wsf blue,minimum height=1.75cm,text width=3.1cm,font=\sffamily\footnotesize] (db) at (6.95,2.75)
+    {\textbf{Base des ventes}\\[1pt]\scriptsize \num{10150} commandes\\[-1pt]\scriptsize \num{30485} lignes};
+  \node[n,text width=2.45cm] (gold) at (11.35,2.75) {\textbf{Databricks}\\[1pt]\scriptsize Bronze, Silver, Gold};
+  \node[n,text width=1.75cm] (pbi) at (14.72,2.75) {\textbf{Power BI}\\[1pt]\scriptsize sept pages};
+  \node[g] (cor) at (4.05,0) {\textbf{Correction des valeurs}\\[1pt]\scriptsize une fois, mêmes identifiants};
+  \node[g] (op) at (9.85,0) {\textbf{Order Pulse}\\[1pt]\scriptsize 150 commandes ajoutées};
+  \draw[wsf arrow] (csv)--node[above=1pt,wsf note]{une seule\\[-2pt]lecture}(db);
+  \draw[wsf arrow] (db)--(gold);
+  \draw[wsf arrow] (gold)--(pbi);
+  \draw[wsf arrow] ([xshift=.75cm]cor.north) |- ([yshift=-.62cm]db.south west) -| ([xshift=-.7cm]db.south);
+  \draw[wsf arrow] ([xshift=-.75cm]op.north) |- ([yshift=-.62cm]db.south east) -| ([xshift=.7cm]db.south);
+  \node[wsf num] at ([xshift=-.02cm,yshift=.02cm]csv.north west) {1};
+  \node[wsf num] at (cor.north west) {2};
+  \node[wsf num] at (op.north west) {3};
+\end{tikzpicture}

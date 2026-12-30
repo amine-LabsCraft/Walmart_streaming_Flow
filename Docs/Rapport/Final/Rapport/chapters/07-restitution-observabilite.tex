@@ -1,5 +1,5 @@
 \chapter{Restitution décisionnelle et observabilité}\label{ch:restitution}
-\chapintro{Une plateforme de données a deux publics : ceux qui lisent les chiffres et ceux qui garantissent leur arrivée. Ce chapitre présente le rapport Power BI construit sur Gold, puis la supervision technique de la chaîne.}
+\chapintro{Une plateforme de données a deux publics : ceux qui lisent les chiffres et ceux qui garantissent leur arrivée. Ce chapitre présente le rapport Power BI construit sur Gold, les formules DAX qui produisent ses chiffres et les rôles qui limitent chaque lecteur à ses magasins. Il se termine par la supervision technique de la chaîne.}
 
 \section{Le rapport Power BI}
 \subsection{De la spécification au rapport}
@@ -45,44 +45,8 @@ Dernier import & Quand Power BI a copié Gold & 28/12/2026 à 10~h~43 UTC\\
 
 Le pipeline s'exécute toutes les heures, mais seulement quand la plateforme est démarrée. Le rapport, lui, s'actualise à la main, après une exécution réussie : les tables de Gold sont remplacées l'une après l'autre, et un import lancé au milieu mélangerait deux versions. Une commande retournée depuis reste donc affichée comme payée jusqu'au prochain import. La page d'accueil affiche ces trois dates et la marche à suivre. Aucun bouton de page ne peut recharger un modèle importé dans Power BI Desktop : l'opération se lance depuis le ruban.
 
-\subsection{Mesures}
-Les mesures reposent sur une règle de comptage unique : une commande compte une fois, quel que soit son statut ; seuls ses montants en dépendent. Le \cref{tab:mesures} donne les définitions réellement utilisées.
-
-\begin{table}[htbp]
-\centering\caption{Principales mesures DAX du rapport}\label{tab:mesures}
-{\tabfont
-\begin{tabularx}{\textwidth}{L{4.6cm}Y}
-\toprule \throw\thd{Mesure} & \thd{Définition}\\ \midrule
-CA net & Somme de \tech{net\_sales\_amount}, hors retours, annulations et commandes en attente\\
-Commandes passées & Nombre distinct de \tech{order\_id}\\
-Commandes payées & Commandes passées dont le statut compte dans le revenu et dont le montant net est positif\\
-Panier moyen & CA net divisé par le nombre de commandes payées\\
-Montant retourné & Somme de \tech{returned\_amount}\\
-Taux de retour en valeur & Montant retourné divisé par la somme du CA net et du montant retourné\\
-Effet du nombre de commandes & Commandes gagnées ou perdues, au panier moyen de la période précédente\\
-Effet du panier moyen & Évolution du panier moyen, appliquée aux commandes de la période choisie\\
-\bottomrule
-\end{tabularx}}
-\end{table}
-
-Le dénominateur du panier moyen illustre l'importance des définitions. Le grain de la table est la ligne ; une moyenne calculée directement sur \tech{net\_sales\_amount} donnerait le montant moyen d'une ligne, et non celui d'un panier. Compter les commandes distinctes est donc indispensable. Les deux derniers effets s'additionnent exactement : leur somme est la variation du CA net.
-
-\needspace{11\baselineskip}
-\begin{lstlisting}[style=dax,caption={Trois mesures du rapport},label={lst:dax}]
-CA net = SUM ( fact_orders[net_sales_amount] )
-
-Commandes payées =
-CALCULATE (
-    [Commandes passées],
-    KEEPFILTERS ( dim_order_profile[is_net_sale] = TRUE () ),
-    KEEPFILTERS ( fact_orders[net_sales_amount] > 0 )
-)
-
-Panier moyen = DIVIDE ( [CA net], [Commandes payées] )
-\end{lstlisting}
-
 \subsection{Un parcours en sept pages}
-Chaque page répond à une question, et l'ordre de lecture va du constat à la décision (\cref{tab:pages}). Les captures portent sur la période du 13 juillet au 11 octobre 2026, comparée aux 91 jours précédents. Les ventes étant simulées, elles illustrent une méthode de lecture et ne décrivent aucun marché réel.
+Chaque page répond à une question, et l'ordre de lecture va du constat à la décision (\cref{tab:pages}). Les captures portent sur la période du 13 juillet au 11 octobre 2026, comparée aux 91 jours précédents. Les ventes étant simulées, elles illustrent une méthode de lecture et ne décrivent aucun marché réel. La \cref{sec:dax} explique ensuite d'où vient chaque chiffre.
 
 \begin{table}[htbp]
 \centering\caption{Question et réponse de chaque page, du 13 juillet au 11 octobre 2026}\label{tab:pages}
@@ -127,11 +91,186 @@ Québec Lebourgneuf vient en premier : 4\,748~\$ de moins, dont 3\,519~\$ dus au
 La documentation du dépôt suit un ticket inventé de 42~\$ pour expliquer le trajet d'une commande et tester les calculs. Il ne figure ni dans ce rapport Power BI ni dans les montants mesurés.
 \end{exemple}
 
-\subsection{Un accès limité au périmètre de chacun}
-La sécurité au niveau des lignes (RLS) limite les données selon le compte connecté \cite{powerbi-rls}. Trois rôles filtrent \tech{dim\_store}, et les relations transmettent ce filtre aux ventes, donc à toutes les pages. Utilisé par un autre compte que celui de son titulaire, un rôle ne montre rien (\cref{tab:roles}).
+\subsection{La version web et les points à terminer}
+Une version web du rapport tient dans un seul fichier et s'ouvre sans Power BI. Elle reprend les mêmes pages et les mêmes montants, figés à la date de l'export. Comme elle contient les agrégats des vingt-cinq magasins et n'applique aucun rôle, elle sert de support de lecture et non d'accès sécurisé (\cref{sec:rls}).
+
+Restent à faire : la publication dans le service Power BI, l'affectation réelle des rôles, l'actualisation planifiée après le DAG, une vue pour téléphone et un essai avec un lecteur d'écran.
+
+\section{Les formules DAX}\label{sec:dax}
+\subsection{Une seule définition par indicateur}
+Le modèle ne garde aucun total déjà calculé et ne contient aucune colonne calculée. Chaque chiffre affiché vient d'une \emph{mesure}, une formule écrite en DAX et évaluée au moment de la lecture \cite{powerbi-dax}. Le rapport en compte 235, conservées en texte dans le dépôt : 66 mesures de base pour les ventes, les retours et les périodes, 105 pour les classements, les titres et les phrases des pages, 64 pour les alertes et le périmètre du lecteur.
+
+Aucun visuel ne calcule un montant de son côté. Le CA net garde donc la même définition d'une page à l'autre, et la corriger une fois corrige tout le rapport. Une règle de comptage unique s'applique : une commande compte une fois, quel que soit son statut ; seuls ses montants en dépendent (\cref{tab:mesures}).
 
 \begin{table}[htbp]
-\centering\caption{Ce que voit chaque lecteur, sur la même période}\label{tab:roles}
+\centering\caption{Principales mesures DAX du rapport}\label{tab:mesures}
+{\tabfont
+\begin{tabularx}{\textwidth}{L{4.6cm}Y}
+\toprule \throw\thd{Mesure} & \thd{Définition}\\ \midrule
+CA net & Somme de \tech{net\_sales\_amount}, hors retours, annulations et commandes en attente\\
+Commandes passées & Nombre distinct de \tech{order\_id}\\
+Commandes payées & Commandes passées dont le statut compte dans le revenu et dont le montant net est positif\\
+Panier moyen & CA net divisé par le nombre de commandes payées\\
+Montant retourné & Somme de \tech{returned\_amount}\\
+Taux de retour en valeur & Montant retourné divisé par la somme du CA net et du montant retourné\\
+CA net période précédente & CA net relu sur la période de même durée qui précède\\
+Effet volume & Commandes gagnées ou perdues, au panier moyen de la période précédente\\
+Effet panier & Évolution du panier moyen, appliquée aux commandes de la période choisie\\
+Alerte niveau & Statut d'un magasin : critique, à surveiller, sans alerte ou non comparable\\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+Les mesures s'appuient les unes sur les autres. CA net est reprise directement par 53 autres mesures. De proche en proche, 158 des 235 en dépendent.
+
+\subsection{Le contexte de filtre}
+CA net tient en une ligne : \tech{SUM ( fact\_orders[net\_sales\_amount] )}. Cette formule ne cite ni date, ni province, ni magasin. Elle additionne les lignes visibles au moment du calcul. Trois éléments les déterminent : les filtres choisis sur la page, la place du chiffre dans le visuel et le rôle du lecteur. Leur réunion s'appelle le \emph{contexte de filtre} (\cref{tab:contexte}).
+
+\begin{table}[htbp]
+\centering\caption{Une même formule évaluée dans cinq contextes}\label{tab:contexte}
+{\tabfont
+\begin{tabularx}{\textwidth}{L{5cm}YR{3.2cm}}
+\toprule \throw\thd{Où le chiffre est lu} & \thd{Lignes visibles} & \thd{CA net}\\ \midrule
+Modèle entier & Tout l'historique & 559\,801,76~\$\\
+Réseau, page Ventes & Du 13 juillet au 11 octobre 2026 & 132\,118,82~\$\\
+Province du Québec & Même période, sept magasins & 40\,586,15~\$\\
+Catégorie Électronique & Même période, une catégorie & 35\,799,96~\$\\
+Québec Lebourgneuf & Même période, un magasin & 3\,327,24~\$\\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\subsection{Compter des commandes, et non des lignes}
+Le grain de la table de faits est la ligne. Une moyenne calculée directement sur \tech{net\_sales\_amount} donnerait le montant moyen d'une ligne, et non celui d'un panier. L'extrait~\ref{lst:dax} compte donc des numéros de commande distincts.
+
+\begin{lstlisting}[style=dax,float=htbp,caption={Des commandes passées au panier moyen},label={lst:dax}]
+Commandes passées = DISTINCTCOUNTNOBLANK ( fact_orders[order_id] )
+
+Commandes payées =
+VAR Payees =
+    CALCULATE (
+        [Commandes passées],
+        KEEPFILTERS ( dim_order_profile[is_net_sale] = TRUE () ),
+        KEEPFILTERS ( fact_orders[net_sales_amount] > 0 )
+    )
+RETURN
+    IF ( NOT ISBLANK ( [Commandes passées] ), COALESCE ( Payees, 0 ) )
+
+Panier moyen = DIVIDE ( [CA net], [Commandes payées] )
+\end{lstlisting}
+
+\tech{CALCULATE} refait le compte avec deux conditions : une commande honorée et un montant positif. \tech{KEEPFILTERS} ajoute ces conditions aux filtres en place au lieu de les remplacer \cite{powerbi-keepfilters}. Sans elle, un tableau qui sépare les commandes honorées des autres afficherait le même nombre partout. \tech{DIVIDE} laisse enfin une case vide quand aucune commande n'est payée : un panier de 0~\$ laisserait croire à un achat gratuit.
+
+\subsection{Comparer deux périodes}
+Une période se compare à celle qui la précède, de même durée. La mesure Jours de comparaison vérifie d'abord trois conditions : les jours choisis se suivent ; l'historique couvre toute la période précédente ; une commande plus récente existe, donc le dernier jour est complet. Si l'une manque, la comparaison reste vide et la page en donne la raison. Sinon, l'extrait~\ref{lst:periode} recule chaque date du même nombre de jours.
+
+\tech{REMOVEFILTERS} retire les dates choisies, puis \tech{TREATAS} applique à leur place la liste décalée \cite{powerbi-treatas}. La définition du CA net n'est pas recopiée : elle est relue dans un autre contexte. La province choisie et le rôle du lecteur continuent de s'appliquer.
+
+\begin{lstlisting}[style=dax,float=htbp,caption={Relire le CA net sur la période précédente},label={lst:periode}]
+CA net période précédente =
+VAR N = [Jours de comparaison]
+VAR PriorDates = SELECTCOLUMNS ( VALUES ( dim_date[date] ), "Jour", dim_date[date] - N )
+RETURN
+    IF (
+        NOT ISBLANK ( N ),
+        CALCULATE (
+            [CA net],
+            REMOVEFILTERS ( dim_date ),
+            TREATAS ( PriorDates, dim_date[date] )
+        )
+    )
+\end{lstlisting}
+
+\subsection{Partager un écart entre volume et panier}
+Soit $N$ le nombre de commandes payées et $P$ le panier moyen. L'indice 0 désigne la période précédente, l'indice 1 la période choisie. L'écart de CA net se partage sans reste :
+\[ N_1P_1-N_0P_0=\underbrace{(N_1-N_0)\,P_0}_{\text{effet volume}}+\underbrace{N_1\,(P_1-P_0)}_{\text{effet panier}} \]
+
+\begin{lstlisting}[style=dax,float=htbp,caption={Les deux effets, tels qu'ils sont écrits dans le rapport},label={lst:effets}]
+Effet volume =
+VAR Q0 = [Commandes payées période précédente]
+VAR Q1 = [Commandes payées]
+RETURN
+    IF ( Q0 > 0 && Q1 > 0, ( Q1 - Q0 ) * [Panier moyen période précédente] )
+
+Effet panier =
+VAR Q0 = [Commandes payées période précédente]
+VAR Q1 = [Commandes payées]
+RETURN
+    IF ( Q0 > 0 && Q1 > 0, Q1 * ( [Panier moyen] - [Panier moyen période précédente] ) )
+\end{lstlisting}
+
+Pour le réseau, l'extrait~\ref{lst:effets} donne $-$1\,362,34~\$ et $-$880,09~\$, soit $-$2\,242,43~\$. Les neuf provinces, calculées une par une puis additionnées, donnent $-$1\,230,77~\$ et $-$1\,011,66~\$. Le total est le même, mais son partage diffère, car chaque province est valorisée à son propre panier. Un montant s'additionne d'un niveau à l'autre ; un effet se recalcule. Les mesures le font à chaque niveau de lecture.
+
+\subsection{Classer un magasin}
+Le statut d'un magasin est un calcul, et l'extrait~\ref{lst:alerte} en donne la règle complète. \tech{SWITCH} s'arrête à la première condition vraie : l'ordre des lignes est donc l'ordre de gravité.
+
+\begin{lstlisting}[style=dax,float=htbp,caption={La règle d'alerte. Résultat : 1 pour critique, 2 pour à surveiller, 3 pour sans alerte, 4 pour non comparable},label={lst:alerte}]
+Alerte niveau =
+VAR Avant = [CA net période précédente]
+VAR Variation =
+    IF ( Avant > 0, ROUND ( DIVIDE ( COALESCE ( [CA net], 0 ) - Avant, Avant ), 10 ) )
+VAR Retours = [Taux de retour en valeur]
+RETURN
+    IF (
+        HASONEVALUE ( dim_store[store_id] ) && [Seuils valides] = 1,
+        SWITCH (
+            TRUE (),
+            NOT ISBLANK ( Variation ) && Variation < - [Seuil critique], 1,
+            NOT ISBLANK ( Variation ) && Variation <= - [Seuil surveillance], 2,
+            NOT ISBLANK ( Retours ) && ROUND ( Retours, 10 ) > [Seuil retours], 2,
+            NOT ISBLANK ( Variation ), 3,
+            4
+        )
+    )
+\end{lstlisting}
+
+Les limites sont fixées sans ambiguïté. Avec les seuils de départ, une baisse d'exactement 30~\% reste à surveiller et une baisse d'exactement 20~\% l'est déjà. L'arrondi à dix décimales évite qu'une erreur de calcul invisible change un statut. \tech{HASONEVALUE} impose enfin un seul magasin à la fois.
+
+\begin{retenir}[Deux totaux à ne pas confondre]
+Pour le réseau, la mesure Baisses de CA cumulées applique la règle magasin par magasin, puis additionne les reculs des magasins en alerte : 15\,916,93~\$. L'écart du réseau n'est pourtant que de 2\,242,43~\$, car les gains des autres magasins compensent la plus grande partie des pertes.
+\end{retenir}
+
+\subsection{Écrire une phrase, signaler une absence}
+Un titre fixe devient faux au premier filtre. Les constats sont donc eux aussi des mesures. Message magasins écrit \og 14 magasins progressent (+16\,118~\$), 11 reculent ($-$18\,361~\$)\fg{} pour le réseau, puis \og 2 magasins progressent (+2\,142~\$), 0 recule (0~\$)\fg{} quand le lecteur choisit l'Alberta.
+
+Une case vide ne signifie pas zéro. Une sélection sans vente, une période précédente incomplète ou un compte sans magasin affichent un texte qui l'explique, et jamais un montant nul.
+
+\needspace{9\baselineskip}
+\section{Les rôles et la sécurité des lignes}\label{sec:rls}
+\subsection{Trois rôles, une seule table filtrée}
+La sécurité au niveau des lignes (RLS) limite les données selon le compte connecté \cite{powerbi-rls}. Power BI ajoute la règle du rôle à chaque requête du rapport, et aucune formule ne peut la contourner \cite{powerbi-rls-conseils}. Un rôle est donc un contexte de filtre que le lecteur ne peut pas retirer.
+
+Trois rôles sont définis : la direction du réseau, le responsable du Québec et le responsable de Québec Lebourgneuf. Leurs règles portent toutes sur \tech{dim\_store}. Filtrer ses vingt-cinq lignes, plutôt que les 30\,485 lignes de ventes, suit le conseil de Microsoft \cite{powerbi-rls-conseils}. Les relations transmettent ensuite ce filtre aux ventes, donc à toutes les pages (\cref{fig:rls}). Aucune mesure n'a été réécrite pour un rôle.
+
+\begin{figure}[htbp]\centering
+\resizebox{\textwidth}{!}{\input{figures/roles}}
+\caption{De l'identité du lecteur aux lignes visibles}\label{fig:rls}
+\end{figure}
+
+\subsection{La règle d'un rôle}
+\needspace{17\baselineskip}
+\begin{lstlisting}[style=dax,caption={Les règles des trois rôles sur \texttt{dim\_store}, forme abrégée. L'adresse du titulaire est remplacée par une mention},label={lst:rls}]
+// Direction_Reseau
+VAR Titulaire = "titulaire du rôle"
+RETURN
+    LEN ( Titulaire ) > 0
+        && LOWER ( TRIM ( USERPRINCIPALNAME () ) ) = Titulaire
+        && NOT ISBLANK ( 'dim_store'[store_id] )
+
+// Responsable_Quebec : même test d'identité, puis
+        && 'dim_store'[store_province] = "Québec"
+
+// Responsable_Lebourgneuf : même test d'identité, puis
+        && 'dim_store'[store_id] = 4 && 'dim_store'[store_province] = "Québec"
+\end{lstlisting}
+
+La règle de l'extrait~\ref{lst:rls} est évaluée pour chaque magasin et pose deux questions. La personne connectée est-elle la titulaire du rôle ? Ce magasin fait-il partie de son périmètre ? La première protège d'une erreur d'affectation : placée dans le mauvais rôle, une personne ne voit aucun magasin. Les majuscules et les espaces sont ignorés, et un titulaire laissé vide refuse tout le monde. Aucune adresse ne figure dans ce document ni dans le dépôt.
+
+\subsection{Ce que voit chaque lecteur}
+Le \cref{tab:roles} donne les totaux obtenus sous chaque rôle, sur la même période.
+
+\begin{table}[htbp]
+\centering\caption{Ce que voit chaque lecteur, du 13 juillet au 11 octobre 2026}\label{tab:roles}
 {\tabfont
 \begin{tabularx}{\textwidth}{YR{1.7cm}R{2cm}R{2cm}R{2cm}}
 \toprule \throw\thd{Lecteur} & \thd{Magasins} & \thd{Commandes payées} & \thd{CA net} & \thd{Magasins en alerte}\\ \midrule
@@ -143,16 +282,49 @@ Compte inconnu, ou rôle d'un autre & 0 & -- & -- & --\\
 \end{tabularx}}
 \end{table}
 
-Ces résultats ont été lus dans Power BI Desktop en simulant chaque compte, puis confirmés par des requêtes sur dix-huit associations de compte et de rôle. Aucune adresse de titulaire ne figure dans ce document ni dans le dépôt.
+Un rôle doit aussi refuser. Chaque rôle a donc été essayé avec les trois comptes attendus et un compte inconnu (\cref{tab:matrice}). Les comptes de la direction et du Québec ont également été écrits en majuscules, soit dix-huit essais au total, sans écart. Ces résultats viennent de requêtes au modèle, relues ensuite dans Power BI Desktop en simulant les comptes.
+
+\begin{table}[htbp]
+\centering\caption{Magasins visibles selon le rôle et le compte essayé}\label{tab:matrice}
+{\tabfont
+\begin{tabularx}{\textwidth}{YR{2.2cm}R{2.2cm}R{2.4cm}R{2.2cm}}
+\toprule \throw\thd{Rôle} & \thd{Compte direction} & \thd{Compte Québec} & \thd{Compte Lebourgneuf} & \thd{Compte inconnu}\\ \midrule
+Direction du réseau & 25 & 0 & 0 & 0\\
+Responsable du Québec & 0 & 7 & 0 & 0\\
+Responsable de Québec Lebourgneuf & 0 & 0 & 1 & 0\\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+Des formules écrites pour contourner la règle échouent aussi. En retirant tous les filtres, le responsable du Québec lit 8\,855 des 30\,481 lignes de vente que comptait alors le modèle, toutes dans sa province. Une requête sur l'Ontario ne lui renvoie rien.
+
+\subsection{Protéger ce que le filtre ne couvre pas}
+Le filtre va des magasins vers les ventes. Il ne remonte pas vers les autres dimensions : les listes de clients et d'employés restent entières sous chaque rôle. Deux décisions limitent ce risque. Les colonnes personnelles ne sont pas chargées. Les totaux propres au réseau, comme le nombre d'inscrits, restent vides tant que le lecteur ne voit pas tous les magasins (extrait~\ref{lst:vue-reseau}). Sa carte affiche alors \og Réservé à la vue réseau\fg{}.
+
+\needspace{11\baselineskip}
+\begin{lstlisting}[style=dax,caption={Reconnaître un lecteur qui voit tout le réseau},label={lst:vue-reseau}]
+Magasins visibles = COUNTROWS ( ALLNOBLANKROW ( dim_store[store_id] ) )
+
+Vue réseau complète =
+VAR Visibles = [Magasins visibles]
+VAR Rattachements = COUNTROWS ( ALLNOBLANKROW ( dim_employee[employee_store_id] ) )
+RETURN
+    Visibles >= 25 && Visibles >= Rattachements
+\end{lstlisting}
+
+\subsection{De la règle à l'accès réel}
+Les règles sont enregistrées dans le rapport ; les personnes, elles, sont associées aux rôles dans le service Power BI. Cinq étapes restent à suivre avant une diffusion :
+\begin{enumerate}
+  \item inscrire le compte de chaque titulaire dans une copie privée, jamais dans le dépôt ;
+  \item publier le rapport et son modèle ;
+  \item associer chaque compte à un seul rôle, car les périmètres de plusieurs rôles s'additionnent ;
+  \item donner un accès en lecture seulement ;
+  \item faire ouvrir le rapport par chaque titulaire, avec son propre compte.
+\end{enumerate}
 
 \begin{vigilance}[Ce que cette vérification ne prouve pas]
-Le rapport n'est pas publié et aucune personne n'est affectée à un rôle dans le service Power BI ; une simulation ne remplace pas une connexion réelle. Dans un espace de travail, la RLS ne limite que les lecteurs : un administrateur, un membre ou un contributeur voit tout. Enfin, les listes de clients et d'employés ne sont pas filtrées, car le filtre va des magasins vers les ventes sans remonter vers les autres dimensions.
+Le rapport n'est pas publié et aucune personne n'est affectée à un rôle dans le service Power BI ; une simulation ne remplace pas une connexion réelle. Dans un espace de travail, la RLS ne limite que les lecteurs : un administrateur, un membre ou un contributeur voit tout. Le rôle Direction du réseau ne donne aucun de ces droits, il montre seulement les vingt-cinq magasins.
 \end{vigilance}
-
-\subsection{La version web et les points à terminer}
-Une version web du rapport tient dans un seul fichier et s'ouvre sans Power BI. Elle reprend les mêmes pages et les mêmes montants, figés à la date de l'export. Comme elle contient les agrégats des vingt-cinq magasins et n'applique aucun rôle, elle sert de support de lecture et non d'accès sécurisé.
-
-Restent à faire : la publication dans le service Power BI, l'affectation réelle des rôles, l'actualisation planifiée après le DAG, une vue pour téléphone et un essai avec un lecteur d'écran.
 
 \needspace{9\baselineskip}
 \section{L'observabilité}
@@ -213,4 +385,4 @@ Le circuit a été essayé sur le poste avec Prometheus, Alertmanager, une boît
 
 \FloatBarrier
 \section*{Conclusion}
-Les ventes se lisent désormais en sept pages, chaque responsable a son périmètre et l'état de la chaîne s'observe sans ouvrir chaque outil. Il reste à confronter l'ensemble aux faits : les données arrivent-elles, en combien de temps, et que révèlent les incidents ?
+Les ventes se lisent désormais en sept pages, chaque chiffre a une formule publiée, chaque responsable a son périmètre et l'état de la chaîne s'observe sans ouvrir chaque outil. Il reste à confronter l'ensemble aux faits : les données arrivent-elles, en combien de temps, et que révèlent les incidents ?

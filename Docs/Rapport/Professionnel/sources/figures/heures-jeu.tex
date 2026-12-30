@@ -1,0 +1,17 @@
+\begin{tikzpicture}
+\pgfplotsset{jeu/.style={rapport,width=15.8cm,height=4.4cm,ybar,bar width=12pt,xmin=-.6,xmax=23.6,ymin=0,ymax=11.6,
+  xtick={0,2,...,22},ytick={0,5,10},yticklabel={\pgfmathprintnumber{\tick}~\%},title style={at={(0,1)},anchor=south west,
+  font=\sffamily\footnotesize\bfseries,text=wsfink,inner xsep=0pt,yshift=1pt}}}
+\begin{axis}[jeu,name=haut,xticklabels={},title={Fichiers de départ, \num{8000} ventes en magasin}]
+\fill[wsfline!45] (axis cs:-.6,0) rectangle (axis cs:6.5,11.6);
+\fill[wsfline!45] (axis cs:22.5,0) rectangle (axis cs:23.6,11.6);
+\addplot[fill=wsfsilver,draw=none] coordinates {(0,4.36)(1,4.26)(2,4.10)(3,4.34)(4,4.04)(5,4.30)(6,4.17)(7,5.24)(8,4.24)(9,4.22)(10,4.29)(11,3.94)(12,4.25)(13,4.15)(14,4.14)(15,4.04)(16,3.98)(17,3.80)(18,3.80)(19,4.44)(20,4.11)(21,3.66)(22,4.08)(23,4.06)};
+\node[wsf note,anchor=north] at (axis cs:2.95,11.2) {Magasins fermés};
+\end{axis}
+\begin{axis}[jeu,at={(haut.south west)},anchor=north west,yshift=-1.05cm,xlabel={Heure locale du magasin},title={Base corrigée, \num{9105} ventes en magasin}]
+\fill[wsfline!45] (axis cs:-.6,0) rectangle (axis cs:6.5,11.6);
+\fill[wsfline!45] (axis cs:22.5,0) rectangle (axis cs:23.6,11.6);
+\addplot[fill=wsfblue,draw=none] coordinates {(7,2.41)(8,3.72)(9,4.44)(10,5.52)(11,6.89)(12,9.07)(13,7.34)(14,6.60)(15,5.66)(16,7.17)(17,10.01)(18,10.07)(19,8.14)(20,6.30)(21,4.25)(22,2.42)};
+\node[wsf note,anchor=north] at (axis cs:2.95,11.2) {Aucune vente};
+\end{axis}
+\end{tikzpicture}

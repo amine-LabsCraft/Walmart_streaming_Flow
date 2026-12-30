@@ -8,14 +8,13 @@ Conseil général : ne pas lire la diapositive. Dire l'idée du titre, montrer u
 
 ## Avant la soutenance
 
-1. Compléter `metadata.tex` (encadrement, jury, date) et recompiler.
-2. Démarrer Docker Desktop et la plateforme au moins une heure avant.
-3. Lancer Order Pulse, noter le numéro d'une commande **en ligne** en attente.
-4. Déclencher le DAG `orchestrate` environ 20 minutes avant de parler : il dure environ 11 minutes.
-5. Préparer deux requêtes : la commande dans PostgreSQL, la même dans `fact_orders`.
-6. Désactiver la mise en veille du poste.
-7. Plan de repli : si le réseau ou Databricks ne répond pas, commenter la commande 10150 (diapositive 19), dont le parcours est documenté.
-8. Ouvrir le rapport Power BI à sept pages. Ne pas l'actualiser pendant une exécution du DAG.
+1. Démarrer Docker Desktop et la plateforme au moins une heure avant.
+2. Lancer Order Pulse, noter le numéro d'une commande **en ligne** en attente.
+3. Déclencher le DAG `orchestrate` environ 20 minutes avant de parler : il dure environ 11 minutes.
+4. Préparer deux requêtes : la commande dans PostgreSQL, la même dans `fact_orders`.
+5. Désactiver la mise en veille du poste.
+6. Plan de repli : si le réseau ou Databricks ne répond pas, commenter la commande 10150 (diapositive 19), dont le parcours est documenté.
+7. Ouvrir le rapport Power BI à sept pages. Ne pas l'actualiser pendant une exécution du DAG.
 
 ---
 

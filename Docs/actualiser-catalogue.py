@@ -140,7 +140,7 @@ def excerpt(vtt, start, length):
 def build():
     data = re.search(r'id="guides">(.+?)</script>', read(DOCS / 'visite.html'), re.S)
     guides = json.loads(data[1])
-    add('rapports', 'Rapport/Professionnel/a-remettre/rapport.pdf', 'Rapport professionnel', '81 pages · De la caisse aux alertes')
+    add('rapports', 'Rapport/Professionnel/a-remettre/rapport.pdf', 'Rapport professionnel', '96 pages · De la caisse aux alertes')
     add('rapports', '../powerbi/rapport/Walmart_Streaming_Flow.html', 'Power BI · Sept pages', 'Copie web · Les 25 magasins sont visibles')
     add('rapports', 'Rapport/Sources_professionnelles.zip', 'Sources du rapport professionnel', 'LuaLaTeX · Guide de compilation inclus')
     document('../powerbi/rapport/alertes/demonstration.md', 'rapports', 'Démonstration des trois rôles', 'Sécurité par ligne · Power BI Desktop')
@@ -148,7 +148,7 @@ def build():
         if p.suffix.lower() == '.md':
             document(local(p), 'soutenance' if 'Final' in p.parts else 'rapports')
         elif 'Final' in p.parts and p.suffix == '.pdf':
-            name = 'Soutenance · 27 diapositives' if 'Presentation' in p.parts else 'Mémoire de soutenance · 68 pages'
+            name = 'Soutenance · 27 diapositives' if 'Presentation' in p.parts else 'Mémoire de soutenance · 75 pages'
             add('rapports', url(p), name, local(p))
     document('../README.md', label='Le ticket de 42 $', note='Prologue · README de la racine')
     # Garder le parcours de vérification lisible hors ligne, y compris le ticket témoin.

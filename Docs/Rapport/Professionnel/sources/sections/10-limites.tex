@@ -2,6 +2,8 @@
 \subsection{Des conclusions valables pour un réseau simulé}
 Les ventes proviennent de règles écrites par l'équipe. Le rapport retrouve donc des comportements connus d'avance, comme la pointe de 18~h. Il montre que la chaîne transmet fidèlement ces règles. Il ne permet aucune conclusion sur un vrai distributeur.
 
+L'historique appelle la même réserve. Il vient de six fichiers fictifs, dont les valeurs ont été réécrites par ces règles (chapitre~\ref{sec:jeu-local}). De vraies archives apporteraient des saisies manquantes, des doublons et des changements de catalogue que ce jeu de données ne contient pas.
+
 Le volume est modeste lui aussi. À environ \num{30000}~lignes, les coûts fixes dominent la durée d'un lot. Rien n'autorise à prolonger les \num{10.9}~minutes mesurées vers un volume cent fois supérieur.
 
 \subsection{Des choix assumés et leurs conséquences}
@@ -20,7 +22,7 @@ Contrôles lancés un par un & Plus de la moitié de la durée d'un lot & Mesure
 Application sans authentification & Usage réservé au poste local & Ajouter une connexion avant tout partage\\
 \bottomrule
 \end{tabularx}
-\source{analyse du code et des mesures présentées dans les chapitres 3 à 7.}
+\source{analyse du code et des mesures présentées dans les chapitres~\ref{sec:production} à~\ref{sec:validation}.}
 \end{table}
 
 \subsection{Deux dimensions restent hors du filtre des rôles}
