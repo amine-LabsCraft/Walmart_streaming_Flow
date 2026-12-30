@@ -1,6 +1,12 @@
 name: Médiathèque GitHub Pages
 on:
   workflow_dispatch:
+    inputs:
+      machine:
+        description: Machine GitHub, à changer si la file d'attente est bloquée
+        type: choice
+        default: ubuntu-latest
+        options: [ubuntu-latest, ubuntu-24.04, ubuntu-22.04, ubuntu-24.04-arm, macos-latest]
   push:
     branches: [main]
     paths:
@@ -18,7 +24,7 @@ concurrency:
 
 jobs:
   prepare:
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.machine || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -32,7 +38,7 @@ jobs:
           include-hidden-files: true
   deploy:
     needs: prepare
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.machine || 'ubuntu-latest' }}
     permissions:
       pages: write
       id-token: write
